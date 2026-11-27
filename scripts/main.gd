@@ -7,26 +7,52 @@ var postfx: CanvasLayer
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = _make_theme()
 	postfx = CanvasLayer.new()
 	postfx.name = "PostFX"
 	postfx.layer = 50
 	var rect := ColorRect.new()
 	rect.name = "Rect"
-	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/postfx.gdshader")
 	rect.material = m
 	postfx.add_child(rect)
 	add_child(postfx)
+	_build_rotate_notice()
 	_show_menu()
+
+
+## Álló tájolásban kérjük az elfordítást (Safariban a tájolás nem zárolható).
+func _build_rotate_notice() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	var notice := ColorRect.new()
+	notice.color = Color(0.02, 0.025, 0.025)
+	notice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	notice.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(notice)
+	var lbl := Label.new()
+	lbl.text = "Fordítsd el a telefont\n(fekvő helyzet)"
+	lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 64)
+	notice.add_child(lbl)
+	var update := func():
+		# a valódi ablak számít: a játék belső mérete (keep) mindig 16:9
+		var ws := DisplayServer.window_get_size()
+		notice.visible = ws.y > ws.x
+	get_viewport().size_changed.connect(update)
+	update.call()
 
 
 func _make_theme() -> Theme:
 	var t := Theme.new()
-	t.default_font_size = 20
+	t.default_font_size = 28
 	var n := StyleBoxFlat.new()
 	n.bg_color = Color(0.16, 0.18, 0.15, 0.92)
 	n.border_color = Color(0.5, 0.48, 0.38, 0.8)
@@ -58,10 +84,10 @@ func _show_menu() -> void:
 		booth = null
 	Music.play("menu")
 	menu = Control.new()
-	menu.set_anchors_preset(Control.PRESET_FULL_RECT)
+	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(menu)
 	var bg := TextureRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	if ResourceLoader.exists("res://art/env/outside.jpg"):
@@ -70,38 +96,41 @@ func _show_menu() -> void:
 	menu.add_child(bg)
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.45)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	menu.add_child(dim)
 
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	menu.add_child(center)
 	var box := VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_CENTER)
-	box.position = Vector2(-220, -200)
-	box.custom_minimum_size = Vector2(440, 0)
-	box.add_theme_constant_override("separation", 14)
-	menu.add_child(box)
+	box.custom_minimum_size = Vector2(560, 0)
+	box.add_theme_constant_override("separation", 16)
+	center.add_child(box)
 	var title := Label.new()
-	title.text = "SOROMPÓ"
+	title.text = "R2"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 78)
+	title.add_theme_font_size_override("font_size", 150)
 	title.add_theme_color_override("font_color", Color(0.85, 0.15, 0.12))
 	box.add_child(title)
 	var sub := Label.new()
 	sub.text = "Hét éjszaka a 2-es átkelőn"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.add_theme_font_size_override("font_size", 24)
+	sub.add_theme_font_size_override("font_size", 36)
 	box.add_child(sub)
 	box.add_child(Control.new())
 	if GameState.has_save():
 		var cont := Button.new()
 		cont.text = "Folytatás"
-		cont.custom_minimum_size = Vector2(440, 72)
+		cont.custom_minimum_size = Vector2(560, 100)
+		cont.add_theme_font_size_override("font_size", 36)
 		cont.pressed.connect(func():
 			GameState.load_save()
 			_start())
 		box.add_child(cont)
 	var newg := Button.new()
 	newg.text = "Új szolgálat"
-	newg.custom_minimum_size = Vector2(440, 72)
+	newg.custom_minimum_size = Vector2(560, 100)
+	newg.add_theme_font_size_override("font_size", 36)
 	newg.pressed.connect(func():
 		GameState.reset()
 		_start())
@@ -109,7 +138,8 @@ func _show_menu() -> void:
 	var warn := Label.new()
 	warn.text = "Ne nézz a szemükbe."
 	warn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	warn.add_theme_color_override("font_color", Color(0.6, 0.6, 0.55))
+	warn.add_theme_color_override("font_color", Color(0.65, 0.65, 0.6))
+	warn.add_theme_font_size_override("font_size", 28)
 	box.add_child(warn)
 
 

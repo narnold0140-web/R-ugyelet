@@ -1,4 +1,4 @@
-# Sorompó – Hét éjszaka a 2-es átkelőn
+# R2 – Hét éjszaka a 2-es átkelőn
 
 Döntésalapú 2D horror. Te vagy az új határrendész egy átkelőn, ahová minden este megérkezik a Köd, és vele azok, akik hazajönnének. Egy részük ember. A többi Hasonmás.
 

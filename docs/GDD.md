@@ -1,4 +1,4 @@
-# Sorompó – játéktervezési dokumentum
+# R2 – játéktervezési dokumentum
 
 **Műfaj:** döntésalapú 2D horror · **Platform:** iOS (elsődleges), Android, web · **Motor:** Godot 4.4
 

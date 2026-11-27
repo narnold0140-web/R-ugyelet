@@ -42,7 +42,7 @@ var _sub_shown := 0.0
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	env = BoothEnv.new()
 	add_child(env)
 	env.prop_tapped.connect(_on_prop)
@@ -62,10 +62,10 @@ func _ready() -> void:
 
 func _build_ui() -> void:
 	top_label = Label.new()
-	top_label.position = Vector2(330, 8)
-	top_label.size = Vector2(620, 40)
+	top_label.position = Vector2(280, 6)
+	top_label.size = Vector2(720, 44)
 	top_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	top_label.add_theme_font_size_override("font_size", 20)
+	top_label.add_theme_font_size_override("font_size", 26)
 	top_label.add_theme_color_override("font_color", Color(0.85, 0.82, 0.72))
 	top_label.add_theme_constant_override("outline_size", 6)
 	top_label.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -78,8 +78,8 @@ func _build_ui() -> void:
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hud)
 	var sub_bg := Panel.new()
-	sub_bg.position = Vector2(300, 530)
-	sub_bg.size = Vector2(680, 80)
+	sub_bg.position = Vector2(250, 492)
+	sub_bg.size = Vector2(780, 118)
 	sub_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.03, 0.04, 0.04, 0.82)
@@ -87,15 +87,15 @@ func _build_ui() -> void:
 	sub_bg.add_theme_stylebox_override("panel", sb)
 	add_child(sub_bg)
 	speaker = Label.new()
-	speaker.position = Vector2(316, 532)
-	speaker.add_theme_font_size_override("font_size", 17)
+	speaker.position = Vector2(266, 494)
+	speaker.add_theme_font_size_override("font_size", 23)
 	speaker.add_theme_color_override("font_color", Color(0.85, 0.65, 0.4))
 	add_child(speaker)
 	subtitle = Label.new()
-	subtitle.position = Vector2(316, 554)
-	subtitle.size = Vector2(650, 54)
+	subtitle.position = Vector2(266, 522)
+	subtitle.size = Vector2(750, 86)
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	subtitle.add_theme_font_size_override("font_size", 18)
+	subtitle.add_theme_font_size_override("font_size", 24)
 	subtitle.add_theme_color_override("font_color", Color(0.9, 0.88, 0.8))
 	add_child(subtitle)
 
@@ -110,20 +110,20 @@ func _build_ui() -> void:
 
 	var telex_btn := Button.new()
 	telex_btn.text = "Telex"
-	telex_btn.custom_minimum_size = Vector2(112, 72)
-	telex_btn.position = Vector2(400, 626)
+	telex_btn.custom_minimum_size = Vector2(128, 80)
+	telex_btn.position = Vector2(428, 626)
 	telex_btn.pressed.connect(func(): _on_prop("telex"))
 	add_child(telex_btn)
 
 	ask_btn = Button.new()
 	ask_btn.text = "Kérdezés"
-	ask_btn.custom_minimum_size = Vector2(150, 72)
-	ask_btn.position = Vector2(565, 626)
+	ask_btn.custom_minimum_size = Vector2(170, 80)
+	ask_btn.position = Vector2(566, 626)
 	ask_btn.pressed.connect(func(): questions_panel.visible = not questions_panel.visible)
 	add_child(ask_btn)
 	questions_panel = VBoxContainer.new()
-	questions_panel.position = Vector2(330, 330)
-	questions_panel.size = Vector2(620, 220)
+	questions_panel.position = Vector2(250, 228)
+	questions_panel.size = Vector2(780, 260)
 	questions_panel.visible = false
 	questions_panel.add_theme_constant_override("separation", 6)
 	add_child(questions_panel)
@@ -153,7 +153,7 @@ func _btn(parent: Control, t: String, cb: Callable, toggle := false) -> Button:
 	var b := Button.new()
 	b.text = t
 	b.toggle_mode = toggle
-	b.custom_minimum_size = Vector2(112, 72)
+	b.custom_minimum_size = Vector2(128, 80)
 	if toggle:
 		b.toggled.connect(func(on): cb.call(on))
 	else:
@@ -165,7 +165,7 @@ func _btn(parent: Control, t: String, cb: Callable, toggle := false) -> Button:
 func _stamp(col: Color, t: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = t
-	b.custom_minimum_size = Vector2(162, 88)
+	b.custom_minimum_size = Vector2(162, 92)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = col
 	sb.set_corner_radius_all(6)
@@ -176,7 +176,7 @@ func _stamp(col: Color, t: String, cb: Callable) -> Button:
 	b.add_theme_stylebox_override("normal", sb)
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("pressed", hover)
-	b.add_theme_font_size_override("font_size", 16)
+	b.add_theme_font_size_override("font_size", 20)
 	b.pressed.connect(cb)
 	stamps_box.add_child(b)
 	return b
@@ -275,7 +275,8 @@ func _build_questions() -> void:
 		var q: Dictionary = ch.questions[i]
 		var b := Button.new()
 		b.text = String(q.q)
-		b.custom_minimum_size = Vector2(620, 60)
+		b.custom_minimum_size = Vector2(780, 80)
+		b.add_theme_font_size_override("font_size", 27)
 		b.pressed.connect(func():
 			questions_panel.visible = false
 			asked[i] = true

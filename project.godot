@@ -5,11 +5,16 @@ config_version=5
 
 [application]
 
-config/name="Sorompó"
+config/name="R2"
 config/description="Hét éjszaka a 2-es átkelőn – döntéses 2D horror"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.4", "Mobile")
-config/icon="res://icon.svg"
+config/icon="res://icon.png"
+boot_splash/bg_color=Color(0.055, 0.07, 0.063, 1)
+boot_splash/show_image=true
+boot_splash/image="res://art/boot_splash.png"
+boot_splash/fullsize=true
+boot_splash/use_filter=true
 
 [autoload]
 
@@ -21,8 +26,8 @@ Music="*res://scripts/music.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
-window/handheld/orientation=4
+window/stretch/aspect="keep"
+window/handheld/orientation=0
 
 [input_devices]
 

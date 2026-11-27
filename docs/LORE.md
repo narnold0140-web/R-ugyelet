@@ -1,4 +1,4 @@
-# Sorompó – Hét éjszaka a 2-es átkelőn
+# R2 – Hét éjszaka a 2-es átkelőn
 
 > *„Az ember lehelete látszik a hidegben. Ezt jegyezze meg, elvtárs. Ez az egyetlen, amit nem tudnak megtanulni.”*
 > — Vida Ferenc őrmester, szolgálati napló, utolsó előtti bejegyzés

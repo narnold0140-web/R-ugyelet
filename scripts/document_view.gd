@@ -20,12 +20,12 @@ var _page_lbl: Label
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.55)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
 	_paper = Control.new()
@@ -43,7 +43,7 @@ func _ready() -> void:
 	var prev := _btn("◀", func(): _page(-1))
 	bar.add_child(prev)
 	_page_lbl = Label.new()
-	_page_lbl.custom_minimum_size.x = 90
+	_page_lbl.custom_minimum_size.x = 110
 	_page_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bar.add_child(_page_lbl)
 	bar.add_child(_btn("▶", func(): _page(1)))
@@ -57,7 +57,7 @@ func _ready() -> void:
 func _btn(t: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = t
-	b.custom_minimum_size = Vector2(90, 56)
+	b.custom_minimum_size = Vector2(130, 76)
 	b.pressed.connect(cb)
 	return b
 
@@ -119,11 +119,11 @@ func _draw_paper() -> void:
 	for pair in [["Név", d.name], ["Született", d.born], ["Kiállítva", d.issued], ["Érvényes", d.valid], ["Kiállító", d.stamp]]:
 		if String(pair[1]) == "":
 			continue
-		_paper.draw_string(f, Vector2(175, y), pair[0] + ":", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.35, 0.32, 0.28))
-		_paper.draw_string(f, Vector2(300, y), String(pair[1]), HORIZONTAL_ALIGNMENT_LEFT, 290, 22, ink)
+		_paper.draw_string(f, Vector2(175, y), pair[0] + ":", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color(0.35, 0.32, 0.28))
+		_paper.draw_string(f, Vector2(300, y), String(pair[1]), HORIZONTAL_ALIGNMENT_LEFT, 300, 26, ink)
 		y += 38.0
 	if String(d.get("note", "")) != "":
-		_paper.draw_multiline_string(f, Vector2(20, 300), String(d.note), HORIZONTAL_ALIGNMENT_LEFT, 380, 18, -1,
+		_paper.draw_multiline_string(f, Vector2(20, 300), String(d.note), HORIZONTAL_ALIGNMENT_LEFT, 380, 21, -1,
 			Color(0.3, 0.2, 0.15))
 	_paper.draw_string(f, Vector2(20, r.size.y - 14), "Mai dátum: " + date_today, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.4, 0.35, 0.3))
 	if wanted:

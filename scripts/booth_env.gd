@@ -47,7 +47,7 @@ var prop_rects := {
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/environment.json"))
 	window_rect = Rect2(cfg.window[0], cfg.window[1], cfg.window[2], cfg.window[3])
