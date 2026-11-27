@@ -74,7 +74,7 @@
         },
         {
           "q": "Ki várja otthon?",
-          "a": "Juliska. A feleségem. Negyvenegy éve. Kalácsot süt szombatonként, mindig túl édeset."
+          "a": "Juliska. A feleségem. Negyvenegy éve. Szombatonként mákos rétest süt, a fél utca érzi."
         }
       ],
       "tells": {
@@ -85,7 +85,7 @@
       },
       "hint": "Az irat száraz helyen lett bélyegezve, mégis átázott – belülről.",
       "outcomes": {
-        "let_in": "RÁDIÓ: Halász Mihályné, Juliska, hetvenkét éves röszkei lakos szombaton kalácsot sütött. A szomszédok szerint a ház azóta is kalácsillatú. Juliskát azóta senki nem látta. Mihály bácsi a kapuban ül, és köszön mindenkinek.",
+        "let_in": "RÁDIÓ: Halász Mihályné, Juliska, hetvenkét éves röszkei lakos szombaton rétest sütött. A szomszédok szerint a ház azóta is rétesillatú. Juliskát azóta senki nem látta. Mihály bácsi a kapuban ül, és köszön mindenkinek.",
         "return": "A Köd elnyelte. Hajnalban a ladikot üresen sodorta partra a víz. Juliska azóta is minden este kiteszi a lámpást az ablakba.",
         "isolate": "TELEX: ÁTVÉVE"
       },
@@ -1692,7 +1692,12 @@
       "questions": [
         {
           "q": "Miért beszéltek egyszerre?",
-          "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – azt mondja – szép!"
+          "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – azt mondja – szép!",
+          "if": {
+            "char": "kardos_ilona",
+            "decision": "return",
+            "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – mondta – hogy szép. – Most már – nincs – tanárnő."
+          }
         },
         {
           "q": "Hol a nagymamátok?",
@@ -2044,11 +2049,11 @@
             ],
             [
               "Lakóhely",
-              "Röszke, Akácfa utca 9."
+              "Röszke, Révész utca 5."
             ],
             [
               "Foglalkozás",
-              "nyugdíjas, volt postai alkalmazott"
+              "postai kézbesítő, Röszke 1. sz. posta"
             ],
             [
               "Családi állapot",

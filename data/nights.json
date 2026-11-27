@@ -44,7 +44,12 @@
       ],
       "letter": {
         "genuine": true,
-        "text": "Drága Andriskám!\nTegnap éjjel valaki kopogott Juliska néninél. Reggel nagyon csendes volt a ház. Biztos csak fáradt szegény.\nSzombaton kalácsot sütök. Tudom, tudom, túl édes lesz.\nCsókol: Anyád"
+        "text": "Drága Andriskám!\nTegnap éjjel valaki kopogott Juliska néninél. Reggel nagyon csendes volt a ház. Biztos csak fáradt szegény.\nSzombaton kalácsot sütök. Tudom, tudom, túl édes lesz.\nCsókol: Anyád",
+        "if": {
+          "char": "halasz_mihaly",
+          "decision": "return",
+          "text": "Drága Andriskám!\nJuliska néni minden este kiteszi a lámpást az ablakba. Azt mondja, Mihály bácsi még hazajön. Nem mertem megmondani neki, hogy a ladikot üresen sodorta partra a víz.\nSzombaton kalácsot sütök. Tudom, tudom, túl édes lesz.\nCsókol: Anyád"
+        }
       },
       "env": {
         "cigarettes": 5,
@@ -214,7 +219,7 @@
       "title": "A kicserélt falu",
       "pages": [
         "Hajnalban leváltanak. Egy fiatal fiú jön, a nevét sem mondja meg. Kezet fog veled. A keze hideg és száraz, mint a papír.",
-        "Röszkén minden ablakban ég a villany, pedig már reggel van. Juliska néni a kapuban áll, kalácsot hoz. Kardos tanárnő köszön az iskola elől, a Novák-ház mindkét ablakából integetnek, a postás a sarkon áll. Mindenki mosolyog.",
+        "Röszkén minden ablakban ég a villany, pedig már reggel van. Juliska néni a szomszéd kapuban áll, rétest hoz. Kardos tanárnő köszön az iskola elől, a Novák-ház mindkét ablakából integetnek, a postás a sarkon áll. Mindenki mosolyog.",
         "Anyád megterített. A konyha meleg, a kalács túl édes, pont olyan, mint régen. Anyád nézi, ahogy eszel. Nem pislog.",
         "Kinézel a konyhaablakon. Odakint fagy van, az üveg tiszta. Közel hajolsz, és ráleheled.\nNem párásodik.\nAnyád megszólal mögötted: »Ugye, hogy jó itthon, fiam?«"
       ],

@@ -310,7 +310,10 @@ func _build_questions() -> void:
 			questions_panel.visible = false
 			asked[i] = true
 			b.disabled = true
-			_say(String(ch.name), String(q.a))
+			var ans := String(q.a)
+			if q.has("if") and GameState.decisions.get(q["if"].char, "") == q["if"].decision:
+				ans = String(q["if"].a)  # a válasz egy korábbi döntésedtől függ
+			_say(String(ch.name), ans)
 			visitor.speak(3.0))
 		questions_panel.add_child(b)
 

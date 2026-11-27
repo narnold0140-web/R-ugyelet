@@ -83,6 +83,12 @@ func _run() -> void:
 	check(gs.compute_ending() == "anya", "titkos befejezés: Anya")
 	gs.decisions = {"postas_kalman": "let_in", "anya": "let_in"}
 	check(gs.compute_ending() == "kicserelt_falu", "a postást beengedve anya Hasonmás → kicserélt falu")
+	gs.decisions = {"halasz_mihaly": "return"}
+	gs.night = 2
+	check(gs.letter_for_night().text.contains("lámpást"), "2. levél: a visszaküldött halász után Juliska a lámpást teszi ki")
+	gs.decisions = {"halasz_mihaly": "let_in"}
+	check(gs.letter_for_night().text.contains("kopogott"), "2. levél: a beengedett halász után kopogtak Juliskánál")
+	gs.night = 1
 	gs.decisions = {"anya": "isolate"}
 	check(gs.compute_ending() == "uj_ellenor", "anyát átadva → az új Ellenőr")
 	gs.reset()

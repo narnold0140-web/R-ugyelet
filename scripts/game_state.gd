@@ -225,6 +225,8 @@ func letter_for_night() -> Dictionary:
 		if replaced_mother:
 			return {"genuine": false, "text": l.text_if_replaced}
 		return {"genuine": true, "text": l.text}
+	if l.has("if") and decisions.get(l["if"].char, "") == l["if"].decision:
+		return {"genuine": bool(genuine), "text": l["if"].text}
 	return {"genuine": bool(genuine), "text": l.text}
 
 
