@@ -2,6 +2,8 @@
 
 Minden utazó egyedi. A pontos adatok (iratok, válaszok, jelek, következmények) a `data/characters.json`-ban vannak; ez az összefoglaló.
 
+Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltött irata.
+
 Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árnyék · UV · Dagi.
 
 
@@ -16,6 +18,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
 
+*Egyedi próba – ★ Iratszárítás:* A kályha mellé teszed az igazolványt. Nem szárad. Sőt: a víz egyre jobban átüt rajta, és a szétfolyt tinta alól egy kézzel írt dátum dereng elő: 1977. 11. 02. Aznap fulladt a Tiszába Halász Mihály.
+
 ### Kardos Ilona – tanítónő
 ![Kardos Ilona](../art/characters/kardos_ilona.jpg)
 
@@ -24,6 +28,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 > „Jó estét. Kardos Ilona vagyok, a röszkei általános iskolából. Itt vannak az irataim. Kérem, siessünk, holnap dolgozatot íratok.”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: nem érdekli
+
+*Egyedi próba – ★ Aláírás a naplóba:* Szó nélkül aláírja a szolgálati naplót. Az aláírás betűre egyezik az igazolványáéval, a dőlése is, az „I” kis kunkora is. Túl pontos, de egy tanítónő évtizedek óta így ír.
 
 ### „Tücsök” – kisfiú egyedül
 ![„Tücsök”](../art/characters/tucsok.jpg)
@@ -34,6 +40,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
 
+*Egyedi próba – ★ Ideiglenes nyilatkozat:* Kitöltöd vele a nyilatkozatot. Név: Bodó Ferenc. Anyja neve: Bodó Mária. Lakcím: Röszke, Tanya 112. A tanya tavaly ősszel leégett, a szülei azóta „ismeretlen helyen”. A gyerek reszket. A tollat a markában tartja, nem engedi el.
+
 ### Varga Pál – traktoros
 ![Varga Pál](../art/characters/varga_pal.jpg)
 
@@ -42,6 +50,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 > „Na, végre egy élő ember. Elakadt a traktor a túloldalon, gyalog jöttem vissza. Ne kérdezze, milyen volt.”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+
+*Egyedi próba – ★ Tea a termoszából:* Kitölt neked egy kupakkal a termoszából. Gőzölög, a hidegben párát ver az üvegre a lehelete is. „Igya csak, ez még anyám receptje, kakukkfű meg egy kis pálinka.”
 
 
 ## 2. éjszaka
@@ -55,6 +65,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
 
+*Egyedi próba – ★ A bőrönd átvizsgálása:* Kinyitja a bőröndöt. Tizenkét üres képkeret. A tizenharmadikban egy fénykép van: te vagy rajta, ebben a fülkében, ebben az egyenruhában. A fénykép hátulján a mai dátum.
+
 ### Novák Edit és Novák Erzsi – ikertestvérek
 ![Novák Edit és Novák Erzsi](../art/characters/novak_ikrek.jpg)
 
@@ -63,6 +75,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 > „Jó estét. – Jó estét. – Együtt jöttünk. – Együtt megyünk.”
 
 *Jelek:* lehelet: csak Editnek · árnyék: késik · UV: fut · Dagi: fúj
+
+*Egyedi próba – ★ Külön kikérdezés:* Egyenként kérdezed őket: mikor temették az apjukat? Edit: „Hetvenegy tavaszán, esett az eső.” Erzsi: „Hetvenegy tavaszán, esett az eső.” Erzsi akkor nem volt ott, a kórházban feküdt. Edit megfordul, és a testvérére néz.
 
 ### Bíró Rozália – „Rozi néni”, dohányos öregasszony
 ![Bíró Rozália](../art/characters/rozi_neni.jpg)
@@ -73,6 +87,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: nincs · árnyék: rendben · UV: száraz · Dagi: dorombol
 
+*Egyedi próba – ★ Tűzadás:* Gyufát gyújtasz neki. A láng nyugodtan, egyenesen áll, Rozi néni rágyújt, és mélyen leszívja. „Na látod, kölyök. A te Vidád is így csinálta. A lángot figyelte.”
+
 ### Kerekes János – vőlegény
 ![Kerekes János](../art/characters/kerekes_jani.jpg)
 
@@ -81,6 +97,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 > „Jó estét! Holnap lesz az esküvőm. Kati vár. Csak átmegyek, és már ott sem vagyok.”
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
+
+*Egyedi próba – ★ Összevetés a naptárral:* A falinaptár szerint ma 1978. november van. A kihirdetésen 1977. november 12. áll. Mutatod neki. Ránéz, mosolyog. „Holnap.” Aztán megint: „Holnap.”
 
 
 ## 3. éjszaka
@@ -94,6 +112,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
 
+*Egyedi próba – ★ Körözési lap:* Előveszed a Központ körözési lapját. A fénykép egyezik, a forradás a szemöldökén is. Ő az. Ember, sorkatona, és szökevény. A lap alján: „ÁTADANDÓ. ELLENÁLLÁS ESETÉN…” A mondat vége le van tépve.
+
 ### Szűts Katalin – a menyasszony
 ![Szűts Katalin](../art/characters/menyasszony.jpg)
 
@@ -103,6 +123,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
 
+*Egyedi próba – ★ Tükör az ablakhoz:* Vida kis borotválkozótükrét az ablakhoz tartod. A menyasszony mosolyog. A tükörképe nem: csak áll, vizes fátyolban, és egyenesen rád néz.
+
 ### Pap Lőrinc – plébános
 ![Pap Lőrinc](../art/characters/pap_lorinc.jpg)
 
@@ -111,6 +133,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 > „Áldás, fiam. Temetni voltam odaát. Valakit, akit kétszer kellett eltemetni.”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+
+*Egyedi próba – ★ Imádság:* Megkéred, hogy imádkozzon. Halkan mondja a Miatyánkot, a „…miképpen mi is megbocsátunk…” résznél elakad, mint aki régen mondta, aztán folytatja. A lámpása remeg a kezében.
 
 
 ## 4. éjszaka
@@ -124,6 +148,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: nem érdekli
 
+*Egyedi próba – ★ Tanácsainak ellenőrzése:* Összeveted a tanácsait a telexszel. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne – a Központ szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik.
+
 ### Vida Ferenc – őrmester, az elődöd
 ![Vida Ferenc](../art/characters/vida_ferenc.jpg)
 
@@ -133,6 +159,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: van · árnyék: késik · UV: száraz · Dagi: dorombol
 
+*Egyedi próba – ★ Kézírás-összevetés:* A fiókból előveszed Vida levelét, és megkéred, írja le a nevét. Az „F” ugyanúgy hurkol, a „V” ugyanúgy dől. De a levélben a „Ferenc” után mindig pont volt. Most nincs. Vagy csak elfelejtette?
+
 ### Somogyi György – vak harmonikás
 ![Somogyi György](../art/characters/vak_gyuri.jpg)
 
@@ -141,6 +169,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 > „Szép jó estét. Gyuri vagyok, harmonikás. Én nem látom, maga milyen. Maga se lássa, én milyen vagyok. Csak hallgasson.”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+
+*Egyedi próba – ★ „Játsszon valamit”:* Gyuri rázendít egy lassú csárdásra. A harmadik ütemnél félrenyúl, elneveti magát, újrakezdi. Hamisan, melegen szól. Dagi a kályha mellől felemeli a fejét.
 
 
 ## 5. éjszaka
@@ -154,6 +184,12 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
 
+*Egyedi próba – ★ Levelek összevetése:* November 10.: „Drága Andriskám! …Csókol: Anyád” – balra dőlő, kék tinta, az „A” mindig kerek.
+
+November 13.: „Andriskám! Nem tudok aludni…” – ugyanaz a kéz.
+
+Ma, Kálmántól: „Drága fiam! Jól vagyok, ne aggódj. Gyere haza…” – jobbra dől, fekete tinta, az „A” csúcsos. És anyád soha nem írta, hogy „fiam”. Mindig: „Andriskám”.
+
 ### A Kórus – három gyerek kézen fogva
 ![A Kórus](../art/characters/korus.jpg)
 
@@ -163,6 +199,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: fúj
 
+*Egyedi próba – ★ „Énekeljetek”:* Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi, Ági rájuk szól, és mindhárman nevetnek. Hamis, egyenetlen, élő.
+
 ### Tóth Jolán – várandós asszony
 ![Tóth Jolán](../art/characters/toth_jolan.jpg)
 
@@ -171,6 +209,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 > „Kérem... a gyerekeim. Három gyerek, kézen fogva. Átjöttek itt? A nagymamához mentek, és nem érkeztek meg.”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+
+*Egyedi próba – ★ „Láttam a gyerekeit”:* „Nem láttam őket.” Jolán bólint, mintha erre számított volna.
 
 
 ## 6. éjszaka
@@ -184,6 +224,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: száraz · Dagi: fúj
 
+*Egyedi próba – ★ Saját iratod átadása:* Átadod a szolgálati igazolványodat. Végigsimít rajta kesztyűs ujjal, és a megbízólevélbe a „Megbízott” rovatba beírja: Lukács András. A tinta nem szárad. Aztán visszaadja. „Köszönöm, ellenőr úr.”
+
 ### Lukács András – határrendész
 ![Lukács András](../art/characters/lukacs_andras.jpg)
 
@@ -192,6 +234,8 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 > „Jó estét. Lukács András vagyok. Határrendész. Leváltani jöttem magát.”
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
+
+*Egyedi próba – ★ Összevetés a saját iratoddal:* Egymás mellé teszed a két igazolványt. Ugyanaz a szám, név, születési idő, ugyanaz a fénykép. Egyetlen különbség: a te iratodban a különös ismertetőjel „bal arcán anyajegy”. Az övében üres. Felnézel. Az ő arcán nincs anyajegy. Megtapogatod a sajátodat.
 
 
 ## 7. éjszaka
@@ -204,3 +248,5 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 > „Fiam. András. Gyere haza. Hoztam kalácsot. Nem kell itt maradnod, nem kell döntened többé.”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+
+*Egyedi próba – ★ Amit csak ő tudhat:* „Mit tettél a kabátom belső zsebébe?” Anyád elmosolyodik. „Két pogácsát. Megetted egyáltalán?” A levélben is ez állt.

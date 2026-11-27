@@ -30,6 +30,7 @@ var questions_panel: VBoxContainer
 var stamps_box: HBoxContainer
 var stamp_btns := {}
 var tool_btns := {}
+var sub_bg: Panel
 var stamp_fx: Label
 
 var ch: Dictionary = {}
@@ -77,7 +78,7 @@ func _build_ui() -> void:
 	hud.color = Color(0.03, 0.035, 0.03, 0.9)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hud)
-	var sub_bg := Panel.new()
+	sub_bg = Panel.new()
 	sub_bg.position = Vector2(250, 492)
 	sub_bg.size = Vector2(780, 118)
 	sub_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -107,6 +108,14 @@ func _build_ui() -> void:
 	tool_btns.documents = _btn(tools_box, "Iratok", _tool_documents)
 	tool_btns.breath = _btn(tools_box, "Lehelet", _tool_breath)
 	tool_btns.flashlight = _btn(tools_box, "Lámpa", _tool_flashlight, true)
+	# karakterenként egyedi próba (data/characters.json → special)
+	tool_btns.special = Button.new()
+	tool_btns.special.position = Vector2(16, 520)
+	tool_btns.special.custom_minimum_size = Vector2(226, 88)
+	tool_btns.special.add_theme_font_size_override("font_size", 20)
+	tool_btns.special.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tool_btns.special.pressed.connect(_tool_special)
+	add_child(tool_btns.special)
 
 	var telex_btn := Button.new()
 	telex_btn.text = "Telex"
@@ -187,6 +196,9 @@ func _refresh_ui() -> void:
 	top_label.text = "%d. éjszaka  ·  %s  ·  Elkülönítés: %d" % [gs.night, gs.date_string(), gs.quota_left]
 	tool_btns.breath.visible = gs.has_tool("breath")
 	tool_btns.flashlight.visible = gs.has_tool("flashlight")
+	tool_btns.special.visible = ch.has("special")
+	if ch.has("special"):
+		tool_btns.special.text = "★ " + String(ch.special.button)
 	if ch.size() > 0:
 		stamp_btns.isolate.disabled = gs.quota_left < gs.isolate_cost(ch) or busy
 	env.update_counters(gs)
@@ -356,6 +368,31 @@ func _tool_documents() -> void:
 	doc_view.open(ch, tells_now, gs.has_tool("uv"), gs.date_string(), gs.is_wanted(ch))
 
 
+func _tool_special() -> void:
+	if ch.is_empty() or visitor == null or not ch.has("special"):
+		return
+	var sp: Dictionary = ch.special
+	var gs = GameState
+	var text := String(sp.text)
+	if sp.has("depends"):
+		text = String(sp.texts.get(gs.decisions.get(sp.depends, ""), sp.text))
+	if sp.has("text_hasonmas") and gs.is_hasonmas(ch) == true:
+		text = String(sp.text_hasonmas)
+	match String(sp.effect):
+		"glitch":  # a Hasonmás egy pillanatra „elcsúszik”
+			visitor.set_glitch(1.0)
+			var tw := create_tween()
+			tw.tween_interval(0.6)
+			tw.tween_method(visitor.set_glitch, 1.0, 0.0, 1.2)
+		"steam":
+			env.breath_puff(visitor.mouth_global_position() + Vector2(60, 60), true)
+		"page":
+			overlay.show_pages([{"style": Overlay.Style.NEWS, "title": String(sp.get("title", sp.button)), "text": text}])
+			return
+	_say(String(ch.name), text)
+	visitor.speak(2.5)
+
+
 func _tool_breath() -> void:
 	if ch.is_empty() or visitor == null:
 		return
@@ -432,6 +469,14 @@ func _say(who: String, text: String) -> void:
 	speaker.text = who
 	_sub_full = text
 	_sub_shown = 0.0
+	# hosszú szöveg (pl. különleges próba): a feliratsáv felfelé nő, alja helyben marad
+	var h := ThemeDB.fallback_font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, 750, 24).y
+	var grow := maxf(h - 86.0, 0.0)
+	sub_bg.position.y = 492.0 - grow
+	sub_bg.size.y = 118.0 + grow
+	speaker.position.y = 494.0 - grow
+	subtitle.position.y = 522.0 - grow
+	subtitle.size.y = 86.0 + grow
 
 
 func _process(delta: float) -> void:

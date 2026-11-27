@@ -56,6 +56,9 @@ func _run() -> void:
 		var c: Dictionary = gs.characters[id]
 		ids[c.name] = true
 		check(c.questions.size() == 3 and c.has("greeting") and c.has("outcomes"), "teljes karakter: " + id)
+		check(c.has("special") and String(c.special.button) != "", "egyedi próba: " + id)
+		for doc in c.get("documents", []):
+			check(doc.get("fields", []).size() >= 6, "részletes irat: %s – %s" % [id, doc.type])
 	check(ids.size() == gs.characters.size(), "minden karakter neve egyedi")
 	var missing := []
 	for id in gs.characters:
@@ -101,7 +104,10 @@ func _run() -> void:
 			booth._tool_documents()
 			await _frames(2)
 			check(booth.doc_view.visible and booth.doc_view.docs.size() == 1, "iratnézet megnyílt")
+			check(booth.doc_view._photo != null, "igazolványkép a portréból")
 			booth.doc_view.close()
+			booth._tool_special()
+			check(booth._sub_full.contains("1977. 11. 02."), "egyedi próba: a szárítás felfedi a dátumot")
 			booth._tool_breath()
 			check(booth.env.breath_layer.get_child_count() == 0, "Hasonmás: nincs pára az üvegen")
 			booth._on_prop("cat")

@@ -32,6 +32,9 @@ func _ready() -> void:
 	if mode == "docs":
 		booth._tool_documents()
 		await get_tree().create_timer(0.3).timeout
+	if mode == "special":
+		booth._tool_special()
+		await get_tree().create_timer(4.0).timeout
 	await _shot(out)
 
 
