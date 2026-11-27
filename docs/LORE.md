@@ -5,13 +5,72 @@
 
 ---
 
+## Bevezető
+
+*Ezt látja a játékos az „Új szolgálat” elején (`data/intro.json`). A két szövegnek egyeznie kell.*
+
+### 1978. november
+
+A szegedi busz a röszkei elágazásnál tesz le. A sofőr nem kérdezi, hová mész. Amikor meglátja az egyenruhát, becsukja az ajtót, és elhajt.
+
+A gáton gyalog mész tovább. Jobbra a holtág, fölötte már ott ül a köd, pedig még csak négy óra van.
+
+A bőröndödben két ing, egy borotva és anyád kalácsa, újságpapírba csomagolva.
+
+### ÁTIRAT – 1978. november 9.
+
+> ÜGYELET – SZEMÉLYÜGY  
+> LUKÁCS ANDRÁS HATÁRRENDÉSZ  
+> KIHELYEZÉS 2-ES ÁTKELŐ RÖSZKE  
+> IDŐTARTAM 7 ÉJSZAKA  
+> ELŐD VIDA FERENC ŐRMESTER SZOLGÁLATON KÍVÜL  
+> KÉRDÉSEKET NEM FOGADUNK
+
+### A 2-es átkelő
+
+Egy fülke, egy sorompó és egy lámpaoszlop a földút végén. Bent még langyos a tea. Vida sapkája a párkányon maradt, mintha csak kiment volna rágyújtani.
+
+Az ablakkeretbe valaki belekarcolta: NE NÉZZ A SZEMÉBE.
+
+A kályha mellett egy kövér, szürke macska felemeli a fejét, megnéz magának, aztán visszaalszik. A nyakörvén ez áll: DAGI.
+
+### A Köd
+
+Este hétkor jön, egyszerre, mint amikor valaki becsuk egy ajtót. A túlpartot ilyenkor már nem látni, csak egy lámpát, valahol messze.
+
+A ködből emberek jönnek. Röszkeiek, akik elmentek, eltűntek vagy meghaltak, és most hazajönnének.
+
+Van, aki tényleg ő maga. Van, aki csak úgy néz ki.
+
+### Levél anyádtól
+
+> Andriskám!
+>
+> Hozzánk is megjött a papír, hogy a 2-es átkelőre tettek. Ne félj, csak egy hét.
+>
+> Egyél rendesen, és ne állj sokat a hidegben. A kalácsot ne edd meg rögtön az első este, oszd be.
+>
+> Csókol: Anyád
+
+### A SZOLGÁLAT
+
+Minden utazót megvizsgálsz: iratok, kérdések, és mindenkinél egy saját próba (» gomb). A második éjszakától lehelet-próba és UV-lámpa, a harmadiktól zseblámpa. Dagira az ötödiktől számíthatsz.
+
+Három pecséted van. Beléptethetsz. Visszairányíthatsz, de az okát meg kell jelölnöd. Átadhatod az Elkülönített Ellenőrzésnek, ha a keret engedi.
+
+Akit visszaküldesz, a ködben marad. Akit beengedsz, hazamegy Röszkére.
+
+Nincs jó válasz. Csak döntés.
+
+---
+
 ## A hely
 
 A **2-es átkelő** egy betonfülke, egy piros-fehér sorompó és egy lámpaoszlop egy földút végén, **Röszke** határában, ahol a nádas véget ér, és elkezdődik a Tisza egyik holtága. A térképeken még szerepel, a menetrendekben már nem. Arról, hogy a határ mit választ el mitől, a faluban senki nem beszél, az Ügyelet pedig nem válaszol a kérdésre.
 
 A túlpartról minden este megérkezik a **Köd**. Nem úgy, ahogy a köd szokott, lassan felszállva, hanem egyszerre, mintha valaki becsukna egy ajtót. Ilyenkor a folyó elhallgat, és a nádasban valaki elkezd sétálni a fülke felé.
 
-A fülkében egy asztal, egy szék, egy petróleumkályha, egy telex, egy rádió és egy párnázott ajtó van, ami a hátsó helyiségbe vezet. Az ajtót nem neked kell kinyitnod.
+A fülkében egy asztal, egy szék, egy petróleumkályha, egy távközlő eszköz, egy rádió és egy párnázott ajtó van, ami a hátsó helyiségbe vezet. Az ajtót nem neked kell kinyitnod.
 
 ## Te
 
@@ -21,7 +80,7 @@ Az elődöd, **Vida Ferenc őrmester**, huszonkét évig szolgált itt. A jelent
 
 ## A Hasonmások
 
-A falu öregjei *visszajáróknak* hívják őket, az Ügyelet telexei **Hasonmásnak**.
+A falu öregjei *visszajáróknak* hívják őket, az Ügyelet átiratai **Hasonmásnak**.
 
 Aki a Ködben vész el (a folyóba fullad, eltéved a nádasban, vagy egyszerűen kisétál éjjel, és nem jön vissza), annak egy idő múlva jön egy másolata. A Hasonmás emlékszik az életére, tudja a gyerekei nevét, sír, ha a halottait említed. Nem gonosz, legalábbis nem úgy, ahogy egy állat gonosz. Csak **haza akar jönni**.
 
@@ -39,7 +98,7 @@ Ha egy Hasonmás bejut Röszkére, akkor néhány napon belül valaki eltűnik a
 
 A fülke hátsó, párnázott ajtaja mögött ül az **Elkülönített Ellenőr**. A szabályzat szerint minden kétes esetet hozzá kell irányítani, de éjszakánként csak meghatározott számú személyt (eleinte kettőt), mert „az ellenőrzés időigényes”.
 
-Az Ellenőr mindig tévedhetetlenül dönt. Ezt az Ügyelet garantálja. Akit átadsz neki, azt soha nem látod kijönni, se embert, se Hasonmást. Másnap reggel a telex egyetlen szót ír ki: **ÁTVÉVE.**
+Az Ellenőr mindig tévedhetetlenül dönt. Ezt az Ügyelet garantálja. Akit átadsz neki, azt soha nem látod kijönni, se embert, se Hasonmást. Másnap reggel az átirat egyetlen szót ír ki: **ÁTVÉVE.**
 
 Senki nem látta az Ellenőrt. Vida huszonkét év alatt sem. Néha zörej hallatszik az ajtó mögül, mintha valaki átrendezné a bútorokat. Néha a kilincs magától lenyomódik. Az ajtó alatt mindig van egy résnyi fény, és minél többször nyitod ki, annál szélesebb lesz.
 
@@ -47,9 +106,9 @@ Senki nem látta az Ellenőrt. Vida huszonkét év alatt sem. Néha zörej halla
 
 ## Az Ügyelet
 
-Az Ügyelet telexen kommunikál. Minden este új szabályokat, kvótákat és figyelmeztetéseket küld, nagybetűvel, írásjelek nélkül. A hangnem éjszakáról éjszakára hidegebb lesz:
+Az Ügyelet átiratban kommunikál, a távközlő eszköz kattogva írja ki. Minden este új szabályokat, kvótákat és figyelmeztetéseket küld, nagybetűvel, írásjelek nélkül. A hangnem éjszakáról éjszakára hidegebb lesz:
 
-- 1. éjszaka: „ÜDVÖZÖLJÜK A 2ES ÁTKELŐN JÓ SZOLGÁLATOT”
+- 1. éjszaka: „ÜDVÖZÖLJÜK A 2-ES ÁTKELŐN JÓ SZOLGÁLATOT”
 - 4. éjszaka: „A HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST”
 - 6. éjszaka: „KÖRÖZÖTT SZEMÉLYEK LISTÁJA” – és a lista végén a te neved.
 
@@ -70,7 +129,7 @@ Dagi a Hasonmásokra fúj, és bebújik az asztal alá. Az emberekhez odadörgö
 | 3. | szakad | végre zseblámpa (furcsa, hogy az UV-lámpa hamarabb jött); a Köd közelebb jön, a túlparti fény is |
 | 4. | szakad | Vida visszajön |
 | 5. | hó | Dagi szolgálatba áll; levél anyádtól, de a kézírás más |
-| 6. | áll a köd, csend | a telex téged is körözöttnek ír |
+| 6. | áll a köd, csend | az átirat téged is körözöttnek ír |
 | 7. | áll a köd, csend, az óra megáll | anyád áll az ablaknál |
 
 ## Következmények
@@ -84,5 +143,5 @@ Dagi a Hasonmásokra fúj, és bebújik az asztal alá. Az emberekhez odadörgö
 1. **Hajnal.** Kevés hibát vétettél. A hetedik éjszaka után hajnalban megérkezik a váltásod. Felismered: Vida az. A lehelete látszik a hidegben. Talán.
 2. **A kicserélt falu.** Túl sok Hasonmást engedtél be. Hazamész, és mindenki köszön, mindenki mosolyog. Anyád főzött neked. Nem lehel párát az ablakra.
 3. **A Köd.** Túl sok embert küldtél vissza. Az utolsó éjszakán már nem tudod megkülönböztetni a kopogást a szívveréstől. Kinyitod a sorompót, és átsétálsz.
-4. **Az új Ellenőr.** Túl sokszor nyitottad ki a hátsó ajtót. Az utolsó éjszakán az ajtó magától kinyílik. Bent egy asztal, egy szék és egy telex van. A szék üres. Neked hagyták.
+4. **Az új Ellenőr.** Túl sokszor nyitottad ki a hátsó ajtót. Az utolsó éjszakán az ajtó magától kinyílik. Bent egy asztal, egy szék és egy távközlő eszköz van. A szék üres. Neked hagyták.
 5. **Anya** *(titkos).* Végig összevetetted anyád leveleit. Tudod, melyik napon változott meg a kézírás. A hetedik éjszakán ott áll az ablaknál, kosárral, kendőben, és azt mondja, hazavisz.

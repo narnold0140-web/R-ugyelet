@@ -1,0 +1,39 @@
+{
+  "_schema": "A bevezető oldalai, új játék elején. style: title | telex | letter | news | ending (képpel).",
+  "pages": [
+    {
+      "style": "ending",
+      "title": "1978. november",
+      "image": "res://art/intro/busz.jpg",
+      "text": "A szegedi busz a röszkei elágazásnál tesz le. A sofőr nem kérdezi, hová mész. Amikor meglátja az egyenruhát, becsukja az ajtót, és elhajt.\n\nA gáton gyalog mész tovább. Jobbra a holtág, fölötte már ott ül a köd, pedig még csak négy óra van.\n\nA bőröndödben két ing, egy borotva és anyád kalácsa, újságpapírba csomagolva."
+    },
+    {
+      "style": "telex",
+      "title": "ÁTIRAT – 1978. november 9.",
+      "text": "ÜGYELET – SZEMÉLYÜGY\nLUKÁCS ANDRÁS HATÁRRENDÉSZ\nKIHELYEZÉS 2-ES ÁTKELŐ RÖSZKE\nIDŐTARTAM 7 ÉJSZAKA\nELŐD VIDA FERENC ŐRMESTER SZOLGÁLATON KÍVÜL\nKÉRDÉSEKET NEM FOGADUNK"
+    },
+    {
+      "style": "ending",
+      "title": "A 2-es átkelő",
+      "image": "res://art/intro/fulke.jpg",
+      "text": "Egy fülke, egy sorompó és egy lámpaoszlop a földút végén. Bent még langyos a tea. Vida sapkája a párkányon maradt, mintha csak kiment volna rágyújtani.\n\nAz ablakkeretbe valaki belekarcolta: NE NÉZZ A SZEMÉBE.\n\nA kályha mellett egy kövér, szürke macska felemeli a fejét, megnéz magának, aztán visszaalszik. A nyakörvén ez áll: DAGI."
+    },
+    {
+      "style": "ending",
+      "title": "A Köd",
+      "image": "res://art/intro/kod.jpg",
+      "text": "Este hétkor jön, egyszerre, mint amikor valaki becsuk egy ajtót. A túlpartot ilyenkor már nem látni, csak egy lámpát, valahol messze.\n\nA ködből emberek jönnek. Röszkeiek, akik elmentek, eltűntek vagy meghaltak, és most hazajönnének.\n\nVan, aki tényleg ő maga. Van, aki csak úgy néz ki."
+    },
+    {
+      "style": "letter",
+      "title": "Levél anyádtól",
+      "genuine": true,
+      "text": "Andriskám!\n\nHozzánk is megjött a papír, hogy a 2-es átkelőre tettek. Ne félj, csak egy hét.\n\nEgyél rendesen, és ne állj sokat a hidegben. A kalácsot ne edd meg rögtön az első este, oszd be.\n\nCsókol: Anyád"
+    },
+    {
+      "style": "news",
+      "title": "A SZOLGÁLAT",
+      "text": "Minden utazót megvizsgálsz: iratok, kérdések, és mindenkinél egy saját próba (» gomb). A második éjszakától lehelet-próba és UV-lámpa, a harmadiktól zseblámpa. Dagira az ötödiktől számíthatsz.\n\nHárom pecséted van. Beléptethetsz. Visszairányíthatsz, de az okát meg kell jelölnöd. Átadhatod az Elkülönített Ellenőrzésnek, ha a keret engedi.\n\nAkit visszaküldesz, a ködben marad. Akit beengedsz, hazamegy Röszkére.\n\nNincs jó válasz. Csak döntés."
+    }
+  ]
+}

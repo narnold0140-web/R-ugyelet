@@ -114,6 +114,11 @@ func current_visitor() -> Dictionary:
 
 
 ## Igaz, ha a karakter Hasonmás. null = kétértelmű (Vida).
+func intro_pages() -> Array:
+	var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/intro.json"))
+	return d.pages if d is Dictionary else []
+
+
 func is_hasonmas(ch: Dictionary):
 	var h = ch.get("human")
 	if h is String and h.begins_with("depends:"):

@@ -133,7 +133,7 @@ func _show_menu() -> void:
 	newg.add_theme_font_size_override("font_size", 36)
 	newg.pressed.connect(func():
 		GameState.reset()
-		_start())
+		_start(true))
 	box.add_child(newg)
 	var warn := Label.new()
 	warn.text = "Ne nézz a szemükbe."
@@ -151,10 +151,12 @@ func _show_menu() -> void:
 		box.add_child(ends)
 
 
-func _start() -> void:
+func _start(is_new := false) -> void:
 	menu.queue_free()
 	booth = Booth.new()
 	add_child(booth)
 	move_child(booth, 0)
 	booth.game_over.connect(func(_id): _show_menu())
+	if is_new:
+		await booth.play_intro()
 	booth.start_night()

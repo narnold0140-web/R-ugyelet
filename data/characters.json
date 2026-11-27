@@ -87,7 +87,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Halász Mihályné, Juliska, hetvenkét éves röszkei lakos szombaton rétest sütött. A szomszédok szerint a ház azóta is rétesillatú. Juliskát azóta senki nem látta. Mihály bácsi a kapuban ül, és köszön mindenkinek.",
         "return": "A Köd elnyelte. Hajnalban a ladikot üresen sodorta partra a víz. Juliska azóta is minden este kiteszi a lámpást az ablakba.",
-        "isolate": "TELEX: ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
         "button": "Iratszárítás",
@@ -221,7 +221,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: A röszkei iskolában ma dolgozatot írtak. Kardos tanárnő szigorúan pontozott. Senki nem csodálkozott.",
         "return": "Hajnalban a nádasban egy piros sálat találtak. A röszkei iskolában ma elmaradt az óra. A gyerekek örültek. Aztán nem.",
-        "isolate": "TELEX: ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
         "button": "Aláírás a naplóba",
@@ -232,7 +232,11 @@
         0.47,
         0.2,
         0.25
-      ]
+      ],
+      "repeat": {
+        "2": "Másodszor mondom, jegyezze fel. {a}",
+        "3": "Ha a dolgozatban is ennyit kérdezne, megbuktatnám. Kérdezzen mást, vagy pecsételjen."
+      }
     },
     {
       "id": "tucsok",
@@ -268,7 +272,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Egy kisfiút ideiglenesen a röszkei gyermekotthonban helyeztek el. Nem beszél. Egész nap az ablakban ül, és számol.",
         "return": "Sokáig hallottad, ahogy számol a ködben. Valahol kétszáz körül hallgatott el.",
-        "isolate": "TELEX: ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
         "button": "Ideiglenes nyilatkozat",
@@ -279,7 +283,11 @@
         0.6,
         0.12,
         0.14
-      ]
+      ],
+      "repeat": {
+        "2": "(halkabban, mintha ő hibázott volna) {a}",
+        "3": "Ne haragudj, bácsi… Egy, kettő, három, négy, öt…"
+      }
     },
     {
       "id": "varga_pal",
@@ -402,7 +410,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: A Vörös Csillag Tsz. traktorát kihúzták a sárból. Varga Pál szerint „a túloldalon valaki integetett”. Nem integetett vissza.",
         "return": "A termoszát hajnalban a sorompó mellett találtad. Még meleg volt.",
-        "isolate": "TELEX: ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
         "button": "Tea a termoszából",
@@ -413,7 +421,11 @@
         0.5,
         0.22,
         0.3
-      ]
+      ],
+      "repeat": {
+        "2": "Mint az anyósom, az is mindent kétszer kérdez. {a}",
+        "3": "Na jó. Vagy én megyek, vagy maga megy, de valamelyikünk most elindul."
+      }
     },
     {
       "id": "barany_geza",
@@ -501,7 +513,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Röszkén sok háznál új képkeret került a falra. Üres. A lakók szerint „még nem tudjuk, ki kerül bele”.",
         "return": "A bőröndjét a sorompó előtt hagyta. Reggel az egyik keretben a te arcképed volt.",
-        "isolate": "TELEX: ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
         "button": "A bőrönd átvizsgálása",
@@ -512,7 +524,11 @@
         0.57,
         0.15,
         0.18
-      ]
+      ],
+      "repeat": {
+        "2": "…\n\n…\n\nJó estét kívánok! {a}",
+        "3": "…\n\nJó estét kívánok! Jó estét kívánok! {a}"
+      }
     },
     {
       "id": "novak_ikrek",
@@ -657,7 +673,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: A Novák-ház ablakában este két gyertya ég. Egy idő után már csak az egyik árnyéka mozog.",
         "return": "A ködből két hang kiabálta egymás nevét. Aztán csak egy.",
-        "isolate": "TELEX: ÁTVÉVE ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE ÁTVÉVE"
       },
       "special": {
         "button": "Külön kikérdezés",
@@ -756,7 +772,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Bíró Rozália jövő karácsonykor lesz nyolcvanéves. Azt üzeni a 2-es átkelőnek: „Köszönöm a tüzet, kölyök.”",
         "return": "A ködből még sokáig köhögés hallatszott. Aztán egy öngyújtó kattant, egyszer, kétszer.",
-        "isolate": "TELEX: ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
         "button": "Tűzadás",
@@ -767,7 +783,11 @@
         0.45,
         0.3,
         0.38
-      ]
+      ],
+      "repeat": {
+        "2": "Süket vagy, kölyök? {a}",
+        "3": "Vida se kérdezett ennyit, pedig ő hülye volt. Adj tüzet, vagy engedj tovább."
+      }
     },
     {
       "id": "kerekes_jani",
@@ -890,7 +910,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Szűts Katalin egy éve gyászolja vőlegényét. Tegnap este kopogtak nála. Ma reggel menyasszonyi ruhában látták a folyóparton.",
         "return": "A ködből valaki egy nevet kiáltott: Kati. Egész éjjel.",
-        "isolate": "TELEX: ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
         "button": "Összevetés a naptárral",
@@ -988,9 +1008,9 @@
       },
       "hint": "Ember. Az Ügyelet szerint körözött, és a szabály szerint az Ellenőrnek kell átadni.",
       "outcomes": {
-        "let_in": "RÁDIÓ: A katonai hatóságok szökött sorkatonát keresnek. Aki látta, jelentse. – TELEX: A 2ES ÁTKELŐ SZOLGÁLATI HIBÁT VÉTETT FIGYELMEZTETÉS",
+        "let_in": "RÁDIÓ: A katonai hatóságok szökött sorkatonát keresnek. Aki látta, jelentse. – ÁTIRAT: A 2-ES ÁTKELŐ SZOLGÁLATI HIBÁT VÉTETT FIGYELMEZTETÉS",
         "return": "Nem könyörgött tovább. Megfordult, és belesétált a ködbe. A katonakönyvét az asztalon hagyta.",
-        "isolate": "TELEX: ÁTVÉVE. A bekötött szemét a kémlelőnyíláson keresztül még láttad egy pillanatra."
+        "isolate": "ÁTIRAT: ÁTVÉVE. A bekötött szemét a kémlelőnyíláson keresztül még láttad egy pillanatra."
       },
       "special": {
         "button": "Körözési lap",
@@ -1001,7 +1021,11 @@
         0.5,
         0.27,
         0.4
-      ]
+      ],
+      "repeat": {
+        "2": "Azt akarja, hogy mást mondjak? {a}",
+        "3": "Ők is így kérdeztek. Odaát. Egyszer, kétszer, aztán már nem kérdeztek semmit."
+      }
     },
     {
       "id": "menyasszony",
@@ -1090,7 +1114,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Röszkén lakodalmat tartottak. A vendégek szerint gyönyörű volt. Egyikük sem emlékszik, hogyan került oda.",
         "return": "Nem sírt. Csak megfordult, és a fátylát a sorompón hagyta. Reggel még mindig csöpögött.",
-        "isolate": "TELEX: ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
         "button": "Tükör az ablakhoz",
@@ -1189,7 +1213,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Vasárnap a röszkei templomban gyászmise lesz. A plébános azt kéri, imádkozzanak azokért is, akiknek nincs kihez imádkozniuk.",
         "return": "A lámpása még sokáig látszott a ködben. Mintha keresne valakit.",
-        "isolate": "TELEX: ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
         "button": "Imádság",
@@ -1316,7 +1340,7 @@
       "outcomes": {
         "let_in": "Juliska néni hazaért a Révész utcába. Este a szomszédok két árnyékot láttak a konyhaablakban.",
         "return": "Juliska néni lámpása sokáig himbálózott a ködben, a Tisza felé. Reggel a ladik mellett találták meg a kosarát.",
-        "isolate": "TELEX: ÁTVÉVE. A Révész utca 3. ablakában aznap este nem égett lámpás."
+        "isolate": "ÁTIRAT: ÁTVÉVE. A Révész utca 3. ablakában aznap este nem égett lámpás."
       },
       "photo": [
         0.55,
@@ -1445,18 +1469,22 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Szentes doktor rendel holnap reggel nyolctól. A rendelőből éjjel beszéd hallatszik, pedig a doktor egyedül él.",
         "return": "Az orvosi táskáját a sorompónál hagyta. Benne egy jegyzetfüzet, az utolsó oldalon a te neved.",
-        "isolate": "TELEX: ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
         "button": "Tanácsainak ellenőrzése",
         "effect": "none",
-        "text": "Összeveted a tanácsait a telexszel. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne – az Ügyelet szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik."
+        "text": "Összeveted a tanácsait az átirattal. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne – az Ügyelet szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik."
       },
       "photo": [
         0.55,
         0.07,
         0.11
-      ]
+      ],
+      "repeat": {
+        "2": "Rövid távú emlékezetzavar. Érdekes tünet, kolléga. {a}",
+        "3": "Holnap jöjjön be a rendelőbe, megnézem. Most viszont döntsön."
+      }
     },
     {
       "id": "vida_ferenc",
@@ -1515,7 +1543,7 @@
             ],
             [
               "Megjegyzés",
-              "„szolgálaton kívül távozott” – 1978. 11. 03."
+              "„szolgálaton kívül” – 1978. 11. 03."
             ]
           ]
         }
@@ -1527,7 +1555,7 @@
         },
         {
           "q": "Honnan tudja a nevem?",
-          "a": "Az Ügyelet küldött. A telexen jött. Tíz nappal azelőtt, hogy ide helyezték."
+          "a": "Az Ügyelet küldött. Átiratban jött. Tíz nappal azelőtt, hogy ide helyezték."
         },
         {
           "q": "Mit jelent a karcolás az asztalon?",
@@ -1544,7 +1572,7 @@
       "outcomes": {
         "let_in": "Vida a párkányról felvette a sapkáját, rád nézett, és elsétált a falu felé. Reggel a napló utolsó oldalán egy új bejegyzés volt, a te kézírásoddal, amit nem te írtál.",
         "return": "Bólintott, mintha erre számított volna. „Jól csinálja” – mondta, és belesétált a ködbe. A sapkát a párkányon hagyta.",
-        "isolate": "Nem kellett kísérni. Ő maga nyitotta ki a hátsó ajtót, kulccsal. – TELEX: VISSZAVÉVE"
+        "isolate": "Nem kellett kísérni. Ő maga nyitotta ki a hátsó ajtót, kulccsal. – ÁTIRAT: VISSZAVÉVE"
       },
       "special": {
         "button": "Kézírás-összevetés",
@@ -1555,7 +1583,11 @@
         0.5,
         0.25,
         0.32
-      ]
+      ],
+      "repeat": {
+        "2": "Ezt maga is tudja, Lukács. {a}",
+        "3": "Én is ennyiszer kérdeztem. Nem lett tőle jobb."
+      }
     },
     {
       "id": "vak_gyuri",
@@ -1643,7 +1675,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Vasárnap harmonikaszó volt a röszkei kocsmában. Táncoltak is.",
         "return": "A harmonika még sokáig szólt a ködben. Egy lassú csárdás. Aztán egy hang megakadt, és úgy maradt.",
-        "isolate": "TELEX: ÁTVÉVE. Az ajtó mögül egy pillanatra harmonikaszó hallatszott."
+        "isolate": "ÁTIRAT: ÁTVÉVE. Az ajtó mögül egy pillanatra harmonikaszó hallatszott."
       },
       "special": {
         "button": "„Játsszon valamit”",
@@ -1725,7 +1757,7 @@
             {
               "char": "feher_adam",
               "decision": "let_in",
-              "a": "Az őrnagy a telexre néz, aztán rád. „Tehát beengedte. Ezt jelentenem kell, elvtárs.”"
+              "a": "Az őrnagy az átiratra néz, aztán rád. „Tehát beengedte. Ezt jelentenem kell, elvtárs.”"
             },
             {
               "char": "feher_adam",
@@ -1754,13 +1786,17 @@
       "outcomes": {
         "let_in": "RÁDIÓ: A honvédség gyakorlatot tart a Tisza mentén. A lakosságot kérik, éjjel ne menjen ki a gátra.",
         "return": "Az őrnagy szó nélkül megfordult, és belesétált a ködbe, mint aki ismeri az utat. Reggel a laktanyából telefonáltak: keresik.",
-        "isolate": "TELEX: ÁTVÉVE. Délben két katonai teherautó állt meg az átkelőnél. Senki nem szállt ki belőlük."
+        "isolate": "ÁTIRAT: ÁTVÉVE. Délben két katonai teherautó állt meg az átkelőnél. Senki nem szállt ki belőlük."
       },
       "photo": [
         0.5,
         0.2,
         0.31
-      ]
+      ],
+      "repeat": {
+        "2": "Itt én kérdezek, elvtárs. {a}",
+        "3": "Ezt jelenteni fogom. A nevét már felírtam."
+      }
     },
     {
       "id": "postas_kalman",
@@ -1849,7 +1885,7 @@
       "outcomes": {
         "let_in": "Reggel nem jött levél anyádtól. Délben sem. Este a postás anyád kapujában állt, és integetett.",
         "return": "A levelet nem vitte vissza. Az asztalon maradt. Még nedves volt a tinta.",
-        "isolate": "TELEX: ÁTVÉVE. A levéltáska a hátsó ajtó előtt maradt. Mind a harminc levél neked szólt."
+        "isolate": "ÁTIRAT: ÁTVÉVE. A levéltáska a hátsó ajtó előtt maradt. Mind a harminc levél neked szólt."
       },
       "special": {
         "button": "Levelek összevetése",
@@ -1946,7 +1982,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: A röszkei iskolai kórus vasárnap fellép. A tanárnő szerint idén különösen hamisan énekelnek. Ez jó jel.",
         "return": "Sokáig hallottad a dalt a ködben. Aztán már nem volt hamis.",
-        "isolate": "TELEX: ÁTVÉVE ÁTVÉVE ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE ÁTVÉVE ÁTVÉVE"
       },
       "special": {
         "button": "„Énekeljetek”",
@@ -1958,7 +1994,11 @@
         0.02,
         1.0,
         0.55
-      ]
+      ],
+      "repeat": {
+        "2": "– Már – mondtuk! – {a}",
+        "3": "(harmadszorra egyszerre mondják, hibátlanul, egy hangon) {a}"
+      }
     },
     {
       "id": "toth_jolan",
@@ -2046,7 +2086,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Röszkén hajnalban egészséges kislány született. Az anyja azt mondta, a testvérei énekeltek neki.",
         "return": "A hóban a lábnyomai a ködig vezettek. Ott kettéváltak.",
-        "isolate": "TELEX: ÁTVÉVE ÁTVÉVE"
+        "isolate": "ÁTIRAT: ÁTVÉVE ÁTVÉVE"
       },
       "special": {
         "button": "„Láttam a gyerekeit”",
@@ -2156,7 +2196,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: A Röszkei Községi Tanács közli: az igazolványok cseréje átmenetileg szünetel.",
         "return": "A ködből egy papírlap szállt vissza a sorompóig: az anyakönyv egy kitépett oldala. Csak nevek voltak rajta.",
-        "isolate": "TELEX: ÁTVÉVE. Másnap a tanácsházán új ügyintéző ült. Ugyanazzal az aláírással írt alá."
+        "isolate": "ÁTIRAT: ÁTVÉVE. Másnap a tanácsházán új ügyintéző ült. Ugyanazzal az aláírással írt alá."
       },
       "photo": [
         0.52,
@@ -2261,7 +2301,7 @@
       "outcomes": {
         "let_in": "Varga Pálné hazament a három gyerekhez. A Tsz. felvette a műhelybe, az ura helyére.",
         "return": "Varga Pálné utánament az urának a ködbe. A gyerekek a nagymamánál maradtak.",
-        "isolate": "TELEX: ÁTVÉVE. A Varga-gyerekeket a röszkei gyermekotthonban helyezték el."
+        "isolate": "ÁTIRAT: ÁTVÉVE. A Varga-gyerekeket a röszkei gyermekotthonban helyezték el."
       },
       "photo": [
         0.47,
@@ -2341,9 +2381,9 @@
       },
       "hint": "A pecsétje valódi. Az Ügyeleté. Nincs arca.",
       "outcomes": {
-        "let_in": "Elsétált a falu felé. Reggel a telex: „A 2ES ÁTKELŐ ELLENŐRZÉSE MEGTÖRTÉNT ÉRTÉKELÉS FOLYAMATBAN”",
+        "let_in": "Elsétált a falu felé. Reggel az átirat: „A 2-ES ÁTKELŐ ELLENŐRZÉSE MEGTÖRTÉNT ÉRTÉKELÉS FOLYAMATBAN”",
         "return": "Nem ment el. Állt a sorompó előtt egész éjjel. Hajnalban már csak a kabát állt ott.",
-        "isolate": "Kinyitottad a hátsó ajtót. Ő bement. Egy pillanatra két alakot láttál bent, egymással szemben ülve. Aztán az ajtó becsukódott. – TELEX: KÖSZÖNJÜK"
+        "isolate": "Kinyitottad a hátsó ajtót. Ő bement. Egy pillanatra két alakot láttál bent, egymással szemben ülve. Aztán az ajtó becsukódott. – ÁTIRAT: KÖSZÖNJÜK"
       },
       "special": {
         "button": "Saját iratod átadása",
@@ -2438,7 +2478,7 @@
       "outcomes": {
         "let_in": "Elsétált a falu felé. Anyád ma reggel azt írta: „Örülök, hogy hazajöttél, fiam.”",
         "return": "A ködben még sokáig láttad a saját arcodat. Aztán csak a lámpafényt.",
-        "isolate": "TELEX: ÁTVÉVE. Az ajtó alatti fény ma este a te cipődig ért."
+        "isolate": "ÁTIRAT: ÁTVÉVE. Az ajtó alatti fény ma este a te cipődig ért."
       },
       "special": {
         "button": "Összevetés a saját iratoddal",
@@ -2558,7 +2598,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Egy szegedi asszony esténként a röszkei kocsmában ül egy egyenruhás férfival szemben. Egyikük sem iszik.",
         "return": "A ködben két alak állt a gáton, néhány lépésre egymástól. Reggelre eltűntek.",
-        "isolate": "TELEX: ÁTVÉVE. A hátsó ajtó mögül aznap éjjel nevetés hallatszott. Először, mióta itt vagy."
+        "isolate": "ÁTIRAT: ÁTVÉVE. A hátsó ajtó mögül aznap éjjel nevetés hallatszott. Először, mióta itt vagy."
       },
       "photo": [
         0.5,
@@ -2616,7 +2656,7 @@
       "outcomes": {
         "let_in": "RÁDIÓ: Egy mezítlábas férfit láttak a gyermekotthon kerítésénél. Reggelre csak a lábnyomai maradtak a dérben.",
         "return": "Hajnalban egy férfi hangja számolt a ködben. Kétszázig. Aztán csend.",
-        "isolate": "TELEX: ÁTVÉVE. A kabátról senki nem kérdezett."
+        "isolate": "ÁTIRAT: ÁTVÉVE. A kabátról senki nem kérdezett."
       },
       "photo": [
         0.58,
@@ -2736,7 +2776,7 @@
       "outcomes": {
         "let_in": "Reggel újra járt a posta. Mindenki kapott levelet. Senki nem válaszolt.",
         "return": "A levéltáska a sorompónál maradt. Reggel üres volt.",
-        "isolate": "TELEX: ÁTVÉVE. Röszkén két napig nem volt postai kézbesítés."
+        "isolate": "ÁTIRAT: ÁTVÉVE. Röszkén két napig nem volt postai kézbesítés."
       },
       "photo": [
         0.62,
@@ -2826,7 +2866,7 @@
       "outcomes": {
         "let_in": "A lámpás fény elindult Röszke felé. Reggel a falu minden ablakában égett egy petróleumlámpa.",
         "return": "A fény visszahátrált a túlpartra. Ott maradt, és figyel.",
-        "isolate": "TELEX: ÁTVÉVE. Az ajtó alatti fénycsík ezen az éjjelen kialudt."
+        "isolate": "ÁTIRAT: ÁTVÉVE. Az ajtó alatti fénycsík ezen az éjjelen kialudt."
       },
       "photo": [
         0.55,

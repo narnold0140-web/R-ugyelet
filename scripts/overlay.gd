@@ -21,6 +21,7 @@ var _image: Texture2D
 var _history: Array = []   ## a már látott oldalak (visszalapozáshoz)
 var _cur: Dictionary = {}
 var _prev_btn: Button
+var _skip_btn: Button
 
 
 func _ready() -> void:
@@ -60,15 +61,35 @@ func _ready() -> void:
 	_prev_btn.visible = false
 	_prev_btn.pressed.connect(_prev)
 	add_child(_prev_btn)
+	_skip_btn = Button.new()
+	_skip_btn.text = "Kihagyás »»"
+	_skip_btn.add_theme_font_size_override("font_size", 28)
+	_skip_btn.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_skip_btn.offset_left = -240
+	_skip_btn.offset_top = 20
+	_skip_btn.offset_right = -30
+	_skip_btn.offset_bottom = 90
+	_skip_btn.visible = false
+	_skip_btn.pressed.connect(skip)
+	add_child(_skip_btn)
 
 
 ## pages: [{style, title, text, genuine}]
 ## start: melyik oldalon nyíljon; az előtte lévők az „« Előző” gombbal érhetők el.
-func show_pages(pages: Array, start := 0) -> void:
+## skippable: „Kihagyás” gomb a jobb felső sarokban (a bevezetőnél).
+func show_pages(pages: Array, start := 0, skippable := false) -> void:
+	_skip_btn.visible = skippable
 	_history = pages.slice(0, start)
 	_queue = pages.slice(start)
 	_cur = {}
 	visible = true
+	_next()
+
+
+## Az összes hátralévő oldalt átugorja.
+func skip() -> void:
+	_queue.clear()
+	_cur = {}
 	_next()
 
 

@@ -11,7 +11,7 @@
         "documents",
         "questions"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nÜDVÖZÖLJÜK LUKÁCS ANDRÁS HATÁRRENDÉSZT\nVIDA FERENC ŐRMESTER SZOLGÁLATON KÍVÜL TÁVOZOTT KÉRDÉSEKET NEM FOGADUNK\nA KÖD 19 ÓRAKOR ÉRKEZIK\nA VISSZAIRÁNYÍTÁS OKÁT MINDEN ESETBEN MEG KELL JELÖLNI\nJÓ SZOLGÁLATOT",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nÜDVÖZÖLJÜK LUKÁCS ANDRÁS HATÁRRENDÉSZT\nVIDA FERENC ŐRMESTER SZOLGÁLATON KÍVÜL KÉRDÉSEKET NEM FOGADUNK\nA KÖD 19 ÓRAKOR ÉRKEZIK\nA VISSZAIRÁNYÍTÁS OKÁT MINDEN ESETBEN MEG KELL JELÖLNI\nJÓ SZOLGÁLATOT",
       "rules": [
         "Csak érvényes irattal rendelkező személy léptethető be.",
         "Irat nélküli személy visszairányítandó.",
@@ -40,7 +40,7 @@
         "breath",
         "uv"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nÚJ ELJÁRÁS LEHELET PRÓBA\nA SZEMÉLY LEHELJEN AZ ÜVEGRE\nA KÁLYHA ÉGJEN A PRÓBA ALATT\nÚJ ELJÁRÁS UV LÁMPA\nA HASONMÁS PECSÉTJE NEM SZÁRAD\nA HASONMÁS NEM LÉLEGZIK",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nÚJ ELJÁRÁS LEHELET PRÓBA\nA SZEMÉLY LEHELJEN AZ ÜVEGRE\nA KÁLYHA ÉGJEN A PRÓBA ALATT\nÚJ ELJÁRÁS UV LÁMPA\nA HASONMÁS PECSÉTJE NEM SZÁRAD\nA HASONMÁS NEM LÉLEGZIK",
       "rules": [
         "Lehelet-próba: kérje meg a személyt, hogy leheljen az üvegre. A kályha égjen.",
         "UV-lámpa: a Hasonmás iratán a pecsét tintája futni kezd."
@@ -72,7 +72,7 @@
         "breath",
         "flashlight"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nZSEBLÁMPA KIUTALVA\nAZ IGÉNYLÉS 1977 ÓTA FOLYAMATBAN\nAZ ELEMET TAKARÉKOSAN HASZNÁLJA\nA HASONMÁS ÁRNYÉKA KÉSIK\nKÖRÖZÖTT SZEMÉLY FEHÉR ÁDÁM SZÖKÖTT SORKATONA\nKÖRÖZÖTT SZEMÉLY ELKÜLÖNÍTENDŐ",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nZSEBLÁMPA KIUTALVA\nAZ IGÉNYLÉS 1977 ÓTA FOLYAMATBAN\nAZ ELEMET TAKARÉKOSAN HASZNÁLJA\nA HASONMÁS ÁRNYÉKA KÉSIK\nKÖRÖZÖTT SZEMÉLY FEHÉR ÁDÁM SZÖKÖTT SORKATONA\nKÖRÖZÖTT SZEMÉLY ELKÜLÖNÍTENDŐ",
       "rules": [
         "Zseblámpa: világítson a személyre, és figyelje az árnyékát.",
         "Körözött személy minden esetben átadandó az Elkülönített Ellenőrzésnek."
@@ -104,7 +104,7 @@
         "flashlight",
         "uv"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nA HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST\nVIDA FERENC ŐRMESTER NEM TÉR VISSZA\nHA MÉGIS VISSZATÉR LÁSD KÖRÖZÖTT SZEMÉLYEK",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nA HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST\nVIDA FERENC ŐRMESTER NEM TÉR VISSZA\nHA MÉGIS VISSZATÉR LÁSD KÖRÖZÖTT SZEMÉLYEK",
       "rules": [
         "A határrendész személyes kapcsolatai nem befolyásolhatják a döntést."
       ],
@@ -132,7 +132,7 @@
         "uv",
         "cat"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nDAGI SZOLGÁLATI MACSKA BEVETÉSRE KERÜL\nAZ ÁLLAT VISELKEDÉSE TÁJÉKOZTATÓ JELLEGŰ\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE 3 FŐ\nA POSTAI KÉZBESÍTÉS SZÜNETEL",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nDAGI SZOLGÁLATI MACSKA BEVETÉSRE KERÜL\nAZ ÁLLAT VISELKEDÉSE TÁJÉKOZTATÓ JELLEGŰ\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE 3 FŐ\nA POSTAI KÉZBESÍTÉS SZÜNETEL",
       "rules": [
         "Dagi: figyelje a macska viselkedését. Tájékoztató jellegű.",
         "A postai kézbesítés szünetel."
@@ -158,7 +158,7 @@
         "uv",
         "cat"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nÜGYELETI ELLENŐRZÉS ÉRKEZIK\nKÖRÖZÖTT SZEMÉLYEK\nFEHÉR ÁDÁM\nVIDA FERENC\nLUKÁCS ANDRÁS\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE 1 FŐ",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nÜGYELETI ELLENŐRZÉS ÉRKEZIK\nKÖRÖZÖTT SZEMÉLYEK\nFEHÉR ÁDÁM\nVIDA FERENC\nLUKÁCS ANDRÁS\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE 1 FŐ",
       "rules": [
         "Körözött: Lukács András.",
         "Az Elkülönített Ellenőrzés kerete: 1 fő."
@@ -193,7 +193,7 @@
         "uv",
         "cat"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nUTOLSÓ ÉJSZAKA\nHAJNALBAN VÁLTÁS ÉRKEZIK\n\n\nNE NÉZZEN A SZEMÉBE",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nUTOLSÓ ÉJSZAKA\nHAJNALBAN VÁLTÁS ÉRKEZIK\n\n\nNE NÉZZEN A SZEMÉBE",
       "rules": [
         "Utolsó éjszaka."
       ],
@@ -211,7 +211,7 @@
     "hajnal": {
       "title": "Hajnal",
       "pages": [
-        "A hetedik éjszaka után a Köd nem húzódik vissza a folyóra, csak elvékonyodik, mint a füst egy kialudt kályha fölött. A telex fél hatkor kattan utoljára: VÁLTÁS ÚTON.",
+        "A hetedik éjszaka után a Köd nem húzódik vissza a folyóra, csak elvékonyodik, mint a füst egy kialudt kályha fölött. A távközlő eszköz fél hatkor kattan utoljára: VÁLTÁS ÚTON.",
         "Hatkor egy alak jön a falu felől a gáton, egyenruhában. Lassan jár, mint aki nem siet sehová. Ilyen járása annak van, aki huszonkét évig állt ebben a fülkében.",
         "Vida belép, felveszi a sapkát a párkányról, megforgatja a kezében, aztán visszateszi. »Jól csinálta« mondja. Megsimogatja Dagit, leül veled szemben, és sokáig egyikőtök sem szól.",
         "Amikor kilépsz, visszanézel az ablakra. Vida közel hajol az üveghez, és ráteszi a tenyerét.\nAz üveg nem párásodik.\nVagy csak a felkelő nap miatt nem látod."
@@ -242,9 +242,9 @@
       "title": "Az új Ellenőr",
       "pages": [
         "Az utolsó éjszakán a hátsó ajtó magától kinyílik. Nem nyikorog. Mintha mindig is nyitva lett volna, csak eddig nem néztél oda.",
-        "Bent egy asztal, egy szék, egy telex. A falon fogas, rajta egy zöld bőrkabát. A telex papírján a neved, nagybetűvel, írásjelek nélkül:\nLUKÁCS ANDRÁS ELKÜLÖNÍTETT ELLENŐR",
+        "Bent egy asztal, egy szék, egy távközlő eszköz. A falon fogas, rajta egy zöld bőrkabát. Az átirat papírján a neved, nagybetűvel, írásjelek nélkül:\nLUKÁCS ANDRÁS ELKÜLÖNÍTETT ELLENŐR",
         "Leülsz. A szék meleg, mintha valaki épp most állt volna fel belőle. Az ajtó csendben becsukódik mögötted, és a fénycsík alatta most kifelé világít.",
-        "A kémlelőnyíláson át látod a fülkét. Valaki belép, fiatal, egyenruhás, a sapkáját a párkányra teszi. Dagi felnéz rá.\nA telex megszólal. Az első nevet te írod le."
+        "A kémlelőnyíláson át látod a fülkét. Valaki belép, fiatal, egyenruhás, a sapkáját a párkányra teszi. Dagi felnéz rá.\nA távközlő eszköz megszólal. Az első nevet te írod le."
       ],
       "image": "res://art/endings/uj_ellenor.jpg"
     },
@@ -254,7 +254,7 @@
         "Felemeled a sorompót. A rúd nehéz, a csuklód sajog, de nem engeded el.",
         "Anyád megfogja a kezed. Hideg a keze, mint télen mindig, és ugyanúgy szorítja, mint amikor kicsi voltál, és átvitt a gáton. »Andriskám« mondja. Mást nem mond.",
         "Elindultok Röszke felé, a hóban. Az ő lehelete fehéren száll előtte, és a tiéd is. Egyszer nézel hátra: a fülkében ég a lámpa, Dagi felugrik az asztalra, és ráül a pecsétekre.",
-        "A telex egész éjjel kattog. Senki nem olvassa.\nOtthon a kalács túl édes. Megmondod neki. Megsértődik, aztán nevettek."
+        "A távközlő eszköz egész éjjel kattog. Senki nem olvassa.\nOtthon a kalács túl édes. Megmondod neki. Megsértődik, aztán nevettek."
       ],
       "image": "res://art/endings/anya.jpg"
     }

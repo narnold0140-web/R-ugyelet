@@ -98,6 +98,27 @@ func _run() -> void:
 	check(" ".join(gs.pending_telex).contains("KARDOS ILONA") and " ".join(gs.pending_telex).contains("NEM FELEL MEG"), "a reggeli telex idézi az okot")
 	check(" ".join(gs.truth_lines()).contains("nincs úti okmánya"), "az igazság-oldalon az ok is látszik")
 
+	# --- Ismételt kérdés ---
+	gs.reset()
+	var rep_n := 0
+	for c in gs.characters.values():
+		rep_n += 1 if c.has("repeat") else 0
+	check(rep_n == 10, "10 karakternek saját ismétlési reakciója van (%d)" % rep_n)
+	check(Booth.repeat_answer(gs.characters.kardos_ilona, "X", 1) == "X", "első kérdésre a sima válasz")
+	check(Booth.repeat_answer(gs.characters.kardos_ilona, "X", 2).begins_with("Másodszor mondom") and Booth.repeat_answer(gs.characters.kardos_ilona, "X", 2).ends_with("X"), "Kardos: saját reakció 2. alkalommal")
+	check(not Booth.repeat_answer(gs.characters.kardos_ilona, "X", 3).contains("X"), "Kardos: 3. alkalommal már nem válaszol")
+	gs.decisions = {"halasz_mihaly": "return"}
+	var r2 := Booth.repeat_answer(gs.characters.juliska, "X", 2)
+	check(r2.ends_with(" X") and Booth.REPEAT_2.any(func(t): return r2.begins_with(t)), "ember: 2. alkalommal frusztrált + válasz")
+	check(Booth.REPEAT_3.has(Booth.repeat_answer(gs.characters.juliska, "X", 3)), "ember: 3. alkalommal ingerült")
+	gs.decisions = {"halasz_mihaly": "let_in"}
+	check(Booth.repeat_answer(gs.characters.juliska, "X", 2) == "…\n\nX", "Hasonmás: elhúzza, szóról szóra ugyanaz")
+	gs.decisions = {}
+	check(gs.intro_pages().size() >= 6, "bevezető oldalai (%d)" % gs.intro_pages().size())
+	for ip in gs.intro_pages():
+		if ip.has("image"):
+			check(ResourceLoader.exists(ip.image), "bevezető kép: " + String(ip.image))
+
 	# --- Befejezés-logika ---
 	gs.reset()
 	gs.decisions = {"postas_kalman": "isolate", "anya": "let_in"}
@@ -121,8 +142,15 @@ func _run() -> void:
 	main = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
 	await _frames(3)
-	main._start()
+	main._start(true)
 	var booth: Booth = main.booth
+	await _frames(2)
+	check(booth.overlay.visible and booth.overlay._title == String(gs.intro_pages()[0].title), "új játéknál a bevezető indul")
+	check(booth.overlay._skip_btn.visible, "a bevezető kihagyható")
+	booth.overlay.skip()
+	await _frames(2)
+	check(booth.overlay.visible and booth.overlay._title == "1. ÉJSZAKA", "kihagyás után az 1. éjszaka jön")
+	check(not booth.overlay._skip_btn.visible, "az éjszakai oldalak nem kihagyhatók")
 	await _skip_overlay(booth)
 
 	# 1. éjszaka, kézzel: Halász → vissza (Hasonmás), Kardos → be, Tücsök → elkülönít, Varga → be
@@ -168,6 +196,18 @@ func _run() -> void:
 			booth._on_prop("cat")
 			check(gs.comfort == 1, "Dagi megsimogatva")
 		if id == "kardos_ilona":
+			check(booth._sub_sticky, "a köszönés kint marad")
+			var qb: Button = booth.questions_panel.get_child(0)
+			qb.pressed.emit()
+			qb.pressed.emit()
+			check(booth.asked.get(0) == 2 and not qb.disabled, "a kérdés újra feltehető")
+			check(booth._sub_full.begins_with("Másodszor mondom"), "ismételt kérdésre Kardos reagál")
+			booth._on_prop("radio")
+			await _frames(1)
+			check(booth.subtitle.modulate.a > 0.9, "a rádió szövege látszik")
+			booth._read_until = Time.get_ticks_msec() - 1000
+			await _frames(2)
+			check(booth.subtitle.modulate.a < 0.01, "olvasási idő után a felirat eltűnik")
 			booth._tool_breath()
 			var puff_seen := false
 			for i in 200:

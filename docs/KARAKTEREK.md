@@ -159,7 +159,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: nem érdekli
 
-*Egyedi próba – ★ Tanácsainak ellenőrzése:* Összeveted a tanácsait a telexszel. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne – az Ügyelet szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik.
+*Egyedi próba – ★ Tanácsainak ellenőrzése:* Összeveted a tanácsait az átirattal. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne – az Ügyelet szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik.
 
 ### Vida Ferenc – őrmester, az elődöd
 ![Vida Ferenc](../art/characters/vida_ferenc.png)

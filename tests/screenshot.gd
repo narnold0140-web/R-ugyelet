@@ -17,9 +17,20 @@ func _ready() -> void:
 	GameState.night = night
 	GameState.visitor_index = vi
 	GameState.quota_left = GameState.night_data().quota
-	main._start()
+	main._start(mode == "intro")
 	var booth: Booth = main.booth
 	await get_tree().create_timer(0.3).timeout
+	if mode == "intro":  # a bevezető minden oldala: <out>_1.png …
+		var n := 1
+		while booth.overlay.visible and booth.overlay._title != "1. ÉJSZAKA":
+			booth.overlay._shown = 9999.0
+			await get_tree().create_timer(0.3).timeout
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(out.replace(".png", "_%d.png" % n))
+			n += 1
+			booth.overlay._next()
+		get_tree().quit()
+		return
 	if mode == "letter":
 		await get_tree().create_timer(2.5).timeout
 		await _shot(out)

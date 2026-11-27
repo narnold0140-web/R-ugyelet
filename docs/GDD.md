@@ -6,7 +6,7 @@
 - Az összes karakter: [KARAKTEREK.md](KARAKTEREK.md)
 
 ## Alapciklus (egy éjszaka)
-1. **Címkártya → reggeli hírek** (az előző éjszaka döntéseinek következményei) → **levél anyádtól** → **telex** (új szabály / új eszköz).
+1. **Címkártya → reggeli hírek** (az előző éjszaka döntéseinek következményei) → **levél anyádtól** → **átirat** (új szabály / új eszköz).
 2. **Utazók** (3–5 / éjszaka) érkeznek a ködből az ablakhoz.
 3. **Vizsgálat:** iratok, 3 kérdés, és az éjszakánként nyíló eszközök.
 4. **Döntés pecséttel:** BELÉPTETEM · VISSZAIRÁNYÍTOM · ELKÜLÖNÍTETT ELLENŐRZÉS (éjszakai kerettel).
@@ -28,7 +28,7 @@
 | `replaced` | beengedett Hasonmás | anyád fényképén elmosódnak az arcok |
 | `guilt` | visszaküldött ember (Dagi simogatása tompítja) | repedés az üvegen, tenyérnyomok, hullámzó kép |
 | `isolated` | átadás az Ellenőrnek | szélesebb fény az ajtó alatt, sötétebb fülke |
-| `violations` | szabálysértés az Ügyelet szerint | figyelmeztető telexek |
+| `violations` | szabálysértés az Ügyelet szerint | figyelmeztető átiratok |
 
 Befejezések: **Hajnal**, **A kicserélt falu**, **A Köd**, **Az új Ellenőr**, **Anya** (titkos).
 

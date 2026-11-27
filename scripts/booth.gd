@@ -34,6 +34,11 @@ var busy := false
 var flashlight_mode := false
 var _sub_full := ""
 var _sub_shown := 0.0
+var _sub_sticky := false  ## a köszönés kint marad; minden más olvasásnyi ideig látszik
+
+const REPEAT_2 := ["Már mondtam.", "Megint?", "Nem hallotta?", "Ahogy az előbb is mondtam."]
+const REPEAT_3 := ["Ezt már háromszor kérdezte. Vagy engedjen át, vagy küldjön vissza.",
+	"Nem mondok mást, akárhányszor kérdezi.", "Fázom. Döntsön már."]
 
 
 func _ready() -> void:
@@ -142,7 +147,7 @@ func _build_ui() -> void:
 	add_child(diary_btn)
 
 	var telex_btn := Button.new()
-	telex_btn.text = "Telex"
+	telex_btn.text = "Átirat"
 	telex_btn.custom_minimum_size = Vector2(128, 80)
 	telex_btn.position = Vector2(428, 626)
 	telex_btn.pressed.connect(func(): _on_prop("telex"))
@@ -223,7 +228,7 @@ func _refresh_ui() -> void:
 	tool_btns.special.visible = ch.has("special")
 	diary_btn.text = "Vida naplója\n(új oldal!)" if gs.diary_has_new() else "Vida naplója"
 	if ch.has("special"):
-		tool_btns.special.text = "★ " + String(ch.special.button)
+		tool_btns.special.text = "» " + String(ch.special.button)
 	if ch.size() > 0:
 		stamp_btns.isolate.disabled = gs.quota_left < gs.isolate_cost(ch) or busy
 	env.update_counters(gs)
@@ -250,6 +255,21 @@ func _set_inspect_enabled(on: bool) -> void:
 
 # --- Éjszaka menete -------------------------------------------------------------
 
+## Bevezető új játék elején (data/intro.json); a „Kihagyás” gombbal átugorható.
+func play_intro() -> void:
+	var styles := {"title": Overlay.Style.TITLE, "telex": Overlay.Style.TELEX, "letter": Overlay.Style.LETTER,
+		"news": Overlay.Style.NEWS, "ending": Overlay.Style.ENDING}
+	var pages := []
+	for p in GameState.intro_pages():
+		var page: Dictionary = p.duplicate()
+		page.style = styles.get(String(p.get("style", "title")), Overlay.Style.TITLE)
+		pages.append(page)
+	if pages.is_empty():
+		return
+	overlay.show_pages(pages, 0, true)
+	await overlay.finished
+
+
 func start_night() -> void:
 	var gs = GameState
 	var nd: Dictionary = gs.night_data()
@@ -270,7 +290,7 @@ func start_night() -> void:
 	var tx := PackedStringArray(gs.pending_telex)
 	gs.pending_telex.clear()
 	if gs.violations > 0 and gs.night > 1:
-		tx.append("A 2ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ" % gs.violations)
+		tx.append("A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ" % gs.violations)
 	if not tx.is_empty():
 		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – NYILVÁNTARTÁS", "text": "\n\n".join(tx)})
 	var letter: Dictionary = gs.letter_for_night()
@@ -278,7 +298,7 @@ func start_night() -> void:
 	if not letter.is_empty():
 		pages.append({"style": Overlay.Style.LETTER, "title": "Levél anyádtól – " + gs.date_string(),
 			"text": letter.text, "genuine": letter.genuine})
-	pages.append({"style": Overlay.Style.TELEX, "title": "TELEX – " + gs.date_string(), "text": String(nd.telex)})
+	pages.append({"style": Overlay.Style.TELEX, "title": "ÁTIRAT – " + gs.date_string(), "text": String(nd.telex)})
 	overlay.show_pages(pages)
 	await overlay.finished
 	Music.play("night_%d" % gs.night)
@@ -314,7 +334,7 @@ func next_visitor() -> void:
 	var greet := String(ch.greeting)
 	if ch.has("greeting_hasonmas") and GameState.is_hasonmas(ch) == true:
 		greet = String(ch.greeting_hasonmas)
-	_say(String(ch.name) + " – " + String(ch.title), greet)
+	_say(String(ch.name) + " – " + String(ch.title), greet, true)
 	visitor.speak(2.5)
 	_set_inspect_enabled(true)
 
@@ -330,8 +350,9 @@ func _build_questions() -> void:
 		b.add_theme_font_size_override("font_size", 27)
 		b.pressed.connect(func():
 			questions_panel.visible = false
-			asked[i] = true
-			b.disabled = true
+			asked[i] = int(asked.get(i, 0)) + 1
+			b.text = String(q.q) + "  (már kérdezted)"
+			b.modulate = Color(1, 1, 1, 0.6)
 			var ans := String(q.a)
 			# a válasz egy korábbi döntésedtől függhet ("if": egy feltétel vagy feltételek listája)
 			var conds: Array = q["if"] if q.get("if") is Array else ([q["if"]] if q.has("if") else [])
@@ -339,9 +360,27 @@ func _build_questions() -> void:
 				if GameState.decisions.get(cnd.char, "") == cnd.decision:
 					ans = String(cnd.a)
 					break
-			_say(String(ch.name), ans)
+			_say(String(ch.name), repeat_answer(ch, ans, asked[i]))
 			visitor.speak(3.0))
 		questions_panel.add_child(b)
+
+
+## Ismételt kérdés: az ember 2. alkalommal frusztrált, 3.-tól ingerült; a Hasonmás elhúzza,
+## és szóról szóra ugyanazt mondja. 10 karakternek saját reakciója van ("repeat").
+static func repeat_answer(c: Dictionary, ans: String, n: int) -> String:
+	if n <= 1:
+		return ans
+	var key := "2" if n == 2 else "3"
+	if c.has("repeat"):
+		return String(c.repeat[key]).replace("{a}", ans)
+	var h = GameState.is_hasonmas(c)
+	if h == null:  # kétértelmű: hol frusztrált, hol elhúzódó
+		h = n % 2 == 1
+	if h:
+		return "…\n\n" + ans
+	if n == 2:
+		return String(REPEAT_2[randi() % REPEAT_2.size()]) + " " + ans
+	return String(REPEAT_3[randi() % REPEAT_3.size()])
 
 
 ## A visszairányítás okát meg kell jelölni (A–E).
@@ -546,14 +585,14 @@ func _on_prop(name: String) -> void:
 			for n in gs.night:
 				for r in gs.nights[n].rules:
 					rules.append("• " + String(r))
-			overlay.show_pages([{"style": Overlay.Style.TELEX, "title": "TELEX – " + gs.date_string(), "text": String(gs.night_data().telex)},
+			overlay.show_pages([{"style": Overlay.Style.TELEX, "title": "ÁTIRAT – " + gs.date_string(), "text": String(gs.night_data().telex)},
 				{"style": Overlay.Style.NEWS, "title": "SZABÁLYZAT – 2-es átkelő", "text": "\n".join(rules)}])
 		"radio":
 			_say("Rádió", ["...recsegés... népzene ...", "...a Röszkei Községi Tanács közleménye: kérjük a lakosságot, éjjel ne nyissanak ajtót...",
 				"...suttogás a frekvenciák között: ...andrás... ...andrás...", "...csend. Valaki lélegzik a hangszóróban."][randi() % 4])
 		"door":
 			_say("", ["Bekopogsz. Csend. Aztán valaki visszakopog, pontosan ugyanúgy.", "A kilincs magától lenyomódik, aztán visszaugrik.",
-				"Az ajtó mögül halk telexkattogás hallatszik."][randi() % 3])
+				"Az ajtó mögül a távközlő eszköz halk kattogása hallatszik."][randi() % 3])
 		"heater":
 			if not env.heater_lit:
 				env.heater_lit = true
@@ -577,7 +616,8 @@ func _wait_read() -> void:
 	if left > 0.0:
 		await get_tree().create_timer(left).timeout
 
-func _say(who: String, text: String) -> void:
+func _say(who: String, text: String, sticky := false) -> void:
+	_sub_sticky = sticky
 	speaker.text = who
 	_sub_full = text
 	_sub_shown = 0.0
@@ -595,6 +635,15 @@ func _say(who: String, text: String) -> void:
 func _process(delta: float) -> void:
 	_sub_shown = minf(_sub_shown + delta * 55.0, _sub_full.length())
 	subtitle.text = _sub_full.substr(0, int(_sub_shown))
+	# olvasási idő után a felirat 0,6 mp alatt elhalványul (a köszönés kivétel)
+	var a := 1.0
+	if _sub_full == "":
+		a = 0.0
+	elif not _sub_sticky:
+		a = clampf(1.0 - (Time.get_ticks_msec() - _read_until) / 600.0, 0.0, 1.0)
+	sub_bg.modulate.a = a
+	speaker.modulate.a = a
+	subtitle.modulate.a = a
 
 
 func _stamp_fx(key: String) -> void:
