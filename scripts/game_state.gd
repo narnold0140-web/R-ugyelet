@@ -706,6 +706,24 @@ func _cond_ok(c: Dictionary) -> bool:
 	return true
 
 
+## A befejezés oldalai: ha egy változat feltétele teljesül (pl. Vidát visszaküldted), az kerül a helyére.
+func ending_pages(end_id: String) -> Array:
+	for v in endings[end_id].get("variants", []):
+		if _cond_ok(v["if"]):
+			return v.pages.duplicate()
+	return endings[end_id].pages.duplicate()
+
+
+## A második helyezett záró bekezdése, ha a fő befejezéshez illik (különben "").
+func echo_text(end_id: String) -> String:
+	var echo := echo_ending()
+	if echo == "" or not endings[echo].has("echo"):
+		return ""
+	if end_id not in endings[echo].get("echo_in", endings.keys()):
+		return ""
+	return String(endings[echo].echo)
+
+
 ## A befejezés feltételes töredékei: legfeljebb 4, prioritás szerint.
 func ending_fragments(end_id: String) -> Array:
 	var pool: Array = fragments.filter(func(f):

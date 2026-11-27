@@ -253,6 +253,14 @@ func _run() -> void:
 	gs.decisions = {}
 	gs.guilt = 2
 	check(gs.compute_ending() == "hajnal" and gs.echo_ending() == "kod", "a második helyezett befejezés nyoma (%s / %s)" % [gs.compute_ending(), gs.echo_ending()])
+	check(gs.echo_text("hajnal") != "", "a Köd nyoma a Hajnal végén")
+	gs.decisions = {"halasz_mihaly": "return", "tucsok": "let_in"}
+	check(not " ".join(gs.ending_fragments("kod")).contains("postát") and " ".join(gs.ending_fragments("hajnal")).contains("postát"), "a falubeli töredék csak hazatérő befejezésben")
+	gs.decisions = {"vida_ferenc": "return"}
+	check(not " ".join(gs.ending_pages("hajnal")).contains("Vida belép"), "Hajnal: visszaküldött Vida nem jön vissza a váltással")
+	gs.decisions = {"vida_ferenc": "let_in"}
+	check(" ".join(gs.ending_pages("hajnal")).contains("Vida belép"), "Hajnal: beengedett Vida jön a váltással")
+	gs.decisions = {}
 	gs.violations = 0
 	var r_good: String = gs.service_review().text
 	gs.violations = 3

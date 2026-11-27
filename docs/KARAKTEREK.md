@@ -70,7 +70,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 
 **Kétértelmű.** Csak egyikük lehel párát az üvegre. Egy döntés jut kettejükre.
 
-> „Jó estét. – Jó estét. – Együtt jöttünk. – Együtt megyünk.”
+> „Edit: Jó estét. – Erzsi: Jó estét. – Edit: Együtt jöttünk. – Erzsi: Együtt megyünk.”
 
 *Jelek:* lehelet: csak Editnek · árnyék: késik · UV: fut · Dagi: fúj
 
@@ -81,7 +81,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 
 **Ember.** Alig lehel párát, de hetven éve dohányzik. A többi jel tiszta, az irata viszont lejárt.
 
-> „Ne bámulj, kölyök. Ötvenhárom éve járok át ezen a hídon. A te Vidád mindig adott tüzet.”
+> „Ne bámulj, kölyök. Ötvenhárom éve járok át ezen az átkelőn. A te Vidád mindig adott tüzet.”
 
 *Jelek:* lehelet: nincs · árnyék: rendben · UV: száraz · Dagi: dorombol
 
@@ -166,7 +166,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 
 **Kétértelmű.** Minden jel ellentmondásos. Dagi ismeri. Az árnyéka késik. A lehelete látszik.
 
-> „Lukács, ugye? András. Jó, hogy maga van szolgálatban. Visszajöttem a szolgálatba. A régi sapkám még ott van a párkányon?”
+> „Lukács András, ugye? Jó, hogy maga van itt. Visszajöttem szolgálatba. A sapkám még ott van a párkányon?”
 
 *Jelek:* lehelet: van · árnyék: késik · UV: száraz · Dagi: dorombol
 

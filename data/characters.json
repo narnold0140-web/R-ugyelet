@@ -540,7 +540,7 @@
       "twin_hasonmas": "erzsi",
       "anim": "mirror",
       "prompt": "waist-up portrait of two identical middle-aged twin sisters standing side by side, matching dark green coats and headscarves, holding hands, same neutral expression, one slightly paler than the other, plain dark background",
-      "greeting": "Jó estét. – Jó estét. – Együtt jöttünk. – Együtt megyünk.",
+      "greeting": "Edit: Jó estét. – Erzsi: Jó estét. – Edit: Együtt jöttünk. – Erzsi: Együtt megyünk.",
       "documents": [
         {
           "type": "Személyi igazolvány",
@@ -660,8 +660,8 @@
           "a": "Edit: Apánk sírjánál, a túlparti temetőben. – Erzsi: Apánk vár minket."
         },
         {
-          "q": "Mi történt tavaly ősszel?",
-          "a": "Edit: Erzsi beesett a folyóba. Kihúzták. Ugye kihúztak, Erzsi? – Erzsi: Kihúztak."
+          "q": "Mi történt márciusban?",
+          "a": "Edit: Erzsi beesett a jeges Tiszába. Kihúzták. Ugye kihúztak, Erzsi? – Erzsi: Kihúztak."
         }
       ],
       "tells": {
@@ -700,7 +700,7 @@
       "human": true,
       "visit": false,
       "no_complication": true,
-      "greeting": "Jó estét. – Jó estét. – Együtt jöttünk. – Együtt megyünk.",
+      "greeting": "Edit: Jó estét. – Erzsi: Jó estét. – Edit: Együtt jöttünk. – Erzsi: Együtt megyünk.",
       "questions": [
         {
           "q": "Melyikük az idősebb?",
@@ -711,8 +711,8 @@
           "a": "Edit: Apánk sírjánál, a túlparti temetőben. – Erzsi: Apánk vár minket."
         },
         {
-          "q": "Mi történt tavaly ősszel?",
-          "a": "Edit: Erzsi beesett a folyóba. Kihúzták. Ugye kihúztak, Erzsi? – Erzsi: Kihúztak."
+          "q": "Mi történt márciusban?",
+          "a": "Edit: Erzsi beesett a jeges Tiszába. Kihúzták. Ugye kihúztak, Erzsi? – Erzsi: Kihúztak."
         }
       ],
       "special": {
@@ -794,7 +794,7 @@
       "human": false,
       "visit": false,
       "no_complication": true,
-      "greeting": "Jó estét. – Jó estét. – Együtt jöttünk. – Együtt megyünk.",
+      "greeting": "Edit: Jó estét. – Erzsi: Jó estét. – Edit: Együtt jöttünk. – Erzsi: Együtt megyünk.",
       "questions": [
         {
           "q": "Melyikük az idősebb?",
@@ -805,8 +805,8 @@
           "a": "Edit: Apánk sírjánál, a túlparti temetőben. – Erzsi: Apánk vár minket."
         },
         {
-          "q": "Mi történt tavaly ősszel?",
-          "a": "Edit: Erzsi beesett a folyóba. Kihúzták. Ugye kihúztak, Erzsi? – Erzsi: Kihúztak."
+          "q": "Mi történt márciusban?",
+          "a": "Edit: Erzsi beesett a jeges Tiszába. Kihúzták. Ugye kihúztak, Erzsi? – Erzsi: Kihúztak."
         }
       ],
       "special": {
@@ -893,7 +893,7 @@
       "human": true,
       "anim": "still",
       "prompt": "waist-up portrait of a tiny wrinkled old woman with a long cigarette holder, black headscarf, sharp knowing eyes, shallow breathing, sitting hunched in a shawl, cigarette smoke curling, plain dark background",
-      "greeting": "Ne bámulj, kölyök. Ötvenhárom éve járok át ezen a hídon. A te Vidád mindig adott tüzet.",
+      "greeting": "Ne bámulj, kölyök. Ötvenhárom éve járok át ezen az átkelőn. A te Vidád mindig adott tüzet.",
       "documents": [
         {
           "type": "Személyi igazolvány",
@@ -950,7 +950,7 @@
       "questions": [
         {
           "q": "Lejárt az irata.",
-          "a": "Én is, kölyök, én is. Mégis itt vagyok."
+          "a": "Nekem az időm is lejárt, kölyök. Mégis itt vagyok."
         },
         {
           "q": "Miért nem lélegzik rendesen?",
@@ -1193,7 +1193,7 @@
         },
         {
           "q": "Miért szökött meg?",
-          "a": "Minket küldtek ki a ködbe, hogy megszámoljuk őket. Hárman mentünk. Hárman jöttünk vissza. Csak az egyik nem én voltam."
+          "a": "Minket küldtek ki a ködbe, hogy megszámoljuk őket. Hárman mentünk ki, és hárman jöttünk vissza, de a másik kettő már nem a társaim voltak. Elfutottam."
         },
         {
           "q": "Ki várja otthon?",
@@ -1697,7 +1697,7 @@
       "human": null,
       "anim": "still",
       "prompt": "waist-up portrait of a weathered border guard sergeant in his fifties, faded olive military uniform without a cap, grey crew cut, deep-set tired eyes, cigarette behind ear, unreadable expression, plain dark background",
-      "greeting": "Lukács, ugye? András. Jó, hogy maga van szolgálatban. Visszajöttem a szolgálatba. A régi sapkám még ott van a párkányon?",
+      "greeting": "Lukács András, ugye? Jó, hogy maga van itt. Visszajöttem szolgálatba. A sapkám még ott van a párkányon?",
       "documents": [
         {
           "type": "Szolgálati igazolvány",
@@ -1753,15 +1753,15 @@
       ],
       "questions": [
         {
-          "q": "Hol volt egy hétig?",
-          "a": "Ellenőriztem. Az ajtó mögött. Nem az történik ott, amit gondol. Rosszabb, és jobb is."
+          "q": "Hol volt eddig?",
+          "a": "Az ajtó mögött voltam, ellenőriztem. Ami ott történik, rosszabb, mint gondolja, és valahogy jobb is."
         },
         {
           "q": "Honnan tudja a nevem?",
-          "a": "Az Ügyelet küldött. Átiratban jött. Tíz nappal azelőtt, hogy ide helyezték."
+          "a": "A neve átiratban jött az Ügyelettől, tíz nappal azelőtt, hogy ide helyezték."
         },
         {
-          "q": "Mit jelent a karcolás az asztalon?",
+          "q": "Mit jelent a karcolás az ablakkereten?",
           "a": "Én írtam? ...Nem emlékszem. De igaz. Most se nézzen a szemembe, fiam."
         }
       ],
@@ -1956,7 +1956,7 @@
         },
         {
           "q": "Fehér Ádám? Itt járt.",
-          "a": "„A hátsó ajtónak adta át.” Bólint. „Helyes. Mi is oda adtuk volna.”",
+          "a": "„Tehát átadta a hátsó ajtónak.” Bólint. „Helyes. Mi is oda adtuk volna.”",
           "if": [
             {
               "char": "feher_adam",
@@ -2376,10 +2376,10 @@
       "questions": [
         {
           "q": "Miért jött ki éjjel?",
-          "a": "Mert valaki az én aláírásommal ad ki igazolványokat. Vagy mégsem hamisít. Azt nézze meg."
+          "a": "Mert valaki az én aláírásommal ad ki igazolványokat. Lehet, hogy hamisítja, lehet, hogy nem. Ezt nézze meg az iratokon."
         },
         {
-          "q": "Kit nem ön anyakönyvezett?",
+          "q": "Van, akit nem ön anyakönyvezett?",
           "a": "Bárány Gézát. Ilyen ember nincs Röszkén. Az igazolványán mégis az én számsorom áll: AA 000001. Ilyen számot soha nem adtunk ki."
         },
         {
@@ -2669,7 +2669,7 @@
         },
         {
           "q": "Mi anyám neve?",
-          "a": "Lukács Erzsébet. Lánykori neve Bodor. Szombaton túl édes kalácsot süt. Nem, ezt már nem ő süti. Ezt már valaki más."
+          "a": "Lukács Erzsébet, lánykori nevén Bodor. Szombatonként kalácsot süt, túl édeset. Ezen a szombaton már nem ő sütötte."
         },
         {
           "q": "Miért van vizes?",

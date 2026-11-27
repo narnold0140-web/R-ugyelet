@@ -621,13 +621,13 @@ func end_night() -> void:
 		Music.play("end_" + end_id)
 		var returned := gs.returned_humans()
 		var pages := []
-		var body: Array = e.pages.duplicate()
+		var body: Array = gs.ending_pages(end_id)
 		var frags: Array = gs.ending_fragments(end_id)
 		if not frags.is_empty():  # a döntéseidből összerakott oldal az utolsó előtt
 			body.insert(body.size() - 1, "\n\n".join(frags))
-		var echo: String = gs.echo_ending()
-		if echo != "" and gs.endings[echo].has("echo"):
-			body[-1] = String(body[-1]) + "\n\n" + String(gs.endings[echo].echo)
+		var echo: String = gs.echo_text(end_id)
+		if echo != "":
+			body[-1] = String(body[-1]) + "\n\n" + echo
 		for i in body.size():
 			var txt := String(body[i]).replace("{visszakuldottek}",
 				", ".join(returned) if returned.size() > 0 else "Idegen hangok, nevek nélkül")
