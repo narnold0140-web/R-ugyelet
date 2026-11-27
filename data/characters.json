@@ -374,7 +374,7 @@
         },
         {
           "q": "Mikor született?",
-          "a": "Harminchét, nyár. Július. Huszon-valahányadika. Az anyám tudná."
+          "a": "Harminchétben, nyáron. Júliusban. Huszon-valahányadikán. Az anyám tudná."
         }
       ],
       "tells": {
@@ -609,8 +609,8 @@
           "a": "Edit: Én, tíz perccel. – Erzsi: Én, tíz perccel. – Edit: ...Erzsi, ez nem igaz."
         },
         {
-          "q": "Hova mentek?",
-          "a": "Edit: Apánk sírjához, a túlparti temetőbe. – Erzsi: Apánk vár minket."
+          "q": "Hol jártak?",
+          "a": "Edit: Apánk sírjánál, a túlparti temetőben. – Erzsi: Apánk vár minket."
         },
         {
           "q": "Mi történt tavaly ősszel?",
@@ -932,7 +932,7 @@
         },
         {
           "q": "Ki várja otthon?",
-          "a": "Az anyám. Mint magát. Mindenkit vár valaki, nem?"
+          "a": "Az anyám. Ahogy magát is. Mindenkit vár valaki, nem?"
         }
       ],
       "tells": {
@@ -962,7 +962,7 @@
       "requires": "kerekes_jani",
       "anim": "drip",
       "prompt": "waist-up portrait of a young bride in a soaked white wedding dress, wet veil clinging to her face, holding a bouquet of rotting white flowers, serene too-wide smile, water dripping from her hair, plain dark background",
-      "greeting": "Látta a vőlegényemet? Tegnap átjött itt. Azt mondta, vár. Most én megyek hozzá.",
+      "greeting": "Látta a vőlegényemet? Tegnap jött át erre. Azt mondta, vár. Most én megyek hozzá.",
       "documents": [
         {
           "type": "Személyi igazolvány",
@@ -1279,7 +1279,7 @@
       "human": null,
       "anim": "still",
       "prompt": "waist-up portrait of a weathered border guard sergeant in his fifties, faded olive military uniform without a cap, grey crew cut, deep-set tired eyes, cigarette behind ear, unreadable expression, plain dark background",
-      "greeting": "Lukács, ugye? András. Jó, hogy maga az. Visszajöttem a szolgálatba. A régi sapkám még ott van a párkányon?",
+      "greeting": "Lukács, ugye? András. Jó, hogy maga van szolgálatban. Visszajöttem a szolgálatba. A régi sapkám még ott van a párkányon?",
       "documents": [
         {
           "type": "Szolgálati igazolvány",
@@ -1373,7 +1373,7 @@
       "human": true,
       "anim": "sway",
       "prompt": "waist-up portrait of a blind old accordion player with dark round glasses, worn felt hat, patched coat, accordion strapped to chest, tilted head listening, peaceful smile, plain dark background",
-      "greeting": "Szép jó estét. Gyuri vagyok, harmonikás. Én nem látom, maga milyen. Maga se lássa, én milyen vagyok. Csak hallgasson.",
+      "greeting": "Szép jó estét. Gyuri vagyok, harmonikás. Én nem látom, maga milyen. Maga se nézze, milyen vagyok. Csak hallgasson.",
       "documents": [
         {
           "type": "Személyi igazolvány",
@@ -1649,7 +1649,7 @@
       "human": true,
       "anim": "sway",
       "prompt": "waist-up portrait of a heavily pregnant young woman in a worn winter coat, snow in her hair, one hand on her belly, exhausted desperate eyes, plain dark background",
-      "greeting": "Kérem... a gyerekeim. Három gyerek, kézen fogva. Átjöttek itt? A nagymamához mentek, és nem érkeztek meg.",
+      "greeting": "Kérem... a gyerekeim. Három gyerek, kézen fogva. Erre jöttek? A nagymamához mentek, és nem érkeztek meg.",
       "documents": [
         {
           "type": "Személyi igazolvány",
@@ -1710,7 +1710,7 @@
         },
         {
           "q": "Miért jött utánuk egyedül?",
-          "a": "Mert a férjem tavaly ment utánuk egyszer. És ő nem jött vissza. Csak valami, ami olyan volt, mint ő."
+          "a": "Mert tavaly a férjem is elindult valaki után a ködbe. És ő nem jött vissza. Csak valami, ami olyan volt, mint ő."
         },
         {
           "q": "Mikor születik a baba?",
@@ -1888,7 +1888,7 @@
         },
         {
           "q": "Mi anyám neve?",
-          "a": "Lukács Erzsébet. Lánykori neve Bodor. Szombaton túl édes kalácsot süt. Nem, ezt nem ő csinálja. Ezt valaki más."
+          "a": "Lukács Erzsébet. Lánykori neve Bodor. Szombaton túl édes kalácsot süt. Nem, ezt már nem ő süti. Ezt már valaki más."
         },
         {
           "q": "Miért van vizes?",
