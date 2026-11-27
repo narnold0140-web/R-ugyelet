@@ -13,6 +13,7 @@ var characters := {}        ## id -> Dictionary
 var nights: Array = []
 var endings := {}
 var date_prefix := ""
+var diary: Array = []        ## Vida naplója (data/vida_naplo.json)
 
 # --- Futó állapot (mentésre kerül) ---
 var night := 1
@@ -44,6 +45,7 @@ func _load_data() -> void:
 	nights = n.nights
 	endings = n.endings
 	date_prefix = n.date_prefix
+	diary = JSON.parse_string(FileAccess.get_file_as_string("res://data/vida_naplo.json")).entries
 
 
 func reset() -> void:
@@ -57,6 +59,7 @@ func reset() -> void:
 	cat_fed = false
 	decisions = {}
 	pending_news = []
+	tutorial_seen = {}
 	quota_left = night_data().quota
 	changed.emit()
 
@@ -223,6 +226,20 @@ func letter_for_night() -> Dictionary:
 			return {"genuine": false, "text": l.text_if_replaced}
 		return {"genuine": true, "text": l.text}
 	return {"genuine": bool(genuine), "text": l.text}
+
+
+## Vida naplójának eddig olvasható oldalai.
+func diary_entries() -> Array:
+	return diary.filter(func(e): return int(e.night) <= night)
+
+
+func diary_has_new() -> bool:
+	return diary_entries().size() > int(tutorial_seen.get("diary", 0))
+
+
+func mark_diary_read() -> void:
+	tutorial_seen["diary"] = diary_entries().size()
+	changed.emit()
 
 
 func compute_ending() -> String:

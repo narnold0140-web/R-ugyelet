@@ -51,6 +51,7 @@ func _run() -> void:
 	# --- Adatok ---
 	check(gs.characters.size() >= 20, "karakterek betöltve (%d)" % gs.characters.size())
 	check(gs.nights.size() == 7, "7 éjszaka")
+	check(gs.diary.size() >= 12, "Vida naplója betöltve (%d oldal)" % gs.diary.size())
 	var ids := {}
 	for id in gs.characters:
 		var c: Dictionary = gs.characters[id]
@@ -104,6 +105,11 @@ func _run() -> void:
 			booth._tool_documents()
 			await _frames(2)
 			check(booth.doc_view.visible and booth.doc_view.docs.size() == 1, "iratnézet megnyílt")
+			check(gs.diary_has_new(), "új naplóoldal jelzése")
+			booth._open_diary()
+			check(booth.overlay.visible and not gs.diary_has_new(), "napló megnyílt, olvasottnak jelölve")
+			booth.overlay._queue.clear()
+			booth.overlay._next()
 			check(booth.doc_view._photo != null, "igazolványkép a portréból")
 			booth.doc_view.close()
 			booth._tool_special()

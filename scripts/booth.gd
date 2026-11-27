@@ -31,6 +31,8 @@ var stamps_box: HBoxContainer
 var stamp_btns := {}
 var tool_btns := {}
 var sub_bg: Panel
+var diary_btn: Button
+var _read_until := 0
 var stamp_fx: Label
 
 var ch: Dictionary = {}
@@ -116,6 +118,12 @@ func _build_ui() -> void:
 	tool_btns.special.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tool_btns.special.pressed.connect(_tool_special)
 	add_child(tool_btns.special)
+	diary_btn = Button.new()
+	diary_btn.position = Vector2(16, 424)
+	diary_btn.custom_minimum_size = Vector2(226, 84)
+	diary_btn.add_theme_font_size_override("font_size", 21)
+	diary_btn.pressed.connect(_open_diary)
+	add_child(diary_btn)
 
 	var telex_btn := Button.new()
 	telex_btn.text = "Telex"
@@ -197,6 +205,7 @@ func _refresh_ui() -> void:
 	tool_btns.breath.visible = gs.has_tool("breath")
 	tool_btns.flashlight.visible = gs.has_tool("flashlight")
 	tool_btns.special.visible = ch.has("special")
+	diary_btn.text = "Vida naplója\n(új oldal!)" if gs.diary_has_new() else "Vida naplója"
 	if ch.has("special"):
 		tool_btns.special.text = "★ " + String(ch.special.button)
 	if ch.size() > 0:
@@ -253,8 +262,11 @@ func start_night() -> void:
 	overlay.show_pages(pages)
 	await overlay.finished
 	Music.play("night_%d" % gs.night)
+	if gs.diary_has_new():
+		_say("", "Vida naplójában új oldalt találtál.")
+		await _wait_read()
 	_say("", "A Köd megérkezett. Valaki jön a nádas felől.")
-	await get_tree().create_timer(1.2).timeout
+	await _wait_read()
 	next_visitor()
 
 
@@ -275,6 +287,7 @@ func next_visitor() -> void:
 	await visitor.arrived
 	env.open_sash()
 	await get_tree().create_timer(0.6).timeout
+	await _wait_read()  # amit a játékos épp olvas (pl. egy tárgy szövege), ne írjuk felül
 	_say(String(ch.name) + " – " + String(ch.title), String(ch.greeting))
 	visitor.speak(2.5)
 	_set_inspect_enabled(true)
@@ -327,15 +340,16 @@ func _decide(key: String) -> void:
 		await visitor.left
 		visitor = null
 	env.close_sash()
+	await _wait_read()
 	if key == "return" and was_human:
-		await get_tree().create_timer(0.8).timeout
 		_say("", "...a ködből egy hosszú sikoly hallatszik. Aztán csend.")
-		await get_tree().create_timer(2.2).timeout
+		await _wait_read()
 	# Éjjel a kályha kialudhat (3. éjszakától): a lehelet-próba ekkor nem működik
 	if gs.night >= 3 and randf() < 0.3:
 		env.heater_lit = false
 	ch = {}
 	await get_tree().create_timer(1.0).timeout
+	await _wait_read()
 	next_visitor()
 
 
@@ -352,7 +366,7 @@ func end_night() -> void:
 		game_over.emit(end_id)
 		return
 	_say("", "Hajnalodik. A Köd visszahúzódik a folyóra.")
-	await get_tree().create_timer(2.0).timeout
+	await _wait_read()
 	overlay.show_pages([{"style": Overlay.Style.TITLE, "title": "HAJNAL", "text": "A szolgálat véget ért."}])
 	await overlay.finished
 	gs.next_night()
@@ -366,6 +380,15 @@ func _tool_documents() -> void:
 		return
 	var gs = GameState
 	doc_view.open(ch, tells_now, gs.has_tool("uv"), gs.date_string(), gs.is_wanted(ch))
+
+
+func _open_diary() -> void:
+	var gs = GameState
+	var pages := []
+	for e in gs.diary_entries():
+		pages.append({"style": Overlay.Style.LETTER, "title": "Vida naplója – " + String(e.date), "text": e.text, "genuine": false})
+	gs.mark_diary_read()
+	overlay.show_pages(pages)
 
 
 func _tool_special() -> void:
@@ -465,10 +488,24 @@ func _on_prop(name: String) -> void:
 
 # --- Felirat és pecsét-effekt ---------------------------------------------------
 
+## Mennyi idő kell elolvasni: a gépelés + kb. 0,3 mp szavanként, legalább 2,5 mp.
+static func _read_seconds(text: String) -> float:
+	if text == "":
+		return 0.0
+	return text.length() / 55.0 + maxf(2.5, text.split(" ", false).size() * 0.3)
+
+
+## Megvárja, amíg az épp kiírt szöveget a játékos feltehetően elolvasta.
+func _wait_read() -> void:
+	var left := (_read_until - Time.get_ticks_msec()) / 1000.0
+	if left > 0.0:
+		await get_tree().create_timer(left).timeout
+
 func _say(who: String, text: String) -> void:
 	speaker.text = who
 	_sub_full = text
 	_sub_shown = 0.0
+	_read_until = Time.get_ticks_msec() + int(_read_seconds(text) * 1000.0)
 	# hosszú szöveg (pl. különleges próba): a feliratsáv felfelé nő, alja helyben marad
 	var h := ThemeDB.fallback_font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, 750, 24).y
 	var grow := maxf(h - 86.0, 0.0)
