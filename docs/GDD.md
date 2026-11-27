@@ -18,8 +18,8 @@
 | 1 | Iratok | lejárt / furcsa irat | a tanítónő túl pontos |
 | 1 | Kérdések | túl pontos vagy lehetetlen hibák | a fáradt ember is téved |
 | 2 | Lehelet | nincs pára az üvegen | Rozi néni alig lélegzik; ha a kályha kialszik, senkinél nincs |
-| 3 | Zseblámpa | az árnyék késik | Vida |
-| 4 | UV-lámpa | a pecsét tintája fut | – |
+| 2 | UV-lámpa | a pecsét tintája fut | – |
+| 3 | Zseblámpa (az Ügyelet később adja, mint az UV-t) | az árnyék késik | Vida |
 | 5 | Dagi | fúj és elbújik | a Kórusra is fúj |
 
 ## Rejtett számlálók → befejezések

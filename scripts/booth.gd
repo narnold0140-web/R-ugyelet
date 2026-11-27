@@ -253,6 +253,9 @@ func start_night() -> void:
 	overlay.show_pages(pages)
 	await overlay.finished
 	Music.play("night_%d" % gs.night)
+	if nd.has("thought"):  # a határőr saját gondolata az éjszaka elején
+		_say("", String(nd.thought))
+		await _wait_read()
 	if gs.diary_has_new():
 		_say("", "Vida naplójában új oldalt találtál.")
 		await _wait_read()

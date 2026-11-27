@@ -66,9 +66,9 @@ Dagi a Hasonmásokra fúj, és bebújik az asztal alá. Az emberekhez odadörgö
 | Éjszaka | Időjárás | Ami változik |
 |---|---|---|
 | 1. | szitál | megismered a fülkét, a szabályokat, az első utazókat |
-| 2. | szitál | megkapod a pára-próbát; az első hír a faluból |
-| 3. | szakad | zseblámpa; a Köd közelebb jön, a túlparti fény is |
-| 4. | szakad | UV-lámpa; Vida visszajön |
+| 2. | szitál | megkapod a pára-próbát és az UV-lámpát; az első hír a faluból |
+| 3. | szakad | végre zseblámpa (furcsa, hogy az UV-lámpa hamarabb jött); a Köd közelebb jön, a túlparti fény is |
+| 4. | szakad | Vida visszajön |
 | 5. | hó | Dagi szolgálatba áll; levél anyádtól, de a kézírás más |
 | 6. | áll a köd, csend | a telex téged is körözöttnek ír |
 | 7. | áll a köd, csend, az óra megáll | anyád áll az ablaknál |

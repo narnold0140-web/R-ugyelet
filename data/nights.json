@@ -36,11 +36,13 @@
       "tools": [
         "documents",
         "questions",
-        "breath"
+        "breath",
+        "uv"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nÚJ ELJÁRÁS LEHELET PRÓBA\nA SZEMÉLY LEHELJEN AZ ÜVEGRE\nA KÁLYHA ÉGJEN A PRÓBA ALATT\nA HASONMÁS NEM LÉLEGZIK",
+      "telex": "ÜGYELET – 2ES ÁTKELŐ\nÚJ ELJÁRÁS LEHELET PRÓBA\nA SZEMÉLY LEHELJEN AZ ÜVEGRE\nA KÁLYHA ÉGJEN A PRÓBA ALATT\nÚJ ELJÁRÁS UV LÁMPA\nA HASONMÁS PECSÉTJE NEM SZÁRAD\nA HASONMÁS NEM LÉLEGZIK",
       "rules": [
-        "Lehelet-próba: kérje meg a személyt, hogy leheljen az üvegre. A kályha égjen."
+        "Lehelet-próba: kérje meg a személyt, hogy leheljen az üvegre. A kályha égjen.",
+        "UV-lámpa: a Hasonmás iratán a pecsét tintája futni kezd."
       ],
       "letter": {
         "genuine": true,
@@ -69,7 +71,7 @@
         "breath",
         "flashlight"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nÚJ ELJÁRÁS ZSEBLÁMPA\nA HASONMÁS ÁRNYÉKA KÉSIK\nKÖRÖZÖTT SZEMÉLY FEHÉR ÁDÁM SZÖKÖTT SORKATONA\nKÖRÖZÖTT SZEMÉLY ELKÜLÖNÍTENDŐ",
+      "telex": "ÜGYELET – 2ES ÁTKELŐ\nZSEBLÁMPA KIUTALVA\nAZ IGÉNYLÉS 1977 ÓTA FOLYAMATBAN\nAZ ELEMET TAKARÉKOSAN HASZNÁLJA\nA HASONMÁS ÁRNYÉKA KÉSIK\nKÖRÖZÖTT SZEMÉLY FEHÉR ÁDÁM SZÖKÖTT SORKATONA\nKÖRÖZÖTT SZEMÉLY ELKÜLÖNÍTENDŐ",
       "rules": [
         "Zseblámpa: világítson a személyre, és figyelje az árnyékát.",
         "Körözött személy minden esetben átadandó az Elkülönített Ellenőrzésnek."
@@ -86,7 +88,8 @@
         "wanted": [
           "feher_adam"
         ]
-      }
+      },
+      "thought": "Furcsa. UV-lámpát hamarabb adott az Ügyelet, mint zseblámpát."
     },
     {
       "n": 4,
@@ -100,9 +103,8 @@
         "flashlight",
         "uv"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nÚJ ELJÁRÁS UV LÁMPA\nA HASONMÁS PECSÉTJE NEM SZÁRAD\nA HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST\nVIDA FERENC ŐRMESTER NEM TÉR VISSZA",
+      "telex": "ÜGYELET – 2ES ÁTKELŐ\nA HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST\nVIDA FERENC ŐRMESTER NEM TÉR VISSZA\nHA MÉGIS VISSZATÉR LÁSD KÖRÖZÖTT SZEMÉLYEK",
       "rules": [
-        "UV-lámpa: a Hasonmás iratán a pecsét tintája futni kezd.",
         "A határrendész személyes kapcsolatai nem befolyásolhatják a döntést."
       ],
       "letter": {
