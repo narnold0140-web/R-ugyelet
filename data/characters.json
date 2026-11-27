@@ -1877,7 +1877,7 @@
       },
       "hint": "Ember. Különös, de ember.",
       "outcomes": {
-        "let_in": "RÁDIÓ: Vasárnap harmonikaszó volt a röszkei kocsmában. Táncoltak is.",
+        "let_in": "RÁDIÓ: Tegnap este harmonikaszó volt a röszkei kocsmában. Táncoltak is.",
         "return": "A harmonika még sokáig szólt a ködben. Egy lassú csárdás. Aztán egy hang megakadt, és úgy maradt.",
         "isolate": "ÁTIRAT: ÁTVÉVE. Az ajtó mögül egy pillanatra harmonikaszó hallatszott."
       },

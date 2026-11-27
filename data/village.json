@@ -43,7 +43,8 @@
       "place": "Kossuth utca 2., Bíróné",
       "let_in": "Rozi néni a kapuban dohányzik, és mindenkit leszid, aki elmegy előtte.",
       "return": "A kapu nyitva, a padon egy elnyomott csikk.",
-      "isolate": "A dohányát a szomszéd hordja be. Senki nem szívja."
+      "isolate": "A dohányát a szomszéd hordja be. Senki nem szívja.",
+      "morning_isolate": "A szomszéd reggel behordta Rozi néni dohányát. Senki nem szívja el."
     },
     "kerekes_jani": {
       "place": "Szőregi út 12., Kerekesék",
@@ -89,7 +90,8 @@
       "let_in": "Vida a faluban él. A kocsmában ül, és nem iszik.",
       "return": "Vida sapkája még mindig a párkányon van.",
       "isolate": "A hátsó ajtó mögül néha két ember hangja hallatszik.",
-      "morning_return": "Az átkelőn senki nem kérdezi, hová lett Vida."
+      "morning_return": "Az átkelőn senki nem kérdezi, hová lett Vida.",
+      "morning_isolate": "Éjjel a hátsó ajtó mögül két ember hangja hallatszott."
     },
     "vak_gyuri": {
       "place": "Kocsma köz, a kocsma",
@@ -125,7 +127,8 @@
       "place": "Révész utca 3., Juliska néni",
       "let_in": "Juliska néni hazaért. Este két árnyék mozog a konyhaablakban.",
       "return": "A ladik mellett egy kosár áll, benne kihűlt rétes.",
-      "isolate": "A ház sötét. A lámpás nem ég az ablakban."
+      "isolate": "A ház sötét. A lámpás nem ég az ablakban.",
+      "morning_isolate": "A szomszédok reggel bekopogtak Juliska nénihez. Senki nem nyitott ajtót."
     },
     "molnar_ornagy": {
       "place": "A laktanya parancsnoksága",
@@ -161,14 +164,16 @@
       "let_in": "Egy mezítlábas férfit látnak a gyermekotthon kerítésénél, éjjelente.",
       "return": "A tanya romjainál valaki kétszázig számol, aztán elhallgat.",
       "isolate": "A tanya romjai között egy szakadt gallér ázik.",
-      "morning_let_in": "Éjjel egy mezítlábas férfit láttak a gyermekotthon kerítésénél."
+      "morning_let_in": "Éjjel egy mezítlábas férfit láttak a gyermekotthon kerítésénél.",
+      "morning_return": "A leégett tanya felé reggel senki nem ment."
     },
     "uj_kezbesito": {
       "place": "Röszke 1. sz. posta, az új kézbesítő",
       "let_in": "Mindenki kap levelet. Senki nem válaszol.",
       "return": "A levéltáska üresen áll a sorompónál.",
       "isolate": "Két napja nincs kézbesítés.",
-      "morning_isolate": "Ma nem volt kézbesítés."
+      "morning_isolate": "Ma nem volt kézbesítés.",
+      "morning_let_in": "Az új kézbesítő mindenkinek név szerint köszön, azoknak is, akiket nem ismerhet."
     },
     "lampas_ember": {
       "place": "A túlpart",
@@ -180,7 +185,7 @@
       "place": "Petőfi telep 8., Novák Edit",
       "let_in": "Edit varr az ablakban. A gépet már csak egy ember hajtja.",
       "return": "A varrógép le van takarva. A szomszédok éjjel két hangot hallottak a gát felől.",
-      "isolate": "A ház lezárva, a postaládában gyűlnek a levelek."
+      "isolate": "Edit varrógépe le van takarva. Senki nem jár be a műhelyébe."
     },
     "novak_erzsi": {
       "place": "Petőfi telep 8., Novák Erzsi",
