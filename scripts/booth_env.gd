@@ -17,7 +17,6 @@ var env_cfg := {}
 
 var window_view: Control
 var fog_mat: ShaderMaterial
-var fog_front: ColorRect
 var visitor_root: Node2D
 var breath_layer: Node2D
 var sash: Control
@@ -127,14 +126,6 @@ func _build_window() -> void:
 	visitor_root.position = Vector2(opening.get_center().x - window_rect.position.x, window_rect.size.y + 60)
 	window_view.add_child(visitor_root)
 
-	fog_front = ColorRect.new()
-	fog_front.size = window_rect.size
-	fog_front.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ffm: ShaderMaterial = fog_mat.duplicate()
-	ffm.set_shader_parameter("density", 0.2)
-	fog_front.material = ffm
-	window_view.add_child(fog_front)
-
 	breath_layer = Node2D.new()
 	window_view.add_child(breath_layer)
 
@@ -183,7 +174,6 @@ func open_sash() -> void:
 	var tw := create_tween().set_parallel()
 	tw.tween_property(sash, "position:x", opening.position.x - window_rect.position.x - opening.size.x * 0.94, 0.9) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tw.tween_property(fog_front, "modulate:a", 0.0, 0.9)
 
 
 func close_sash() -> void:
@@ -193,7 +183,6 @@ func close_sash() -> void:
 	var tw := create_tween().set_parallel()
 	tw.tween_property(sash, "position:x", opening.position.x - window_rect.position.x, 0.9) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tw.tween_property(fog_front, "modulate:a", 1.0, 0.9)
 
 
 # --- Éjszakai állapot -------------------------------------------------------

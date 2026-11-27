@@ -59,7 +59,7 @@ func _run() -> void:
 	check(ids.size() == gs.characters.size(), "minden karakter neve egyedi")
 	var missing := []
 	for id in gs.characters:
-		if not ResourceLoader.exists("res://art/characters/%s.jpg" % id):
+		if not ResourceLoader.exists("res://art/characters/%s.png" % id):
 			missing.append(id)
 	check(missing.is_empty(), "minden karakternek van festett portréja %s" % str(missing))
 	for p in ["res://art/env/interior.png", "res://art/env/outside.jpg", "res://art/props/cat_sit.png", "res://art/props/radio.png"]:

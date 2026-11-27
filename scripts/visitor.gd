@@ -92,7 +92,7 @@ func _ready() -> void:
 
 
 static func load_portrait(id: String) -> Texture2D:
-	for p in ["res://art/characters/%s.jpg" % id, "res://art/characters/%s.png" % id,
+	for p in ["res://art/characters/%s.png" % id,
 			"res://art/characters/%s_7.png" % id]:
 		if ResourceLoader.exists(p):
 			return load(p)
