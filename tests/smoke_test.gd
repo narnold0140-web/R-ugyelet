@@ -116,6 +116,14 @@ func _run() -> void:
 	check(sp.telex.size() == 2 and String(sp.telex[0]) == "HALÁSZ MIHÁLY – ÁTVÉVE", "hírek: az átirat név szerint (%s)" % str(sp.telex))
 	check(sp.night.size() == 2 and String(sp.night[0]).begins_with("Tücsök\n") and String(sp.night[1]).contains("\nA Révész"), "hírek: a többi a tegnap éjjelhez")
 
+	gs.reset()
+	_no_random(gs)
+	gs.decisions = {"halasz_mihaly": "return", "kardos_ilona": "let_in"}
+	var evs: Array = gs.morning_events([{"id": "halasz_mihaly", "name": "Halász Mihály", "text": gs.characters.halasz_mihaly.outcomes["return"]},
+		{"id": "kardos_ilona", "name": "Kardos Ilona", "text": gs.characters.kardos_ilona.outcomes.let_in}])
+	check(evs.size() == 2 and String(evs[0].text).contains("Röszke ma:") and evs[0].portrait == "halasz_mihaly", "reggel: utazónként egy oldal, képpel")
+	check(not String(evs[1].text).contains("RÁDIÓ"), "a rádióhír nem kerül az oldalra")
+
 	# --- Rádió: forgalmazás ---
 	var seen_ch := {}
 	for i in 20:
@@ -438,6 +446,7 @@ func _run() -> void:
 	check(result.ending == "kicserelt_falu", "befejezés: %s" % result.ending)
 	check(result.ending in gs.endings_found(), "a befejezés felfedezettként mentve")
 	var vp: Array = gs.village_report()
+	check(gs.village_report_pages().size() >= 4 and gs.village_report_pages().all(func(p): return p.size() <= 5), "a falujelentés oldalakra tördelve")
 	check(vp.size() >= 15 and String(vp[0][1]).contains("Kicserélt háztartások") and vp.any(func(it): return String(it[0]).contains("Halászék")), "Röszke állapota egy jelentésben (%d hely)" % vp.size())
 	check(gs.radio_log.size() >= 3 and gs.radio_log.any(func(d): return not d.news.is_empty()), "a rádió naplója a hírekkel (%d nap)" % gs.radio_log.size())
 	check(gs.letters_log.size() >= 3, "anyád levelei a borítékban (%d)" % gs.letters_log.size())

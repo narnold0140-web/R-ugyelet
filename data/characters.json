@@ -220,7 +220,7 @@
       "hint": "Túl pontos, de a tanítónők ilyenek. Minden más jel tiszta.",
       "outcomes": {
         "let_in": "RÁDIÓ: A röszkei iskolában ma dolgozatot írtak. Kardos tanárnő szigorúan pontozott. Senki nem csodálkozott.",
-        "return": "Hajnalban a nádasban egy piros sálat találtak. A röszkei iskolában ma elmaradt az óra. A gyerekek örültek. Aztán nem.",
+        "return": "Hajnalban a nádasban egy piros sálat találtak. A röszkei iskolában ma elmaradt az óra. A gyerekek először örültek.",
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {

@@ -380,13 +380,13 @@ func start_night(resume := false) -> void:
 		next_visitor()
 		return
 	var pages := [{"style": Overlay.Style.TITLE, "title": "%d. ÉJSZAKA" % gs.night, "text": gs.date_string()}]
-	var split: Dictionary = gs.split_news(gs.take_news())
+	var news: Array = gs.take_news()
+	var split: Dictionary = gs.split_news(news)
 	gs.log_radio_news(split.radio)
-	if not split.night.is_empty():
-		pages.append({"style": Overlay.Style.MEMORY, "title": "Tegnap éjjel", "text": "\n\n".join(split.night)})
-	var report: Array = gs.village_report()
-	if report.size() > 1:
-		pages.append({"style": Overlay.Style.REPORT, "title": "RÖSZKE MA – tanácsi feljegyzés", "items": report})
+	# tegnap éjjel: minden utazó egy oldal, képpel – csak az aznapi döntések
+	for ev in gs.morning_events(news):
+		pages.append({"style": Overlay.Style.EVENT, "title": ev.name, "subtitle": ev.place, "text": ev.text,
+			"portrait": ev.portrait})
 	var tx := PackedStringArray(split.telex)
 	tx.append_array(gs.pending_telex)
 	gs.pending_telex.clear()
@@ -636,7 +636,8 @@ func end_night() -> void:
 		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – SZOLGÁLATI ÉRTÉKELÉS",
 			"text": String(rv.text).replace("{violations}", str(gs.violations))})
 		pages.append({"style": Overlay.Style.NEWS, "title": "AZ IGAZSÁG", "text": "\n".join(gs.truth_lines())})
-		pages.append({"style": Overlay.Style.REPORT, "title": "RÖSZKE, A HETEDIK NAP UTÁN", "items": gs.village_report()})
+		for vp in gs.village_report_pages():
+			pages.append({"style": Overlay.Style.REPORT, "title": "RÖSZKE, A HETEDIK NAP UTÁN", "items": vp})
 		var found := gs.endings_found()
 		var names := PackedStringArray()
 		for id in gs.endings:

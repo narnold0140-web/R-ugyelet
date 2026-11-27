@@ -7,7 +7,7 @@ class_name Overlay
 
 signal finished
 
-enum Style { TITLE, TELEX, LETTER, NEWS, ENDING, MEMORY, REPORT }
+enum Style { TITLE, TELEX, LETTER, NEWS, ENDING, MEMORY, REPORT, EVENT }
 
 const DRAG_SLOP := 12.0
 
@@ -33,6 +33,9 @@ var _press_pos = null
 var _dragged := false
 var _bold: FontVariation
 var _italic: FontVariation
+var _subtitle := ""
+var _portrait: Texture2D
+var _outside: Texture2D = load("res://art/env/outside.jpg") if ResourceLoader.exists("res://art/env/outside.jpg") else null
 
 
 func _ready() -> void:
@@ -140,6 +143,8 @@ func _show(p: Dictionary) -> void:
 	_title = p.get("title", "")
 	_text = p.get("text", "")
 	_items = p.get("items", [])
+	_subtitle = p.get("subtitle", "")
+	_portrait = Visitor.load_portrait(String(p.portrait)) if p.has("portrait") else null
 	if not _items.is_empty() and _text == "":
 		var parts := PackedStringArray()
 		for it in _items:
@@ -149,7 +154,7 @@ func _show(p: Dictionary) -> void:
 	_image = load(p.image) if p.has("image") and ResourceLoader.exists(p.image) else null
 	_t = 0.0
 	_shown = 0.0
-	_speed = {Style.TELEX: 38.0, Style.LETTER: 60.0, Style.NEWS: 70.0, Style.ENDING: 28.0, Style.MEMORY: 45.0}.get(_style, 999.0)
+	_speed = {Style.TELEX: 38.0, Style.LETTER: 60.0, Style.NEWS: 70.0, Style.ENDING: 28.0, Style.MEMORY: 45.0, Style.EVENT: 50.0}.get(_style, 999.0)
 	if not _items.is_empty():
 		_speed = 999.0  # tagolt oldal egyben jelenik meg
 	_scroll = 0.0
@@ -244,6 +249,8 @@ func _area() -> Rect2:
 			return Rect2(vs.x * 0.5 - 470, 150, 940, vs.y - 150 - 125)
 		Style.REPORT:
 			return Rect2(vs.x * 0.5 - 420, 84, 840, vs.y - 150 - 70)
+		Style.EVENT:
+			return Rect2(70, 180, 660, vs.y - 180 - 125)
 	return Rect2(0, 0, 0, 0)
 
 
@@ -255,6 +262,7 @@ func _font_size() -> int:
 		Style.ENDING: return 33
 		Style.MEMORY: return 31
 		Style.REPORT: return 25
+		Style.EVENT: return 29
 	return 30
 
 
@@ -262,8 +270,12 @@ func _text_width() -> float:
 	return 640.0 if _style == Style.LETTER else _body.size.x - 16.0
 
 
+func _font_for_style() -> Font:
+	return _italic if _style in [Style.MEMORY, Style.EVENT] else ThemeDB.fallback_font
+
+
 func _text_height(t: String) -> float:
-	var f: Font = _italic if _style == Style.MEMORY else ThemeDB.fallback_font
+	var f: Font = _font_for_style()
 	return f.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, _text_width(), _font_size()).y + 40.0
 
 
@@ -333,6 +345,9 @@ func _draw_body() -> void:
 			Style.ENDING:
 				_body.draw_multiline_string(f, Vector2(0, fs + 4 - _scroll), txt, HORIZONTAL_ALIGNMENT_LEFT, _text_width(), fs, -1,
 					Color(0.75, 0.72, 0.66))
+			Style.EVENT:
+				_body.draw_multiline_string(_italic, Vector2(0, fs + 4 - _scroll), txt, HORIZONTAL_ALIGNMENT_LEFT, _text_width(), fs, -1,
+					Color(0.8, 0.78, 0.72))
 			Style.MEMORY:
 				_body.draw_multiline_string(_italic, Vector2(0, fs + 4 - _scroll), txt, HORIZONTAL_ALIGNMENT_LEFT, _text_width(), fs, -1,
 					Color(0.68, 0.68, 0.64))
@@ -399,6 +414,19 @@ func _draw() -> void:
 			draw_rect(pr.grow(-10), Color(0.4, 0.3, 0.2, 0.5), false, 1.5)
 			draw_string(_bold, pr.position + Vector2(40, 46), _title, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(0.3, 0.18, 0.1))
 			draw_line(pr.position + Vector2(40, 58), pr.position + Vector2(pr.size.x - 40, 58), Color(0.3, 0.18, 0.1, 0.6), 2.0)
+		Style.EVENT:  # tegnap éjjel: a köd, jobbra az utazó, balra a szöveg
+			draw_rect(Rect2(Vector2.ZERO, vs), Color(0.02, 0.025, 0.025))
+			if _outside:
+				draw_texture_rect(_outside, Rect2(Vector2.ZERO, vs), false, Color(0.35, 0.4, 0.4))
+			if _portrait:
+				var ph := vs.y * 0.86
+				var pw := ph * _portrait.get_width() / float(_portrait.get_height())
+				var drift := sin(_t * 0.6) * 6.0
+				draw_texture_rect(_portrait, Rect2(vs.x - pw - 40 + drift, vs.y - ph, pw, ph), false, Color(0.7, 0.72, 0.7, 0.92))
+			for i in 24:  # balról sötétedő sáv a szöveg alatt
+				draw_rect(Rect2(i * 34.0, 0, 34, vs.y), Color(0, 0, 0, 0.82 * (1.0 - i / 24.0)))
+			draw_string(f, Vector2(70, 110), _title, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, Color(0.88, 0.84, 0.74))
+			draw_string(f, Vector2(72, 150), _subtitle, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.8, 0.62, 0.38))
 		Style.ENDING:
 			draw_rect(Rect2(Vector2.ZERO, vs), Color(0, 0, 0))
 			if _image:  # festett kép lassú közelítéssel, elsötétítve a szöveg alatt

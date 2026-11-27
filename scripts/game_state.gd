@@ -363,7 +363,7 @@ func decide(ch: Dictionary, d: Decision, reason := "E", advance := true) -> Stri
 			last_inspection = "ok"
 	var text: String = ch.outcomes.get(key, "")
 	if text != "" and text != "ENDING":
-		pending_news.append({"name": ch.name, "text": text})
+		pending_news.append({"id": ch.id, "name": ch.name, "text": text})
 	if advance:
 		visitor_index += 1
 	changed.emit()
@@ -451,6 +451,45 @@ static func split_news(news: Array) -> Dictionary:
 			elif t != "":
 				out.night.append(name + "\n" + t if name != "" else t)
 	return out
+
+
+## A reggel oldalai: aki tegnap éjjel a sorompónál járt, annak egy oldal jut (kép, emlék, a háza ma).
+## Csak az aznapi döntések; a rádió és az átirat-részek külön mennek (split_news).
+func morning_events(news: Array) -> Array:
+	var out := []
+	for n in news:
+		var id := String(n.get("id", ""))
+		if id == "":  # régi mentés: név alapján
+			for cid in characters:
+				if characters[cid].name == n.name:
+					id = cid
+		var sp := split_news([{"name": "", "text": n.text}])
+		var parts := PackedStringArray(sp.night)
+		var place := ""
+		if village.has(id) and decisions.has(id):
+			place = String(village[id].place)
+			var v: Dictionary = village[id]
+			var today := String(v.get("morning_" + decisions[id], v[decisions[id]]))
+			if not _overlaps(" ".join(parts), today):  # ha az emlék már elmondta, nem ismételjük
+				parts.append("Röszke ma: " + today)
+		if parts.is_empty():
+			continue
+		out.append({"id": id, "name": String(n.name), "place": place, "text": "\n\n".join(parts),
+			"portrait": String(characters.get(id, {}).get("photo_of", id))})
+	return out
+
+
+## Két szöveg ugyanazt mondja-e: legalább két közös hosszabb szó.
+static func _overlaps(a: String, b: String) -> bool:
+	var wa := {}
+	for w in a.to_lower().replace(".", " ").replace(",", " ").split(" ", false):
+		if w.length() > 4:
+			wa[w] = true
+	var n := 0
+	for w in b.to_lower().replace(".", " ").replace(",", " ").split(" ", false):
+		if w.length() > 4 and wa.has(w):
+			n += 1
+	return n >= 2
 
 
 ## A rádió reggeli hírei bekerülnek a fülke rádiójának naplójába.
@@ -570,7 +609,16 @@ func truth_lines() -> PackedStringArray:
 	return out
 
 
-## Röszke állapota egy (görgethető) jelentésben: [[fejléc, szöveg], …]; az első sor az összegzés.
+## A falujelentés oldalakra tördelve (4 hely oldalanként, az összegzés mindegyik tetején).
+func village_report_pages() -> Array:
+	var all := village_report()
+	var pages := []
+	for k in range(1, all.size(), 4):
+		pages.append([all[0]] + all.slice(k, k + 4))
+	return pages
+
+
+## Röszke állapota egy jelentésben: [[fejléc, szöveg], …]; az első sor az összegzés.
 func village_report() -> Array:
 	var items := [["", "Kicserélt háztartások: %d   ·   Gyászoló családok: %d   ·   A hátsó ajtó mögött: %d" % [
 		replaced, guilt, isolated]]]

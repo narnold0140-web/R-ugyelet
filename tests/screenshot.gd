@@ -17,6 +17,44 @@ func _ready() -> void:
 	GameState.night = night
 	GameState.visitor_index = vi
 	GameState.quota_left = GameState.night_data().quota
+	if mode == "mornings":  # minden reggel minden eseménye külön képbe: <out>_n<éj>_<i>.png
+		var gs = GameState
+		gs.roll(11)
+		gs.quota_left = 9
+		main._start()
+		await get_tree().create_timer(0.3).timeout
+		var bo: Booth = main.booth
+		bo.overlay.skip()
+		var cyc := 0
+		for nn in range(1, 7):
+			gs.night = nn
+			gs.visitor_index = 0
+			gs.quota_left = 9
+			while not gs.current_visitor().is_empty():
+				var c: Dictionary = gs.current_visitor()
+				var tw: Array = c.get("twins", [])
+				if tw.is_empty():
+					gs.decide(c, [0, 1, 2, 0][cyc % 4], "E")
+				else:
+					gs.decide(gs.characters[tw[0]], 0, "E", false)
+					gs.decide(gs.characters[tw[1]], 1, "E")
+				cyc += 1
+			var evs: Array = gs.morning_events(gs.take_news())
+			var pages := []
+			for ev in evs:
+				print("N%d | %s | %s | %s" % [nn, ev.name, ev.place, String(ev.text).replace("\n", " / ")])
+				pages.append({"style": Overlay.Style.EVENT, "title": ev.name, "subtitle": ev.place, "text": ev.text, "portrait": ev.portrait})
+			bo.overlay.show_pages(pages)
+			var i := 1
+			while bo.overlay.visible:
+				bo.overlay._shown = 9999.0
+				await get_tree().create_timer(0.25).timeout
+				await RenderingServer.frame_post_draw
+				get_viewport().get_texture().get_image().save_png(out.replace(".png", "_n%d_%d.png" % [nn, i]))
+				i += 1
+				bo.overlay._next()
+		get_tree().quit()
+		return
 	if mode == "night2":  # 2. éjszaka eleje valódi hírekkel: minden oldal, a fülke, a rádió, a menü
 		var gs = GameState
 		gs.roll(7)
