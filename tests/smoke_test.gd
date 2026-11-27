@@ -121,7 +121,8 @@ func _run() -> void:
 	gs.decisions = {"halasz_mihaly": "return", "kardos_ilona": "let_in"}
 	var evs: Array = gs.morning_events([{"id": "halasz_mihaly", "name": "Halász Mihály", "text": gs.characters.halasz_mihaly.outcomes["return"]},
 		{"id": "kardos_ilona", "name": "Kardos Ilona", "text": gs.characters.kardos_ilona.outcomes.let_in}])
-	check(evs.size() == 2 and String(evs[0].text).contains("Röszke ma:") and evs[0].portrait == "halasz_mihaly", "reggel: utazónként egy oldal, képpel")
+	check(evs.size() == 2 and evs[0].portrait == "halasz_mihaly" and String(evs[1].text).begins_with("Röszke ma:"), "reggel: utazónként egy oldal, képpel")
+	check(not String(evs[0].text).contains("Röszke ma:"), "ha az emlék már elmondta, a falu-sor nem ismétli")
 	check(not String(evs[1].text).contains("RÁDIÓ"), "a rádióhír nem kerül az oldalra")
 
 	# --- Rádió: forgalmazás ---
