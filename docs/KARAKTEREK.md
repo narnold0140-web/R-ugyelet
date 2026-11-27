@@ -21,7 +21,7 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 **Ember.** Túl pontos – de a tanítónők ilyenek. Minden más jel tiszta.
 
-> „Jó estét. Kardos Ilona vagyok, a révfalui általános iskolából. Itt vannak az irataim. Kérem, siessünk, holnap dolgozatot íratok.”
+> „Jó estét. Kardos Ilona vagyok, a röszkei általános iskolából. Itt vannak az irataim. Kérem, siessünk, holnap dolgozatot íratok.”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: nem érdekli
 

@@ -56,6 +56,7 @@ func _show_menu() -> void:
 	if booth:
 		booth.queue_free()
 		booth = null
+	Music.play("menu")
 	menu = Control.new()
 	menu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(menu)

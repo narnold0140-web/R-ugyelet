@@ -7,7 +7,7 @@
 
 ## A hely
 
-A **2-es átkelő** egy betonfülke, egy piros-fehér sorompó és egy lámpaoszlop egy földút végén, ahol a nádas véget ér, és elkezdődik a folyó. A térképeken még szerepel, a menetrendekben már nem. Arról, hogy a határ mit választ el mitől, a faluban senki nem beszél, a Központ pedig nem válaszol a kérdésre.
+A **2-es átkelő** egy betonfülke, egy piros-fehér sorompó és egy lámpaoszlop egy földút végén, **Röszke** határában, ahol a nádas véget ér, és elkezdődik a Tisza egyik holtága. A térképeken még szerepel, a menetrendekben már nem. Arról, hogy a határ mit választ el mitől, a faluban senki nem beszél, a Központ pedig nem válaszol a kérdésre.
 
 A túlpartról minden este megérkezik a **Köd**. Nem úgy, ahogy a köd szokott, lassan felszállva, hanem egyszerre, mintha valaki becsukna egy ajtót. Ilyenkor a folyó elhallgat, és a nádasban valaki elkezd sétálni a fülke felé.
 
@@ -15,7 +15,7 @@ A fülkében egy asztal, egy szék, egy petróleumkályha, egy telex, egy rádi�
 
 ## Te
 
-**Lukács András** határrendész vagy, huszonhárom éves, három hete végeztél. A parancs szerint egy hétre helyeztek ide, „amíg a beosztás rendeződik”. Anyád, **Lukács Erzsébet**, a faluban él, negyven percre gyalog. Minden reggel ír neked egy levelet, a postás hozza ki a fülkéhez.
+**Lukács András** határrendész vagy, huszonhárom éves, három hete végeztél. A parancs szerint egy hétre helyeztek ide, „amíg a beosztás rendeződik”. Anyád, **Lukács Erzsébet**, Röszkén él, negyven percre gyalog. Minden reggel ír neked egy levelet, a postás hozza ki a fülkéhez.
 
 Az elődöd, **Vida Ferenc őrmester**, huszonkét évig szolgált itt. A jelentés szerint múlt kedden „szolgálaton kívül, ismeretlen helyre távozott”. A sapkája az ablakpárkányon maradt, a teája a bögrében még meleg volt, amikor a váltás megérkezett. Az asztal fiókjában egy félbehagyott levél van, és a fában karcolás: **NE NÉZZ A SZEMÉBE.**
 
@@ -25,7 +25,7 @@ A falu öregjei *visszajáróknak* hívják őket, a Központ telexei **Hasonmá
 
 Aki a Ködben vész el (a folyóba fullad, eltéved a nádasban, vagy egyszerűen kisétál éjjel, és nem jön vissza), annak egy idő múlva jön egy másolata. A Hasonmás emlékszik az életére, tudja a gyerekei nevét, sír, ha a halottait említed. Nem gonosz, legalábbis nem úgy, ahogy egy állat gonosz. Csak **haza akar jönni**.
 
-Ha egy Hasonmás bejut a faluba, akkor néhány napon belül valaki eltűnik a faluból. Nem hal meg, csak eltűnik, és a helyén ott marad valaki, aki pont olyan. Ugyanúgy köszön, ugyanazt a dalt dúdolja. A szomszédok csak annyit vesznek észre, hogy a kutyák nem mennek a közelébe.
+Ha egy Hasonmás bejut Röszkére, akkor néhány napon belül valaki eltűnik a faluból. Nem hal meg, csak eltűnik, és a helyén ott marad valaki, aki pont olyan. Ugyanúgy köszön, ugyanazt a dalt dúdolja. A szomszédok csak annyit vesznek észre, hogy a kutyák nem mennek a közelébe.
 
 **Amit nem tudnak:**
 - **Lélegezni.** Utánozzák, de a hidegben nem lehelnek párát. (Az ablak hideg, a kályha meleg. Ha a kályha kialszik, ez a próba nem működik.)

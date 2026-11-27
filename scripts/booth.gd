@@ -219,11 +219,12 @@ func start_night() -> void:
 		var lines := PackedStringArray()
 		for n in news:
 			lines.append("— " + String(n.text))
-		pages.append({"style": Overlay.Style.NEWS, "title": "REGGELI HÍREK – Révfalui rádió", "text": "\n\n".join(lines)})
+		pages.append({"style": Overlay.Style.NEWS, "title": "REGGELI HÍREK – Röszkei rádió", "text": "\n\n".join(lines)})
 	if gs.violations > 0 and gs.night > 1:
 		pages.append({"style": Overlay.Style.TELEX, "title": "KÖZPONT – FIGYELMEZTETÉS",
 			"text": "A 2ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ" % gs.violations})
 	var letter: Dictionary = gs.letter_for_night()
+	Music.play("letter" if not letter.is_empty() else "night_%d" % gs.night)
 	if not letter.is_empty():
 		pages.append({"style": Overlay.Style.LETTER, "title": "Levél anyádtól – " + gs.date_string(),
 			"text": letter.text, "genuine": letter.genuine})
@@ -232,6 +233,7 @@ func start_night() -> void:
 		"text": VIDA_DRAWER[clampi(gs.night - 1, 0, VIDA_DRAWER.size() - 1)], "genuine": false})
 	overlay.show_pages(pages)
 	await overlay.finished
+	Music.play("night_%d" % gs.night)
 	_say("", "A Köd megérkezett. Valaki jön a nádas felől.")
 	await get_tree().create_timer(1.2).timeout
 	next_visitor()
@@ -324,6 +326,7 @@ func end_night() -> void:
 		var end_id: String = gs.compute_ending()
 		var e: Dictionary = gs.endings[end_id]
 		gs.delete_save()
+		Music.play("end_" + end_id)
 		overlay.show_pages([{"style": Overlay.Style.ENDING, "title": e.title, "text": e.text}])
 		await overlay.finished
 		game_over.emit(end_id)
@@ -402,7 +405,7 @@ func _on_prop(name: String) -> void:
 			overlay.show_pages([{"style": Overlay.Style.TELEX, "title": "TELEX – " + gs.date_string(), "text": String(gs.night_data().telex)},
 				{"style": Overlay.Style.NEWS, "title": "SZABÁLYZAT – 2-es átkelő", "text": "\n".join(rules)}])
 		"radio":
-			_say("Rádió", ["...recsegés... népzene ...", "...a Révfalui Tanács közleménye: kérjük a lakosságot, éjjel ne nyissanak ajtót...",
+			_say("Rádió", ["...recsegés... népzene ...", "...a Röszkei Községi Tanács közleménye: kérjük a lakosságot, éjjel ne nyissanak ajtót...",
 				"...suttogás a frekvenciák között: ...andrás... ...andrás...", "...csend. Valaki lélegzik a hangszóróban."][randi() % 4])
 		"door":
 			_say("", ["Bekopogsz. Csend. Aztán valaki visszakopog, pontosan ugyanúgy.", "A kilincs magától lenyomódik, aztán visszaugrik.",
