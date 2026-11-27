@@ -10,28 +10,50 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  GODOT_VERSION: 4.4.1
+
 jobs:
   test-and-export:
     runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.4.1
     steps:
       - uses: actions/checkout@v4
 
+      - name: Godot gyorsítótár
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-web
+
+      - name: Godot és webes exportsablonok letöltése
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          V=$GODOT_VERSION
+          BASE=https://github.com/godotengine/godot/releases/download/$V-stable
+          mkdir -p ~/godot
+          curl -sSL -o /tmp/godot.zip $BASE/Godot_v$V-stable_linux.x86_64.zip
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v$V-stable_linux.x86_64 ~/godot/godot
+          curl -sSL -o /tmp/templates.tpz $BASE/Godot_v$V-stable_export_templates.tpz
+          D=~/.local/share/godot/export_templates/$V.stable
+          mkdir -p $D
+          unzip -q -j /tmp/templates.tpz 'templates/web_nothreads_*' 'templates/version.txt' -d $D
+          rm /tmp/godot.zip /tmp/templates.tpz
+
       - name: Importálás
-        run: godot --headless --path . --import
+        run: ~/godot/godot --headless --path . --import
 
       - name: Füstteszt
-        run: godot --headless --path . res://tests/smoke_test.tscn
+        run: ~/godot/godot --headless --path . res://tests/smoke_test.tscn
 
       - name: Webes export
         run: |
-          # A godot-ci kép a sablonokat /root alá teszi, a GitHub viszont más HOME-ot használ
-          mkdir -p "$HOME/.local/share/godot"
-          [ -e "$HOME/.local/share/godot/export_templates" ] || \
-            ln -s /root/.local/share/godot/export_templates "$HOME/.local/share/godot/export_templates"
           mkdir -p build/web
-          godot --headless --path . --export-release "Web" build/web/index.html
+          ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
+          test -f build/web/index.wasm
 
       - uses: actions/upload-pages-artifact@v3
         with:
