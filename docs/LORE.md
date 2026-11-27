@@ -68,7 +68,7 @@ Nincs jó válasz. Csak döntés.
 
 A **2-es átkelő** egy betonfülke, egy piros-fehér sorompó és egy lámpaoszlop egy földút végén, **Röszke** határában, ahol a nádas véget ér, és elkezdődik a Tisza egyik holtága. A térképeken még szerepel, a menetrendekben már nem. Arról, hogy a határ mit választ el mitől, a faluban senki nem beszél, az Ügyelet pedig nem válaszol a kérdésre.
 
-A túlpartról minden este megérkezik a **Köd**. Nem úgy, ahogy a köd szokott, lassan felszállva, hanem egyszerre, mintha valaki becsukna egy ajtót. Ilyenkor a folyó elhallgat, és a nádasban valaki elkezd sétálni a fülke felé.
+A túlpartról minden este egyszerre érkezik meg a **Köd**, mintha valaki becsukna egy ajtót. Ilyenkor a folyó elhallgat, és a nádasban valaki elkezd sétálni a fülke felé.
 
 A fülkében egy asztal, egy szék, egy petróleumkályha, egy távközlő eszköz, egy rádió és egy párnázott ajtó van, ami a hátsó helyiségbe vezet. Az ajtót nem neked kell kinyitnod.
 

@@ -218,7 +218,7 @@
         "Amikor kilépsz, visszanézel az ablakra. Vida közel hajol az üveghez, és ráteszi a tenyerét.\nAz üveg nem párásodik.\nVagy csak a felkelő nap miatt nem látod."
       ],
       "image": "res://art/endings/hajnal.jpg",
-      "echo": "Mégis, amikor hazaérsz, sokáig nem veszed le a kabátot. Mintha még várnál valakire az ablak előtt."
+      "echo": "Otthon sokáig nem veszed le a kabátot. Este még egyszer kinézel az ablakon, hátha áll előtte valaki."
     },
     "kicserelt_falu": {
       "title": "A kicserélt falu",
@@ -245,7 +245,7 @@
     "uj_ellenor": {
       "title": "Az új Ellenőr",
       "pages": [
-        "Az utolsó éjszakán a hátsó ajtó magától kinyílik. Nem nyikorog. Mintha mindig is nyitva lett volna, csak eddig nem néztél oda.",
+        "Az utolsó éjszakán a hátsó ajtó magától kinyílik, nyikorgás nélkül. Talán mindig is nyitva volt, csak eddig nem néztél oda.",
         "Bent egy asztal, egy szék, egy távközlő eszköz. A falon fogas, rajta egy zöld bőrkabát. Az átirat papírján a neved, nagybetűvel, írásjelek nélkül:\nLUKÁCS ANDRÁS ELKÜLÖNÍTETT ELLENŐR",
         "Leülsz. A szék meleg, mintha valaki épp most állt volna fel belőle. Az ajtó csendben becsukódik mögötted, és a fénycsík alatta most kifelé világít.",
         "A kémlelőnyíláson át látod a fülkét. Valaki belép, fiatal, egyenruhás, a sapkáját a párkányra teszi. Dagi felnéz rá.\nA távközlő eszköz megszólal. Az első nevet te írod le."
@@ -400,7 +400,7 @@
         "decision": "return"
       },
       "prio": 2,
-      "text": "Akit kitiltottak, nem jött vissza. A szabály szerint jól döntöttél. Ezt mondod magadnak."
+      "text": "Akit kitiltottak, nem jött vissza. A szabály szerint jól döntöttél, és ezt elég gyakran el is mondod magadnak."
     },
     {
       "if": {

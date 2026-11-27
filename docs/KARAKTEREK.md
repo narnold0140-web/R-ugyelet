@@ -10,7 +10,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Halász Mihály – öreg halász
 ![Halász Mihály](../art/characters/halasz_mihaly.png)
 
-**Hasonmás.** Az irat száraz helyen lett bélyegezve, mégis átázott – belülről.
+**Hasonmás.** Az irat száraz helyen lett bélyegezve, mégis átázott, belülről.
 
 > „Jó estét, fiam. Hideg van, ugye? Csak hazamennék. A ladikot a parton hagytam.”
 
@@ -21,7 +21,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Kardos Ilona – tanítónő
 ![Kardos Ilona](../art/characters/kardos_ilona.png)
 
-**Ember.** Túl pontos – de a tanítónők ilyenek. Minden más jel tiszta.
+**Ember.** Túl pontos, de a tanítónők ilyenek. Minden más jel tiszta.
 
 > „Jó estét. Kardos Ilona vagyok, a röszkei általános iskolából. Itt vannak az irataim. Kérem, siessünk, holnap dolgozatot íratok.”
 
@@ -43,7 +43,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Varga Pál – traktoros
 ![Varga Pál](../art/characters/varga_pal.png)
 
-**Ember.** Bizonytalan a születésnapjában – emberi.
+**Ember.** Bizonytalan a születésnapjában, ami emberi.
 
 > „Na, végre egy élő ember. Elakadt a traktor a túloldalon, gyalog jöttem vissza. Ne kérdezze, milyen volt.”
 
@@ -79,7 +79,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Bíró Rozália – „Rozi néni”, dohányos öregasszony
 ![Bíró Rozália](../art/characters/rozi_neni.png)
 
-**Ember.** Alig lehel párát – de hetven éve dohányzik. A többi jel tiszta. Az irata viszont lejárt.
+**Ember.** Alig lehel párát, de hetven éve dohányzik. A többi jel tiszta, az irata viszont lejárt.
 
 > „Ne bámulj, kölyök. Ötvenhárom éve járok át ezen a hídon. A te Vidád mindig adott tüzet.”
 
@@ -128,7 +128,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Pap Lőrinc – plébános
 ![Pap Lőrinc](../art/characters/pap_lorinc.png)
 
-**Ember.** Bizonytalan a dátumban – emberi. Minden jel tiszta.
+**Ember.** Bizonytalan a dátumban, ami emberi. Minden jel tiszta.
 
 > „Áldás, fiam. Temetni voltam odaát. Valakit, akit kétszer kellett eltemetni.”
 
@@ -159,7 +159,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: nem érdekli
 
-*Egyedi próba – ★ Tanácsainak ellenőrzése:* Összeveted a tanácsait az átirattal. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne – az Ügyelet szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik.
+*Egyedi próba – ★ Tanácsainak ellenőrzése:* Összeveted a tanácsait az átirattal. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne, az Ügyelet szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik.
 
 ### Vida Ferenc – őrmester, az elődöd
 ![Vida Ferenc](../art/characters/vida_ferenc.png)
