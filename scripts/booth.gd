@@ -7,16 +7,6 @@ signal game_over(ending_id: String)
 
 const GS_DECISION := {"let_in": 0, "return": 1, "isolate": 2}
 
-const VIDA_DRAWER := [
-	"Vida félbehagyott levele, 1. lap:\n„Ha ezt olvasod, akkor leváltottak. Ne haragudj az Ügyeletre. Ők sem tudják, kinek dolgoznak.”",
-	"2. lap:\n„Az első évben mindenkit beengedtem, akinek rendben volt a papírja. A falu fele ma is köszön nekem. A másik fele is. Csak az a fele nem tudja, hogyan kell pislogni.”",
-	"3. lap:\n„A hátsó ajtó mögött nem az van, amit gondolsz. Ott nincs semmi. Ott VALAKI van, aki semmit csinál azokból, akiket bead neki az ember.”",
-	"4. lap:\n„Ha visszajövök, ne higgy nekem. Ha nem jövök vissza, akkor se.”",
-	"5. lap:\n„Daginak adj enni. Ő az egyetlen, aki sosem hazudott ebben a fülkében. Csak tévedett. Az más.”",
-	"6. lap:\n„Az Ügyelet telexei egyre rövidebbek. Egyszer majd csak a nevemet írja ki. Utána a tiédet.”",
-	"7. lap (az alja elszakadt):\n„Ne nézz a szemébe. Ne nézz a sz”",
-]
-
 var env: BoothEnv
 var visitor: Visitor
 var overlay: Overlay
@@ -258,8 +248,6 @@ func start_night() -> void:
 		pages.append({"style": Overlay.Style.LETTER, "title": "Levél anyádtól – " + gs.date_string(),
 			"text": letter.text, "genuine": letter.genuine})
 	pages.append({"style": Overlay.Style.TELEX, "title": "TELEX – " + gs.date_string(), "text": String(nd.telex)})
-	pages.append({"style": Overlay.Style.LETTER, "title": "A fiókban, Vida írása",
-		"text": VIDA_DRAWER[clampi(gs.night - 1, 0, VIDA_DRAWER.size() - 1)], "genuine": false})
 	overlay.show_pages(pages)
 	await overlay.finished
 	Music.play("night_%d" % gs.night)
