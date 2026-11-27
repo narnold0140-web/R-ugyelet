@@ -26,6 +26,10 @@ jobs:
 
       - name: Webes export
         run: |
+          # A godot-ci kép a sablonokat /root alá teszi, a GitHub viszont más HOME-ot használ
+          mkdir -p "$HOME/.local/share/godot"
+          [ -e "$HOME/.local/share/godot/export_templates" ] || \
+            ln -s /root/.local/share/godot/export_templates "$HOME/.local/share/godot/export_templates"
           mkdir -p build/web
           godot --headless --path . --export-release "Web" build/web/index.html
 
