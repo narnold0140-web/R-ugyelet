@@ -406,8 +406,10 @@ func _open_diary() -> void:
 	var pages := []
 	for e in gs.diary_entries():
 		pages.append({"style": Overlay.Style.LETTER, "title": "Vida naplója – " + String(e.date), "text": e.text, "genuine": false})
+	# az első olvasatlan oldalon nyílik; ha nincs új, a legutolsón
+	var start := mini(int(gs.tutorial_seen.get("diary", 0)), pages.size() - 1)
 	gs.mark_diary_read()
-	overlay.show_pages(pages)
+	overlay.show_pages(pages, start)
 
 
 func _tool_special() -> void:

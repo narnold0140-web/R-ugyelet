@@ -18,6 +18,9 @@ var _genuine := true
 var _t := 0.0
 var _hint: Label
 var _image: Texture2D
+var _history: Array = []   ## a már látott oldalak (visszalapozáshoz)
+var _cur: Dictionary = {}
+var _prev_btn: Button
 
 
 func _ready() -> void:
@@ -46,13 +49,34 @@ func _ready() -> void:
 	more.offset_bottom = -26
 	more.pressed.connect(_advance)
 	add_child(more)
+	_prev_btn = Button.new()
+	_prev_btn.text = "« Előző"
+	_prev_btn.add_theme_font_size_override("font_size", 30)
+	_prev_btn.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	_prev_btn.offset_left = 30
+	_prev_btn.offset_top = -110
+	_prev_btn.offset_right = 220
+	_prev_btn.offset_bottom = -26
+	_prev_btn.visible = false
+	_prev_btn.pressed.connect(_prev)
+	add_child(_prev_btn)
 
 
 ## pages: [{style, title, text, genuine}]
-func show_pages(pages: Array) -> void:
-	_queue = pages.duplicate()
+## start: melyik oldalon nyíljon; az előtte lévők az „« Előző” gombbal érhetők el.
+func show_pages(pages: Array, start := 0) -> void:
+	_history = pages.slice(0, start)
+	_queue = pages.slice(start)
+	_cur = {}
 	visible = true
 	_next()
+
+
+func _prev() -> void:
+	if _history.is_empty():
+		return
+	_queue.push_front(_cur)
+	_show(_history.pop_back())
 
 
 func _next() -> void:
@@ -60,7 +84,14 @@ func _next() -> void:
 		visible = false
 		finished.emit()
 		return
-	var p: Dictionary = _queue.pop_front()
+	if not _cur.is_empty():
+		_history.append(_cur)
+	_show(_queue.pop_front())
+
+
+func _show(p: Dictionary) -> void:
+	_cur = p
+	_prev_btn.visible = not _history.is_empty()
 	_style = p.get("style", Style.TITLE)
 	_title = p.get("title", "")
 	_text = p.get("text", "")

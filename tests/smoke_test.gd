@@ -115,6 +115,15 @@ func _run() -> void:
 			check(booth.overlay.visible and not gs.diary_has_new(), "napló megnyílt, olvasottnak jelölve")
 			booth.overlay._queue.clear()
 			booth.overlay._next()
+			booth._open_diary()  # újra: már nincs új oldal → a legutolsón nyílik
+			var last: String = booth.overlay._title
+			check(last.ends_with(String(gs.diary_entries()[-1].date)), "napló: a legutolsó oldalon nyílik")
+			booth.overlay._prev()
+			check(booth.overlay._title != last, "napló: « Előző lapoz vissza")
+			booth.overlay._next()
+			check(booth.overlay._title == last, "napló: Tovább ugyanoda vissza")
+			booth.overlay._queue.clear()
+			booth.overlay._next()
 			check(booth.doc_view._photo != null, "igazolványkép a portréból")
 			booth.doc_view.close()
 			booth._tool_special()
