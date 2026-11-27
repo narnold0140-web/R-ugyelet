@@ -1203,6 +1203,128 @@
       ]
     },
     {
+      "id": "juliska",
+      "night": 3,
+      "name": "Halász Mihályné",
+      "title": "Juliska néni, a halász felesége",
+      "human": "depends:halasz_mihaly",
+      "anim": "shiver",
+      "greeting": "Jó estét, fiam. Az uramat keresem, Halász Mihályt. Varsát nézni ment, és nem jött haza.",
+      "greeting_hasonmas": "Jó estét, fiam. Átmennék egy kicsit a túlpartra. Mihály vár. Mindig vár.",
+      "documents": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Halász Mihályné, sz. Kocsis Julianna",
+          "born": "1914. 06. 22.",
+          "issued": "1964. 06. 22.",
+          "valid": "1984. 06. 22.",
+          "stamp": "Röszke Községi Tanács",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Varga Rozália"
+            ],
+            [
+              "Születési hely",
+              "Röszke"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Révész utca 3."
+            ],
+            [
+              "Foglalkozás",
+              "nyugdíjas, volt halfeldolgozó"
+            ],
+            [
+              "Családi állapot",
+              "férjezett (Halász Mihály)"
+            ],
+            [
+              "Magasság",
+              "152 cm"
+            ],
+            [
+              "Szemszín",
+              "szürke"
+            ],
+            [
+              "Különös ismertetőjel",
+              "bal karján égésnyom (kemence)"
+            ],
+            [
+              "Irat száma",
+              "AZ 118423"
+            ],
+            [
+              "Ügyintéző",
+              "Szabó B.-né"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mikor látta utoljára a férjét?",
+          "a": "Egy éve, novemberben. Azóta minden este kiteszem a lámpást az ablakba.",
+          "if": {
+            "char": "halasz_mihaly",
+            "decision": "let_in",
+            "a": "Tegnap este. A kapuban ült, és köszönt mindenkinek. Utána én is leültem mellé."
+          }
+        },
+        {
+          "q": "Mi van a kosárban?",
+          "a": "Mákos rétes. Szombaton sütöttem, Mihály kedvence. Hátha éhes.",
+          "if": {
+            "char": "halasz_mihaly",
+            "decision": "let_in",
+            "a": "Rétes. Mihály szereti. Mindenki szereti."
+          }
+        },
+        {
+          "q": "Ki a szomszédja?",
+          "a": "Lukács Erzsike, a postás. A te anyád, ugye, fiam? Ugyanolyan a szemed.",
+          "if": {
+            "char": "halasz_mihaly",
+            "decision": "let_in",
+            "a": "Erzsike. Ő is vár téged. Mindenki vár."
+          }
+        }
+      ],
+      "special": {
+        "button": "A kosara",
+        "effect": "steam",
+        "effect_hasonmas": "glitch",
+        "text": "Felhajtod a kendőt. A rétesből gőz száll fel, a mák illata betölti a fülkét. Juliska néni zavartan mosolyog: „Még meleg. Mihálynak sütöttem.”",
+        "text_hasonmas": "Felhajtod a kendőt. A rétes jéghideg és nedves, mintha a Tiszából húzták volna ki. Pedig azt mondta, ma sütötte."
+      },
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "Ha a halászt beengedted, Juliska néni már nem Juliska néni.",
+      "outcomes": {
+        "let_in": "Juliska néni hazaért a Révész utcába. Este a szomszédok két árnyékot láttak a konyhaablakban.",
+        "return": "Juliska néni lámpása sokáig himbálózott a ködben, a Tisza felé. Reggel a ladik mellett találták meg a kosarát.",
+        "isolate": "TELEX: ÁTVÉVE. A Révész utca 3. ablakában aznap este nem égett lámpás."
+      },
+      "photo": [
+        0.55,
+        0.2,
+        0.33
+      ]
+    },
+    {
       "id": "doktor_szentes",
       "night": 4,
       "name": "Dr. Szentes Ottó",
@@ -1535,6 +1657,112 @@
       ]
     },
     {
+      "id": "molnar_ornagy",
+      "night": 4,
+      "name": "Molnár Gyula",
+      "title": "őrnagy, Fehér Ádám parancsnoka",
+      "human": true,
+      "anim": "still",
+      "greeting": "Molnár őrnagy, MN 7412. Egy szökött sorkatonát keresek, Fehér Ádámot. Ugye nem járt erre?",
+      "documents": [
+        {
+          "type": "Katonai igazolvány",
+          "name": "Molnár Gyula",
+          "born": "1925. 03. 11.",
+          "issued": "1970. 01. 05.",
+          "valid": "1980. 01. 05.",
+          "stamp": "MN 7412 alakulat",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Kiss Erzsébet"
+            ],
+            [
+              "Születési hely",
+              "Kecskemét"
+            ],
+            [
+              "Rendfokozat",
+              "őrnagy"
+            ],
+            [
+              "Beosztás",
+              "MN 7412, parancsnok"
+            ],
+            [
+              "Szolgálati hely",
+              "Szeged, laktanya"
+            ],
+            [
+              "Fegyver",
+              "PA-63 pisztoly"
+            ],
+            [
+              "Magasság",
+              "181 cm"
+            ],
+            [
+              "Különös ismertetőjel",
+              "bal kezén kesztyű, nem veszi le"
+            ],
+            [
+              "Irat száma",
+              "MN 0412"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mit tett a katona?",
+          "a": "Elhagyta az őrhelyét. A két járőrtársa nem jött vissza vele. A többi nem tartozik magára."
+        },
+        {
+          "q": "Fehér Ádám? Itt járt.",
+          "a": "„A hátsó ajtónak adta át.” Bólint. „Helyes. Mi is oda adtuk volna.”",
+          "if": [
+            {
+              "char": "feher_adam",
+              "decision": "let_in",
+              "a": "Az őrnagy a telexre néz, aztán rád. „Tehát beengedte. Ezt jelentenem kell, elvtárs.”"
+            },
+            {
+              "char": "feher_adam",
+              "decision": "return",
+              "a": "„Visszaküldte a ködbe? Akkor már nem kell keresnem.” Leveszi a kesztyűjét, és sokáig nem szól."
+            }
+          ]
+        },
+        {
+          "q": "Miért küldtek embereket a ködbe?",
+          "a": "Parancsra. Meg kellett számolni őket. Az Ügyelet tudni akarja, hányan vannak. Mi csak továbbítjuk a számokat."
+        }
+      ],
+      "special": {
+        "button": "Szolgálati parancs",
+        "effect": "none",
+        "text": "Elkéred a parancsot, amivel a járőrt kiküldte. „1978. 11. 08. Három fő. Feladat: a túlparti létszám megállapítása. Visszatérés: nem szükséges.” Alatta Molnár őrnagy aláírása és az Ügyelet pecsétje."
+      },
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "ignore"
+      },
+      "hint": "Ember. Tudja, mit döntöttél a katonájáról.",
+      "outcomes": {
+        "let_in": "RÁDIÓ: A honvédség gyakorlatot tart a Tisza mentén. A lakosságot kérik, éjjel ne menjen ki a gátra.",
+        "return": "Az őrnagy szó nélkül megfordult, és belesétált a ködbe, mint aki ismeri az utat. Reggel a laktanyából telefonáltak: keresik.",
+        "isolate": "TELEX: ÁTVÉVE. Délben két katonai teherautó állt meg az átkelőnél. Senki nem szállt ki belőlük."
+      },
+      "photo": [
+        0.5,
+        0.2,
+        0.31
+      ]
+    },
+    {
       "id": "postas_kalman",
       "night": 5,
       "name": "Postás Kálmán",
@@ -1838,6 +2066,210 @@
       ]
     },
     {
+      "id": "szabo_belane",
+      "night": 5,
+      "name": "Szabó Béláné",
+      "title": "tanácsi ügyintéző, anyakönyvvezető",
+      "human": true,
+      "anim": "still",
+      "greeting": "Szabó Béláné vagyok a tanácsról. Ön az új határőr? Az elmúlt húsz évben minden röszkei igazolványt én írtam alá. Ezért jöttem.",
+      "documents": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Szabó Béláné, sz. Gál Irén",
+          "born": "1932. 01. 15.",
+          "issued": "1972. 01. 15.",
+          "valid": "1982. 01. 15.",
+          "stamp": "Röszke Községi Tanács",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Gál Istvánné"
+            ],
+            [
+              "Születési hely",
+              "Szeged"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Tanácsház utca 2."
+            ],
+            [
+              "Foglalkozás",
+              "tanácsi előadó, anyakönyvvezető"
+            ],
+            [
+              "Családi állapot",
+              "férjezett"
+            ],
+            [
+              "Magasság",
+              "158 cm"
+            ],
+            [
+              "Szemszín",
+              "barna"
+            ],
+            [
+              "Különös ismertetőjel",
+              "olvasószemüveg láncon"
+            ],
+            [
+              "Irat száma",
+              "BC 000100"
+            ],
+            [
+              "Ügyintéző",
+              "Szabó B.-né (saját magának)"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Miért jött ki éjjel?",
+          "a": "Mert valaki az én aláírásommal ad ki igazolványokat. Vagy mégsem hamisít. Azt nézze meg."
+        },
+        {
+          "q": "Kit nem ön anyakönyvezett?",
+          "a": "Bárány Gézát. Ilyen ember nincs Röszkén. Az igazolványán mégis az én számsorom áll: AA 000001. Ilyen számot soha nem adtunk ki."
+        },
+        {
+          "q": "Ismeri anyámat?",
+          "a": "Erzsikét? Hogyne. Minden reggel ugyanazt kérdezi a postán: jött-e levél a fiától."
+        }
+      ],
+      "special": {
+        "button": "Az anyakönyv",
+        "effect": "page",
+        "title": "Halotti anyakönyv, Röszke, 1977–1978",
+        "text": "1977. 10. 14. Tóth István – eltűnt, holtteste nem került elő.\n1977. 10. 30. Bodó András és neje – a Tanya 112. tüzében eltűntek.\n1977. 11. 02. Halász Mihály – vízbe fulladt.\n1977. 11. 12. Kerekes János – vízbe fulladt.\n1978. 03. 03. Novák Erzsébet – a Tiszából kimentve, a kórházban elhunyt.\n\nSzabó Béláné becsukja a könyvet. „Mindegyiküknek én állítottam ki a halotti bizonyítványt. És mindegyiküket láttam már azóta az utcán.”"
+      },
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "Ember. Az anyakönyvéből kiderül, ki halt meg már egyszer.",
+      "outcomes": {
+        "let_in": "RÁDIÓ: A Röszkei Községi Tanács közli: az igazolványok cseréje átmenetileg szünetel.",
+        "return": "A ködből egy papírlap szállt vissza a sorompóig: az anyakönyv egy kitépett oldala. Csak nevek voltak rajta.",
+        "isolate": "TELEX: ÁTVÉVE. Másnap a tanácsházán új ügyintéző ült. Ugyanazzal az aláírással írt alá."
+      },
+      "photo": [
+        0.52,
+        0.17,
+        0.3
+      ]
+    },
+    {
+      "id": "varga_palne",
+      "night": 5,
+      "name": "Varga Pálné",
+      "title": "a traktoros felesége",
+      "human": true,
+      "anim": "sway",
+      "requires": {
+        "char": "varga_pal",
+        "decisions": [
+          "return",
+          "isolate"
+        ]
+      },
+      "greeting": "Varga Pálné vagyok. Az uram itt jött át, ugye? A traktor miatt. Nem ért haza. Ezt a termoszt a gáton találtam.",
+      "documents": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Varga Pálné, sz. Horváth Mária",
+          "born": "1940. 08. 02.",
+          "issued": "1970. 08. 02.",
+          "valid": "1980. 08. 02.",
+          "stamp": "Röszke Községi Tanács",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Horváth Józsefné"
+            ],
+            [
+              "Születési hely",
+              "Röszke"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Felszabadulás utca 47."
+            ],
+            [
+              "Foglalkozás",
+              "baromfigondozó, Vörös Csillag Mgtsz."
+            ],
+            [
+              "Családi állapot",
+              "férjezett, három gyermek"
+            ],
+            [
+              "Magasság",
+              "164 cm"
+            ],
+            [
+              "Szemszín",
+              "kék"
+            ],
+            [
+              "Különös ismertetőjel",
+              "—"
+            ],
+            [
+              "Irat száma",
+              "AZ 905118"
+            ],
+            [
+              "Ügyintéző",
+              "Kiss J."
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mikor látta utoljára?",
+          "a": "Pénteken reggel. Azt mondta, estére itthon lesz, csak kihúzza a traktort."
+        },
+        {
+          "q": "Mit kér tőlem?",
+          "a": "Csak mondja meg, merre ment. Ha a ködbe, utánamegyek. Három gyerek van otthon, de utánamegyek."
+        },
+        {
+          "q": "Hogy vannak a gyerekek?",
+          "a": "A legkisebb minden este kiteszi az apja papucsát az ajtó elé, hogy hazataláljon."
+        }
+      ],
+      "special": {
+        "button": "A termosz",
+        "effect": "none",
+        "text": "A termosz félig tele van, kakukkfű és pálinka, kihűlve. A kupakon ott a férje harapásnyoma. „Mindig ráharapott, ha ideges volt” mondja az asszony, és nem sír."
+      },
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "Ember. Csak akkor jön, ha a férjét nem engedted haza.",
+      "outcomes": {
+        "let_in": "Varga Pálné hazament a három gyerekhez. A Tsz. felvette a műhelybe, az ura helyére.",
+        "return": "Varga Pálné utánament az urának a ködbe. A gyerekek a nagymamánál maradtak.",
+        "isolate": "TELEX: ÁTVÉVE. A Varga-gyerekeket a röszkei gyermekotthonban helyezték el."
+      },
+      "photo": [
+        0.47,
+        0.17,
+        0.31
+      ]
+    },
+    {
       "id": "zold_kabatos",
       "night": 6,
       "name": "A zöld kabátos",
@@ -2017,6 +2449,389 @@
         0.5,
         0.22,
         0.3
+      ]
+    },
+    {
+      "id": "pinter_margit",
+      "night": 6,
+      "name": "Pintér Margit",
+      "title": "egy szegedi asszony",
+      "human": null,
+      "anim": "still",
+      "greeting": "Jó estét. Pintér Margit vagyok, Szegedről. Vida Ferencet keresem. Tizennégy éve ő mutatta meg nekem az utat a faluba.",
+      "documents": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Pintér Margit",
+          "born": "1922. 05. 09.",
+          "issued": "1972. 05. 09.",
+          "valid": "1982. 05. 09.",
+          "stamp": "Szeged Városi Tanács",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Szűcs Margit"
+            ],
+            [
+              "Születési hely",
+              "Szeged"
+            ],
+            [
+              "Lakóhely",
+              "Szeged, Tisza Lajos körút 21."
+            ],
+            [
+              "Foglalkozás",
+              "nyugdíjas, volt könyvtáros"
+            ],
+            [
+              "Családi állapot",
+              "hajadon"
+            ],
+            [
+              "Magasság",
+              "166 cm"
+            ],
+            [
+              "Szemszín",
+              "szürke"
+            ],
+            [
+              "Különös ismertetőjel",
+              "rövidre vágott ősz haj"
+            ],
+            [
+              "Irat száma",
+              "SZ 220519"
+            ],
+            [
+              "Ügyintéző",
+              "Takács I."
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Honnan ismeri Vidát?",
+          "a": "1964 nyarán eltévedtem. Elkísért a faluig, és egész úton egy szót sem szólt. Utána minden nyáron kijöttem a buszmegállóig. Ő is mindig ott állt a gáton. Soha nem jött közelebb."
+        },
+        {
+          "q": "Miért most jött?",
+          "a": "Mert idén nyáron nem állt ott. Minden héten kijöttem. Gondoltam, éjjel talán megtalálom."
+        },
+        {
+          "q": "Tudja, mi lett vele?",
+          "a": "Nem. Senki nem mond semmit.",
+          "if": [
+            {
+              "char": "vida_ferenc",
+              "decision": "let_in",
+              "a": "Azt mondják, a faluban van, a kocsmában ül, és nem iszik. Az nem ő. Ő mindig ivott egy kupicával."
+            },
+            {
+              "char": "vida_ferenc",
+              "decision": "return",
+              "a": "Valaki azt mondta, a ködbe ment. Akkor oda megyek."
+            },
+            {
+              "char": "vida_ferenc",
+              "decision": "isolate",
+              "a": "A hátsó ajtó mögött van, ugye? Hallom, ahogy beszél."
+            }
+          ]
+        }
+      ],
+      "special": {
+        "button": "A fénykép",
+        "effect": "none",
+        "text": "Elővesz egy fényképet 1964-ből. A gáton állnak, Vida egyenruhában, mellette ő, rövid hajjal. Vida a képen mosolyog. A naplóban soha nem írta le, hogy beszéltek. A kép hátulján Vida kézírása: „M.-nek. Ne várj.”"
+      },
+      "tells": {
+        "breath": true,
+        "shadow": "late",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "Senki nem tudja biztosan. Ahogy Vidánál sem.",
+      "outcomes": {
+        "let_in": "RÁDIÓ: Egy szegedi asszony esténként a röszkei kocsmában ül egy egyenruhás férfival szemben. Egyikük sem iszik.",
+        "return": "A ködben két alak állt a gáton, néhány lépésre egymástól. Reggelre eltűntek.",
+        "isolate": "TELEX: ÁTVÉVE. A hátsó ajtó mögül aznap éjjel nevetés hallatszott. Először, mióta itt vagy."
+      },
+      "photo": [
+        0.5,
+        0.2,
+        0.33
+      ]
+    },
+    {
+      "id": "bodo_andras",
+      "night": 6,
+      "name": "Bodó András",
+      "title": "Tücsök apja",
+      "human": false,
+      "anim": "shiver",
+      "greeting": "Jó estét. A fiamat keresem, Ferikét. Ekkora. Az én kabátomban van. Fázom nélküle.",
+      "documents": [],
+      "questions": [
+        {
+          "q": "Hol volt eddig?",
+          "a": "Odaát. Leégett a tanya, a feleségem bement a ködbe, én utána. Aztán nem találtam vissza. A ködben nincs hideg. Csak most fázom."
+        },
+        {
+          "q": "Milyen a kabátja?",
+          "a": "A bal belső zsebben egy bádogkatona van, a jobb külsőben két szem dió. A gallérja szakadt, Mária varrta meg, rosszul."
+        },
+        {
+          "q": "Mit tud a fiáról?",
+          "a": "A hátsó ajtó mögött van? Akkor várok. Mindig várok.",
+          "if": [
+            {
+              "char": "tucsok",
+              "decision": "let_in",
+              "a": "Azt mondják, a gyermekotthonban van, és számol. Megyek, megtanítom, hol kell abbahagyni."
+            },
+            {
+              "char": "tucsok",
+              "decision": "return",
+              "a": "Hallottam a ködben, ahogy számol. Kétszázig. Aztán abbahagyta, és megtaláltam. Most együtt vagyunk. Csak a kabát hiányzik."
+            }
+          ]
+        }
+      ],
+      "special": {
+        "button": "A kabát",
+        "effect": "glitch",
+        "text": "A bal belső zseb, a bádogkatona: egyezik. A kabátról pedig senkinek nem beszéltél. Megkérdezed, milyen színű a fia szeme. Nem tudja. Aztán a sajátjáét sem."
+      },
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "A kabátjára tisztán emlékszik. A fia arcára nem.",
+      "outcomes": {
+        "let_in": "RÁDIÓ: Egy mezítlábas férfit láttak a gyermekotthon kerítésénél. Reggelre csak a lábnyomai maradtak a dérben.",
+        "return": "Hajnalban egy férfi hangja számolt a ködben. Kétszázig. Aztán csend.",
+        "isolate": "TELEX: ÁTVÉVE. A kabátról senki nem kérdezett."
+      },
+      "photo": [
+        0.58,
+        0.11,
+        0.15
+      ]
+    },
+    {
+      "id": "uj_kezbesito",
+      "night": 6,
+      "name": "Bajzát Imre",
+      "title": "az új kézbesítő",
+      "human": "depends:postas_kalman",
+      "anim": "still",
+      "requires": {
+        "char": "postas_kalman",
+        "decisions": [
+          "let_in",
+          "isolate"
+        ]
+      },
+      "greeting": "Posta. Lukács András? Önnek szól. Mind önnek szól.",
+      "greeting_hasonmas": "Posta. Drága fiam… bocsánat. Lukács András? Önnek szól. Mind.",
+      "documents": [
+        {
+          "type": "Szolgálati igazolvány",
+          "name": "Bajzát Imre",
+          "born": "1958. 02. 02.",
+          "issued": "1978. 11. 13.",
+          "valid": "1988. 11. 13.",
+          "stamp": "Magyar Posta – Röszke",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Bajzát Istvánné"
+            ],
+            [
+              "Születési hely",
+              "Szeged"
+            ],
+            [
+              "Beosztás",
+              "kézbesítő, Röszke 1. sz. posta"
+            ],
+            [
+              "Körzet",
+              "Röszke – Átkelő – Tanyavilág"
+            ],
+            [
+              "Szolgálatban",
+              "1978. 11. 13. óta"
+            ],
+            [
+              "Magasság",
+              "174 cm"
+            ],
+            [
+              "Különös ismertetőjel",
+              "—"
+            ],
+            [
+              "Irat száma",
+              "MP 6614"
+            ],
+            [
+              "Megjegyzés",
+              "az elődje: Kovács Kálmán"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Hol van Kálmán?",
+          "a": "Kálmán nincs. Engem küldtek a helyére, a tanácsról.",
+          "if": {
+            "char": "postas_kalman",
+            "decision": "let_in",
+            "a": "Kálmán? Nyugdíjba ment. Reggelente a kapuban áll, és integet."
+          }
+        },
+        {
+          "q": "Kitől jönnek a levelek?",
+          "a": "Az édesanyjától. Három darab. A posta szerint sürgős, ezért hoztam ki éjjel.",
+          "if": {
+            "char": "postas_kalman",
+            "decision": "let_in",
+            "a": "Az édesanyjától. Ötvenkettő. Egy éjszaka alatt írta."
+          }
+        },
+        {
+          "q": "Mióta kézbesít?",
+          "a": "Három napja. Előtte a tanácson dolgoztam, Szabó Bélánénál."
+        }
+      ],
+      "special": {
+        "button": "A levéltáska",
+        "effect": "none",
+        "effect_hasonmas": "glitch",
+        "text": "A táskában három levél, anyád kézírásával, balra dőlve, kék tintával. Mind így kezdődik: „Andriskám!”",
+        "text_hasonmas": "A táskában ötvenkét levél. Mind neked szól, mind így kezdődik: „Drága fiam!” Egyik bélyegen sincs pecsét."
+      },
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "Ha Kálmánt beengedted, a posta már az övék.",
+      "outcomes": {
+        "let_in": "Reggel újra járt a posta. Mindenki kapott levelet. Senki nem válaszolt.",
+        "return": "A levéltáska a sorompónál maradt. Reggel üres volt.",
+        "isolate": "TELEX: ÁTVÉVE. Röszkén két napig nem volt postai kézbesítés."
+      },
+      "photo": [
+        0.62,
+        0.17,
+        0.29
+      ]
+    },
+    {
+      "id": "lampas_ember",
+      "night": 7,
+      "name": "Bakó Imre",
+      "title": "a lámpás ember",
+      "human": false,
+      "anim": "still",
+      "greeting": "Jó estét, határőr. Minden éjjel közelebb jöttem. Most ideértem.",
+      "documents": [
+        {
+          "type": "Szolgálati igazolvány",
+          "name": "Bakó Imre",
+          "born": "1930. 08. 20.",
+          "issued": "1956. 11. 30.",
+          "valid": "1958. 11. 30.",
+          "stamp": "Határőrség – 2-es átkelő",
+          "note": "A fénykép helyén egy lámpa fénye.",
+          "fields": [
+            [
+              "Anyja neve",
+              "Bakó Jánosné"
+            ],
+            [
+              "Születési hely",
+              "Röszke"
+            ],
+            [
+              "Rendfokozat",
+              "őrvezető"
+            ],
+            [
+              "Beosztás",
+              "2-es átkelő, az első őr"
+            ],
+            [
+              "Szolgálatban",
+              "1956. 11. 30. óta"
+            ],
+            [
+              "Magasság",
+              "176 cm"
+            ],
+            [
+              "Különös ismertetőjel",
+              "az arca a lámpa fényében nem látszik"
+            ],
+            [
+              "Irat száma",
+              "HŐR 0001"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Ki maga?",
+          "a": "Bakó Imre, őrvezető. 1956-ban én álltam itt először. Akkor még sorompó sem volt, csak egy kötél. Én kötöttem ki."
+        },
+        {
+          "q": "Mit akar?",
+          "a": "Leváltani. Vidát is leváltottam volna, de ő nem engedett. Huszonkét évig nem engedett. Maga enged?"
+        },
+        {
+          "q": "Mi van a hátsó ajtó mögött?",
+          "a": "Ott ültem le elsőként. Utána már senki nem kérdezte, ki ül ott."
+        }
+      ],
+      "special": {
+        "button": "Az arca",
+        "effect": "glitch",
+        "text": "A lámpa fénye egyre erősebb. Mögötte az arc hol Vidáé, hol a tiéd, hol egy idegené. Megkéred, engedje le a lámpát. Nem engedi."
+      },
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "A túlparti fény, ami minden éjjel közelebb jött.",
+      "outcomes": {
+        "let_in": "A lámpás fény elindult Röszke felé. Reggel a falu minden ablakában égett egy petróleumlámpa.",
+        "return": "A fény visszahátrált a túlpartra. Ott maradt, és figyel.",
+        "isolate": "TELEX: ÁTVÉVE. Az ajtó alatti fénycsík ezen az éjjelen kialudt."
+      },
+      "photo": [
+        0.55,
+        0.17,
+        0.31
       ]
     },
     {

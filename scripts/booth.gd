@@ -333,8 +333,12 @@ func _build_questions() -> void:
 			asked[i] = true
 			b.disabled = true
 			var ans := String(q.a)
-			if q.has("if") and GameState.decisions.get(q["if"].char, "") == q["if"].decision:
-				ans = String(q["if"].a)  # a válasz egy korábbi döntésedtől függ
+			# a válasz egy korábbi döntésedtől függhet ("if": egy feltétel vagy feltételek listája)
+			var conds: Array = q["if"] if q.get("if") is Array else ([q["if"]] if q.has("if") else [])
+			for cnd in conds:
+				if GameState.decisions.get(cnd.char, "") == cnd.decision:
+					ans = String(cnd.a)
+					break
 			_say(String(ch.name), ans)
 			visitor.speak(3.0))
 		questions_panel.add_child(b)
@@ -456,9 +460,11 @@ func _tool_special() -> void:
 	var text := String(sp.text)
 	if sp.has("depends"):
 		text = String(sp.texts.get(gs.decisions.get(sp.depends, ""), sp.text))
+	var effect := String(sp.effect)
 	if sp.has("text_hasonmas") and gs.is_hasonmas(ch) == true:
 		text = String(sp.text_hasonmas)
-	match String(sp.effect):
+		effect = String(sp.get("effect_hasonmas", effect))
+	match effect:
 		"glitch":  # a Hasonmás egy pillanatra „elcsúszik”
 			visitor.set_glitch(1.0)
 			var tw := create_tween()

@@ -49,7 +49,7 @@ func _run() -> void:
 	gs.delete_save()
 
 	# --- Adatok ---
-	check(gs.characters.size() >= 20, "karakterek betöltve (%d)" % gs.characters.size())
+	check(gs.characters.size() >= 28, "karakterek betöltve (%d)" % gs.characters.size())
 	check(gs.nights.size() == 7, "7 éjszaka")
 	if FileAccess.file_exists(gs.ENDINGS_PATH):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.ENDINGS_PATH))
@@ -76,6 +76,18 @@ func _run() -> void:
 	check(gs.documents_valid(gs.characters.kardos_ilona), "Kardos iratai érvényesek")
 	check(not gs.documents_valid(gs.characters.rozi_neni) or gs.night > 99, "Rozi néni irata lejárt")
 	check(not gs.documents_valid(gs.characters.tucsok), "Tücsöknek nincs irata")
+
+	# --- Feltételes utazók ---
+	gs.reset()
+	gs.night = 5
+	gs.decisions = {"varga_pal": "let_in"}
+	check(not gs.visitors_for_night(5).any(func(c): return c.id == "varga_palne"), "Varga Pálné nem jön, ha a férje hazaért")
+	gs.decisions = {"varga_pal": "return"}
+	check(gs.visitors_for_night(5).any(func(c): return c.id == "varga_palne"), "Varga Pálné jön, ha a férjét visszaküldted")
+	gs.decisions = {"halasz_mihaly": "let_in"}
+	check(gs.is_hasonmas(gs.characters.juliska) == true, "Juliska Hasonmás, ha a halászt beengedted")
+	gs.decisions = {"halasz_mihaly": "return"}
+	check(gs.is_hasonmas(gs.characters.juliska) == false, "Juliska ember, ha a halászt visszaküldted")
 
 	# --- Visszairányítás oka ---
 	gs.reset()
@@ -196,7 +208,7 @@ func _run() -> void:
 	check(result.ending in gs.endings_found(), "a befejezés felfedezettként mentve")
 	var vp: Array = gs.village_pages()
 	check(vp.size() >= 4 and String(vp[0]).contains("Halászék") and String(vp[0]).contains("Kicserélt háztartások"), "Röszke állapota a döntésekből (%d oldal)" % vp.size())
-	check(gs.truth_lines().size() >= 20, "az igazság-oldal minden döntést felsorol (%d)" % gs.truth_lines().size())
+	check(gs.truth_lines().size() >= 24, "az igazság-oldal minden döntést felsorol (%d)" % gs.truth_lines().size())
 	check(not gs.has_save(), "a mentés törlődött a játék végén")
 
 	print("\n", "MINDEN RENDBEN" if failures == 0 else "%d HIBA" % failures)

@@ -96,8 +96,12 @@ func visitors_for_night(n: int) -> Array:
 		var ch: Dictionary = characters[id]
 		if int(ch.night) != n:
 			continue
-		if ch.has("requires") and decisions.get(ch.requires, "") != "let_in":
-			continue
+		if ch.has("requires"):
+			# "requires": "id" = csak ha beengedted; {"char", "decisions"} = ha ezek egyikét döntötted
+			var rq = ch.requires
+			var need: Array = rq.decisions if rq is Dictionary else ["let_in"]
+			if decisions.get(rq.char if rq is Dictionary else rq, "") not in need:
+				continue
 		out.append(ch)
 	return out
 
