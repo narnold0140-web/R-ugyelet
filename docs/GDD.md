@@ -28,7 +28,7 @@
 | `replaced` | beengedett Hasonmás | anyád fényképén elmosódnak az arcok |
 | `guilt` | visszaküldött ember (Dagi simogatása tompítja) | repedés az üvegen, tenyérnyomok, hullámzó kép |
 | `isolated` | átadás az Ellenőrnek | szélesebb fény az ajtó alatt, sötétebb fülke |
-| `violations` | szabálysértés a Központ szerint | figyelmeztető telexek |
+| `violations` | szabálysértés az Ügyelet szerint | figyelmeztető telexek |
 
 Befejezések: **Hajnal**, **A kicserélt falu**, **A Köd**, **Az új Ellenőr**, **Anya** (titkos).
 

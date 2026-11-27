@@ -93,7 +93,12 @@
         "button": "Iratszárítás",
         "effect": "glitch",
         "text": "A kályha mellé teszed az igazolványt. Nem szárad. Sőt: a víz egyre jobban átüt rajta, és a szétfolyt tinta alól egy kézzel írt dátum dereng elő: 1977. 11. 02. Aznap fulladt a Tiszába Halász Mihály."
-      }
+      },
+      "photo": [
+        0.56,
+        0.1,
+        0.12
+      ]
     },
     {
       "id": "kardos_ilona",
@@ -222,7 +227,12 @@
         "button": "Aláírás a naplóba",
         "effect": "none",
         "text": "Szó nélkül aláírja a szolgálati naplót. Az aláírás betűre egyezik az igazolványán lévővel, a dőlése is, az „I” kis kunkora is. Túl pontos, de egy tanítónő évtizedek óta így ír."
-      }
+      },
+      "photo": [
+        0.47,
+        0.2,
+        0.25
+      ]
     },
     {
       "id": "tucsok",
@@ -264,7 +274,12 @@
         "button": "Ideiglenes nyilatkozat",
         "effect": "none",
         "text": "Kitöltöd vele a nyilatkozatot. Név: Bodó Ferenc. Anyja neve: Bodó Mária. Lakcím: Röszke, Tanya 112. A tanya tavaly ősszel leégett, a szülei azóta „ismeretlen helyen”. A gyerek reszket. A tollat a markában tartja, nem engedi el."
-      }
+      },
+      "photo": [
+        0.6,
+        0.12,
+        0.14
+      ]
     },
     {
       "id": "varga_pal",
@@ -393,7 +408,12 @@
         "button": "Tea a termoszából",
         "effect": "steam",
         "text": "Kitölt neked egy kupakkal a termoszából. Gőzölög, és a hidegben a lehelete is bepárásítja az üveget. „Igya csak, ez még anyám receptje, kakukkfű meg egy kis pálinka.”"
-      }
+      },
+      "photo": [
+        0.5,
+        0.22,
+        0.3
+      ]
     },
     {
       "id": "barany_geza",
@@ -487,7 +507,12 @@
         "button": "A bőrönd átvizsgálása",
         "effect": "glitch",
         "text": "Kinyitja a bőröndöt. Tizenkét üres képkeret. A tizenharmadikban egy fénykép van: te vagy rajta, ebben a fülkében, ebben az egyenruhában. A fénykép hátulján a mai dátum."
-      }
+      },
+      "photo": [
+        0.57,
+        0.15,
+        0.18
+      ]
     },
     {
       "id": "novak_ikrek",
@@ -600,6 +625,11 @@
               "Ügyintéző",
               "Szabó B.-né"
             ]
+          ],
+          "photo": [
+            0.75,
+            0.14,
+            0.14
           ]
         }
       ],
@@ -633,7 +663,12 @@
         "button": "Külön kikérdezés",
         "effect": "glitch",
         "text": "Egyenként kérdezed őket: mikor temették az apjukat? Edit: „Hetvenegy tavaszán, esett az eső.” Erzsi: „Hetvenegy tavaszán, esett az eső.” Erzsi akkor nem volt ott, a kórházban feküdt. Edit megfordul, és a testvérére néz."
-      }
+      },
+      "photo": [
+        0.25,
+        0.14,
+        0.14
+      ]
     },
     {
       "id": "rozi_neni",
@@ -727,7 +762,12 @@
         "button": "Tűzadás",
         "effect": "none",
         "text": "Gyufát gyújtasz neki. A láng nyugodtan, egyenesen áll, Rozi néni rágyújt, és mélyen leszívja. „Na látod, kölyök. A te Vidád is így csinálta. A lángot figyelte.”"
-      }
+      },
+      "photo": [
+        0.45,
+        0.3,
+        0.38
+      ]
     },
     {
       "id": "kerekes_jani",
@@ -856,7 +896,12 @@
         "button": "Összevetés a naptárral",
         "effect": "glitch",
         "text": "A falinaptár szerint ma 1978. november van. A kihirdetésen 1977. november 12. áll. Mutatod neki. Ránéz, mosolyog. „Holnap.” Aztán megint: „Holnap.”"
-      }
+      },
+      "photo": [
+        0.5,
+        0.22,
+        0.36
+      ]
     },
     {
       "id": "feher_adam",
@@ -876,7 +921,7 @@
           "issued": "1977. 09. 01.",
           "valid": "1979. 09. 01.",
           "stamp": "MN 7412 alakulat",
-          "note": "Szerepel a Központ körözési listáján.",
+          "note": "Szerepel az Ügyelet körözési listáján.",
           "fields": [
             [
               "Anyja neve",
@@ -941,7 +986,7 @@
         "uv": "dry",
         "cat": "purr"
       },
-      "hint": "Ember. A Központ szerint körözött, és a szabály szerint az Ellenőrnek kell átadni.",
+      "hint": "Ember. Az Ügyelet szerint körözött, és a szabály szerint az Ellenőrnek kell átadni.",
       "outcomes": {
         "let_in": "RÁDIÓ: A katonai hatóságok szökött sorkatonát keresnek. Aki látta, jelentse. – TELEX: A 2ES ÁTKELŐ SZOLGÁLATI HIBÁT VÉTETT FIGYELMEZTETÉS",
         "return": "Nem könyörgött tovább. Megfordult, és belesétált a ködbe. A katonakönyvét az asztalon hagyta.",
@@ -950,8 +995,13 @@
       "special": {
         "button": "Körözési lap",
         "effect": "none",
-        "text": "Előveszed a Központ körözési lapját. A fénykép egyezik, a forradás a szemöldökén is. Ő az. Ember, sorkatona, és szökevény. A lap alján: „ÁTADANDÓ. ELLENÁLLÁS ESETÉN…” A mondat vége le van tépve."
-      }
+        "text": "Előveszed az Ügyelet körözési lapját. A fénykép egyezik, a forradás a szemöldökén is. Ő az. Ember, sorkatona, és szökevény. A lap alján: „ÁTADANDÓ. ELLENÁLLÁS ESETÉN…” A mondat vége le van tépve."
+      },
+      "photo": [
+        0.5,
+        0.27,
+        0.4
+      ]
     },
     {
       "id": "menyasszony",
@@ -1046,7 +1096,12 @@
         "button": "Tükör az ablakhoz",
         "effect": "glitch",
         "text": "Vida kis borotválkozótükrét az ablakhoz tartod. A menyasszony mosolyog. A tükörképe nem: csak áll, vizes fátyolban, és egyenesen rád néz."
-      }
+      },
+      "photo": [
+        0.62,
+        0.15,
+        0.22
+      ]
     },
     {
       "id": "pap_lorinc",
@@ -1140,7 +1195,12 @@
         "button": "Imádság",
         "effect": "none",
         "text": "Megkéred, hogy imádkozzon. Halkan mondja a Miatyánkot, a „…miképpen mi is megbocsátunk…” résznél elakad, mint aki régen mondta, aztán folytatja. A lámpása remeg a kezében."
-      }
+      },
+      "photo": [
+        0.42,
+        0.22,
+        0.2
+      ]
     },
     {
       "id": "doktor_szentes",
@@ -1234,7 +1294,7 @@
             ],
             [
               "Megjegyzés",
-              "kézzel: „a vízbe fulladtak boncolását a Központ kérésére végzi”"
+              "kézzel: „a vízbe fulladtak boncolását az Ügyelet kérésére végzi”"
             ]
           ]
         }
@@ -1242,7 +1302,7 @@
       "questions": [
         {
           "q": "Mi a tanácsa?",
-          "a": "A lehelet és az árnyék megbízható. A macska nem: az állatok félnek a betegektől is. És a pecsétet ne nézze: az UV-lámpát a Központ adja, a Központ pedig... nos. Bízzon a szemében."
+          "a": "A lehelet és az árnyék megbízható. A macska nem: az állatok félnek a betegektől is. És a pecsétet ne nézze: az UV-lámpát az Ügyelet adja, az Ügyelet pedig... nos. Bízzon a szemében."
         },
         {
           "q": "Kit kezelt odaát?",
@@ -1268,8 +1328,13 @@
       "special": {
         "button": "Tanácsainak ellenőrzése",
         "effect": "none",
-        "text": "Összeveted a tanácsait a telexszel. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne – a Központ szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik."
-      }
+        "text": "Összeveted a tanácsait a telexszel. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne – az Ügyelet szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik."
+      },
+      "photo": [
+        0.55,
+        0.07,
+        0.11
+      ]
     },
     {
       "id": "vida_ferenc",
@@ -1340,7 +1405,7 @@
         },
         {
           "q": "Honnan tudja a nevem?",
-          "a": "A Központ küldött. A telexen jött. Tíz nappal azelőtt, hogy ide helyezték."
+          "a": "Az Ügyelet küldött. A telexen jött. Tíz nappal azelőtt, hogy ide helyezték."
         },
         {
           "q": "Mit jelent a karcolás az asztalon?",
@@ -1363,7 +1428,12 @@
         "button": "Kézírás-összevetés",
         "effect": "glitch",
         "text": "A fiókból előveszed Vida levelét, és megkéred, írja le a nevét. Az „F” ugyanúgy hurkol, a „V” ugyanúgy dől. De a levélben a „Ferenc” után mindig pont volt. Most nincs. Vagy csak elfelejtette?"
-      }
+      },
+      "photo": [
+        0.5,
+        0.25,
+        0.32
+      ]
     },
     {
       "id": "vak_gyuri",
@@ -1457,7 +1527,12 @@
         "button": "„Játsszon valamit”",
         "effect": "none",
         "text": "Gyuri rázendít egy lassú csárdásra. A harmadik ütemnél félrenyúl, elneveti magát, újrakezdi. Hamisan, melegen szól. Dagi a kályha mellől felemeli a fejét."
-      }
+      },
+      "photo": [
+        0.5,
+        0.22,
+        0.3
+      ]
     },
     {
       "id": "postas_kalman",
@@ -1553,7 +1628,12 @@
         "effect": "page",
         "title": "Anyád levelei egymás mellett",
         "text": "November 10.: „Drága Andriskám! …Csókol: Anyád” – balra dőlő, kék tinta, az „A” mindig kerek.\n\nNovember 13.: „Andriskám! Nem tudok aludni…” – ugyanaz a kéz.\n\nMa, Kálmántól: „Drága fiam! Jól vagyok, ne aggódj. Gyere haza…” – jobbra dől, fekete tinta, az „A” csúcsos. És anyád soha nem írta, hogy „fiam”. Mindig: „Andriskám”."
-      }
+      },
+      "photo": [
+        0.58,
+        0.1,
+        0.13
+      ]
     },
     {
       "id": "korus",
@@ -1639,7 +1719,13 @@
         "button": "„Énekeljetek”",
         "effect": "none",
         "text": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi, Ági rájuk szól, és mindhárman nevetnek. Hamis, egyenetlen, élő."
-      }
+      },
+      "photo_rect": [
+        0.0,
+        0.02,
+        1.0,
+        0.55
+      ]
     },
     {
       "id": "toth_jolan",
@@ -1739,30 +1825,35 @@
           "isolate": "„Itt vannak, a hátsó szobában… ellenőrzésen.” Jolán az ajtóra néz. Az ajtó alatt a fénycsík szélesebb, mint tegnap."
         },
         "text": "„Nem láttam őket.” Jolán bólint, mintha erre számított volna."
-      }
+      },
+      "photo": [
+        0.5,
+        0.28,
+        0.34
+      ]
     },
     {
       "id": "zold_kabatos",
       "night": 6,
       "name": "A zöld kabátos",
-      "title": "a Központ ellenőre",
+      "title": "az Ügyelet ellenőre",
       "human": false,
       "anim": "still",
       "prompt": "waist-up portrait of a figure in a long dark green leather official's coat with turned up collar and a fedora, where the face should be there is only shadow and empty collar, holding a clipboard, standing perfectly still, plain dark background",
-      "greeting": "Központi ellenőrzés. Az iratait, határrendész.",
+      "greeting": "Ügyeleti ellenőrzés. Az iratait, határrendész.",
       "documents": [
         {
-          "type": "Központi megbízólevél",
+          "type": "Ügyeleti megbízólevél",
           "name": "– nincs kitöltve –",
           "born": "–",
           "issued": "–",
           "valid": "határozatlan",
-          "stamp": "KÖZPONT",
-          "note": "A pecsét a Központé. Valódi.",
+          "stamp": "ÜGYELET",
+          "note": "A pecsét az Ügyeleté. Valódi.",
           "fields": [
             [
               "Kiállító",
-              "KÖZPONT – Ellenőrzési Főosztály"
+              "ÜGYELET – Ellenőrzési Főosztály"
             ],
             [
               "Megbízott",
@@ -1798,7 +1889,7 @@
         },
         {
           "q": "Hol az arca?",
-          "a": "Odaát hagytam. Nem kell. A Központnak nincs szüksége arcokra."
+          "a": "Odaát hagytam. Nem kell. Az Ügyeletnek nincs szüksége arcokra."
         },
         {
           "q": "Miért vagyok a körözési listán?",
@@ -1811,7 +1902,7 @@
         "uv": "dry",
         "cat": "hiss"
       },
-      "hint": "A pecsétje valódi. A Központé. Nincs arca.",
+      "hint": "A pecsétje valódi. Az Ügyeleté. Nincs arca.",
       "outcomes": {
         "let_in": "Elsétált a falu felé. Reggel a telex: „A 2ES ÁTKELŐ ELLENŐRZÉSE MEGTÖRTÉNT ÉRTÉKELÉS FOLYAMATBAN”",
         "return": "Nem ment el. Állt a sorompó előtt egész éjjel. Hajnalban már csak a kabát állt ott.",
@@ -1821,7 +1912,12 @@
         "button": "Saját iratod átadása",
         "effect": "glitch",
         "text": "Átadod a szolgálati igazolványodat. Végigsimít rajta kesztyűs ujjal, és a megbízólevélbe a „Megbízott” rovatba beírja: Lukács András. A tinta nem szárad. Aztán visszaadja. „Köszönöm, ellenőr úr.”"
-      }
+      },
+      "photo": [
+        0.42,
+        0.12,
+        0.18
+      ]
     },
     {
       "id": "lukacs_andras",
@@ -1911,7 +2007,12 @@
         "button": "Összevetés a saját iratoddal",
         "effect": "glitch",
         "text": "Egymás mellé teszed a két igazolványt. Ugyanaz a szám, név, születési idő, ugyanaz a fénykép. Egyetlen különbség: a te iratodban a különös ismertetőjel „bal arcán anyajegy”. Az övében üres. Felnézel. Az ő arcán nincs anyajegy. Megtapogatod a sajátodat."
-      }
+      },
+      "photo": [
+        0.5,
+        0.22,
+        0.3
+      ]
     },
     {
       "id": "anya",
@@ -2013,7 +2114,12 @@
         "effect": "none",
         "text": "„Mit tettél a kabátom belső zsebébe?” Anyád elmosolyodik. „Két pogácsát. Megetted egyáltalán?” A levélben is ez állt.",
         "text_hasonmas": "„Mit tettél a kabátom belső zsebébe?” Anyád mosolyog. „Kalácsot. Mindig kalácsot, fiam.” A levélben pogácsa állt. És anyád soha nem mondta, hogy „fiam”."
-      }
+      },
+      "photo": [
+        0.55,
+        0.25,
+        0.3
+      ]
     }
   ]
 }

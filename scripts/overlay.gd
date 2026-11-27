@@ -17,6 +17,7 @@ var _speed := 45.0
 var _genuine := true
 var _t := 0.0
 var _hint: Label
+var _image: Texture2D
 
 
 func _ready() -> void:
@@ -64,6 +65,8 @@ func _next() -> void:
 	_title = p.get("title", "")
 	_text = p.get("text", "")
 	_genuine = p.get("genuine", true)
+	_image = load(p.image) if p.has("image") and ResourceLoader.exists(p.image) else null
+	_t = 0.0
 	_shown = 0.0
 	_speed = {Style.TELEX: 38.0, Style.LETTER: 60.0, Style.NEWS: 70.0, Style.ENDING: 28.0}.get(_style, 999.0)
 	queue_redraw()
@@ -143,6 +146,11 @@ func _draw() -> void:
 				Color(0.82, 0.8, 0.72))
 		Style.ENDING:
 			draw_rect(Rect2(Vector2.ZERO, vs), Color(0, 0, 0))
+			if _image:  # festett kép lassú közelítéssel, elsötétítve a szöveg alatt
+				var z := 1.0 + minf(_t * 0.006, 0.15)
+				var sz := vs * z
+				draw_texture_rect(_image, Rect2((vs - sz) / 2.0, sz), false, Color(0.55, 0.55, 0.52))
+				draw_rect(Rect2(0, 170, vs.x, vs.y - 170), Color(0, 0, 0, 0.55))
 			draw_string(f, Vector2(0, 130), _title, HORIZONTAL_ALIGNMENT_CENTER, vs.x, 70, Color(0.85, 0.8, 0.7))
 			draw_multiline_string(f, Vector2(vs.x * 0.5 - 520, 220), txt, HORIZONTAL_ALIGNMENT_LEFT, 1040, 33, -1,
 				Color(0.75, 0.72, 0.66))

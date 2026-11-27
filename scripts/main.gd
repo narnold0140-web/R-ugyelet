@@ -141,6 +141,14 @@ func _show_menu() -> void:
 	warn.add_theme_color_override("font_color", Color(0.65, 0.65, 0.6))
 	warn.add_theme_font_size_override("font_size", 28)
 	box.add_child(warn)
+	var found: Array = GameState.endings_found()
+	if found.size() > 0:
+		var ends := Label.new()
+		ends.text = "Befejezések: %d / %d" % [found.size(), GameState.endings.size()]
+		ends.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ends.add_theme_font_size_override("font_size", 24)
+		ends.add_theme_color_override("font_color", Color(0.75, 0.6, 0.4))
+		box.add_child(ends)
 
 
 func _start() -> void:

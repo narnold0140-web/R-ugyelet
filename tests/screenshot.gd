@@ -28,10 +28,33 @@ func _ready() -> void:
 		booth.overlay._queue.clear()
 		booth.overlay._next()
 		await get_tree().process_frame
-	await get_tree().create_timer(4.5).timeout
+	for i in 80:  # megvárjuk, amíg a látogató megérkezik és lehet vizsgálni
+		if not booth.ask_btn.disabled:
+			break
+		await get_tree().create_timer(0.25).timeout
+	await get_tree().create_timer(0.5).timeout
 	if mode == "docs":
 		booth._tool_documents()
 		await get_tree().create_timer(0.3).timeout
+	if mode == "ending":  # befejezés: <out>_1 az első jelenet-oldal, _2 az igazság-oldal
+		GameState.decisions = {"halasz_mihaly": "let_in", "kardos_ilona": "return", "tucsok": "isolate", "rozi_neni": "return",
+			"barany_geza": "return", "vida_ferenc": "isolate", "postas_kalman": "isolate", "anya": "let_in"}
+		GameState.guilt = 2
+		GameState.visitor_index = 99
+		booth.end_night()
+		await get_tree().create_timer(0.3).timeout
+		booth.overlay._shown = 9999.0
+		await get_tree().create_timer(3.0).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(out.replace(".png", "_1.png"))
+		for i in 4:
+			booth.overlay._next()
+		booth.overlay._shown = 9999.0
+		await get_tree().create_timer(0.5).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(out.replace(".png", "_2.png"))
+		get_tree().quit()
+		return
 	if mode == "diaryall":  # minden naplóoldal külön képbe: <out>_01.png …
 		booth._open_diary()
 		var i := 1

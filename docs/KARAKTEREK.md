@@ -106,13 +106,13 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 ### Fehér Ádám – szökött sorkatona
 ![Fehér Ádám](../art/characters/feher_adam.jpg)
 
-**Ember.** Ember. A Központ szerint körözött, és a szabály szerint az Ellenőrnek kell átadni.
+**Ember.** Ember. Az Ügyelet szerint körözött, és a szabály szerint az Ellenőrnek kell átadni.
 
 > „Ne... ne hívja őket. Kérem. Láttam, mi van a laktanya mögött. Láttam, mi jön ki a ködből éjjel. Haza kell mennem.”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
 
-*Egyedi próba – ★ Körözési lap:* Előveszed a Központ körözési lapját. A fénykép egyezik, a forradás a szemöldökén is. Ő az. Ember, sorkatona, és szökevény. A lap alján: „ÁTADANDÓ. ELLENÁLLÁS ESETÉN…” A mondat vége le van tépve.
+*Egyedi próba – ★ Körözési lap:* Előveszed az Ügyelet körözési lapját. A fénykép egyezik, a forradás a szemöldökén is. Ő az. Ember, sorkatona, és szökevény. A lap alján: „ÁTADANDÓ. ELLENÁLLÁS ESETÉN…” A mondat vége le van tépve.
 
 ### Szűts Katalin – a menyasszony
 ![Szűts Katalin](../art/characters/menyasszony.jpg)
@@ -148,7 +148,7 @@ Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árn
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: nem érdekli
 
-*Egyedi próba – ★ Tanácsainak ellenőrzése:* Összeveted a tanácsait a telexszel. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne – a Központ szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik.
+*Egyedi próba – ★ Tanácsainak ellenőrzése:* Összeveted a tanácsait a telexszel. A lehelet és az árnyék stimmel. Az UV-ról azt mondta, ne bízz benne – az Ügyelet szerint viszont a Hasonmás pecsétje fut. Az egyik hazudik. A doktor zsebórája egy percet késik.
 
 ### Vida Ferenc – őrmester, az elődöd
 ![Vida Ferenc](../art/characters/vida_ferenc.jpg)
@@ -215,12 +215,12 @@ Ma, Kálmántól: „Drága fiam! Jól vagyok, ne aggódj. Gyere haza…” – 
 
 ## 6. éjszaka
 
-### A zöld kabátos – a Központ ellenőre
+### A zöld kabátos – az Ügyelet ellenőre
 ![A zöld kabátos](../art/characters/zold_kabatos.jpg)
 
-**Hasonmás.** A pecsétje valódi. A Központé. Nincs arca.
+**Hasonmás.** A pecsétje valódi. Az Ügyeleté. Nincs arca.
 
-> „Központi ellenőrzés. Az iratait, határrendész.”
+> „Ügyeleti ellenőrzés. Az iratait, határrendész.”
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: száraz · Dagi: fúj
 

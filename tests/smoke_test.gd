@@ -51,6 +51,11 @@ func _run() -> void:
 	# --- Adatok ---
 	check(gs.characters.size() >= 20, "karakterek betöltve (%d)" % gs.characters.size())
 	check(gs.nights.size() == 7, "7 éjszaka")
+	if FileAccess.file_exists(gs.ENDINGS_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.ENDINGS_PATH))
+	for eid in gs.endings:
+		var e: Dictionary = gs.endings[eid]
+		check(e.pages.size() >= 3, "befejezés-jelenet: %s (%d oldal)" % [eid, e.pages.size()])
 	check(gs.diary.size() >= 12, "Vida naplója betöltve (%d oldal)" % gs.diary.size())
 	var ids := {}
 	for id in gs.characters:
@@ -115,13 +120,26 @@ func _run() -> void:
 			booth._tool_special()
 			check(booth._sub_full.contains("1977. 11. 02."), "egyedi próba: a szárítás felfedi a dátumot")
 			booth._tool_breath()
+			var closed := false
+			for i in 120:
+				await _frames(1)
+				closed = closed or not booth.env.sash_open
+			check(closed, "lehelet-próba: az ablak becsukódik")
 			check(booth.env.breath_layer.get_child_count() == 0, "Hasonmás: nincs pára az üvegen")
+			while booth.breath_testing:
+				await _frames(1)
+			check(booth.env.sash_open, "lehelet-próba után az ablak újra nyitva")
 			booth._on_prop("cat")
 			check(gs.comfort == 1, "Dagi megsimogatva")
 		if id == "kardos_ilona":
 			booth._tool_breath()
-			await _frames(2)
-			check(booth.env.breath_layer.get_child_count() > 0, "ember: pára az üvegen")
+			var puff_seen := false
+			for i in 200:
+				await _frames(1)
+				puff_seen = puff_seen or booth.env.breath_layer.get_child_count() > 0
+			check(puff_seen, "ember: pára az üvegen (a csukott táblán)")
+			while booth.breath_testing:
+				await _frames(1)
 		booth._decide(plan.get(id, "let_in"))
 		seen += 1
 		await _frames(5)
@@ -151,6 +169,8 @@ func _run() -> void:
 		await _frames(1)
 	check(gs.replaced >= 3, "beengedett Hasonmások: %d" % gs.replaced)
 	check(result.ending == "kicserelt_falu", "befejezés: %s" % result.ending)
+	check(result.ending in gs.endings_found(), "a befejezés felfedezettként mentve")
+	check(gs.truth_lines().size() >= 20, "az igazság-oldal minden döntést felsorol (%d)" % gs.truth_lines().size())
 	check(not gs.has_save(), "a mentés törlődött a játék végén")
 
 	print("\n", "MINDEN RENDBEN" if failures == 0 else "%d HIBA" % failures)

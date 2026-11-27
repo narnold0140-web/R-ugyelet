@@ -8,12 +8,12 @@ signal game_over(ending_id: String)
 const GS_DECISION := {"let_in": 0, "return": 1, "isolate": 2}
 
 const VIDA_DRAWER := [
-	"Vida félbehagyott levele, 1. lap:\n„Ha ezt olvasod, akkor leváltottak. Ne haragudj a Központra. Ők sem tudják, kinek dolgoznak.”",
+	"Vida félbehagyott levele, 1. lap:\n„Ha ezt olvasod, akkor leváltottak. Ne haragudj az Ügyeletre. Ők sem tudják, kinek dolgoznak.”",
 	"2. lap:\n„Az első évben mindenkit beengedtem, akinek rendben volt a papírja. A falu fele ma is köszön nekem. A másik fele is. Csak az a fele nem tudja, hogyan kell pislogni.”",
 	"3. lap:\n„A hátsó ajtó mögött nem az van, amit gondolsz. Ott nincs semmi. Ott VALAKI van, aki semmit csinál azokból, akiket bead neki az ember.”",
 	"4. lap:\n„Ha visszajövök, ne higgy nekem. Ha nem jövök vissza, akkor se.”",
 	"5. lap:\n„Daginak adj enni. Ő az egyetlen, aki sosem hazudott ebben a fülkében. Csak tévedett. Az más.”",
-	"6. lap:\n„A Központ telexei egyre rövidebbek. Egyszer majd csak a nevemet írja ki. Utána a tiédet.”",
+	"6. lap:\n„Az Ügyelet telexei egyre rövidebbek. Egyszer majd csak a nevemet írja ki. Utána a tiédet.”",
 	"7. lap (az alja elszakadt):\n„Ne nézz a szemébe. Ne nézz a sz”",
 ]
 
@@ -33,6 +33,7 @@ var tool_btns := {}
 var sub_bg: Panel
 var diary_btn: Button
 var _read_until := 0
+var breath_testing := false
 var stamp_fx: Label
 
 var ch: Dictionary = {}
@@ -249,7 +250,7 @@ func start_night() -> void:
 			lines.append("— " + String(n.text))
 		pages.append({"style": Overlay.Style.NEWS, "title": "REGGELI HÍREK – Röszkei rádió", "text": "\n\n".join(lines)})
 	if gs.violations > 0 and gs.night > 1:
-		pages.append({"style": Overlay.Style.TELEX, "title": "KÖZPONT – FIGYELMEZTETÉS",
+		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – FIGYELMEZTETÉS",
 			"text": "A 2ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ" % gs.violations})
 	var letter: Dictionary = gs.letter_for_night()
 	Music.play("letter" if not letter.is_empty() else "night_%d" % gs.night)
@@ -363,8 +364,23 @@ func end_night() -> void:
 		var end_id: String = gs.compute_ending()
 		var e: Dictionary = gs.endings[end_id]
 		gs.delete_save()
+		gs.record_ending(end_id)
 		Music.play("end_" + end_id)
-		overlay.show_pages([{"style": Overlay.Style.ENDING, "title": e.title, "text": e.text}])
+		var returned := gs.returned_humans()
+		var pages := []
+		for i in e.pages.size():
+			var txt := String(e.pages[i]).replace("{visszakuldottek}",
+				", ".join(returned) if returned.size() > 0 else "Idegen hangok, nevek nélkül")
+			pages.append({"style": Overlay.Style.ENDING, "title": e.title if i == 0 else "", "text": txt, "image": e.image})
+		pages.append({"style": Overlay.Style.NEWS, "title": "AZ IGAZSÁG", "text": "\n".join(gs.truth_lines())})
+		var found := gs.endings_found()
+		var names := PackedStringArray()
+		for id in gs.endings:
+			names.append(String(gs.endings[id].title) if id in found else "???")
+		pages.append({"style": Overlay.Style.NEWS, "title": "A SZOLGÁLAT VÉGE",
+			"text": "Beengedett Hasonmások: %d\nVisszaküldött emberek: %d\nElkülönítettek: %d\nDagi simogatásai: %d\nSzabálysértések az Ügyelet szerint: %d\n\nFelfedezett befejezések: %d / %d\n%s" % [
+				gs.replaced, gs.guilt, gs.isolated, gs.comfort, gs.violations, found.size(), gs.endings.size(), "  ·  ".join(names)]})
+		overlay.show_pages(pages)
 		await overlay.finished
 		game_over.emit(end_id)
 		return
@@ -411,7 +427,7 @@ func _tool_special() -> void:
 			tw.tween_interval(0.6)
 			tw.tween_method(visitor.set_glitch, 1.0, 0.0, 1.2)
 		"steam":
-			env.breath_puff(visitor.mouth_global_position() + Vector2(60, 60), true)
+			env.breath_puff(visitor.mouth_global_position() + Vector2(60, 60), true, false)
 		"page":
 			overlay.show_pages([{"style": Overlay.Style.NEWS, "title": String(sp.get("title", sp.button)), "text": text}])
 			return
@@ -420,19 +436,32 @@ func _tool_special() -> void:
 
 
 func _tool_breath() -> void:
-	if ch.is_empty() or visitor == null:
+	if ch.is_empty() or visitor == null or breath_testing:
 		return
-	_say(String(ch.name), "(Közel hajol, és az üvegre lehel.)")
-	var b = tells_now.get("breath", true)
+	breath_testing = true
+	var who := ch
+	# A pára csak az üvegen látszik: előbb becsukjuk az ablakot.
+	env.close_sash()
+	_say("", "Becsukod az ablakot.")
+	await get_tree().create_timer(0.95).timeout
+	if ch != who or visitor == null:
+		breath_testing = false
+		return
 	var mouth := visitor.mouth_global_position()
+	var b = tells_now.get("breath", true)
 	if not env.heater_lit:
-		_say("", "Az üveg nem párásodik. ...A kályha kialudt. Túl hideg van bent is.")
-		return
-	if b is String:  # ikrek: csak az egyikük lehel
-		env.breath_puff(mouth + Vector2(-70, 10), true)
-		env.breath_puff(mouth + Vector2(70, 10), false)
+		_say("", "Közel hajol, és az üvegre lehel. Az üveg nem párásodik… A kályha kialudt, bent is túl hideg van.")
 	else:
-		env.breath_puff(mouth, bool(b))
+		_say(String(ch.name), "(Közel hajol, és az üvegre lehel.)")
+		if b is String:  # ikrek: csak az egyikük lehel
+			env.breath_puff(mouth + Vector2(-70, 10), true)
+			env.breath_puff(mouth + Vector2(70, 10), false)
+		else:
+			env.breath_puff(mouth, bool(b))
+	await _wait_read()
+	if ch == who and not busy:
+		env.open_sash()
+	breath_testing = false
 
 
 func _tool_flashlight(on: bool) -> void:

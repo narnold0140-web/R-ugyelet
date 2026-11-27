@@ -18,7 +18,8 @@ var env_cfg := {}
 var window_view: Control
 var fog_mat: ShaderMaterial
 var visitor_root: Node2D
-var breath_layer: Node2D
+var breath_layer: Node2D     ## pára az üvegen: a csúszó táblán ül
+var air_layer: Node2D
 var sash: Control
 var glass_mat: ShaderMaterial
 var scars: Node2D           ## repedés, tenyérnyomok – az üvegen
@@ -126,8 +127,8 @@ func _build_window() -> void:
 	visitor_root.position = Vector2(opening.get_center().x - window_rect.position.x, window_rect.size.y + 60)
 	window_view.add_child(visitor_root)
 
-	breath_layer = Node2D.new()
-	window_view.add_child(breath_layer)
+	air_layer = Node2D.new()  # a levegőben (pl. termosz gőze), nem az üvegen
+	window_view.add_child(air_layer)
 
 	# Csúszó üvegtábla a nyílásban
 	sash = Control.new()
@@ -145,6 +146,8 @@ func _build_window() -> void:
 	scars = Node2D.new()
 	scars.draw.connect(_draw_scars)
 	sash.add_child(scars)
+	breath_layer = Node2D.new()
+	sash.add_child(breath_layer)
 	var frame := Node2D.new()
 	frame.draw.connect(func(): _draw_sash_frame(frame))
 	sash.add_child(frame)
@@ -302,16 +305,17 @@ func _gui_input(event: InputEvent) -> void:
 
 
 ## Lehelet-pára a hidegben (globális pozíció).
-func breath_puff(global_pos: Vector2, visible_breath: bool) -> void:
+func breath_puff(global_pos: Vector2, visible_breath: bool, on_glass := true) -> void:
 	if not visible_breath:
 		return
 	var puff := Node2D.new()
-	puff.position = global_pos - window_rect.position
+	var layer := breath_layer if on_glass else air_layer
+	puff.position = global_pos - (window_rect.position + sash.position if on_glass else window_rect.position)
 	puff.modulate.a = 0.0
 	puff.draw.connect(func():
 		for i in 7:
 			puff.draw_circle(Vector2(randf_range(-6, 6), randf_range(-4, 4)), 30.0 - i * 3.0, Color(0.92, 0.95, 0.95, 0.12)))
-	breath_layer.add_child(puff)
+	layer.add_child(puff)
 	var tw := puff.create_tween()
 	tw.tween_property(puff, "modulate:a", 1.0, 0.5)
 	tw.parallel().tween_property(puff, "scale", Vector2(1.6, 1.3), 0.8)

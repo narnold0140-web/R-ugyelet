@@ -18,6 +18,8 @@ var _paper: Control
 var _uv_btn: Button
 var _page_lbl: Label
 var _photo: Texture2D
+var _portrait: Texture2D
+var _char: Dictionary
 
 
 func _ready() -> void:
@@ -64,13 +66,8 @@ func _btn(t: String, cb: Callable) -> Button:
 
 
 func open(ch: Dictionary, tells: Dictionary, has_uv: bool, today: String, is_wanted: bool) -> void:
-	# igazolványkép: a karakter saját portréjának fej körüli része
-	var tex := Visitor.load_portrait(String(ch.id))
-	var at := AtlasTexture.new()
-	at.atlas = tex
-	var ts := Vector2(tex.get_size())
-	at.region = Rect2(ts.x * 0.18, ts.y * 0.02, ts.x * 0.64, ts.y * 0.5)
-	_photo = at
+	_portrait = Visitor.load_portrait(String(ch.id))
+	_char = ch
 	docs = ch.get("documents", [])
 	index = 0
 	uv_on = false
@@ -89,11 +86,35 @@ func close() -> void:
 	closed.emit()
 
 
+## Igazolványkép: fej és váll a portréból. photo = [arc középpont x, y, fejmagasság]
+## a kép arányában (a karakternél, vagy iratonként felülírva); photo_rect = teljes kivágás.
+func _update_photo() -> void:
+	if _portrait == null:
+		return
+	var ts := Vector2(_portrait.get_size())
+	var doc: Dictionary = docs[index] if index < docs.size() else {}
+	var r := Rect2(ts.x * 0.18, ts.y * 0.02, ts.x * 0.64, ts.y * 0.5)
+	if _char.has("photo_rect"):
+		var pr: Array = _char.photo_rect
+		r = Rect2(pr[0] * ts.x, pr[1] * ts.y, pr[2] * ts.x, pr[3] * ts.y)
+	elif doc.has("photo") or _char.has("photo"):
+		var ph: Array = doc.get("photo", _char.get("photo"))
+		var h := minf(ph[2] * 2.6, 1.0) * ts.y
+		var w := h * 0.79
+		r = Rect2(ph[0] * ts.x - w / 2.0, ph[1] * ts.y - h * 0.38, w, h)
+	r = r.intersection(Rect2(Vector2.ZERO, ts))
+	var at := AtlasTexture.new()
+	at.atlas = _portrait
+	at.region = r
+	_photo = at
+
+
 func _page(d: int) -> void:
 	if docs.is_empty():
 		_page_lbl.text = "–"
 	else:
 		index = clampi(index + d, 0, docs.size() - 1)
+		_update_photo()
 		_page_lbl.text = "%d / %d" % [index + 1, docs.size()]
 	_paper.queue_redraw()
 

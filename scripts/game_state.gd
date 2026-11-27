@@ -22,7 +22,7 @@ var quota_left := 2
 var replaced := 0           ## beengedett Hasonmások
 var guilt := 0              ## visszaküldött emberek
 var isolated := 0           ## Ellenőrnek átadottak (összesen)
-var violations := 0         ## szabálysértések (a Központ szerint)
+var violations := 0         ## szabálysértések (az Ügyelet szerint)
 var comfort := 0            ## Dagi simogatása (tompítja a bűntudatot)
 var cat_fed := false
 var decisions := {}         ## char_id -> "let_in" | "return" | "isolate"
@@ -240,6 +240,48 @@ func diary_has_new() -> bool:
 func mark_diary_read() -> void:
 	tutorial_seen["diary"] = diary_entries().size()
 	changed.emit()
+
+
+## A befejezésnél: ki volt ki valójában (éjszakák szerint).
+func truth_lines() -> PackedStringArray:
+	var out := PackedStringArray()
+	var verbs := {"let_in": "beengedted", "return": "visszaküldted", "isolate": "elkülönítetted"}
+	for id in characters:
+		if not decisions.has(id):
+			continue
+		var c: Dictionary = characters[id]
+		var h = is_hasonmas(c)
+		var what := "Senki sem tudja, mi volt." if h == null else ("Hasonmás volt." if h else "Ember volt.")
+		if id == "novak_ikrek":
+			what = "Edit ember volt. Erzsi Hasonmás."
+		out.append("%d. éj · %s: %s. %s" % [int(c.night), c.name, verbs[decisions[id]], what])
+	return out
+
+
+## Akiket emberként küldtél vissza a ködbe.
+func returned_humans() -> PackedStringArray:
+	var out := PackedStringArray()
+	for id in decisions:
+		if decisions[id] == "return" and is_hasonmas(characters[id]) == false:
+			out.append(String(characters[id].name))
+	return out
+
+
+const ENDINGS_PATH := "user://endings.json"
+
+## A felfedezett befejezések a mentéstől függetlenül megmaradnak.
+func endings_found() -> Array:
+	var d = JSON.parse_string(FileAccess.get_file_as_string(ENDINGS_PATH)) if FileAccess.file_exists(ENDINGS_PATH) else []
+	return d if typeof(d) == TYPE_ARRAY else []
+
+
+func record_ending(id: String) -> void:
+	var found := endings_found()
+	if id not in found:
+		found.append(id)
+	var f := FileAccess.open(ENDINGS_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(found))
 
 
 func compute_ending() -> String:

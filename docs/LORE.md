@@ -7,7 +7,7 @@
 
 ## A hely
 
-A **2-es átkelő** egy betonfülke, egy piros-fehér sorompó és egy lámpaoszlop egy földút végén, **Röszke** határában, ahol a nádas véget ér, és elkezdődik a Tisza egyik holtága. A térképeken még szerepel, a menetrendekben már nem. Arról, hogy a határ mit választ el mitől, a faluban senki nem beszél, a Központ pedig nem válaszol a kérdésre.
+A **2-es átkelő** egy betonfülke, egy piros-fehér sorompó és egy lámpaoszlop egy földút végén, **Röszke** határában, ahol a nádas véget ér, és elkezdődik a Tisza egyik holtága. A térképeken még szerepel, a menetrendekben már nem. Arról, hogy a határ mit választ el mitől, a faluban senki nem beszél, az Ügyelet pedig nem válaszol a kérdésre.
 
 A túlpartról minden este megérkezik a **Köd**. Nem úgy, ahogy a köd szokott, lassan felszállva, hanem egyszerre, mintha valaki becsukna egy ajtót. Ilyenkor a folyó elhallgat, és a nádasban valaki elkezd sétálni a fülke felé.
 
@@ -21,7 +21,7 @@ Az elődöd, **Vida Ferenc őrmester**, huszonkét évig szolgált itt. A jelent
 
 ## A Hasonmások
 
-A falu öregjei *visszajáróknak* hívják őket, a Központ telexei **Hasonmásnak**.
+A falu öregjei *visszajáróknak* hívják őket, az Ügyelet telexei **Hasonmásnak**.
 
 Aki a Ködben vész el (a folyóba fullad, eltéved a nádasban, vagy egyszerűen kisétál éjjel, és nem jön vissza), annak egy idő múlva jön egy másolata. A Hasonmás emlékszik az életére, tudja a gyerekei nevét, sír, ha a halottait említed. Nem gonosz, legalábbis nem úgy, ahogy egy állat gonosz. Csak **haza akar jönni**.
 
@@ -39,21 +39,21 @@ Ha egy Hasonmás bejut Röszkére, akkor néhány napon belül valaki eltűnik a
 
 A fülke hátsó, párnázott ajtaja mögött ül az **Elkülönített Ellenőr**. A szabályzat szerint minden kétes esetet hozzá kell irányítani, de éjszakánként csak meghatározott számú személyt (eleinte kettőt), mert „az ellenőrzés időigényes”.
 
-Az Ellenőr mindig tévedhetetlenül dönt. Ezt a Központ garantálja. Akit átadsz neki, azt soha nem látod kijönni, se embert, se Hasonmást. Másnap reggel a telex egyetlen szót ír ki: **ÁTVÉVE.**
+Az Ellenőr mindig tévedhetetlenül dönt. Ezt az Ügyelet garantálja. Akit átadsz neki, azt soha nem látod kijönni, se embert, se Hasonmást. Másnap reggel a telex egyetlen szót ír ki: **ÁTVÉVE.**
 
 Senki nem látta az Ellenőrt. Vida huszonkét év alatt sem. Néha zörej hallatszik az ajtó mögül, mintha valaki átrendezné a bútorokat. Néha a kilincs magától lenyomódik. Az ajtó alatt mindig van egy résnyi fény, és minél többször nyitod ki, annál szélesebb lesz.
 
-*(A lore fokozatosan sejteti, de soha nem mondja ki: az Ellenőr volt az első Hasonmás, aki átjött, és a Központ alkut kötött vele. Ő dönt, és cserébe senki nem kérdezi, mit csinál azokkal, akiket megkap.)*
+*(A lore fokozatosan sejteti, de soha nem mondja ki: az Ellenőr volt az első Hasonmás, aki átjött, és az Ügyelet alkut kötött vele. Ő dönt, és cserébe senki nem kérdezi, mit csinál azokkal, akiket megkap.)*
 
-## A Központ
+## Az Ügyelet
 
-A Központ telexen kommunikál. Minden este új szabályokat, kvótákat és figyelmeztetéseket küld, nagybetűvel, írásjelek nélkül. A hangnem éjszakáról éjszakára hidegebb lesz:
+Az Ügyelet telexen kommunikál. Minden este új szabályokat, kvótákat és figyelmeztetéseket küld, nagybetűvel, írásjelek nélkül. A hangnem éjszakáról éjszakára hidegebb lesz:
 
 - 1. éjszaka: „ÜDVÖZÖLJÜK A 2ES ÁTKELŐN JÓ SZOLGÁLATOT”
 - 4. éjszaka: „A HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST”
 - 6. éjszaka: „KÖRÖZÖTT SZEMÉLYEK LISTÁJA” – és a lista végén a te neved.
 
-Hogy a Központ emberekből áll-e még, arról nem szól semmi.
+Hogy az Ügyelet emberekből áll-e még, arról nem szól semmi.
 
 ## Dagi
 
