@@ -221,7 +221,7 @@
       "special": {
         "button": "Aláírás a naplóba",
         "effect": "none",
-        "text": "Szó nélkül aláírja a szolgálati naplót. Az aláírás betűre egyezik az igazolványáéval, a dőlése is, az „I” kis kunkora is. Túl pontos, de egy tanítónő évtizedek óta így ír."
+        "text": "Szó nélkül aláírja a szolgálati naplót. Az aláírás betűre egyezik az igazolványán lévővel, a dőlése is, az „I” kis kunkora is. Túl pontos, de egy tanítónő évtizedek óta így ír."
       }
     },
     {
@@ -392,7 +392,7 @@
       "special": {
         "button": "Tea a termoszából",
         "effect": "steam",
-        "text": "Kitölt neked egy kupakkal a termoszából. Gőzölög, a hidegben párát ver az üvegre a lehelete is. „Igya csak, ez még anyám receptje, kakukkfű meg egy kis pálinka.”"
+        "text": "Kitölt neked egy kupakkal a termoszából. Gőzölög, és a hidegben a lehelete is bepárásítja az üveget. „Igya csak, ez még anyám receptje, kakukkfű meg egy kis pálinka.”"
       }
     },
     {
@@ -1921,7 +1921,8 @@
       "human": "depends:postas_kalman",
       "anim": "still",
       "prompt": "waist-up portrait of a gentle tired village mother in her late forties, flowered headscarf, knitted cardigan under a dark coat, holding a wicker basket covered with a cloth, warm worried eyes, plain dark background",
-      "greeting": "Fiam. András. Gyere haza. Hoztam kalácsot. Nem kell itt maradnod, nem kell döntened többé.",
+      "greeting_hasonmas": "Fiam. András. Gyere haza. Hoztam kalácsot. Nem kell itt maradnod, nem kell döntened többé.",
+      "greeting": "Andriskám. Gyere haza. Hoztam kalácsot. Nem kell itt maradnod, nem kell döntened többé.",
       "documents": [
         {
           "type": "Személyi igazolvány",

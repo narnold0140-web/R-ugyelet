@@ -288,7 +288,10 @@ func next_visitor() -> void:
 	env.open_sash()
 	await get_tree().create_timer(0.6).timeout
 	await _wait_read()  # amit a játékos épp olvas (pl. egy tárgy szövege), ne írjuk felül
-	_say(String(ch.name) + " – " + String(ch.title), String(ch.greeting))
+	var greet := String(ch.greeting)
+	if ch.has("greeting_hasonmas") and GameState.is_hasonmas(ch) == true:
+		greet = String(ch.greeting_hasonmas)
+	_say(String(ch.name) + " – " + String(ch.title), greet)
 	visitor.speak(2.5)
 	_set_inspect_enabled(true)
 
