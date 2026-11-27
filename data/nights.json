@@ -21,7 +21,7 @@
       "rules": [
         "Lehelet-próba: kérje meg a személyt, hogy leheljen az üvegre. A kályha égjen."
       ],
-      "letter": {"genuine": true, "text": "Drága fiam!\nTegnap éjjel valaki kopogott Juliska néninél. Reggel nagyon csendes volt a ház. Biztos csak fáradt szegény.\nSzombaton kalácsot sütök. Tudom, tudom, túl édes lesz.\nCsókol: Anyád"},
+      "letter": {"genuine": true, "text": "Drága Andriskám!\nTegnap éjjel valaki kopogott Juliska néninél. Reggel nagyon csendes volt a ház. Biztos csak fáradt szegény.\nSzombaton kalácsot sütök. Tudom, tudom, túl édes lesz.\nCsókol: Anyád"},
       "env": {"cigarettes": 5, "tea": "cold", "rule_sheets": 2, "fog_light_distance": 0.85}
     },
     {
@@ -32,7 +32,7 @@
         "Zseblámpa: világítson a személyre, és figyelje az árnyékát.",
         "Körözött személy minden esetben átadandó az Elkülönített Ellenőrzésnek."
       ],
-      "letter": {"genuine": true, "text": "Fiam!\nA plébános úr azt mondta, imádkozzak érted. Mondtam neki, hogy te nem hiszel az ilyesmiben. Azt mondta, nem baj, ők se.\nNem értettem. Pap Lőrinc mostanában furcsákat mond.\nCsókol: Anyád"},
+      "letter": {"genuine": true, "text": "Andriskám!\nA plébános úr azt mondta, imádkozzak érted. Mondtam neki, hogy te nem hiszel az ilyesmiben. Azt mondta, nem baj, ők se.\nNem értettem. Pap Lőrinc mostanában furcsákat mond.\nCsókol: Anyád"},
       "env": {"cigarettes": 8, "tea": "empty", "rule_sheets": 3, "fog_light_distance": 0.7, "wanted": ["feher_adam"]}
     },
     {
@@ -65,7 +65,7 @@
         "Körözött: Lukács András.",
         "Az Elkülönített Ellenőrzés kerete: 1 fő."
       ],
-      "letter": {"genuine": "depends:postas_kalman", "text": "Fiam!\nMiért nem jöttél haza? Kálmán azt mondta, nem vetted át a levelemet. Kálmán azóta nem hord postát. Senki nem hord. Írom ezt, és nem tudom, hogyan jut el hozzád.\nAnyád",
+      "letter": {"genuine": "depends:postas_kalman", "text": "Andriskám!\nMiért nem jöttél haza? Kálmán azt mondta, nem vetted át a levelemet. Kálmán azóta nem hord postát. Senki nem hord. Írom ezt, és nem tudom, hogyan jut el hozzád.\nAnyád",
         "text_if_replaced": "Drága fiam!\nMinden rendben. Mindenki vár. A kapu nyitva.\nAnyád"},
       "env": {"cigarettes": 18, "tea": "empty", "rule_sheets": 6, "fog_light_distance": 0.2, "wanted": ["feher_adam", "vida_ferenc", "lukacs_andras"]}
     },

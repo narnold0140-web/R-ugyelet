@@ -719,7 +719,7 @@
       },
       "hint": "Alig lehel párát – de hetven éve dohányzik. A többi jel tiszta. Az irata viszont lejárt.",
       "outcomes": {
-        "let_in": "RÁDIÓ: Bíró Rozália holnap lesz százéves. Azt üzeni a 2-es átkelőnek: „Köszönöm a tüzet, kölyök.”",
+        "let_in": "RÁDIÓ: Bíró Rozália jövő karácsonykor lesz nyolcvanéves. Azt üzeni a 2-es átkelőnek: „Köszönöm a tüzet, kölyök.”",
         "return": "A ködből még sokáig köhögés hallatszott. Aztán egy öngyújtó kattant, egyszer, kétszer.",
         "isolate": "TELEX: ÁTVÉVE"
       },
@@ -1039,7 +1039,7 @@
       "hint": "Csak akkor jön el, ha a vőlegényt tegnap beengedted.",
       "outcomes": {
         "let_in": "RÁDIÓ: Röszkén lakodalmat tartottak. A vendégek szerint gyönyörű volt. Egyikük sem emlékszik, hogyan került oda.",
-        "return": "Nem sírt. Csak megfordult, és a fátylát a sorompón hagyta. Reggelre is csöpögött.",
+        "return": "Nem sírt. Csak megfordult, és a fátylát a sorompón hagyta. Reggel még mindig csöpögött.",
         "isolate": "TELEX: ÁTVÉVE"
       },
       "special": {
@@ -1132,7 +1132,7 @@
       },
       "hint": "Bizonytalan a dátumban – emberi. Minden jel tiszta.",
       "outcomes": {
-        "let_in": "RÁDIÓ: Vasárnap a röszkei templomban gyászmise lesz. A plébános azt kéri, imádkozzanak azokért is, akiknek nincs kihez.",
+        "let_in": "RÁDIÓ: Vasárnap a röszkei templomban gyászmise lesz. A plébános azt kéri, imádkozzanak azokért is, akiknek nincs kihez imádkozniuk.",
         "return": "A lámpása még sokáig látszott a ködben. Mintha keresne valakit.",
         "isolate": "TELEX: ÁTVÉVE"
       },
@@ -1261,7 +1261,7 @@
       },
       "hint": "Ember. De az egyik tanácsa hamis: az UV-próba igenis működik.",
       "outcomes": {
-        "let_in": "RÁDIÓ: Szentes doktor rendel holnap reggel nyolctól. Az orvosi szobából éjjel valaki a falnak beszél.",
+        "let_in": "RÁDIÓ: Szentes doktor rendel holnap reggel nyolctól. A rendelőből éjjel beszéd hallatszik, pedig a doktor egyedül él.",
         "return": "Az orvosi táskáját a sorompónál hagyta. Benne egy jegyzetfüzet, az utolsó oldalon a te neved.",
         "isolate": "TELEX: ÁTVÉVE"
       },
@@ -1544,7 +1544,7 @@
       },
       "hint": "Hasonlítsd össze a levél kézírását anyád korábbi leveleivel.",
       "outcomes": {
-        "let_in": "Reggel nem jött levél anyádtól. Délben sem. Este a postás ott állt a kapuban, és integetett.",
+        "let_in": "Reggel nem jött levél anyádtól. Délben sem. Este a postás anyád kapujában állt, és integetett.",
         "return": "A levelet nem vitte vissza. Az asztalon maradt. Még nedves volt a tinta.",
         "isolate": "TELEX: ÁTVÉVE. A levéltáska a hátsó ajtó előtt maradt. Mind a harminc levél neked szólt."
       },
@@ -1725,7 +1725,7 @@
       },
       "hint": "Ember. Mit mondasz neki a gyerekeiről?",
       "outcomes": {
-        "let_in": "RÁDIÓ: Röszkén hajnalban egészséges kislány született. Az anyja azt mondta, a nővérei énekeltek neki.",
+        "let_in": "RÁDIÓ: Röszkén hajnalban egészséges kislány született. Az anyja azt mondta, a testvérei énekeltek neki.",
         "return": "A hóban a lábnyomai a ködig vezettek. Ott kettéváltak.",
         "isolate": "TELEX: ÁTVÉVE ÁTVÉVE"
       },
