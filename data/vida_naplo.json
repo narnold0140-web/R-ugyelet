@@ -1,5 +1,5 @@
 {
-  "_schema": "Vida őrmester szolgálati naplója. night: ettől az éjszakától olvasható.",
+  "_schema": "Vida őrmester szolgálati naplója. night: ettől az éjszakától olvasható. flag: csak akkor olvasható, ha a játékban megtörtént (pl. inspection_seen); a lista végére kerül.",
   "entries": [
     {
       "night": 1,
@@ -15,6 +15,11 @@
       "night": 2,
       "date": "1959. február 2.",
       "text": "Ötödik napja ilyen hideg van. A kályhát éjjel kétszer kell rakni, különben bent is fagy.\nÉszrevettem valamit. Aki rendes ember, annak a lehelete bepárásítja az üveget, ha közel hajol. Akinél nem párásodik, annál a papír mindig hibátlan. Mindig."
+    },
+    {
+      "night": 2,
+      "date": "1960. augusztus 3.",
+      "text": "Ma egy halász pecsétje futott az UV alatt. Csuromvizes volt, a Tiszából jött.\nEmber volt, a nevemre esküszöm, káromkodott, és remegett a keze a hidegtől.\nAz Ügyelet lámpája nem tud különbséget tenni a víz és a Köd között. Én is csak néha."
     },
     {
       "night": 2,
@@ -75,6 +80,12 @@
       "night": 7,
       "date": "1978. november 3.",
       "text": "Ha ezt olvasod, fiam, akkor téged küldtek a helyemre.\nAdj enni a macskának. Rakd a kályhát. Számold a csikkeket a hamutálban, abból tudod meg, hány éjszakát bírtál ki.\nÉs ha egyszer a sajátjaid állnak az ablak előtt, ne a papírt nézd. Nézd meg, látszik-e a lehelet"
+    },
+    {
+      "night": 2,
+      "flag": "inspection_seen",
+      "date": "1977. május 30.",
+      "text": "Ha a rádióban az Ügyelet az átkelő összes sávját keresi, és feszes szolgálatot kér, akkor valaki figyel.\nIlyenkor a következő két utasnál ne hibázz. Utána megint egyedül vagy."
     }
   ]
 }

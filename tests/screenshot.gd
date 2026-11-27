@@ -17,9 +17,49 @@ func _ready() -> void:
 	GameState.night = night
 	GameState.visitor_index = vi
 	GameState.quota_left = GameState.night_data().quota
+	if mode == "night2":  # 2. éjszaka eleje valódi hírekkel: minden oldal, a fülke, a rádió, a menü
+		var gs = GameState
+		gs.roll(7)
+		for id in ["halasz_mihaly", "kardos_ilona", "tucsok", "varga_pal"]:
+			var d: int = {"halasz_mihaly": 1, "kardos_ilona": 0, "tucsok": 2, "varga_pal": 0}[id]
+			gs.visitor_index = 0
+			gs.decide(gs.characters[id], d, "E")
+		gs.night = 2
+		gs.visitor_index = 0
+		gs.letters_log = [{"title": "Levél anyádtól – 1978. november 10.", "text": "Andriskám!\nEgyél rendesen.", "genuine": true}]
+		gs.log_radio_chatter(gs.routine_chatter())
 	main._start(mode == "intro")
 	var booth: Booth = main.booth
 	await get_tree().create_timer(0.3).timeout
+	if mode == "night2":
+		var n := 1
+		while booth.overlay.visible:
+			booth.overlay._shown = 9999.0
+			await get_tree().create_timer(0.4).timeout
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(out.replace(".png", "_p%d.png" % n))
+			n += 1
+			booth.overlay._next()
+		for i in 120:
+			if not booth.ask_btn.disabled:
+				break
+			await get_tree().create_timer(0.25).timeout
+		await get_tree().create_timer(0.6).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(out.replace(".png", "_booth.png"))
+		booth.show_radio_log()
+		booth.overlay._history.clear()
+		await get_tree().create_timer(0.4).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(out.replace(".png", "_radio.png"))
+		booth.overlay.skip()
+		booth._open_menu()
+		await get_tree().create_timer(0.3).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(out.replace(".png", "_menu.png"))
+		get_tree().paused = false
+		get_tree().quit()
+		return
 	if mode == "intro":  # a bevezető minden oldala: <out>_1.png …
 		var n := 1
 		while booth.overlay.visible and booth.overlay._title != "1. ÉJSZAKA":

@@ -10,6 +10,7 @@ var index := 0
 var uv_on := false
 var uv_available := false
 var stamp_runs := false
+var uv_result := "dry"   ## "runs" | "dry" | "smear" – az UV nem egyértelmű jel
 var date_today := ""
 var wanted := false
 
@@ -72,7 +73,8 @@ func open(ch: Dictionary, tells: Dictionary, has_uv: bool, today: String, is_wan
 	index = 0
 	uv_on = false
 	uv_available = has_uv
-	stamp_runs = tells.get("uv", "dry") == "runs"
+	uv_result = String(tells.get("uv", "dry"))
+	stamp_runs = uv_result == "runs"
 	date_today = today
 	wanted = is_wanted
 	_uv_btn.visible = has_uv
@@ -150,6 +152,10 @@ func _draw_paper() -> void:
 		return
 	var d: Dictionary = docs[index]
 	_paper.draw_rect(r, Color(0.86, 0.82, 0.7))
+	if docs.size() > index and docs[index].get("stained", false):  # vízfolt: az irat vizes lett
+		for i in 5:
+			_paper.draw_circle(Vector2(r.size.x * 0.72, r.size.y * 0.66), 120.0 - i * 18.0, Color(0.55, 0.45, 0.3, 0.05))
+		_paper.draw_arc(Vector2(r.size.x * 0.72, r.size.y * 0.66), 118.0, 0, TAU, 48, Color(0.5, 0.38, 0.25, 0.25), 2.0)
 	_paper.draw_rect(r, Color(0.3, 0.25, 0.2), false, 3.0)
 	_paper.draw_rect(Rect2(0, 0, r.size.x, 52), Color(0.32, 0.38, 0.3))
 	_paper.draw_string(f, Vector2(20, 36), String(d.type).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(0.92, 0.9, 0.8))
@@ -217,6 +223,12 @@ func _draw_paper() -> void:
 		_paper.draw_rect(r, Color(0.35, 0.1, 0.6, 0.45))
 		var glow := Color(0.75, 0.55, 1.0, 0.9)
 		_paper.draw_arc(sc, 46, 0, TAU, 40, glow, 5.0)
+		if uv_result == "smear":  # elkenődött: pár rövid, lassú csepp, maszatos szél – ebből nem lehet dönteni
+			for i in 3:
+				var x := sc.x - 22 + i * 21
+				var len := 6.0 + fmod(_t * 4.0 + i * 3.0, 18.0)
+				_paper.draw_line(Vector2(x, sc.y + 30), Vector2(x, sc.y + 30 + len), glow, 3.0)
+			_paper.draw_arc(sc, 50, 0.4, 2.2, 20, Color(glow.r, glow.g, glow.b, 0.45), 9.0)
 		if stamp_runs:
 			var rng := RandomNumberGenerator.new()
 			rng.seed = 5

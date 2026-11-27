@@ -287,7 +287,8 @@
       "repeat": {
         "2": "(halkabban, mintha ő hibázott volna) {a}",
         "3": "Ne haragudj, bácsi… Egy, kettő, három, négy, öt…"
-      }
+      },
+      "no_complication": true
     },
     {
       "id": "varga_pal",
@@ -669,11 +670,11 @@
         "uv": "runs",
         "cat": "hiss"
       },
-      "hint": "Csak egyikük lehel párát az üvegre. Egy döntés jut kettejükre.",
+      "hint": "Csak egyikük lehel párát az üvegre. Kettejükről külön döntesz.",
       "outcomes": {
-        "let_in": "RÁDIÓ: A Novák-ház ablakában este két gyertya ég. Egy idő után már csak az egyik árnyéka mozog.",
-        "return": "A ködből két hang kiabálta egymás nevét. Aztán csak egy.",
-        "isolate": "ÁTIRAT: ÁTVÉVE ÁTVÉVE"
+        "let_in": "",
+        "return": "",
+        "isolate": ""
       },
       "special": {
         "button": "Külön kikérdezés",
@@ -684,7 +685,205 @@
         0.25,
         0.14,
         0.14
+      ],
+      "no_complication": true,
+      "twins": [
+        "novak_edit",
+        "novak_erzsi"
       ]
+    },
+    {
+      "id": "novak_edit",
+      "night": 2,
+      "name": "Novák Edit",
+      "title": "Novák-iker",
+      "human": true,
+      "visit": false,
+      "no_complication": true,
+      "greeting": "Jó estét. – Jó estét. – Együtt jöttünk. – Együtt megyünk.",
+      "questions": [
+        {
+          "q": "Melyikük az idősebb?",
+          "a": "Edit: Én, tíz perccel. – Erzsi: Én, tíz perccel. – Edit: ...Erzsi, ez nem igaz."
+        },
+        {
+          "q": "Hol jártak?",
+          "a": "Edit: Apánk sírjánál, a túlparti temetőben. – Erzsi: Apánk vár minket."
+        },
+        {
+          "q": "Mi történt tavaly ősszel?",
+          "a": "Edit: Erzsi beesett a folyóba. Kihúzták. Ugye kihúztak, Erzsi? – Erzsi: Kihúztak."
+        }
+      ],
+      "special": {
+        "button": "Külön kikérdezés",
+        "effect": "glitch",
+        "text": "Egyenként kérdezed őket: mikor temették az apjukat? Edit: „Hetvenegy tavaszán, esett az eső.” Erzsi: „Hetvenegy tavaszán, esett az eső.” Erzsi akkor nem volt ott, a kórházban feküdt. Edit megfordul, és a testvérére néz."
+      },
+      "documents": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Novák Edit",
+          "born": "1929. 04. 30.",
+          "issued": "1969. 08. 08.",
+          "valid": "1979. 08. 08.",
+          "stamp": "Röszke Községi Tanács",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Kertész Mária"
+            ],
+            [
+              "Születési hely",
+              "Röszke, Kistemplom-tanya"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Petőfi telep 8."
+            ],
+            [
+              "Foglalkozás",
+              "varrónő, Szegedi Ruhagyár bedolgozó"
+            ],
+            [
+              "Családi állapot",
+              "özvegy"
+            ],
+            [
+              "Magasság",
+              "161 cm"
+            ],
+            [
+              "Szemszín",
+              "zöld"
+            ],
+            [
+              "Különös ismertetőjel",
+              "bal fülcimpáján anyajegy"
+            ],
+            [
+              "Irat száma",
+              "CD 330181"
+            ],
+            [
+              "Ügyintéző",
+              "Szabó B.-né"
+            ]
+          ]
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "outcomes": {
+        "let_in": "RÁDIÓ: Novák Edit varrónő reggel leadta a bedolgozói munkát a Szegedi Ruhagyár gyűjtőjén. A testvéréről nem beszélt.",
+        "return": "A ködből Edit hangja hallatszott, a testvére nevét kiabálta. Egy idő után abbahagyta.",
+        "isolate": "ÁTIRAT: ÁTVÉVE. Edit a hátsó ajtóban még visszanézett a testvérére."
+      },
+      "photo_of": "novak_ikrek"
+    },
+    {
+      "id": "novak_erzsi",
+      "night": 2,
+      "name": "Novák Erzsébet",
+      "title": "Novák-iker",
+      "human": false,
+      "visit": false,
+      "no_complication": true,
+      "greeting": "Jó estét. – Jó estét. – Együtt jöttünk. – Együtt megyünk.",
+      "questions": [
+        {
+          "q": "Melyikük az idősebb?",
+          "a": "Edit: Én, tíz perccel. – Erzsi: Én, tíz perccel. – Edit: ...Erzsi, ez nem igaz."
+        },
+        {
+          "q": "Hol jártak?",
+          "a": "Edit: Apánk sírjánál, a túlparti temetőben. – Erzsi: Apánk vár minket."
+        },
+        {
+          "q": "Mi történt tavaly ősszel?",
+          "a": "Edit: Erzsi beesett a folyóba. Kihúzták. Ugye kihúztak, Erzsi? – Erzsi: Kihúztak."
+        }
+      ],
+      "special": {
+        "button": "Külön kikérdezés",
+        "effect": "glitch",
+        "text": "Egyenként kérdezed őket: mikor temették az apjukat? Edit: „Hetvenegy tavaszán, esett az eső.” Erzsi: „Hetvenegy tavaszán, esett az eső.” Erzsi akkor nem volt ott, a kórházban feküdt. Edit megfordul, és a testvérére néz."
+      },
+      "documents": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Novák Erzsébet",
+          "born": "1929. 04. 30.",
+          "issued": "1969. 08. 08.",
+          "valid": "1979. 08. 08.",
+          "stamp": "Röszke Községi Tanács",
+          "note": "A pecsét tintája fényesebb, mintha friss lenne.",
+          "fields": [
+            [
+              "Anyja neve",
+              "Kertész Mária"
+            ],
+            [
+              "Születési hely",
+              "Röszke, Kistemplom-tanya"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Petőfi telep 8."
+            ],
+            [
+              "Foglalkozás",
+              "varrónő, Szegedi Ruhagyár bedolgozó"
+            ],
+            [
+              "Családi állapot",
+              "hajadon"
+            ],
+            [
+              "Magasság",
+              "161 cm"
+            ],
+            [
+              "Szemszín",
+              "zöld"
+            ],
+            [
+              "Különös ismertetőjel",
+              "JOBB fülcimpáján anyajegy"
+            ],
+            [
+              "Irat száma",
+              "CD 330181"
+            ],
+            [
+              "Ügyintéző",
+              "Szabó B.-né"
+            ]
+          ],
+          "photo": [
+            0.75,
+            0.14,
+            0.14
+          ]
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "outcomes": {
+        "let_in": "RÁDIÓ: A Novák-ház ablakában este két gyertya ég. Egy idő után már csak az egyik mellett mozog árnyék.",
+        "return": "Erzsi szó nélkül megfordult, és elindult a ködbe. Nem nézett vissza.",
+        "isolate": "ÁTIRAT: ÁTVÉVE"
+      },
+      "photo_of": "novak_ikrek"
     },
     {
       "id": "rozi_neni",
@@ -787,7 +986,8 @@
       "repeat": {
         "2": "Süket vagy, kölyök? {a}",
         "3": "Vida se kérdezett ennyit, pedig ő hülye volt. Adj tüzet, vagy engedj tovább."
-      }
+      },
+      "no_complication": true
     },
     {
       "id": "kerekes_jani",
@@ -1025,7 +1225,8 @@
       "repeat": {
         "2": "Azt akarja, hogy mást mondjak? {a}",
         "3": "Ők is így kérdeztek. Odaát. Egyszer, kétszer, aztán már nem kérdeztek semmit."
-      }
+      },
+      "no_complication": true
     },
     {
       "id": "menyasszony",
@@ -1125,7 +1326,8 @@
         0.62,
         0.15,
         0.22
-      ]
+      ],
+      "no_complication": true
     },
     {
       "id": "pap_lorinc",
@@ -1346,7 +1548,8 @@
         0.55,
         0.2,
         0.33
-      ]
+      ],
+      "no_complication": true
     },
     {
       "id": "doktor_szentes",
@@ -1587,7 +1790,8 @@
       "repeat": {
         "2": "Ezt maga is tudja, Lukács. {a}",
         "3": "Én is ennyiszer kérdeztem. Nem lett tőle jobb."
-      }
+      },
+      "no_complication": true
     },
     {
       "id": "vak_gyuri",
@@ -1796,7 +2000,8 @@
       "repeat": {
         "2": "Itt én kérdezek, elvtárs. {a}",
         "3": "Ezt jelenteni fogom. A nevét már felírtam."
-      }
+      },
+      "no_complication": true
     },
     {
       "id": "postas_kalman",
@@ -1897,7 +2102,8 @@
         0.58,
         0.1,
         0.13
-      ]
+      ],
+      "no_complication": true
     },
     {
       "id": "korus",
@@ -1998,7 +2204,8 @@
       "repeat": {
         "2": "– Már – mondtuk! – {a}",
         "3": "(harmadszorra egyszerre mondják, hibátlanul, egy hangon) {a}"
-      }
+      },
+      "no_complication": true
     },
     {
       "id": "toth_jolan",
@@ -2394,7 +2601,8 @@
         0.42,
         0.12,
         0.18
-      ]
+      ],
+      "no_complication": true
     },
     {
       "id": "lukacs_andras",
@@ -2489,7 +2697,8 @@
         0.5,
         0.22,
         0.3
-      ]
+      ],
+      "no_complication": true
     },
     {
       "id": "pinter_margit",
@@ -2662,7 +2871,8 @@
         0.58,
         0.11,
         0.15
-      ]
+      ],
+      "no_complication": true
     },
     {
       "id": "uj_kezbesito",
@@ -2782,7 +2992,8 @@
         0.62,
         0.17,
         0.29
-      ]
+      ],
+      "no_complication": true
     },
     {
       "id": "lampas_ember",
@@ -2872,7 +3083,8 @@
         0.55,
         0.17,
         0.31
-      ]
+      ],
+      "no_complication": true
     },
     {
       "id": "anya",
@@ -2979,7 +3191,8 @@
         0.55,
         0.25,
         0.3
-      ]
+      ],
+      "no_complication": true
     }
   ]
 }

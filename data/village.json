@@ -1,17 +1,19 @@
 {
-  "_schema": "Röszke állapota a döntéseid után. Karakterenként: helyszín, és mi a helyzet ott, ha beengedted / visszaküldted / elkülönítetted.",
+  "_schema": "Röszke állapota a döntéseid után. Karakterenként: helyszín, és mi a helyzet ott, ha beengedted / visszaküldted / elkülönítetted. complication: kiegészítés, ha az utazónak sorsolt körülménye volt.",
   "places": {
     "halasz_mihaly": {
       "place": "Révész utca 3., Halászék",
       "let_in": "Mihály bácsi a kapuban ül, és mindenkinek köszön. Juliska nénit napok óta senki nem látta.",
       "return": "Juliska néni minden este kiteszi a lámpást az ablakba. A ladik üresen áll a parton.",
-      "isolate": "A ház zárva. Juliska néni a postán kérdezősködik, hová vitték az urát."
+      "isolate": "A ház zárva. Juliska néni a postán kérdezősködik, hová vitték az urát.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "kardos_ilona": {
       "place": "Iskola utca, az iskola",
       "let_in": "Kardos tanárnő tanít, és ugyanolyan szigorúan pontoz, mint mindig.",
       "return": "Szegedről jár ki egy helyettesítő. A tanári asztalon ott maradt egy piros sál.",
-      "isolate": "Az iskola zárva. A szülők azt mondják, a tanárnő ellenőrzésen van."
+      "isolate": "Az iskola zárva. A szülők azt mondják, a tanárnő ellenőrzésen van.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "tucsok": {
       "place": "Gyermekotthon",
@@ -23,19 +25,15 @@
       "place": "Vörös Csillag Tsz., gépműhely",
       "let_in": "A traktort kihúzták. Varga Pál esténként a kocsmában meséli, hogy valaki integetett neki.",
       "return": "A műhelyben hiányzik egy ember. A felesége három gyerekkel várja haza.",
-      "isolate": "A nyilvántartásban Varga Pál neve mellett ennyi áll: átvéve. A traktor még a sárban van."
+      "isolate": "A nyilvántartásban Varga Pál neve mellett ennyi áll: átvéve. A traktor még a sárban van.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "barany_geza": {
       "place": "Jókai utca",
       "let_in": "Sok házban új, üres képkeret lóg a falon.",
       "return": "A Jókai utcában nincs 19-es szám. Soha nem is volt.",
-      "isolate": "Senki nem kérdezi, hol van Bárány Géza. Senki nem is ismerte."
-    },
-    "novak_ikrek": {
-      "place": "Petőfi telep 8., Novákék",
-      "let_in": "Két gyertya ég az ablakban, de csak egy árnyék mozog mögöttük.",
-      "return": "A ház üres. A szomszédok két hangot hallottak éjjel a gát felől, aztán csak egyet.",
-      "isolate": "A ház lezárva, a postaládában gyűlnek a levelek."
+      "isolate": "Senki nem kérdezi, hol van Bárány Géza. Senki nem is ismerte.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "rozi_neni": {
       "place": "Kossuth utca 2., Bíróné",
@@ -47,7 +45,8 @@
       "place": "Szőregi út 12., Kerekesék",
       "let_in": "Jani hazajött. Szűts Katit azóta esténként a folyóparton látják.",
       "return": "Szűts Kati egy éve gyászol. Most valahogy nyugodtabb.",
-      "isolate": "Kati minden este kisétál az átkelőhöz, és a fülke hátsó ajtaját nézi."
+      "isolate": "Kati minden este kisétál az átkelőhöz, és a fülke hátsó ajtaját nézi.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "feher_adam": {
       "place": "A laktanya",
@@ -65,13 +64,15 @@
       "place": "Templom tér, plébánia",
       "let_in": "A plébános vasárnap misét mond azokért is, akiknek nincs kihez imádkozniuk.",
       "return": "A templom zárva. Vasárnap nem szólt a harang.",
-      "isolate": "A plébánia ablaka sötét. A sekrestyés tartja a misét, ahogy tudja."
+      "isolate": "A plébánia ablaka sötét. A sekrestyés tartja a misét, ahogy tudja.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "doktor_szentes": {
       "place": "Orvosi rendelő",
       "let_in": "A doktor rendel. Éjjel beszéd hallatszik a rendelőből, pedig egyedül él.",
       "return": "A rendelő zárva. A betegek Szegedre járnak.",
-      "isolate": "A rendelő ajtaján cetli: Az Ügyelet kérésére távol."
+      "isolate": "A rendelő ajtaján cetli: Az Ügyelet kérésére távol.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "vida_ferenc": {
       "place": "Az átkelő",
@@ -83,7 +84,8 @@
       "place": "Kocsma köz, a kocsma",
       "let_in": "Esténként harmonikaszó van, és táncolnak is.",
       "return": "A kocsma csendes. A harmonika a pulton áll.",
-      "isolate": "A kocsma csendes. A harmonika a pulton áll."
+      "isolate": "A kocsma csendes. A harmonika a pulton áll.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "postas_kalman": {
       "place": "Röszke 1. sz. posta",
@@ -101,7 +103,8 @@
       "place": "Bajcsy-Zsilinszky utca 30., Tóth Jolán",
       "let_in": "Jolán hazaért. Hajnalban kislánya született.",
       "return": "Jolán lábnyomai a hóban a ködig vezetnek.",
-      "isolate": "Jolán nem jött haza."
+      "isolate": "Jolán nem jött haza.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "juliska": {
       "place": "Révész utca 3., Juliska néni",
@@ -119,19 +122,22 @@
       "place": "Tanácsház utca 2., a tanács",
       "let_in": "Szabó Béláné újra ír alá. Az igazolványok cseréje szünetel.",
       "return": "A tanácsházán zárva az anyakönyvi hivatal.",
-      "isolate": "A tanácsházán új ügyintéző ül, ugyanazzal az aláírással."
+      "isolate": "A tanácsházán új ügyintéző ül, ugyanazzal az aláírással.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "varga_palne": {
       "place": "Felszabadulás utca 47., Vargáék",
       "let_in": "Varga Pálné a műhelyben dolgozik, az ura helyén. A gyerekek a papucsot még mindig kiteszik.",
       "return": "A ház üres, a gyerekek a nagymamánál vannak.",
-      "isolate": "A Varga-gyerekek a gyermekotthonban vannak."
+      "isolate": "A Varga-gyerekek a gyermekotthonban vannak.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "pinter_margit": {
       "place": "A kocsma sarokasztala",
       "let_in": "Esténként egy szegedi asszony ül egy egyenruhás férfival szemben. Egyikük sem iszik.",
       "return": "A gáton két lábnyompár vezet a köd felé, egymás mellett.",
-      "isolate": "A hátsó ajtó mögül néha nevetés hallatszik."
+      "isolate": "A hátsó ajtó mögül néha nevetés hallatszik.",
+      "complication": "Reggel a rendőrség is kérdezősködött utána."
     },
     "bodo_andras": {
       "place": "Tanya 112., a leégett tanya",
@@ -150,6 +156,18 @@
       "let_in": "A falu minden ablakában petróleumlámpa ég, éjjel-nappal.",
       "return": "A túlparti fény ott maradt, és figyel.",
       "isolate": "A túlparti fény kialudt. Az ajtó alatti is."
+    },
+    "novak_edit": {
+      "place": "Petőfi telep 8., Novák Edit",
+      "let_in": "Edit varr az ablakban. A gépet már csak egy ember hajtja.",
+      "return": "A varrógép le van takarva. A szomszédok éjjel két hangot hallottak a gát felől.",
+      "isolate": "A ház lezárva, a postaládában gyűlnek a levelek."
+    },
+    "novak_erzsi": {
+      "place": "Petőfi telep 8., Novák Erzsi",
+      "let_in": "Két gyertya ég az ablakban, de csak az egyik mellett mozog árnyék.",
+      "return": "Erzsi ágya bevetve. Senki nem fekszik bele.",
+      "isolate": "Erzsi kabátja a fogason lóg. Senki nem kérdezi, hová lett."
     }
   }
 }

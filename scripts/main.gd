@@ -121,15 +121,21 @@ func _show_menu() -> void:
 	if GameState.has_save():
 		var cont := Button.new()
 		cont.text = "Folytatás"
-		cont.custom_minimum_size = Vector2(560, 100)
-		cont.add_theme_font_size_override("font_size", 36)
+		cont.custom_minimum_size = Vector2(560, 84)
+		cont.add_theme_font_size_override("font_size", 34)
 		cont.pressed.connect(func():
 			GameState.load_save()
-			_start())
+			_start(false, true))
 		box.add_child(cont)
+		var load_btn := Button.new()
+		load_btn.text = "Betöltés"
+		load_btn.custom_minimum_size = Vector2(560, 84)
+		load_btn.add_theme_font_size_override("font_size", 34)
+		load_btn.pressed.connect(_show_load.bind(box))
+		box.add_child(load_btn)
 	var newg := Button.new()
 	newg.text = "Új szolgálat"
-	newg.custom_minimum_size = Vector2(560, 100)
+	newg.custom_minimum_size = Vector2(560, 84)
 	newg.add_theme_font_size_override("font_size", 36)
 	newg.pressed.connect(func():
 		GameState.reset()
@@ -151,12 +157,39 @@ func _show_menu() -> void:
 		box.add_child(ends)
 
 
-func _start(is_new := false) -> void:
+## A négy mentési hely (automatikus + három kézi) a menü helyén.
+func _show_load(box: VBoxContainer) -> void:
+	for c in box.get_children():
+		if c is Button:
+			c.queue_free()
+	var labels := {"auto": "Automatikus", "1": "1. hely", "2": "2. hely", "3": "3. hely"}
+	for sl in GameState.SLOTS:
+		var b := Button.new()
+		b.text = "%s  ·  %s" % [labels[sl], GameState.slot_info(sl)]
+		b.custom_minimum_size = Vector2(560, 72)
+		b.add_theme_font_size_override("font_size", 26)
+		b.disabled = not GameState.has_save(sl)
+		b.pressed.connect(func():
+			GameState.load_save(sl)
+			_start(false, true))
+		box.add_child(b)
+	var back := Button.new()
+	back.text = "Vissza"
+	back.custom_minimum_size = Vector2(560, 64)
+	back.add_theme_font_size_override("font_size", 26)
+	back.pressed.connect(func():
+		menu.queue_free()
+		_show_menu())
+	box.add_child(back)
+
+
+func _start(is_new := false, resume := false) -> void:
 	menu.queue_free()
 	booth = Booth.new()
 	add_child(booth)
 	move_child(booth, 0)
 	booth.game_over.connect(func(_id): _show_menu())
+	booth.quit_to_menu.connect(_show_menu)
 	if is_new:
 		await booth.play_intro()
-	booth.start_night()
+	booth.start_night(resume)

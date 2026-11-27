@@ -4,7 +4,9 @@ extends Node
 
 signal changed
 
-const SAVE_PATH := "user://save.json"
+const SAVE_PATH := "user://save.json"   ## régi, egyetlen mentés (betöltéskor automatikusnak számít)
+const SLOTS := ["auto", "1", "2", "3"]
+const SAVE_VERSION := 2
 
 enum Decision { LET_IN, RETURN, ISOLATE }
 const DECISION_KEYS := {Decision.LET_IN: "let_in", Decision.RETURN: "return", Decision.ISOLATE: "isolate"}
@@ -14,7 +16,12 @@ var nights: Array = []
 var endings := {}
 var date_prefix := ""
 var diary: Array = []
-var village := {}            ## Röszke állapota (data/village.json)        ## Vida naplója (data/vida_naplo.json)
+var village := {}            ## Röszke állapota (data/village.json)
+var complication_types := {} ## data/complications.json
+var ambiguous_notes: Array = []
+var radio := {}              ## data/radio.json (hívójelek, forgalmazások)
+var fragments: Array = []    ## a befejezések feltételes töredékei (data/nights.json)
+var reviews := {}            ## szolgálati értékelés szövegei
 
 # --- Futó állapot (mentésre kerül) ---
 var night := 1
@@ -28,13 +35,27 @@ var comfort := 0            ## Dagi simogatása (tompítja a bűntudatot)
 var cat_fed := false
 ## Visszairányítás okai (a valódi megtagadási okok mintájára)
 const REASONS := {"A": "nincs úti okmánya", "B": "lejárt vagy érvénytelen okmány",
-	"C": "hamis vagy hamisított okmány", "D": "az utazás célja nem igazolt", "E": "Hasonmás-gyanú"}
+	"C": "hamis vagy hamisított okmány", "D": "az utazás célja nem igazolt", "E": "Hasonmás-gyanú",
+	"F": "körözött vagy kitiltott személy"}
 
 var decisions := {}
 var reasons := {}            ## char_id -> visszairányítás oka (A–E)
 var pending_telex: Array = []  ## reggel az Ügyelet telexén         ## char_id -> "let_in" | "return" | "isolate"
 var pending_news: Array = []  ## a következő éjszaka elején felolvasandó hírek
 var tutorial_seen := {}
+var seed_value := 0          ## a játék sorsolásainak alapja (körülmények, UV, ellenőrzés)
+var complications := {}      ## char_id -> {type, detail}
+var uv_override := {}        ## char_id -> "runs" | "dry" | "smear"
+var stained := {}            ## char_id -> true: vízfoltos irat
+var note_override := {}      ## char_id -> új irat-megjegyzés ("" = nincs)
+var radio_log: Array = []    ## [{night, date, news: [], chatter: [[sor, …], …]}]
+var letters_log: Array = []  ## [{title, text, genuine}]
+var heard_specials: Array = []
+var inspection_at := -1      ## ennél a látogatónál jelenti be a rádió (burkoltan) az ellenőrzést
+var inspection_left := 0     ## ennyi döntést figyel még az Ügyelet
+var inspection_ok := true
+var last_inspection := ""    ## "" | "violation" | "ok" – a fülke ebből tudja, mit mondjon a rádió
+var night_started := false   ## az éjszaka eleji oldalak már lementek (mentés közben)
 
 var touch_enabled := false
 
@@ -51,9 +72,15 @@ func _load_data() -> void:
 	var n: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/nights.json"))
 	nights = n.nights
 	endings = n.endings
+	fragments = n.get("ending_fragments", [])
+	reviews = n.get("reviews", {})
 	date_prefix = n.date_prefix
 	diary = JSON.parse_string(FileAccess.get_file_as_string("res://data/vida_naplo.json")).entries
 	village = JSON.parse_string(FileAccess.get_file_as_string("res://data/village.json")).places
+	var cj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/complications.json"))
+	complication_types = cj.types
+	ambiguous_notes = cj.ambiguous_notes
+	radio = JSON.parse_string(FileAccess.get_file_as_string("res://data/radio.json"))
 
 
 func reset() -> void:
@@ -70,8 +97,68 @@ func reset() -> void:
 	reasons = {}
 	pending_telex = []
 	tutorial_seen = {}
+	radio_log = []
+	letters_log = []
+	heard_specials = []
+	inspection_left = 0
+	inspection_ok = true
+	last_inspection = ""
+	night_started = false
 	quota_left = night_data().quota
+	roll(randi())
 	changed.emit()
+
+
+## A játék véletlen elemei egy seedből: ugyanaz a seed ugyanazt adja (mentés, tesztek).
+func roll(s: int) -> void:
+	seed_value = s
+	complications = {}
+	uv_override = {}
+	stained = {}
+	note_override = {}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = s
+	# 0/b: éjszakánként 1–2 körülmény a sorsolható utazókra
+	var kinds: Array = complication_types.keys()
+	kinds.sort()
+	for n in range(1, nights.size()):
+		var pool := []
+		for id in characters:
+			var c: Dictionary = characters[id]
+			if int(c.night) == n and not c.get("no_complication", false) and c.get("visit", true) and not c.get("documents", []).is_empty():
+				pool.append(id)
+		pool.sort()
+		var count := mini(pool.size(), 1 + (1 if rng.randf() < 0.35 else 0))
+		for i in count:
+			var id: String = pool.pop_at(rng.randi() % pool.size())
+			var kind: String = kinds[rng.randi() % kinds.size()]
+			var details: Array = complication_types[kind].get("details", [""])
+			complications[id] = {"type": kind, "detail": String(details[rng.randi() % details.size()])}
+	# 0/c: az UV és a pecsét nem egyértelmű jel
+	var ids: Array = characters.keys()
+	ids.sort()
+	for id in ids:
+		var c: Dictionary = characters[id]
+		var x := rng.randf()
+		var y := rng.randf()
+		if c.get("human") is String or not c.get("visit", true):
+			continue  # a döntésektől függő karakterek kimaradnak
+		var h = is_hasonmas(c)
+		if h == false:
+			if x < 0.2:
+				uv_override[id] = "runs"
+				stained[id] = rng.randf() < 0.5
+			elif x < 0.35:
+				uv_override[id] = "smear"
+		elif h == true:
+			if x < 0.25:
+				uv_override[id] = "dry"
+			elif x < 0.45:
+				uv_override[id] = "smear"
+		if h == false and y < 0.2:
+			note_override[id] = String(ambiguous_notes[rng.randi() % ambiguous_notes.size()])
+		elif h == true and y < 0.25:
+			note_override[id] = ""
 
 
 # --- Lekérdezések ------------------------------------------------------
@@ -94,7 +181,7 @@ func visitors_for_night(n: int) -> Array:
 	var out := []
 	for id in characters:
 		var ch: Dictionary = characters[id]
-		if int(ch.night) != n:
+		if int(ch.night) != n or not ch.get("visit", true):
 			continue
 		if ch.has("requires"):
 			# "requires": "id" = csak ha beengedted; {"char", "decisions"} = ha ezek egyikét döntötted
@@ -109,8 +196,36 @@ func visitors_for_night(n: int) -> Array:
 func current_visitor() -> Dictionary:
 	var v := visitors_for_night(night)
 	if visitor_index < v.size():
-		return v[visitor_index]
+		return visitor_view(v[visitor_index])
 	return {}
+
+
+## A karakter úgy, ahogy ebben a játékban az ablakhoz ér: a sorsolt körülménnyel,
+## irat-megjegyzéssel, vízfolttal. A döntés az azonosító szerint megy.
+func visitor_view(ch: Dictionary) -> Dictionary:
+	var v: Dictionary = ch.duplicate(true)
+	var docs: Array = v.get("documents", [])
+	if note_override.has(v.id) and not docs.is_empty():
+		docs[docs.size() - 1].note = note_override[v.id]
+	if stained.get(v.id, false):
+		for d in docs:
+			d["stained"] = true
+	var cp: Dictionary = complications.get(v.id, {})
+	if not cp.is_empty():
+		var t: Dictionary = complication_types[cp.type]
+		if t.has("greeting"):
+			v.greeting = String(v.greeting) + " " + String(t.greeting)
+		match String(cp.type):
+			"iratok_elvesztek":
+				v.documents = []
+			"lejart":
+				if not docs.is_empty():
+					var parts := String(docs[0].valid).split(".", false)
+					docs[0].valid = "1977. %s. %s." % [parts[1].strip_edges() if parts.size() > 1 else "10", parts[2].strip_edges() if parts.size() > 2 else "01"]
+			"hamis_engedely":
+				if not docs.is_empty():
+					docs[0].note = String(t.note)
+	return v
 
 
 ## Igaz, ha a karakter Hasonmás. null = kétértelmű (Vida).
@@ -132,14 +247,26 @@ func is_hasonmas(ch: Dictionary):
 
 
 func tells(ch: Dictionary) -> Dictionary:
+	var t: Dictionary
 	if ch.has("tells"):
-		return ch.tells
-	var h = is_hasonmas(ch)
-	return ch.tells_if_hasonmas if h else ch.tells_if_human
+		t = ch.tells.duplicate()
+	else:
+		var h = is_hasonmas(ch)
+		t = (ch.tells_if_hasonmas if h else ch.tells_if_human).duplicate()
+	if uv_override.has(ch.id):
+		t.uv = uv_override[ch.id]
+	return t
 
 
+func complication(ch: Dictionary) -> Dictionary:
+	return complications.get(ch.id, {})
+
+
+## Körözött (elfogatóparancs): elkülönítendő.
 func is_wanted(ch: Dictionary) -> bool:
 	if ch.get("wanted", false):
+		return true
+	if complication(ch).get("type", "") == "elfogato":
 		return true
 	var w: Array = night_data().get("env", {}).get("wanted", [])
 	return ch.id in w
@@ -169,8 +296,6 @@ func _date_num(s: String) -> int:
 
 
 func isolate_cost(ch: Dictionary) -> int:
-	if ch.id == "novak_ikrek":
-		return 2
 	if ch.id == "korus":
 		return 3
 	return 1
@@ -179,40 +304,101 @@ func isolate_cost(ch: Dictionary) -> int:
 # --- Döntés ----------------------------------------------------------------
 
 ## Rögzíti a döntést, frissíti a számlálókat, és visszaadja a következmény-szöveget.
-func decide(ch: Dictionary, d: Decision, reason := "E") -> String:
+## advance=false: ugyanannál a látogatónál még jön döntés (az ikrek első nővére).
+func decide(ch: Dictionary, d: Decision, reason := "E", advance := true) -> String:
 	var key: String = DECISION_KEYS[d]
 	decisions[ch.id] = key
 	var h = is_hasonmas(ch)
+	var cp_type: String = complication(ch).get("type", "")
+	var name_up := String(ch.name).to_upper()
+	var broke := PackedStringArray()   ## az Ügyelet szerint megsértett szabályok
 	match d:
 		Decision.LET_IN:
 			if h == true:
 				replaced += 1
-			if not documents_valid(ch) or is_wanted(ch):
-				violations += 1
+			if is_wanted(ch):
+				broke.append("KÖRÖZÖTT SZEMÉLY BELÉPTETVE %s" % name_up)
+			elif cp_type == "kitiltas":
+				broke.append("KITILTOTT SZEMÉLY BELÉPTETVE %s" % name_up)
+			elif not documents_valid(ch) or cp_type == "hamis_engedely":
+				broke.append("SZABÁLYTALAN BELÉPTETÉS %s" % name_up)
 		Decision.RETURN:
 			if h == false:
-				guilt += 1
-			elif ch.id == "novak_ikrek":
-				guilt += 1  # Edit ember volt
+				guilt += 1  # a Köd nem nézi a papírt
 			if is_wanted(ch):
-				violations += 1
-			# Az Ügyelet csak az iratokon alapuló okot tudja ellenőrizni (A, B).
+				broke.append("KÖRÖZÖTT SZEMÉLY VISSZAIRÁNYÍTVA %s ELKÜLÖNÍTENDŐ LETT VOLNA" % name_up)
+			if cp_type == "eltunt":
+				broke.append("ELTŰNT SZEMÉLY VISSZAIRÁNYÍTVA %s" % name_up)
+			# Az Ügyelet csak az iratokon és a körözésen alapuló okot tudja ellenőrizni (A, B, F).
 			var no_docs: bool = ch.get("documents", []).is_empty()
-			var wrong := (reason == "A" and not no_docs) or (reason == "B" and (no_docs or documents_valid(ch)))
-			if wrong:
-				violations += 1
+			var wrong := (reason == "A" and not no_docs) or (reason == "B" and (no_docs or documents_valid(ch))) \
+				or (reason == "F" and cp_type != "kitiltas" and not is_wanted(ch)) \
+				or (cp_type == "kitiltas" and reason != "F")
 			reasons[ch.id] = reason
-			pending_telex.append("VISSZAIRÁNYÍTVA %s – %s%s" % [String(ch.name).to_upper(), String(REASONS[reason]).to_upper(),
+			pending_telex.append("VISSZAIRÁNYÍTVA %s – %s%s" % [name_up, String(REASONS[reason]).to_upper(),
 				"\nAZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK" if wrong else ""])
+			if wrong:
+				broke.append("")
 		Decision.ISOLATE:
 			isolated += isolate_cost(ch)
 			quota_left -= isolate_cost(ch)
+			if cp_type == "eltunt":
+				broke.append("ELTŰNT SZEMÉLY ELKÜLÖNÍTVE %s" % name_up)
+			elif cp_type == "kitiltas":
+				broke.append("KITILTOTT SZEMÉLY ELKÜLÖNÍTVE %s VISSZAIRÁNYÍTANDÓ LETT VOLNA" % name_up)
+	# szabálysértések; ellenőrzés alatt duplán számít
+	last_inspection = ""
+	var per := 2 if inspection_left > 0 else 1
+	violations += broke.size() * per
+	for line in broke:
+		if line != "":
+			pending_telex.append(line)
+	if inspection_left > 0:
+		if not broke.is_empty():
+			inspection_ok = false
+			last_inspection = "violation"
+		inspection_left -= 1
+		if inspection_left == 0 and inspection_ok:
+			violations = maxi(violations - 1, 0)
+			last_inspection = "ok"
 	var text: String = ch.outcomes.get(key, "")
 	if text != "" and text != "ENDING":
 		pending_news.append({"name": ch.name, "text": text})
-	visitor_index += 1
+	if advance:
+		visitor_index += 1
 	changed.emit()
 	return text
+
+
+## A ma éjjeli utazókra vonatkozó körözések és kitiltások az éjszaka átiratában.
+func complication_telex() -> PackedStringArray:
+	var out := PackedStringArray()
+	for c in visitors_for_night(night):
+		var cp := complication(c)
+		if cp.is_empty() or not complication_types[cp.type].has("telex"):
+			continue
+		out.append(String(complication_types[cp.type].telex).replace("{NAME}", String(c.name).to_upper())
+			.replace("{DETAIL}", String(cp.detail).to_upper()))
+	return out
+
+
+## Az ellenőrzés indul: a következő két döntést az Ügyelet is nézi.
+func start_inspection() -> void:
+	inspection_at = -1
+	inspection_left = 2
+	inspection_ok = true
+	tutorial_seen["inspection_seen"] = true
+	changed.emit()
+
+
+## Az éjszaka elején: lesz-e ma ellenőrzés, és melyik látogató előtt (seedből).
+func roll_inspection() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value + night * 7919
+	var count := visitors_for_night(night).size()
+	inspection_at = -1
+	if night >= 2 and night <= 6 and count > 0 and rng.randf() < 0.35:
+		inspection_at = rng.randi_range(0, count - 1)
 
 
 func pet_cat() -> void:
@@ -230,6 +416,8 @@ func next_night() -> void:
 	night += 1
 	visitor_index = 0
 	cat_fed = false
+	night_started = false
+	inspection_left = 0
 	quota_left = night_data().quota
 	changed.emit()
 	save()
@@ -239,6 +427,94 @@ func take_news() -> Array:
 	var n := pending_news.duplicate()
 	pending_news.clear()
 	return n
+
+
+## A reggeli hírek szétválogatása: rádió (a fülke rádiójába), átirat (a nyilvántartásba),
+## és ami marad: a saját emlékeid a tegnap éjjelről.
+static func split_news(news: Array) -> Dictionary:
+	var out := {"radio": [], "night": [], "telex": []}
+	for n in news:
+		var name := String(n.get("name", ""))
+		var raw := String(n.text).replace(" – ÁTIRAT:", "\u0001ÁTIRAT:").replace(" – RÁDIÓ:", "\u0001RÁDIÓ:")
+		for part in raw.split("\u0001", false):
+			var t := part.strip_edges()
+			if t.begins_with("RÁDIÓ:"):
+				out.radio.append(t.substr(6).strip_edges())
+			elif t.begins_with("ÁTIRAT:"):
+				var rest := t.substr(7).strip_edges()
+				# „ÁTIRAT: ÁTVÉVE. A Révész utca 3. ablakában…” – az első mondat az átirat, a többi emlék
+				var dot := rest.find(". ")
+				var head := rest if dot < 0 else rest.substr(0, dot)
+				out.telex.append("%s – %s" % [name.to_upper(), head.trim_suffix(".")])
+				if dot >= 0:
+					out.night.append(name + "\n" + rest.substr(dot + 2) if name != "" else rest.substr(dot + 2))
+			elif t != "":
+				out.night.append(name + "\n" + t if name != "" else t)
+	return out
+
+
+## A rádió reggeli hírei bekerülnek a fülke rádiójának naplójába.
+func log_radio_news(lines: Array) -> void:
+	if lines.is_empty():
+		return
+	_radio_day().news.append_array(lines)
+
+
+func log_radio_chatter(lines: Array) -> void:
+	_radio_day().chatter.append(lines)
+
+
+func _radio_day() -> Dictionary:
+	if radio_log.is_empty() or int(radio_log[-1].night) != night:
+		radio_log.append({"night": night, "date": date_string(), "news": [], "chatter": []})
+	return radio_log[-1]
+
+
+func radio_news_days() -> int:
+	return radio_log.filter(func(d): return not d.news.is_empty()).size()
+
+
+func radio_has_new() -> bool:
+	return radio_news_days() > int(tutorial_seen.get("radio", 0))
+
+
+func mark_radio_read() -> void:
+	tutorial_seen["radio"] = radio_news_days()
+	changed.emit()
+
+
+func log_letter(title: String, text: String, genuine: bool) -> void:
+	letters_log.append({"title": title, "text": text, "genuine": genuine})
+
+
+## Rutin-forgalmazás a generátorból: hívó, hívott, üzenet.
+func routine_chatter(rng: RandomNumberGenerator = null) -> Array:
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	var signs: Array = radio.callsigns
+	var a: String = signs[rng.randi() % signs.size()]
+	var b: String = a
+	while b == a:
+		b = signs[rng.randi() % signs.size()]
+	var tpl: Array = radio.routine[rng.randi() % radio.routine.size()]
+	var msg: String = radio.messages[rng.randi() % radio.messages.size()]
+	var out := []
+	for line in tpl:
+		var fb: Dictionary = radio.forms.get(b, {"acc": b, "dat": b})
+		out.append(String(line).replace("{hívottat}", fb.acc).replace("{hívottnak}", fb.dat)
+			.replace("{hívó}", a).replace("{hívott}", b).replace("{üzenet}", msg))
+	return out
+
+
+## A következő forgalmazás: néha egy még el nem hangzott különleges, egyébként rutin.
+func next_chatter() -> Array:
+	var avail: Array = radio.specials.filter(func(sp): return int(sp.min_night) <= night and not heard_specials.has(sp.id))
+	if not avail.is_empty() and randf() < 0.3 + 0.08 * night:
+		var sp: Dictionary = avail[randi() % avail.size()]
+		heard_specials.append(sp.id)
+		return sp.lines
+	return routine_chatter()
 
 
 ## Anyád levele erre az éjszakára (vagy üres).
@@ -259,7 +535,10 @@ func letter_for_night() -> Dictionary:
 
 ## Vida naplójának eddig olvasható oldalai.
 func diary_entries() -> Array:
-	return diary.filter(func(e): return int(e.night) <= night)
+	var base := diary.filter(func(e): return int(e.night) <= night and not e.has("flag"))
+	# feltételes oldalak (pl. az ellenőrzés kulcsa) a végére kerülnek, amikor feloldódnak
+	base.append_array(diary.filter(func(e): return e.has("flag") and tutorial_seen.get(String(e.flag), false)))
+	return base
 
 
 func diary_has_new() -> bool:
@@ -281,8 +560,9 @@ func truth_lines() -> PackedStringArray:
 		var c: Dictionary = characters[id]
 		var h = is_hasonmas(c)
 		var what := "Senki sem tudja, mi volt." if h == null else ("Hasonmás volt." if h else "Ember volt.")
-		if id == "novak_ikrek":
-			what = "Edit ember volt. Erzsi Hasonmás."
+		var cp := complication(c)
+		if not cp.is_empty():
+			what += " " + String(complication_types[cp.type].truth).replace("{detail}", String(cp.detail))
 		var verb: String = verbs[decisions[id]]
 		if reasons.has(id):
 			verb += " (%s)" % REASONS[reasons[id]]
@@ -290,18 +570,19 @@ func truth_lines() -> PackedStringArray:
 	return out
 
 
-## Röszke állapota: oldalanként összegzés + 4 háztartás (hogy kiférjen a képernyőre).
-func village_pages() -> Array:
-	var lines := PackedStringArray()
+## Röszke állapota egy (görgethető) jelentésben: [[fejléc, szöveg], …]; az első sor az összegzés.
+func village_report() -> Array:
+	var items := [["", "Kicserélt háztartások: %d   ·   Gyászoló családok: %d   ·   A hátsó ajtó mögött: %d" % [
+		replaced, guilt, isolated]]]
 	for id in decisions:
 		if village.has(id):
-			lines.append("%s\n   %s" % [village[id].place, village[id][decisions[id]]])
-	var head := "Kicserélt háztartások: %d   ·   Gyászoló családok: %d   ·   A hátsó ajtó mögött: %d" % [
-		replaced, guilt, isolated]
-	var out := []
-	for k in range(0, lines.size(), 4):
-		out.append(head + "\n\n" + "\n\n".join(lines.slice(k, k + 4)))
-	return out
+			var v: Dictionary = village[id]
+			var txt := String(v[decisions[id]])
+			var cp := complication(characters.get(id, {"id": id}))
+			if not cp.is_empty() and v.has("complication"):
+				txt += " " + String(v.complication)
+			items.append([String(v.place), txt])
+	return items
 
 
 ## Akiket emberként küldtél vissza a ködbe.
@@ -330,43 +611,142 @@ func record_ending(id: String) -> void:
 		f.store_string(JSON.stringify(found))
 
 
-func compute_ending() -> String:
+## A befejezések pontszáma: a legmagasabb a fő befejezés, a második árnyalja.
+func ending_scores() -> Dictionary:
 	var mom_choice: String = decisions.get("anya", "")
 	var mom_hasonmas: bool = is_hasonmas(characters.get("anya", {})) == true
-	if isolated >= 8 or mom_choice == "isolate":
-		return "uj_ellenor"
-	if replaced >= 3 or (mom_choice == "let_in" and mom_hasonmas):
-		return "kicserelt_falu"
-	if effective_guilt() >= 3 or (mom_choice == "return" and not mom_hasonmas):
-		return "kod"
-	if mom_choice == "let_in" and not mom_hasonmas:
-		return "anya"
-	return "hajnal"
+	return {
+		"hajnal": 3.0 + comfort * 0.3,
+		"kicserelt_falu": replaced * 1.5 + (9.0 if mom_choice == "let_in" and mom_hasonmas else 0.0),
+		"kod": effective_guilt() * 1.5 + (9.0 if mom_choice == "return" and not mom_hasonmas else 0.0),
+		"uj_ellenor": isolated * 0.5 + (10.0 if mom_choice == "isolate" else 0.0),
+		"anya": 9.5 if mom_choice == "let_in" and not mom_hasonmas else 0.0,
+	}
+
+
+func _ranked_endings() -> Array:
+	var sc := ending_scores()
+	var order := ["hajnal", "anya", "kod", "kicserelt_falu", "uj_ellenor"]  # döntetlennél ez a sorrend
+	var ids := order.duplicate()
+	ids.sort_custom(func(a, b): return sc[a] > sc[b] or (sc[a] == sc[b] and order.find(a) < order.find(b)))
+	return ids
+
+
+func compute_ending() -> String:
+	return _ranked_endings()[0]
+
+
+## A második helyezett befejezés, ha elég erős ahhoz, hogy nyoma maradjon (különben "").
+func echo_ending() -> String:
+	var r := _ranked_endings()
+	return r[1] if ending_scores()[r[1]] >= 3.0 else ""
+
+
+func _cond_ok(c: Dictionary) -> bool:
+	if c.has("char"):
+		var ds: Array = c.decision if c.decision is Array else [c.decision]
+		return decisions.get(c.char, "") in ds
+	if c.has("stat"):
+		var v: int = {"guilt": guilt, "replaced": replaced, "isolated": isolated, "violations": violations,
+			"comfort": comfort}.get(c.stat, 0)
+		return v >= int(c.get("min", -999)) and v <= int(c.get("max", 999))
+	if c.has("complication"):
+		for id in complications:
+			if complications[id].type == c.complication and decisions.get(id, "") == c.get("decision", decisions.get(id, "")):
+				return true
+		return false
+	return true
+
+
+## A befejezés feltételes töredékei: legfeljebb 4, prioritás szerint.
+func ending_fragments(end_id: String) -> Array:
+	var pool: Array = fragments.filter(func(f):
+		var conds: Array = f["if"] if f["if"] is Array else [f["if"]]
+		return (not f.has("endings") or end_id in f.endings) and conds.all(func(c): return _cond_ok(c)))
+	pool.sort_custom(func(a, b): return int(a.get("prio", 0)) > int(b.get("prio", 0)))
+	return pool.slice(0, 4).map(func(f): return String(f.text))
+
+
+## Az Ügyelet szolgálati értékelése (független a befejezéstől).
+func service_review() -> Dictionary:
+	if violations <= 1:
+		return reviews.good
+	if violations <= 4:
+		return reviews.warn
+	return reviews.bad
 
 
 # --- Mentés ----------------------------------------------------------------
+## Négy hely: "auto" (éjszaka végén és kilépéskor) és három kézi.
+## Betöltéskor az aktuális utazó érkezésétől folytatódik (a döntés csak a pecsétnél rögzül).
 
-func save() -> void:
+func _slot_path(slot: String) -> String:
+	return "user://save_%s.json" % slot
+
+
+func save(slot := "auto") -> void:
 	var data := {
-		"night": night, "replaced": replaced, "guilt": guilt, "isolated": isolated,
+		"v": SAVE_VERSION, "saved_at": Time.get_datetime_string_from_system(false, true),
+		"night": night, "visitor_index": visitor_index, "quota_left": quota_left,
+		"replaced": replaced, "guilt": guilt, "isolated": isolated,
 		"violations": violations, "comfort": comfort, "decisions": decisions,
 		"pending_news": pending_news, "tutorial_seen": tutorial_seen,
 		"reasons": reasons, "pending_telex": pending_telex,
+		"seed": seed_value, "radio_log": radio_log, "letters_log": letters_log,
+		"heard_specials": heard_specials, "inspection_at": inspection_at,
+		"inspection_left": inspection_left, "inspection_ok": inspection_ok,
+		"night_started": night_started, "cat_fed": cat_fed,
 	}
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(_slot_path(slot), FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(data))
 
 
-func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+func _read_slot(slot: String):
+	var path := _slot_path(slot)
+	if slot == "auto" and not FileAccess.file_exists(path) and FileAccess.file_exists(SAVE_PATH):
+		path = SAVE_PATH  # régi mentés
+	if not FileAccess.file_exists(path):
+		return null
+	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if typeof(d) == TYPE_DICTIONARY else null
 
 
-func load_save() -> bool:
-	if not has_save():
+func has_save(slot := "") -> bool:
+	if slot != "":
+		return _read_slot(slot) != null
+	return SLOTS.any(func(sl): return _read_slot(sl) != null)
+
+
+## A legutóbb mentett hely (a „Folytatás” ezt tölti be).
+func latest_slot() -> String:
+	var best := ""
+	var best_t := ""
+	for sl in SLOTS:
+		var d = _read_slot(sl)
+		if d != null and (best == "" or String(d.get("saved_at", "")) > best_t):
+			best = sl
+			best_t = String(d.get("saved_at", ""))
+	return best
+
+
+## Rövid leírás egy mentési helyről: „3. éjszaka · 1978. november 12. · 2. utazó”.
+func slot_info(slot: String) -> String:
+	var d = _read_slot(slot)
+	if d == null:
+		return "üres"
+	var n := int(d.get("night", 1))
+	var day := int(nights[clampi(n - 1, 0, nights.size() - 1)].day)
+	return "%d. éjszaka · %s %d. · %d. utazó" % [n, date_prefix, day, int(d.get("visitor_index", 0)) + 1]
+
+
+func load_save(slot := "") -> bool:
+	if slot == "":
+		slot = latest_slot()
+	if slot == "":
 		return false
-	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if typeof(d) != TYPE_DICTIONARY:
+	var d = _read_slot(slot)
+	if d == null:
 		return false
 	night = int(d.get("night", 1))
 	replaced = int(d.get("replaced", 0))
@@ -379,13 +759,31 @@ func load_save() -> bool:
 	tutorial_seen = d.get("tutorial_seen", {})
 	reasons = d.get("reasons", {})
 	pending_telex = d.get("pending_telex", [])
-	visitor_index = 0
-	cat_fed = false
-	quota_left = night_data().quota
+	roll(int(d.get("seed", randi())))
+	radio_log = d.get("radio_log", [])
+	letters_log = d.get("letters_log", [])
+	heard_specials = d.get("heard_specials", [])
+	visitor_index = int(d.get("visitor_index", 0))
+	quota_left = int(d.get("quota_left", night_data().quota))
+	inspection_at = int(d.get("inspection_at", -1))
+	inspection_left = int(d.get("inspection_left", 0))
+	inspection_ok = bool(d.get("inspection_ok", true))
+	night_started = bool(d.get("night_started", false))
+	cat_fed = bool(d.get("cat_fed", false))
+	last_inspection = ""
 	changed.emit()
 	return true
 
 
+## A játék végén csak az automatikus mentés törlődik; a kézi helyek megmaradnak.
 func delete_save() -> void:
-	if has_save():
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	for path in [_slot_path("auto"), SAVE_PATH]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+
+func delete_all_saves() -> void:
+	for sl in SLOTS:
+		if FileAccess.file_exists(_slot_path(sl)):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(_slot_path(sl)))
+	delete_save()

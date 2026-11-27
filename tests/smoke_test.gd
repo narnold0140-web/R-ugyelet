@@ -44,9 +44,17 @@ func _wait_inspect(booth: Booth) -> bool:
 	return false
 
 
+## A véletlen elemek kikapcsolása, hogy a régi ellenőrzések determinisztikusak maradjanak.
+func _no_random(gs) -> void:
+	gs.complications = {}
+	gs.uv_override = {}
+	gs.note_override = {}
+	gs.stained = {}
+
+
 func _run() -> void:
 	var gs = GameState
-	gs.delete_save()
+	gs.delete_all_saves()
 
 	# --- Adatok ---
 	check(gs.characters.size() >= 28, "karakterek betöltve (%d)" % gs.characters.size())
@@ -68,7 +76,7 @@ func _run() -> void:
 	check(ids.size() == gs.characters.size(), "minden karakter neve egyedi")
 	var missing := []
 	for id in gs.characters:
-		if not ResourceLoader.exists("res://art/characters/%s.png" % id):
+		if gs.characters[id].get("visit", true) and not ResourceLoader.exists("res://art/characters/%s.png" % id):
 			missing.append(id)
 	check(missing.is_empty(), "minden karakternek van festett portréja %s" % str(missing))
 	for p in ["res://art/env/interior.png", "res://art/env/outside.jpg", "res://art/props/cat_sit.png", "res://art/props/radio.png"]:
@@ -79,6 +87,7 @@ func _run() -> void:
 
 	# --- Feltételes utazók ---
 	gs.reset()
+	_no_random(gs)
 	gs.night = 5
 	gs.decisions = {"varga_pal": "let_in"}
 	check(not gs.visitors_for_night(5).any(func(c): return c.id == "varga_palne"), "Varga Pálné nem jön, ha a férje hazaért")
@@ -91,6 +100,7 @@ func _run() -> void:
 
 	# --- Visszairányítás oka ---
 	gs.reset()
+	_no_random(gs)
 	gs.decide(gs.characters.tucsok, gs.Decision.RETURN, "A")
 	check(gs.violations == 0, "Tücsök, A (nincs irat): helyes indoklás")
 	gs.decide(gs.characters.kardos_ilona, gs.Decision.RETURN, "B")
@@ -98,8 +108,153 @@ func _run() -> void:
 	check(" ".join(gs.pending_telex).contains("KARDOS ILONA") and " ".join(gs.pending_telex).contains("NEM FELEL MEG"), "a reggeli telex idézi az okot")
 	check(" ".join(gs.truth_lines()).contains("nincs úti okmánya"), "az igazság-oldalon az ok is látszik")
 
+	# --- Hírek szétválogatása ---
+	var sp: Dictionary = gs.split_news([{"name": "Halász Mihály", "text": "RÁDIÓ: Rétest sütött. – ÁTIRAT: ÁTVÉVE"},
+		{"name": "Tücsök", "text": "Sokáig hallottad, ahogy számol – kétszáz körül hallgatott el."},
+		{"name": "Juliska", "text": "ÁTIRAT: ÁTVÉVE. A Révész utca 3. ablakában nem égett lámpás."}])
+	check(sp.radio == ["Rétest sütött."], "hírek: a rádió külön (%s)" % str(sp.radio))
+	check(sp.telex.size() == 2 and String(sp.telex[0]) == "HALÁSZ MIHÁLY – ÁTVÉVE", "hírek: az átirat név szerint (%s)" % str(sp.telex))
+	check(sp.night.size() == 2 and String(sp.night[0]).begins_with("Tücsök\n") and String(sp.night[1]).contains("\nA Révész"), "hírek: a többi a tegnap éjjelhez")
+
+	# --- Rádió: forgalmazás ---
+	var seen_ch := {}
+	for i in 20:
+		var lines: Array = gs.routine_chatter()
+		check(not " ".join(lines).contains("{"), "forgalmazás kitöltve") if i == 0 else null
+		seen_ch[" ".join(lines)] = true
+	check(seen_ch.size() >= 10, "20 forgalmazásból legalább 10 különböző (%d)" % seen_ch.size())
+	gs.reset()
+	gs.night = 1
+	var specials := {}
+	for i in 60:
+		var l: Array = gs.next_chatter()
+		specials[" ".join(l)] = true
+	check(gs.heard_specials.size() == gs.heard_specials.duplicate().reduce(func(acc, x): return acc if x in acc else acc + [x], []).size(), "különleges forgalmazás csak egyszer")
+	check(gs.heard_specials.all(func(id): return int(gs.radio.specials.filter(func(s2): return s2.id == id)[0].min_night) <= 1), "különleges csak a min_night után")
+
+	# --- Körülmények (véletlen, seedből) ---
+	gs.roll(12345)
+	var c1: Dictionary = gs.complications.duplicate(true)
+	gs.roll(12345)
+	check(c1 == gs.complications and c1.size() >= 5, "ugyanaz a seed ugyanazt sorsolja (%d körülmény)" % c1.size())
+	gs.roll(999)
+	check(c1 != gs.complications, "más seed más körülményt ad")
+	gs.reset()
+	_no_random(gs)
+	var kp: Dictionary = gs.characters.kardos_ilona
+	gs.complications = {"kardos_ilona": {"type": "kitiltas", "detail": "garázdaság"}}
+	gs.decide(gs.visitor_view(kp), gs.Decision.RETURN, "F")
+	check(gs.violations == 0 and gs.guilt == 1, "kitiltott ember F okkal: szabályos, mégis bűntudat")
+	gs.reset()
+	_no_random(gs)
+	gs.complications = {"kardos_ilona": {"type": "eltunt", "detail": "a családja keresi"}}
+	gs.decide(gs.visitor_view(kp), gs.Decision.RETURN, "E")
+	check(gs.violations == 1, "eltűnt személy visszaküldése szabálysértés")
+	gs.reset()
+	_no_random(gs)
+	gs.complications = {"kardos_ilona": {"type": "iratok_elvesztek", "detail": ""}}
+	var kv: Dictionary = gs.visitor_view(kp)
+	check(kv.documents.is_empty() and String(kv.greeting).contains("táskámat"), "elveszett iratok: nincs irata, és szól róla")
+	gs.decide(kv, gs.Decision.RETURN, "A")
+	check(gs.violations == 0, "elveszett iratú ember, A ok: szabályos")
+	gs.reset()
+	_no_random(gs)
+	gs.complications = {"kardos_ilona": {"type": "elfogato", "detail": "sikkasztás"}}
+	check(gs.is_wanted(kp) and gs.complication_telex().size() == 1 or gs.night != 1, "elfogatóparancs: körözött, az átiratban szerepel")
+
+	# --- UV és pecsét: nem egyértelmű ---
+	var human_runs := false
+	var hason_dry := false
+	var smear := false
+	for sd in 40:
+		gs.roll(sd)
+		for id in gs.uv_override:
+			var h = gs.is_hasonmas(gs.characters[id])
+			human_runs = human_runs or (h == false and gs.uv_override[id] == "runs")
+			hason_dry = hason_dry or (h == true and gs.uv_override[id] == "dry")
+			smear = smear or gs.uv_override[id] == "smear"
+	check(human_runs and hason_dry and smear, "UV: embernél is futhat, Hasonmásnál is száraz lehet, és van elkenődött")
+
+	# --- Ikrek: külön döntés ---
+	gs.reset()
+	_no_random(gs)
+	gs.night = 2
+	gs.visitor_index = 1
+	gs.decide(gs.characters.novak_edit, gs.Decision.LET_IN, "E", false)
+	gs.decide(gs.characters.novak_erzsi, gs.Decision.RETURN, "E")
+	check(gs.guilt == 0 and gs.replaced == 0 and gs.visitor_index == 2, "ikrek: Edit be, Erzsi vissza → nincs bűntudat, nincs kicserélt, egy lépés")
+	gs.reset()
+	_no_random(gs)
+	gs.decide(gs.characters.novak_edit, gs.Decision.LET_IN, "E", false)
+	gs.decide(gs.characters.novak_erzsi, gs.Decision.LET_IN, "E")
+	check(gs.replaced == 1, "ikrek: mindkettő be → egy kicserélt")
+	gs.reset()
+	_no_random(gs)
+	gs.quota_left = 2
+	gs.decide(gs.characters.novak_edit, gs.Decision.ISOLATE, "E", false)
+	gs.decide(gs.characters.novak_erzsi, gs.Decision.ISOLATE, "E")
+	check(gs.isolated == 2 and gs.quota_left == 0, "ikrek: két elkülönítés két hely")
+	check(gs.truth_lines().size() == 2, "igazság-oldal: mindkét nővér külön sorban")
+	check(not gs.visitors_for_night(2).any(func(c): return c.id == "novak_edit"), "a nővérek nem jönnek külön")
+
+	# --- Ellenőrzés (burkolt) ---
+	gs.reset()
+	_no_random(gs)
+	gs.start_inspection()
+	gs.decide(gs.characters.kardos_ilona, gs.Decision.RETURN, "B")  # rossz ok
+	check(gs.violations == 2 and gs.last_inspection == "violation", "ellenőrzés alatt a hiba duplán számít")
+	gs.reset()
+	_no_random(gs)
+	gs.violations = 3
+	gs.start_inspection()
+	gs.decide(gs.characters.kardos_ilona, gs.Decision.LET_IN)
+	gs.decide(gs.characters.varga_pal, gs.Decision.LET_IN)
+	check(gs.violations == 2 and gs.last_inspection == "ok", "két szabályos döntés: egy szabálysértés törlődik")
+	check(gs.diary_entries().any(func(e): return e.has("flag")), "az ellenőrzés után Vida naplójában ott a kulcs")
+
+	# --- Mentési helyek ---
+	gs.reset()
+	gs.night = 3
+	gs.visitor_index = 1
+	gs.decisions = {"halasz_mihaly": "return"}
+	gs.radio_log = [{"night": 2, "date": "x", "news": ["a"], "chatter": []}]
+	gs.letters_log = [{"title": "t", "text": "Andriskám!", "genuine": true}]
+	var comp_before: Dictionary = gs.complications.duplicate(true)
+	gs.save("2")
+	gs.reset()
+	check(gs.load_save("2") and gs.night == 3 and gs.visitor_index == 1 and gs.decisions.halasz_mihaly == "return"
+		and gs.radio_log.size() == 1 and gs.letters_log.size() == 1 and gs.complications == comp_before, "mentés a 2. helyre és vissza")
+	check(gs.slot_info("2").begins_with("3. éjszaka"), "a hely leírása: " + gs.slot_info("2"))
+	var legacy := FileAccess.open(gs.SAVE_PATH, FileAccess.WRITE)
+	legacy.store_string(JSON.stringify({"night": 4, "decisions": {}}))
+	legacy = null
+	check(gs.has_save("auto") and gs.load_save("auto") and gs.night == 4, "a régi mentés automatikusként betölthető")
+	gs.delete_save()
+	check(gs.has_save("2") and not gs.has_save("auto"), "a játék végén csak az automatikus törlődik")
+	gs.delete_all_saves()
+
+	# --- Árnyalt befejezések ---
+	gs.reset()
+	_no_random(gs)
+	gs.decisions = {"tucsok": "let_in", "vida_ferenc": "return"}
+	var fa: Array = gs.ending_fragments("hajnal")
+	gs.decisions = {"tucsok": "return", "korus": "let_in"}
+	var fb: Array = gs.ending_fragments("hajnal")
+	check(fa.size() >= 2 and fa != fb, "ugyanaz a befejezés más döntésekkel más oldalt ad")
+	gs.decisions = {}
+	gs.guilt = 2
+	check(gs.compute_ending() == "hajnal" and gs.echo_ending() == "kod", "a második helyezett befejezés nyoma (%s / %s)" % [gs.compute_ending(), gs.echo_ending()])
+	gs.violations = 0
+	var r_good: String = gs.service_review().text
+	gs.violations = 3
+	var r_warn: String = gs.service_review().text
+	gs.violations = 9
+	var r_bad: String = gs.service_review().text
+	check(r_good.contains("DICSÉRET") and r_warn.contains("FIGYELMEZTETÉS") and r_bad.contains("FEGYELMI"), "a szolgálati értékelés mindhárom szintje")
+
 	# --- Ismételt kérdés ---
 	gs.reset()
+	_no_random(gs)
 	var rep_n := 0
 	for c in gs.characters.values():
 		rep_n += 1 if c.has("repeat") else 0
@@ -121,6 +276,7 @@ func _run() -> void:
 
 	# --- Befejezés-logika ---
 	gs.reset()
+	_no_random(gs)
 	gs.decisions = {"postas_kalman": "isolate", "anya": "let_in"}
 	check(gs.compute_ending() == "anya", "titkos befejezés: Anya")
 	gs.decisions = {"postas_kalman": "let_in", "anya": "let_in"}
@@ -137,6 +293,8 @@ func _run() -> void:
 	gs.guilt = 4
 	check(gs.compute_ending() == "kod", "sok visszaküldött ember → A Köd")
 	gs.reset()
+	_no_random(gs)
+	gs.inspection_at = -1
 
 	# --- Játék indítása ---
 	main = load("res://scenes/main.tscn").instantiate()
@@ -224,6 +382,39 @@ func _run() -> void:
 	check(gs.violations == 0, "nincs szabálysértés")
 	check(gs.pending_news.size() > 0 or gs.night == 2, "hírek a következő reggelre")
 
+	# 2. éjszaka eleje: rádió, boríték, görgetés
+	await _wait_inspect(booth)
+	check(gs.night == 2, "a 2. éjszaka elindult")
+	check(gs.radio_log.any(func(d): return int(d.night) == 2 and not d.news.is_empty()), "a reggeli rádióhírek a rádió naplójába kerültek")
+	check(gs.radio_has_new(), "a rádió jelez: új hír")
+	booth._on_prop("radio")
+	await _frames(2)
+	check(booth.overlay.visible and booth.overlay._title.begins_with("RÁDIÓ"), "a rádióra koppintva a napló nyílik")
+	check(not gs.radio_has_new(), "a rádió hírei meghallgatva")
+	booth.overlay._queue.clear()
+	booth.overlay._next()
+	await _frames(1)
+	check(gs.letters_log.size() == 2 and booth.env.envelope_visible, "a boríték az asztalon, %d levéllel" % gs.letters_log.size())
+	booth._on_prop("envelope")
+	await _frames(2)
+	check(booth.overlay.visible and booth.overlay._style == Overlay.Style.LETTER and booth.overlay._history.size() == 1, "a boríték a legutolsó levélen nyílik, az előző visszalapozható")
+	booth.overlay._queue.clear()
+	booth.overlay._next()
+	var long_text := "\n\n".join(PackedStringArray(range(40).map(func(i): return "Hosszú sor %d, ami nem fér ki egy képernyőre." % i)))
+	booth.overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "TESZT", "text": long_text}, {"style": Overlay.Style.TITLE, "title": "VÉGE"}])
+	await _frames(2)
+	booth.overlay._shown = 99999.0
+	check(booth.overlay.max_scroll() > 0.0, "hosszú oldal: görgethető (%d px)" % int(booth.overlay.max_scroll()))
+	booth.overlay._scroll_target = 0.0
+	booth.overlay._advance()
+	check(booth.overlay._title == "TESZT" and booth.overlay._scroll_target > 0.0, "a Tovább előbb lejjebb görget")
+	booth.overlay._scroll_target = booth.overlay.max_scroll()
+	booth.overlay._advance()
+	check(booth.overlay._title == "VÉGE", "a lap alján lapoz")
+	booth.overlay._queue.clear()
+	booth.overlay._next()
+	await _frames(2)
+
 	# A többi éjszaka: mindenkit beengedünk → kicserélt falu
 	var result := {"ending": ""}
 	main.booth.game_over.connect(func(e): result.ending = e)
@@ -246,8 +437,10 @@ func _run() -> void:
 	check(gs.replaced >= 3, "beengedett Hasonmások: %d" % gs.replaced)
 	check(result.ending == "kicserelt_falu", "befejezés: %s" % result.ending)
 	check(result.ending in gs.endings_found(), "a befejezés felfedezettként mentve")
-	var vp: Array = gs.village_pages()
-	check(vp.size() >= 4 and String(vp[0]).contains("Halászék") and String(vp[0]).contains("Kicserélt háztartások"), "Röszke állapota a döntésekből (%d oldal)" % vp.size())
+	var vp: Array = gs.village_report()
+	check(vp.size() >= 15 and String(vp[0][1]).contains("Kicserélt háztartások") and vp.any(func(it): return String(it[0]).contains("Halászék")), "Röszke állapota egy jelentésben (%d hely)" % vp.size())
+	check(gs.radio_log.size() >= 3 and gs.radio_log.any(func(d): return not d.news.is_empty()), "a rádió naplója a hírekkel (%d nap)" % gs.radio_log.size())
+	check(gs.letters_log.size() >= 3, "anyád levelei a borítékban (%d)" % gs.letters_log.size())
 	check(gs.truth_lines().size() >= 24, "az igazság-oldal minden döntést felsorol (%d)" % gs.truth_lines().size())
 	check(not gs.has_save(), "a mentés törlődött a játék végén")
 

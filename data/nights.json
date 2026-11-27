@@ -16,7 +16,8 @@
         "Csak érvényes irattal rendelkező személy léptethető be.",
         "Irat nélküli személy visszairányítandó.",
         "Kétes esetben a személy átadandó az Elkülönített Ellenőrzésnek. Éjszakai keret: 2 fő.",
-        "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, D – az utazás célja nem igazolt, E – Hasonmás-gyanú."
+        "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, D – az utazás célja nem igazolt, E – Hasonmás-gyanú.",
+        "Visszairányításnál az okot meg kell jelölni (A–F). Körözött vagy kitiltott személy: F."
       ],
       "letter": {
         "genuine": true,
@@ -43,7 +44,7 @@
       "telex": "ÜGYELET – 2-ES ÁTKELŐ\nÚJ ELJÁRÁS LEHELET PRÓBA\nA SZEMÉLY LEHELJEN AZ ÜVEGRE\nA KÁLYHA ÉGJEN A PRÓBA ALATT\nÚJ ELJÁRÁS UV LÁMPA\nA HASONMÁS PECSÉTJE NEM SZÁRAD\nA HASONMÁS NEM LÉLEGZIK",
       "rules": [
         "Lehelet-próba: kérje meg a személyt, hogy leheljen az üvegre. A kályha égjen.",
-        "UV-lámpa: a Hasonmás iratán a pecsét tintája futni kezd."
+        "UV-lámpa: a Hasonmás iratán a pecsét tintája rendszerint futni kezd. Nedves irat tintája is futhat."
       ],
       "letter": {
         "genuine": true,
@@ -216,7 +217,8 @@
         "Vida belép, felveszi a sapkát a párkányról, megforgatja a kezében, aztán visszateszi. »Jól csinálta« mondja. Megsimogatja Dagit, leül veled szemben, és sokáig egyikőtök sem szól.",
         "Amikor kilépsz, visszanézel az ablakra. Vida közel hajol az üveghez, és ráteszi a tenyerét.\nAz üveg nem párásodik.\nVagy csak a felkelő nap miatt nem látod."
       ],
-      "image": "res://art/endings/hajnal.jpg"
+      "image": "res://art/endings/hajnal.jpg",
+      "echo": "Mégis, amikor hazaérsz, sokáig nem veszed le a kabátot. Mintha még várnál valakire az ablak előtt."
     },
     "kicserelt_falu": {
       "title": "A kicserélt falu",
@@ -226,7 +228,8 @@
         "Anyád megterített. A konyha meleg, a kalács túl édes, pont olyan, mint régen. Anyád nézi, ahogy eszel. Nem pislog.",
         "Kinézel a konyhaablakon. Odakint fagy van, az üveg tiszta. Közel hajolsz, és ráleheled.\nNem párásodik.\nAnyád megszólal mögötted: »Ugye, hogy jó itthon, fiam?«"
       ],
-      "image": "res://art/endings/kicserelt_falu.jpg"
+      "image": "res://art/endings/kicserelt_falu.jpg",
+      "echo": "Röszkén azóta néhány ablakban egész éjjel ég a villany. A boltban valaki túl udvariasan köszön."
     },
     "kod": {
       "title": "A Köd",
@@ -236,7 +239,8 @@
         "Felállsz. Dagi a lábad elé ül, és nem enged. Kikerülöd. A sorompó nehezebb, mint gondoltad, de felemelkedik.",
         "Odaát valaki számol, valaki harmonikázik, valaki egy nevet kiabál. A Köd hideg, mint a Tisza novemberben.\nReggel a váltás üresen találja a fülkét. A kályha még meleg."
       ],
-      "image": "res://art/endings/kod.jpg"
+      "image": "res://art/endings/kod.jpg",
+      "echo": "A ködben néha valaki a nevedet mondja. Nem mindig emlékszel, kié a hang."
     },
     "uj_ellenor": {
       "title": "Az új Ellenőr",
@@ -246,7 +250,8 @@
         "Leülsz. A szék meleg, mintha valaki épp most állt volna fel belőle. Az ajtó csendben becsukódik mögötted, és a fénycsík alatta most kifelé világít.",
         "A kémlelőnyíláson át látod a fülkét. Valaki belép, fiatal, egyenruhás, a sapkáját a párkányra teszi. Dagi felnéz rá.\nA távközlő eszköz megszólal. Az első nevet te írod le."
       ],
-      "image": "res://art/endings/uj_ellenor.jpg"
+      "image": "res://art/endings/uj_ellenor.jpg",
+      "echo": "A hátsó ajtó résén még mindig kiszűrődik a fény. Ha arra jársz, nem nézel oda."
     },
     "anya": {
       "title": "Anya",
@@ -256,7 +261,173 @@
         "Elindultok Röszke felé, a hóban. Az ő lehelete fehéren száll előtte, és a tiéd is. Egyszer nézel hátra: a fülkében ég a lámpa, Dagi felugrik az asztalra, és ráül a pecsétekre.",
         "A távközlő eszköz egész éjjel kattog. Senki nem olvassa.\nOtthon a kalács túl édes. Megmondod neki. Megsértődik, aztán nevettek."
       ],
-      "image": "res://art/endings/anya.jpg"
+      "image": "res://art/endings/anya.jpg",
+      "echo": "Anyád esténként kiteszi a lámpást az ablakba. Nem kérdezed, kinek."
+    }
+  },
+  "ending_fragments": [
+    {
+      "if": {
+        "char": "tucsok",
+        "decision": "let_in"
+      },
+      "prio": 5,
+      "text": "A gyermekotthon ablakában egy kisfiú ül. Amikor elmész előtte, abbahagyja a számolást, és int."
+    },
+    {
+      "if": {
+        "char": "tucsok",
+        "decision": "return"
+      },
+      "prio": 5,
+      "text": "A gáton valaki kétszázig számol. Azt hiszed, csak a szél."
+    },
+    {
+      "if": {
+        "char": "vida_ferenc",
+        "decision": "return"
+      },
+      "prio": 6,
+      "text": "Vida sapkája a párkányon marad. Te sem viszed el."
+    },
+    {
+      "if": {
+        "char": "vida_ferenc",
+        "decision": "let_in"
+      },
+      "prio": 6,
+      "text": "A kocsmában Vida egy pohár előtt ül, amihez nem nyúl. Biccent, amikor belépsz. Nem ülsz le mellé."
+    },
+    {
+      "if": {
+        "char": "vida_ferenc",
+        "decision": "isolate"
+      },
+      "prio": 6,
+      "text": "A hátsó ajtó mögül néha két ember hangja jön. Az egyik Vidáé."
+    },
+    {
+      "if": {
+        "char": "halasz_mihaly",
+        "decision": "return"
+      },
+      "prio": 4,
+      "text": "Juliska néni minden este kiteszi a lámpást. Egyszer átviszed neki a postát, és megkínál rétessel. Elfogadod."
+    },
+    {
+      "if": {
+        "char": "halasz_mihaly",
+        "decision": "let_in"
+      },
+      "prio": 4,
+      "text": "A Révész utcában Mihály bácsi a kapuban ül, és mindenkinek köszön. Juliska nénit napok óta nem látta senki."
+    },
+    {
+      "if": {
+        "char": "korus",
+        "decision": "let_in"
+      },
+      "prio": 3,
+      "text": "Vasárnap a gyerekek hamisan énekelnek a templomban. A plébános nem szól rájuk."
+    },
+    {
+      "if": {
+        "char": "korus",
+        "decision": "return"
+      },
+      "prio": 3,
+      "text": "Éjszakánként gyerekdal jön a gát felől, tisztán, hiba nélkül. Becsukod az ablakot."
+    },
+    {
+      "if": {
+        "char": "kardos_ilona",
+        "decision": "return"
+      },
+      "prio": 2,
+      "text": "Az iskolában helyettesítő tanít. A tanári asztalon ott maradt egy piros sál, senki nem viszi el."
+    },
+    {
+      "if": {
+        "char": "rozi_neni",
+        "decision": "let_in"
+      },
+      "prio": 2,
+      "text": "Rozi néni a kapuban dohányzik, és leszid, mert nem köszöntél elég hangosan."
+    },
+    {
+      "if": {
+        "char": "rozi_neni",
+        "decision": "return"
+      },
+      "prio": 2,
+      "text": "Bíróék kapuja nyitva. A padon egy elnyomott csikk."
+    },
+    {
+      "if": {
+        "stat": "comfort",
+        "min": 4
+      },
+      "prio": 1,
+      "text": "Dagit hazavitted. Az ágy végében alszik, és ha rosszat álmodsz, a lábadra fekszik."
+    },
+    {
+      "if": {
+        "stat": "violations",
+        "min": 5
+      },
+      "prio": 1,
+      "text": "A tanácsházán egy férfi kérdezősködik utánad. Nem mondja meg, honnan jött."
+    },
+    {
+      "if": {
+        "complication": "eltunt",
+        "decision": "let_in"
+      },
+      "prio": 3,
+      "text": "Egy asszony megállít a boltban, és megköszöni, hogy hazaengedted az urát. Nem emlékszel az arcára."
+    },
+    {
+      "if": {
+        "complication": "elfogato",
+        "decision": "let_in"
+      },
+      "prio": 3,
+      "text": "A rendőrség reggel egy röszkei házat kutat át. Tudod, kié. Te engedted be."
+    },
+    {
+      "if": {
+        "complication": "kitiltas",
+        "decision": "return"
+      },
+      "prio": 2,
+      "text": "Akit kitiltottak, nem jött vissza. A szabály szerint jól döntöttél. Ezt mondod magadnak."
+    },
+    {
+      "if": {
+        "char": "novak_erzsi",
+        "decision": "let_in"
+      },
+      "prio": 3,
+      "text": "A Petőfi telepen két gyertya ég az ablakban, de csak az egyik mellett mozog árnyék."
+    },
+    {
+      "if": {
+        "char": "novak_edit",
+        "decision": "return"
+      },
+      "prio": 3,
+      "text": "Novákéknál bevetett ágy vár valakit, aki nem jön."
+    }
+  ],
+  "reviews": {
+    "good": {
+      "text": "ÜGYELET – SZEMÉLYÜGY\nLUKÁCS ANDRÁS HATÁRRENDÉSZ\nSZOLGÁLATI ÉRTÉKELÉS DICSÉRET\nSZABÁLYSÉRTÉS {violations}\nÁTHELYEZÉS KÉRVÉNYEZHETŐ\nA 2-ES ÁTKELŐN TOVÁBBI SZOLGÁLAT LEHETSÉGES"
+    },
+    "warn": {
+      "text": "ÜGYELET – SZEMÉLYÜGY\nLUKÁCS ANDRÁS HATÁRRENDÉSZ\nSZOLGÁLATI ÉRTÉKELÉS FIGYELMEZTETÉS\nSZABÁLYSÉRTÉS {violations}\nA SZEMÉLYI ANYAG KIEGÉSZÍTVE"
+    },
+    "bad": {
+      "text": "ÜGYELET – SZEMÉLYÜGY\nLUKÁCS ANDRÁS HATÁRRENDÉSZ\nFEGYELMI ELJÁRÁS\nSZABÁLYSÉRTÉS {violations}\nA HATÁRRENDÉSZ SZOLGÁLATON KÍVÜL\nKÉRDÉSEKET NEM FOGADUNK"
     }
   }
 }

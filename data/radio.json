@@ -1,0 +1,216 @@
+{
+  "_schema": "A fülke rádiója. callsigns: a rutinforgalmazás hívójelei (R2 a fülke, az nem hív). routine: sorsablonok ({hívó}, {hívott}, {üzenet}). specials: kézzel írt forgalmazások, min_night-tól, játékonként egyszer. inspection: a burkolt ellenőrzés bejelentése és az Ügyelet válaszai. forms: tárgyeset (acc) és részes eset (dat) a hívójelekhez: {hívottat}, {hívottnak}.",
+  "callsigns": [
+    "Besáv",
+    "Liget",
+    "Szeged2511",
+    "Nádas"
+  ],
+  "routine": [
+    [
+      "{hívott}, itt {hívó}.",
+      "{üzenet}",
+      "Vétel vége."
+    ],
+    [
+      "Keresem a {hívottat}! {hívott}, jelentkezz!",
+      "…",
+      "{hívó}, itt {hívott}, hallak. Mondjad.",
+      "{üzenet} Vége."
+    ],
+    [
+      "{hívó} hívja a {hívottat}.",
+      "{hívott} figyel.",
+      "{üzenet}",
+      "Vettem. Vége."
+    ],
+    [
+      "{hívott}, itt {hívó}, hogy hallasz?",
+      "Gyengén, de hallak. Mondjad.",
+      "{üzenet}",
+      "Értettem."
+    ],
+    [
+      "{hívó} a {hívottnak}.",
+      "…",
+      "{hívott}, jelentkezz!",
+      "…",
+      "Nem válaszol. Később újra hívom."
+    ]
+  ],
+  "messages": [
+    "Nálunk csend, köd.",
+    "Rádiópróba: egy, kettő, három. Hogy hallasz?",
+    "Áramszünet a laktanyában, a tartalékon vagyunk.",
+    "A Szőregi úton egy szekér áll kivilágítatlanul. Ló nincs előtte.",
+    "Kérek egy időellenőrzést.",
+    "Huszonkét óra tizennégy. Pontosíts.",
+    "A gáton a harmadik lámpa megint nem ég.",
+    "Teát kérünk, ha jön a váltás. Meg cigarettát.",
+    "A sorompónál kutyát láttunk. Nem a miénk.",
+    "Egy fő a nádasban. Nem mozdul. Reggel megnézzük.",
+    "Kifogyott a petróleum, a következő szállítással kérünk.",
+    "A folyó szintje két arasszal lejjebb van, mint tegnap.",
+    "A tanyákon nem ég villany. Áramszünet vagy alszanak.",
+    "Szél fordult, a köd felénk jön.",
+    "Az ügyeletes kéri, hogy a naplót olvashatóan vezessék.",
+    "A szegedi busz nem jött ki. Holnap se fog.",
+    "Elemet kérünk a zseblámpába. Kettőt küldtek.",
+    "Valaki a túlparton kiabál. Nem értjük, mit.",
+    "Visszavonom az előzőt. Tévedés volt.",
+    "A járőr megérkezett, mind a ketten.",
+    "Hideg van. Jelentem, hideg van.",
+    "A rádió zúg, lehet, hogy az antenna.",
+    "Csónakot láttunk a holtágon. Üres.",
+    "A szomszéd tanyán kukorékolt a kakas. Éjjel egykor.",
+    "A Besáv kéri, hogy ne hívják feleslegesen.",
+    "A laktanyában lázas két ember, orvost kérnek reggelre.",
+    "Ismétlem: nincs rendkívüli.",
+    "Lábnyomok a hóban a gáttól a sorompóig. Visszafelé nincs.",
+    "Holnapra fagy várható.",
+    "A váltás késik, nem tudni, mennyit."
+  ],
+  "specials": [
+    {
+      "id": "besav_keres",
+      "min_night": 1,
+      "lines": [
+        "Szeged2511, itt Liget. Keresem a Besávot!",
+        "…",
+        "Besáv, jelentkezz!",
+        "…",
+        "Liget, itt Besáv, hallak. Nálunk csend, köd. Vége."
+      ]
+    },
+    {
+      "id": "nadas_fovel",
+      "min_night": 2,
+      "lines": [
+        "Nádas, itt Szeged2511. Hány fővel jöttetek vissza?",
+        "Szeged2511, itt Nádas. Négy fővel indultunk, négy fővel jöttünk vissza.",
+        "…",
+        "Nádas, hárman mentetek ki."
+      ]
+    },
+    {
+      "id": "r2_keres",
+      "min_night": 3,
+      "lines": [
+        "Keresem az R2-t! R2, jelentkezz!",
+        "…",
+        "Szeged2511, itt R2. Hallak.",
+        "(Nem szóltál bele a rádióba.)"
+      ]
+    },
+    {
+      "id": "integet",
+      "min_night": 4,
+      "lines": [
+        "Besáv, itt Liget. Az emberetek a gáton áll és integet. Visszahívjátok?",
+        "Liget, itt Besáv. Mindenki bent van. Megszámoltuk.",
+        "Akkor kicsoda?",
+        "…",
+        "Már nem integet."
+      ]
+    },
+    {
+      "id": "macska",
+      "min_night": 5,
+      "lines": [
+        "R2, itt Szeged2511. A sorompónál egy szürke macska ül. Kövér. A nevére hallgat.",
+        "…",
+        "R2, a tiétek?"
+      ]
+    },
+    {
+      "id": "vida_hang",
+      "min_night": 6,
+      "lines": [
+        "R2.",
+        "Ne vedd fel. Ez nem a Besáv.",
+        "…",
+        "R2, itt Besáv. Mi volt ez?"
+      ]
+    },
+    {
+      "id": "nem_valaszol",
+      "min_night": 7,
+      "lines": [
+        "Mindenki, itt Ügyelet. Hajnalban váltás.",
+        "Az R2 nem válaszol.",
+        "Megismétlem: az R2 nem válaszol."
+      ]
+    },
+    {
+      "id": "szamolas",
+      "min_night": 3,
+      "lines": [
+        "Nádas, itt Liget. Hallotok valamit a holtág felől?",
+        "Liget, itt Nádas. Valaki számol. Száznegyven körül tart.",
+        "Gyereknek hangzik?",
+        "Nem válaszolok erre."
+      ]
+    },
+    {
+      "id": "lampa",
+      "min_night": 5,
+      "lines": [
+        "Szeged2511, itt Liget. A túlparti fény közelebb van, mint tegnap.",
+        "Liget, ez nem a te dolgod.",
+        "Értettem. Közelebb van."
+      ]
+    }
+  ],
+  "inspection": {
+    "announce": [
+      [
+        "Ügyelet keresi az átkelő összes sávját!",
+        "Ügyelet keresi az átkelő összes sávját!",
+        "Felhívom a figyelmet a feszes szolgálatellátásra.",
+        "Vétel vége."
+      ],
+      [
+        "Ügyelet keresi az átkelő összes sávját!",
+        "Felhívom a figyelmet az előírások pontos betartására.",
+        "Vétel vége."
+      ],
+      [
+        "Ügyelet keresi az átkelő összes sávját! Ismétlem, összes sávját!",
+        "A sávok fokozott figyelemmel lássák el a szolgálatot.",
+        "Vétel vége."
+      ]
+    ],
+    "violation": [
+      "R2, itt Ügyelet. Rögzítettük.",
+      "Vétel vége."
+    ],
+    "ok": [
+      "R2, itt Ügyelet. A szolgálatellátás megfelelő.",
+      "Vétel vége."
+    ]
+  },
+  "flavor": [
+    "…recsegés… népzene…",
+    "…a Röszkei Községi Tanács közleménye: kérjük a lakosságot, éjjel ne nyissanak ajtót…",
+    "…suttogás a frekvenciák között: …andrás… …andrás…",
+    "…csend. Valaki lélegzik a hangszóróban."
+  ],
+  "forms": {
+    "Besáv": {
+      "acc": "Besávot",
+      "dat": "Besávnak"
+    },
+    "Liget": {
+      "acc": "Ligetet",
+      "dat": "Ligetnek"
+    },
+    "Szeged2511": {
+      "acc": "Szeged2511-et",
+      "dat": "Szeged2511-nek"
+    },
+    "Nádas": {
+      "acc": "Nádast",
+      "dat": "Nádasnak"
+    }
+  }
+}

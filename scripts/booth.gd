@@ -4,6 +4,7 @@ class_name Booth
 ## telex/levél/hírek → látogatók (vizsgálat, döntés) → hajnal → következő éjszaka.
 
 signal game_over(ending_id: String)
+signal quit_to_menu
 
 const GS_DECISION := {"let_in": 0, "return": 1, "isolate": 2}
 
@@ -22,6 +23,7 @@ var stamp_btns := {}
 var tool_btns := {}
 var sub_bg: Panel
 var diary_btn: Button
+var radio_btn: Button
 var reason_panel: VBoxContainer
 var _read_until := 0
 var breath_testing := false
@@ -34,6 +36,10 @@ var busy := false
 var flashlight_mode := false
 var _sub_full := ""
 var _sub_shown := 0.0
+var _twin_step := 0          ## ikreknél: hányadik nővérről döntöttél már
+var _twin_keys := []
+var _radio_busy := false
+var menu_panel: Control
 var _sub_sticky := false  ## a köszönés kint marad; minden más olvasásnyi ideig látszik
 
 const REPEAT_2 := ["Már mondtam.", "Megint?", "Nem hallotta?", "Ahogy az előbb is mondtam."]
@@ -116,8 +122,8 @@ func _build_ui() -> void:
 	tool_btns.special.pressed.connect(_tool_special)
 	add_child(tool_btns.special)
 	reason_panel = VBoxContainer.new()
-	reason_panel.position = Vector2(250, 120)
-	reason_panel.size = Vector2(780, 380)
+	reason_panel.position = Vector2(250, 60)
+	reason_panel.size = Vector2(780, 440)
 	reason_panel.visible = false
 	reason_panel.add_theme_constant_override("separation", 6)
 	add_child(reason_panel)
@@ -130,7 +136,7 @@ func _build_ui() -> void:
 	for code in GameState.REASONS:
 		var rb := Button.new()
 		rb.text = "%s – %s" % [code, GameState.REASONS[code]]
-		rb.custom_minimum_size = Vector2(780, 62)
+		rb.custom_minimum_size = Vector2(780, 56)
 		rb.add_theme_font_size_override("font_size", 25)
 		rb.pressed.connect(_decide.bind("return", code))
 		reason_panel.add_child(rb)
@@ -145,6 +151,12 @@ func _build_ui() -> void:
 	diary_btn.add_theme_font_size_override("font_size", 21)
 	diary_btn.pressed.connect(_open_diary)
 	add_child(diary_btn)
+	radio_btn = Button.new()
+	radio_btn.position = Vector2(16, 330)
+	radio_btn.custom_minimum_size = Vector2(226, 84)
+	radio_btn.add_theme_font_size_override("font_size", 21)
+	radio_btn.pressed.connect(show_radio_log)
+	add_child(radio_btn)
 
 	var telex_btn := Button.new()
 	telex_btn.text = "Átirat"
@@ -184,7 +196,84 @@ func _build_ui() -> void:
 	stamp_fx.modulate.a = 0.0
 	stamp_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(stamp_fx)
+	var menu_btn := Button.new()
+	menu_btn.text = "Menü"
+	menu_btn.position = Vector2(16, 8)
+	menu_btn.custom_minimum_size = Vector2(120, 56)
+	menu_btn.add_theme_font_size_override("font_size", 22)
+	menu_btn.pressed.connect(_open_menu)
+	add_child(menu_btn)
 	_set_inspect_enabled(false)
+
+
+# --- Menü: mentés három helyre, kilépés ----------------------------------------
+
+func _open_menu() -> void:
+	if menu_panel:
+		menu_panel.queue_free()
+	get_tree().paused = true
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	menu_panel = ColorRect.new()
+	menu_panel.color = Color(0, 0, 0, 0.86)
+	menu_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	menu_panel.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(menu_panel)
+	var box := VBoxContainer.new()
+	box.position = Vector2(340, 70)
+	box.custom_minimum_size = Vector2(600, 0)
+	box.add_theme_constant_override("separation", 10)
+	menu_panel.add_child(box)
+	var t := Label.new()
+	t.text = "SZÜNET"
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_font_size_override("font_size", 44)
+	box.add_child(t)
+	var note := Label.new()
+	note.text = "A mentés az aktuális utazó érkezésétől folytatódik.\nA már feltett kérdések és próbák nem maradnak meg."
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.add_theme_font_size_override("font_size", 20)
+	note.add_theme_color_override("font_color", Color(0.7, 0.68, 0.6))
+	box.add_child(note)
+	for sl in ["1", "2", "3"]:
+		var b := Button.new()
+		b.text = "Mentés – %s. hely  (%s)" % [sl, GameState.slot_info(sl)]
+		b.custom_minimum_size = Vector2(600, 76)
+		b.add_theme_font_size_override("font_size", 24)
+		b.pressed.connect(_save_slot.bind(sl, b))
+		box.add_child(b)
+	var cont := Button.new()
+	cont.text = "Folytatás"
+	cont.custom_minimum_size = Vector2(600, 76)
+	cont.add_theme_font_size_override("font_size", 26)
+	cont.pressed.connect(_close_menu)
+	box.add_child(cont)
+	var quit := Button.new()
+	quit.text = "Kilépés a menübe"
+	quit.custom_minimum_size = Vector2(600, 76)
+	quit.add_theme_font_size_override("font_size", 26)
+	quit.pressed.connect(func():
+		GameState.save("auto")
+		_close_menu()
+		quit_to_menu.emit())
+	box.add_child(quit)
+
+
+func _save_slot(sl: String, b: Button) -> void:
+	if GameState.has_save(sl) and not b.has_meta("confirm"):
+		b.set_meta("confirm", true)
+		b.text = "Felülírod a(z) %s. helyet? Koppints újra." % sl
+		return
+	GameState.save(sl)
+	if b.has_meta("confirm"):
+		b.remove_meta("confirm")
+	b.text = "Mentve – %s. hely  (%s)" % [sl, GameState.slot_info(sl)]
+
+
+func _close_menu() -> void:
+	get_tree().paused = false
+	if menu_panel:
+		menu_panel.queue_free()
+		menu_panel = null
 
 
 func _btn(parent: Control, t: String, cb: Callable, toggle := false) -> Button:
@@ -223,14 +312,19 @@ func _stamp(col: Color, t: String, cb: Callable) -> Button:
 func _refresh_ui() -> void:
 	var gs = GameState
 	top_label.text = "%d. éjszaka  ·  %s  ·  Elkülönítés: %d" % [gs.night, gs.date_string(), gs.quota_left]
+	if ch.has("twins"):
+		top_label.text = "Döntés: %s" % gs.characters[ch.twins[mini(_twin_step, 1)]].name
+	env.radio_glow = gs.radio_has_new()
+	env.envelope_visible = not gs.letters_log.is_empty()
 	tool_btns.breath.visible = gs.has_tool("breath")
 	tool_btns.flashlight.visible = gs.has_tool("flashlight")
 	tool_btns.special.visible = ch.has("special")
 	diary_btn.text = "Vida naplója\n(új oldal!)" if gs.diary_has_new() else "Vida naplója"
+	radio_btn.text = "Rádiónapló\n(új hír!)" if gs.radio_has_new() else "Rádiónapló"
 	if ch.has("special"):
 		tool_btns.special.text = "» " + String(ch.special.button)
 	if ch.size() > 0:
-		stamp_btns.isolate.disabled = gs.quota_left < gs.isolate_cost(ch) or busy
+		stamp_btns.isolate.disabled = gs.quota_left < (1 if ch.has("twins") else gs.isolate_cost(ch)) or busy
 	env.update_counters(gs)
 	var guilt_v := clampf(gs.effective_guilt() / 4.0, 0.0, 1.0)
 	var post: ColorRect = get_parent().get_node_or_null("PostFX/Rect")
@@ -258,7 +352,7 @@ func _set_inspect_enabled(on: bool) -> void:
 ## Bevezető új játék elején (data/intro.json); a „Kihagyás” gombbal átugorható.
 func play_intro() -> void:
 	var styles := {"title": Overlay.Style.TITLE, "telex": Overlay.Style.TELEX, "letter": Overlay.Style.LETTER,
-		"news": Overlay.Style.NEWS, "ending": Overlay.Style.ENDING}
+		"news": Overlay.Style.NEWS, "ending": Overlay.Style.ENDING, "memory": Overlay.Style.MEMORY}
 	var pages := []
 	for p in GameState.intro_pages():
 		var page: Dictionary = p.duplicate()
@@ -270,7 +364,8 @@ func play_intro() -> void:
 	await overlay.finished
 
 
-func start_night() -> void:
+## resume: mentésből, éjszaka közben – az éjszaka eleji oldalak már lementek.
+func start_night(resume := false) -> void:
 	var gs = GameState
 	var nd: Dictionary = gs.night_data()
 	env.apply_night(nd, gs)
@@ -278,16 +373,22 @@ func start_night() -> void:
 	ch = {}
 	_say("", "")
 	_refresh_ui()
+	if resume and gs.night_started:
+		overlay.show_pages([{"style": Overlay.Style.TITLE, "title": "%d. ÉJSZAKA" % gs.night, "text": gs.date_string()}])
+		await overlay.finished
+		Music.play("night_%d" % gs.night)
+		next_visitor()
+		return
 	var pages := [{"style": Overlay.Style.TITLE, "title": "%d. ÉJSZAKA" % gs.night, "text": gs.date_string()}]
-	var news: Array = gs.take_news()
-	if not news.is_empty():
-		var lines := PackedStringArray()
-		for n in news:
-			lines.append("— " + String(n.text))
-		pages.append({"style": Overlay.Style.NEWS, "title": "REGGELI HÍREK – Röszkei rádió", "text": "\n\n".join(lines)})
-	for vt in gs.village_pages():
-		pages.append({"style": Overlay.Style.NEWS, "title": "RÖSZKE MA", "text": vt})
-	var tx := PackedStringArray(gs.pending_telex)
+	var split: Dictionary = gs.split_news(gs.take_news())
+	gs.log_radio_news(split.radio)
+	if not split.night.is_empty():
+		pages.append({"style": Overlay.Style.MEMORY, "title": "Tegnap éjjel", "text": "\n\n".join(split.night)})
+	var report: Array = gs.village_report()
+	if report.size() > 1:
+		pages.append({"style": Overlay.Style.REPORT, "title": "RÖSZKE MA – tanácsi feljegyzés", "items": report})
+	var tx := PackedStringArray(split.telex)
+	tx.append_array(gs.pending_telex)
 	gs.pending_telex.clear()
 	if gs.violations > 0 and gs.night > 1:
 		tx.append("A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ" % gs.violations)
@@ -296,17 +397,29 @@ func start_night() -> void:
 	var letter: Dictionary = gs.letter_for_night()
 	Music.play("letter" if not letter.is_empty() else "night_%d" % gs.night)
 	if not letter.is_empty():
-		pages.append({"style": Overlay.Style.LETTER, "title": "Levél anyádtól – " + gs.date_string(),
-			"text": letter.text, "genuine": letter.genuine})
-	pages.append({"style": Overlay.Style.TELEX, "title": "ÁTIRAT – " + gs.date_string(), "text": String(nd.telex)})
+		var lt := "Levél anyádtól – " + gs.date_string()
+		gs.log_letter(lt, letter.text, letter.genuine)
+		pages.append({"style": Overlay.Style.LETTER, "title": lt, "text": letter.text, "genuine": letter.genuine})
+	var night_tx := String(nd.telex)
+	var extra: PackedStringArray = gs.complication_telex()
+	if not extra.is_empty():
+		night_tx += "\n\n" + "\n\n".join(extra)
+	pages.append({"style": Overlay.Style.TELEX, "title": "ÁTIRAT – " + gs.date_string(), "text": night_tx})
+	gs.roll_inspection()
 	overlay.show_pages(pages)
 	await overlay.finished
+	gs.night_started = true
+	gs.save("auto")
+	_refresh_ui()
 	Music.play("night_%d" % gs.night)
 	if nd.has("thought"):  # a határőr saját gondolata az éjszaka elején
 		_say("", String(nd.thought))
 		await _wait_read()
 	if gs.diary_has_new():
 		_say("", "Vida naplójában új oldalt találtál.")
+		await _wait_read()
+	if gs.radio_has_new():
+		_say("Rádió", "…recsegés… A rádióban a reggeli hírek mennek.")
 		await _wait_read()
 	_say("", "A Köd megérkezett. Valaki jön a nádas felől.")
 	await _wait_read()
@@ -319,7 +432,16 @@ func next_visitor() -> void:
 	if ch.is_empty():
 		end_night()
 		return
+	# a rádió néha magától megszólal: forgalmazás, vagy az Ügyelet burkolt bejelentése
+	if gs.inspection_at == gs.visitor_index:
+		gs.start_inspection()
+		var ann: Array = gs.radio.inspection.announce
+		await play_chatter(ann[randi() % ann.size()])
+	elif gs.visitor_index > 0 and randf() < 0.25:
+		await play_chatter(gs.next_chatter())
 	tells_now = gs.tells(ch)
+	_twin_step = 0
+	_twin_keys = []
 	asked = {}
 	busy = false
 	visitor = Visitor.new()
@@ -391,12 +513,18 @@ func _ask_reason() -> void:
 	reason_panel.visible = not reason_panel.visible
 
 
+const TWIN_VERB := {"let_in": "elindul a falu felé", "return": "megfordul, és belesétál a ködbe",
+	"isolate": "belép a hátsó ajtón"}
+
+
 func _decide(key: String, reason := "E") -> void:
 	reason_panel.visible = false
 	if busy or ch.is_empty():
 		return
 	var gs = GameState
-	if key == "isolate" and gs.quota_left < gs.isolate_cost(ch):
+	var twins: Array = ch.get("twins", [])
+	var cost: int = 1 if not twins.is_empty() else gs.isolate_cost(ch)
+	if key == "isolate" and gs.quota_left < cost:
 		_say("", "Ma éjjel már nincs több hely az Elkülönített Ellenőrzésnél.")
 		return
 	busy = true
@@ -407,15 +535,39 @@ func _decide(key: String, reason := "E") -> void:
 	_stamp_fx(key)
 	Input.vibrate_handheld(80)
 	await get_tree().create_timer(0.9).timeout
-	var was_human: bool = gs.is_hasonmas(decided) == false
-	gs.decide(decided, GS_DECISION[key], reason)
-	match key:
-		"let_in":
-			_say("", "Felnyitod a sorompót. %s elindul a falu felé." % decided.name)
-		"return":
-			_say("", "Visszairányítod (%s). %s megfordul, és belesétál a ködbe." % [gs.REASONS[reason], decided.name])
-		"isolate":
-			_say("", "Kinyitod a hátsó ajtót. Bentről meleg, sárga fény árad. %s belép. Az ajtó becsukódik." % decided.name)
+	if not twins.is_empty() and _twin_step == 0:
+		# ikrek: előbb az egyik nővér, aztán a másik – a portré csak a második döntés után megy el
+		var first: Dictionary = gs.visitor_view(gs.characters[twins[0]])
+		gs.decide(first, GS_DECISION[key], reason, false)
+		_twin_keys.append(key)
+		_twin_step = 1
+		busy = false
+		_set_inspect_enabled(true)
+		await _inspection_reaction()
+		_say("", "%s döntése megvan. Most %s következik." % [first.name, gs.characters[twins[1]].name])
+		return
+	var people := [decided] if twins.is_empty() else [gs.visitor_view(gs.characters[twins[1]])]
+	var was_human: bool = gs.is_hasonmas(people[0]) == false
+	gs.decide(people[0], GS_DECISION[key], reason)
+	if not twins.is_empty():
+		_twin_keys.append(key)
+		was_human = false
+		for i in 2:
+			if _twin_keys[i] == "return" and gs.is_hasonmas(gs.characters[twins[i]]) == false:
+				was_human = true
+		var n0: String = gs.characters[twins[0]].name
+		var n1: String = gs.characters[twins[1]].name
+		_say("", "%s %s. %s %s." % [n0, TWIN_VERB[_twin_keys[0]], n1, TWIN_VERB[_twin_keys[1]]])
+		key = _twin_keys[1] if _twin_keys[0] == _twin_keys[1] else ("return" if "return" in _twin_keys else _twin_keys[1])
+		_twin_step = 2
+	else:
+		match key:
+			"let_in":
+				_say("", "Felnyitod a sorompót. %s elindul a falu felé." % decided.name)
+			"return":
+				_say("", "Visszairányítod (%s). %s megfordul, és belesétál a ködbe." % [gs.REASONS[reason], decided.name])
+			"isolate":
+				_say("", "Kinyitod a hátsó ajtót. Bentről meleg, sárga fény árad. %s belép. Az ajtó becsukódik." % decided.name)
 	if visitor:
 		visitor.leave(key)
 		await visitor.left
@@ -423,8 +575,9 @@ func _decide(key: String, reason := "E") -> void:
 	env.close_sash()
 	await _wait_read()
 	if key == "return" and was_human:
-		_say("", "...a ködből egy hosszú sikoly hallatszik. Aztán csend.")
+		_say("", "…a ködből egy hosszú sikoly hallatszik. Aztán csend.")
 		await _wait_read()
+	await _inspection_reaction()
 	# Éjjel a kályha kialudhat (3. éjszakától): a lehelet-próba ekkor nem működik
 	if gs.night >= 3 and randf() < 0.3:
 		env.heater_lit = false
@@ -432,6 +585,29 @@ func _decide(key: String, reason := "E") -> void:
 	await get_tree().create_timer(1.0).timeout
 	await _wait_read()
 	next_visitor()
+
+
+## Ellenőrzés alatt az Ügyelet szárazon reagál a rádióban.
+func _inspection_reaction() -> void:
+	var gs = GameState
+	if gs.last_inspection == "":
+		return
+	var lines: Array = gs.radio.inspection[gs.last_inspection]
+	gs.last_inspection = ""
+	await play_chatter(lines)
+
+
+## Forgalmazás a rádióban: soronként, olvasásnyi ideig; bekerül a rádió naplójába.
+func play_chatter(lines: Array) -> void:
+	if lines.is_empty():
+		return
+	_radio_busy = true
+	GameState.log_radio_chatter(lines)
+	env.radio_pulse()
+	for line in lines:
+		_say("Rádió – forgalmazás", String(line))
+		await _wait_read()
+	_radio_busy = false
 
 
 func end_night() -> void:
@@ -445,13 +621,22 @@ func end_night() -> void:
 		Music.play("end_" + end_id)
 		var returned := gs.returned_humans()
 		var pages := []
-		for i in e.pages.size():
-			var txt := String(e.pages[i]).replace("{visszakuldottek}",
+		var body: Array = e.pages.duplicate()
+		var frags: Array = gs.ending_fragments(end_id)
+		if not frags.is_empty():  # a döntéseidből összerakott oldal az utolsó előtt
+			body.insert(body.size() - 1, "\n\n".join(frags))
+		var echo: String = gs.echo_ending()
+		if echo != "" and gs.endings[echo].has("echo"):
+			body[-1] = String(body[-1]) + "\n\n" + String(gs.endings[echo].echo)
+		for i in body.size():
+			var txt := String(body[i]).replace("{visszakuldottek}",
 				", ".join(returned) if returned.size() > 0 else "Idegen hangok, nevek nélkül")
 			pages.append({"style": Overlay.Style.ENDING, "title": e.title if i == 0 else "", "text": txt, "image": e.image})
+		var rv: Dictionary = gs.service_review()
+		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – SZOLGÁLATI ÉRTÉKELÉS",
+			"text": String(rv.text).replace("{violations}", str(gs.violations))})
 		pages.append({"style": Overlay.Style.NEWS, "title": "AZ IGAZSÁG", "text": "\n".join(gs.truth_lines())})
-		for vt in gs.village_pages():
-			pages.append({"style": Overlay.Style.NEWS, "title": "RÖSZKE, A HETEDIK NAP UTÁN", "text": vt})
+		pages.append({"style": Overlay.Style.REPORT, "title": "RÖSZKE, A HETEDIK NAP UTÁN", "items": gs.village_report()})
 		var found := gs.endings_found()
 		var names := PackedStringArray()
 		for id in gs.endings:
@@ -478,6 +663,61 @@ func _tool_documents() -> void:
 		return
 	var gs = GameState
 	doc_view.open(ch, tells_now, gs.has_tool("uv"), gs.date_string(), gs.is_wanted(ch))
+
+
+## A rádió: ha van meghallgatatlan hír, a napokra bontott napló nyílik (visszalapozható);
+## különben egy forgalmazás szól. A napló a „Rádió” gombbal mindig visszanézhető.
+func _open_radio() -> void:
+	var gs = GameState
+	if _radio_busy:
+		return
+	if gs.radio_has_new():
+		show_radio_log()
+		return
+	if gs.radio_log.is_empty() and gs.night == 1 and randf() < 0.5:
+		var fl: Array = gs.radio.flavor
+		_say("Rádió", String(fl[randi() % fl.size()]))
+		return
+	play_chatter(gs.next_chatter())
+
+
+func show_radio_log() -> void:
+	var gs = GameState
+	var pages := []
+	var start := -1
+	var seen := int(gs.tutorial_seen.get("radio", 0))
+	var news_days := 0
+	for day in gs.radio_log:
+		var items := []
+		for n in day.news:
+			items.append(["Röszkei rádió – reggeli hírek", String(n)])
+		for c in day.chatter:
+			items.append(["Forgalmazás", "\n".join(c)])
+		if items.is_empty():
+			continue
+		if not day.news.is_empty():
+			news_days += 1
+			if news_days == seen + 1 and start < 0:
+				start = pages.size()
+		pages.append({"style": Overlay.Style.NEWS, "title": "RÁDIÓ – " + String(day.date), "items": items})
+	if pages.is_empty():
+		_say("Rádió", "…recsegés. Még nincs mit visszahallgatni.")
+		return
+	if start < 0:
+		start = pages.size() - 1
+	gs.mark_radio_read()
+	overlay.show_pages(pages, start)
+
+
+## A boríték: anyád eddigi levelei, a legutolsón nyílik.
+func _open_letters() -> void:
+	var gs = GameState
+	if gs.letters_log.is_empty():
+		return
+	var pages := []
+	for l in gs.letters_log:
+		pages.append({"style": Overlay.Style.LETTER, "title": String(l.title), "text": String(l.text), "genuine": bool(l.genuine)})
+	overlay.show_pages(pages, pages.size() - 1)
 
 
 func _open_diary() -> void:
@@ -588,8 +828,9 @@ func _on_prop(name: String) -> void:
 			overlay.show_pages([{"style": Overlay.Style.TELEX, "title": "ÁTIRAT – " + gs.date_string(), "text": String(gs.night_data().telex)},
 				{"style": Overlay.Style.NEWS, "title": "SZABÁLYZAT – 2-es átkelő", "text": "\n".join(rules)}])
 		"radio":
-			_say("Rádió", ["...recsegés... népzene ...", "...a Röszkei Községi Tanács közleménye: kérjük a lakosságot, éjjel ne nyissanak ajtót...",
-				"...suttogás a frekvenciák között: ...andrás... ...andrás...", "...csend. Valaki lélegzik a hangszóróban."][randi() % 4])
+			_open_radio()
+		"envelope":
+			_open_letters()
 		"door":
 			_say("", ["Bekopogsz. Csend. Aztán valaki visszakopog, pontosan ugyanúgy.", "A kilincs magától lenyomódik, aztán visszaugrik.",
 				"Az ajtó mögül a távközlő eszköz halk kattogása hallatszik."][randi() % 3])

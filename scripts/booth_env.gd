@@ -38,10 +38,20 @@ var sash_open := false
 var _t := 0.0
 var _drag_in_window := false
 
+var radio_glow := false        ## meghallgatatlan hír a rádióban
+var envelope_visible := false:  ## anyád levelei a borítékban
+	set(v):
+		envelope_visible = v
+		if envelope_tex:
+			envelope_tex.visible = v
+var envelope_tex: TextureRect
+var _radio_pulse := 0.0
+
 ## Érinthető tárgyak (a festett kép valódi tárgyain)
 var prop_rects := {
 	"door": Rect2(54, 119, 125, 520),
 	"radio": Rect2(880, 452, 96, 84),
+	"envelope": Rect2(996, 440, 92, 48),
 	"heater": Rect2(1030, 520, 100, 94),
 	"cat": Rect2(1130, 520, 150, 100),
 }
@@ -56,6 +66,9 @@ func _ready() -> void:
 	_build_window()
 	_add_tex("res://art/env/interior.png", Rect2(0, 0, W, H), Color.WHITE, TextureRect.STRETCH_SCALE)
 	_add_tex("res://art/props/radio.png", prop_rects.radio, Color(0.8, 0.8, 0.74))
+	envelope_tex = _add_tex("res://art/props/envelope.png", prop_rects.envelope, Color(0.82, 0.8, 0.72))
+	envelope_tex.rotation = -0.06
+	envelope_tex.visible = false
 	heater_tex = _add_tex("res://art/props/heater.png", prop_rects.heater, Color.WHITE)
 	props = Node2D.new()
 	props.draw.connect(_draw_props)
@@ -275,6 +288,13 @@ func _draw_props() -> void:
 	var a: Vector2 = DOOR_SEAM[0]
 	var b: Vector2 = DOOR_SEAM[1]
 	props.draw_line(a, b, Color(1.0, 0.88, 0.6, 0.55 + 0.1 * sin(_t * 2.0)), gap)
+	# Rádió: halvány, lüktető fény, amíg van meghallgatatlan hír; forgalmazáskor felvillan
+	_radio_pulse = maxf(_radio_pulse - get_process_delta_time() * 0.6, 0.0)
+	var rg := (0.5 + 0.5 * sin(_t * 3.0)) * (1.0 if radio_glow else 0.0) + _radio_pulse
+	if rg > 0.01:
+		var rc: Vector2 = prop_rects.radio.get_center()
+		for i in 4:
+			props.draw_circle(rc, 30.0 + i * 16.0, Color(1.0, 0.8, 0.4, 0.07 * rg))
 	# Kályha: pislákoló narancs fény a padlón
 	var glow := (0.7 + 0.3 * sin(_t * 7.0) * sin(_t * 3.3)) if heater_lit else 0.0
 	heater_tex.modulate = Color(0.6 + 0.4 * glow, 0.55 + 0.3 * glow, 0.5 + 0.1 * glow) if heater_lit else Color(0.4, 0.42, 0.42)
@@ -293,6 +313,8 @@ func _gui_input(event: InputEvent) -> void:
 				_drag_in_window = true
 				window_dragged.emit(event.position)
 			for name in prop_rects:
+				if name == "envelope" and not envelope_visible:
+					continue
 				if prop_rects[name].has_point(event.position):
 					prop_tapped.emit(name)
 					accept_event()
@@ -322,3 +344,7 @@ func breath_puff(global_pos: Vector2, visible_breath: bool, on_glass := true) ->
 	tw.tween_interval(1.4)
 	tw.tween_property(puff, "modulate:a", 0.0, 2.0)
 	tw.tween_callback(puff.queue_free)
+
+
+func radio_pulse() -> void:
+	_radio_pulse = 1.0

@@ -1,0 +1,55 @@
+{
+  "_schema": "Véletlen körülmények (új játékonként sorsolva). expected: a szabályos döntés. truth: az igazság-oldalra ({detail}).",
+  "types": {
+    "elfogato": {
+      "label": "Körözés – elfogatóparancs",
+      "expected": "isolate",
+      "details": ["TSZ-vagyon elleni bűncselekmény", "sikkasztás", "valutaüzérkedés", "csempészet", "üzletszerű orgazdaság"],
+      "telex": "KÖRÖZÉS ELFOGATÓPARANCS {NAME}\nINDOK {DETAIL}\nELKÜLÖNÍTENDŐ",
+      "truth": "Körözött volt: {detail}."
+    },
+    "kitiltas": {
+      "label": "Körözés – kitiltás",
+      "expected": "return:F",
+      "details": ["közbotrány okozása", "tiltott határátlépés kísérlete", "garázdaság"],
+      "telex": "KITILTÁS {NAME}\nRÖSZKE KÖZSÉG TERÜLETÉRŐL KITILTVA ({DETAIL})\nVISSZAIRÁNYÍTANDÓ",
+      "truth": "Ki volt tiltva Röszkéről: {detail}."
+    },
+    "eltunt": {
+      "label": "Körözés – eltűnt személy",
+      "expected": "let_in",
+      "details": ["a családja keresi", "a munkahelye jelentette eltűnését", "a lánya kereste a tanácsnál"],
+      "telex": "ELTŰNT SZEMÉLY {NAME}\n{DETAIL}\nBELÉPTETHETŐ A HOZZÁTARTOZÓKAT ÉRTESÍTENI",
+      "truth": "Eltűnt személyként keresték ({detail})."
+    },
+    "iratok_elvesztek": {
+      "label": "Elveszett iratok",
+      "expected": "return:A",
+      "details": [""],
+      "greeting": "A táskámat a gáton hagytam, benne minden papírom. Visszamenni nem merek érte.",
+      "truth": "Az iratai a gáton maradtak."
+    },
+    "lejart": {
+      "label": "Lejárt irat",
+      "expected": "return:B",
+      "details": [""],
+      "truth": "Az irata tavaly lejárt."
+    },
+    "hamis_engedely": {
+      "label": "Hamisított engedély",
+      "expected": "return:C",
+      "details": [""],
+      "note": "Mellékelt átutazási engedély: a bélyegző betűi elmosódtak, a sorszám nem egyezik a személyiével.",
+      "greeting": "Van engedélyem is, Szegeden vettem. Mármint kaptam.",
+      "truth": "Feketén vett engedéllyel jött."
+    }
+  },
+  "ambiguous_notes": [
+    "A pecsét friss. Az irat szerint tavaly cserélték.",
+    "A pecsét kissé ferde.",
+    "A tinta fényesebb a szokásosnál.",
+    "A fénykép sarka felpöndörödött, mintha vizes lett volna.",
+    "Az aláírás remeg. Lehet, hogy a hidegtől.",
+    "A pecsét egyik betűje hiányzik. A tanácsnál régóta kopott az a bélyegző."
+  ]
+}
