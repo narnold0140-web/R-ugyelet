@@ -4,7 +4,7 @@ Döntésalapú 2D horror. Te vagy az új határrendész egy átkelőn, ahová mi
 
 **Három döntés:** beléptetem · visszairányítom · átadom az Elkülönített Ellenőrzésnek.
 
-▶ **Játszd böngészőből (telefonon is):** https://narnold0140-web.github.io/Hrsz-souls-like/
+▶ **Játszd böngészőből (telefonon is):** https://narnold0140-web.github.io/R2/
 
 Godot 4.4 · iOS / Android / web
 
