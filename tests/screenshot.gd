@@ -39,6 +39,22 @@ func _ready() -> void:
 	if mode == "docs":
 		booth._tool_documents()
 		await get_tree().create_timer(0.3).timeout
+	if mode == "alldocs":  # minden karakter minden irata: <out>_<id>_<n>.png
+		var dv: DocumentView = booth.doc_view
+		for id in GameState.characters:
+			var c: Dictionary = GameState.characters[id]
+			if c.get("documents", []).is_empty():
+				continue
+			dv.open(c, GameState.tells(c), true, GameState.date_string(), false)
+			for k in c.documents.size():
+				await get_tree().create_timer(0.15).timeout
+				await RenderingServer.frame_post_draw
+				var img := get_viewport().get_texture().get_image()
+				img.get_region(Rect2i(16, 12, 1248, 594)).save_png(out.replace(".png", "_%s_%d.png" % [id, k]))
+				dv._page(1)
+			dv.close()
+		get_tree().quit()
+		return
 	if mode == "ending":  # befejezés: <out>_1 az első jelenet-oldal, _2 az igazság-oldal
 		GameState.decisions = {"halasz_mihaly": "let_in", "kardos_ilona": "return", "tucsok": "isolate", "rozi_neni": "return",
 			"barany_geza": "return", "vida_ferenc": "isolate", "postas_kalman": "isolate", "anya": "let_in"}

@@ -32,14 +32,14 @@ func _ready() -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
 	_paper = Control.new()
-	_paper.position = Vector2(220, 24)
-	_paper.size = Vector2(840, 496)
+	_paper.position = Vector2(16, 12)
+	_paper.size = Vector2(1248, 594)
 	_paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_paper.draw.connect(_draw_paper)
 	add_child(_paper)
 
 	var bar := HBoxContainer.new()
-	bar.position = Vector2(300, 530)
+	bar.position = Vector2(300, 620)
 	bar.size = Vector2(700, 76)
 	bar.add_theme_constant_override("separation", 12)
 	add_child(bar)
@@ -125,6 +125,22 @@ func _process(delta: float) -> void:
 		_paper.queue_redraw()
 
 
+const LABEL_W := 175.0
+
+
+func _row_height(f: Font, pair: Array, val_w: float, fs: int) -> float:
+	var hv := f.get_multiline_string_size(String(pair[1]), HORIZONTAL_ALIGNMENT_LEFT, val_w, fs).y
+	var hl := f.get_multiline_string_size(String(pair[0]) + ":", HORIZONTAL_ALIGNMENT_LEFT, LABEL_W, fs - 4).y
+	return maxf(hv, hl) + 4.0
+
+
+func _rows_height(f: Font, rows: Array, val_w: float, fs: int) -> float:
+	var h := 0.0
+	for pair in rows:
+		h += _row_height(f, pair, val_w, fs)
+	return h
+
+
 func _draw_paper() -> void:
 	var f := ThemeDB.fallback_font
 	var r := Rect2(Vector2.ZERO, _paper.size)
@@ -140,36 +156,59 @@ func _draw_paper() -> void:
 	_paper.draw_string(f, Vector2(r.size.x - 300, 36), "MAGYAR NÉPKÖZTÁRSASÁG", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.8, 0.78, 0.68))
 
 	# bal oszlop: igazolványkép (fakó, szépia), alatta pecsét és megjegyzés
-	var photo_r := Rect2(20, 68, 170, 214)
+	var photo_r := Rect2(20, 68, 194, 244)
 	_paper.draw_rect(photo_r.grow(4), Color(0.95, 0.93, 0.86))
 	if _photo:
 		_paper.draw_texture_rect(_photo, photo_r, false, Color(0.95, 0.85, 0.7))
 	_paper.draw_rect(photo_r, Color(0.2, 0.18, 0.15), false, 1.5)
-	var sc := Vector2(105, 340)
+	var sc := Vector2(117, 372)
 	var stamp_col := Color(0.55, 0.12, 0.15, 0.85)
 	_paper.draw_arc(sc, 46, 0, TAU, 40, stamp_col, 5.0)
 	_paper.draw_arc(sc, 35, 0, TAU, 40, stamp_col, 2.0)
 	_paper.draw_string(f, sc + Vector2(-32, 6), "PECSÉT", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, stamp_col)
-	if String(d.get("note", "")) != "":
-		_paper.draw_multiline_string(f, Vector2(14, 410), String(d.note), HORIZONTAL_ALIGNMENT_LEFT, 190, 15, -1,
+	# megjegyzés a pecsét alatt, sortöréssel; ha nem fér ki, kisebb betűvel
+	var note := String(d.get("note", ""))
+	if note != "":
+		var nfs := 19
+		while nfs > 12 and f.get_multiline_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, 200, nfs).y > r.size.y - 440:
+			nfs -= 1
+		_paper.draw_multiline_string(f, Vector2(16, 432 + nfs), note, HORIZONTAL_ALIGNMENT_LEFT, 200, nfs, -1,
 			Color(0.35, 0.22, 0.15))
 
-	# jobb oszlop: minden mező
+	# jobb oszlop: minden mező, sortöréssel; ha nem fér ki, egységesen kisebb betű
 	var rows := [["Név", d.name], ["Született", d.born]]
 	rows.append_array(d.get("fields", []))
 	rows.append_array([["Kiállítva", d.issued], ["Érvényes", d.valid], ["Kiállító", d.stamp]])
+	rows = rows.filter(func(p): return String(p[1]) != "")
+	# sok mező esetén két oszlop, hogy a betű telefonon is olvasható maradjon
+	var cols := 2 if rows.size() > 8 else 1
+	var per := ceili(rows.size() / float(cols))
+	var col_x0 := 240.0
+	var col_w := (r.size.x - col_x0 - 16.0) / cols
+	var val_w := col_w - LABEL_W - 14.0
+	var fs := 24
+	while fs > 15:
+		var fits := true
+		for c in cols:
+			if _rows_height(f, rows.slice(c * per, (c + 1) * per), val_w, fs) > r.size.y - 100.0:
+				fits = false
+		if fits:
+			break
+		fs -= 1
 	var ink := Color(0.12, 0.12, 0.18)
-	var y := 82.0
-	for pair in rows:
-		if String(pair[1]) == "":
-			continue
-		_paper.draw_string(f, Vector2(220, y), String(pair[0]) + ":", HORIZONTAL_ALIGNMENT_LEFT, 190, 17, Color(0.38, 0.34, 0.28))
-		_paper.draw_string(f, Vector2(410, y), String(pair[1]), HORIZONTAL_ALIGNMENT_LEFT, 420, 20, ink)
-		_paper.draw_line(Vector2(410, y + 6), Vector2(r.size.x - 16, y + 6), Color(0.5, 0.45, 0.38, 0.35), 1.0)
-		y += 27.0
-	_paper.draw_string(f, Vector2(220, r.size.y - 12), "Mai dátum: " + date_today, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.4, 0.35, 0.3))
+	for c in cols:
+		var x := col_x0 + c * col_w
+		var y := 64.0
+		for pair in rows.slice(c * per, (c + 1) * per):
+			var lh := _row_height(f, pair, val_w, fs)
+			_paper.draw_multiline_string(f, Vector2(x, y + fs), String(pair[0]) + ":", HORIZONTAL_ALIGNMENT_LEFT, LABEL_W, fs - 4, -1,
+				Color(0.38, 0.34, 0.28))
+			_paper.draw_multiline_string(f, Vector2(x + LABEL_W + 6, y + fs), String(pair[1]), HORIZONTAL_ALIGNMENT_LEFT, val_w, fs, -1, ink)
+			y += lh
+			_paper.draw_line(Vector2(x + LABEL_W + 6, y - 2), Vector2(x + col_w - 12, y - 2), Color(0.5, 0.45, 0.38, 0.35), 1.0)
+	_paper.draw_string(f, Vector2(230, r.size.y - 12), "Mai dátum: " + date_today, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.4, 0.35, 0.3))
 	if wanted:
-		_paper.draw_set_transform(Vector2(560, 300), -0.25)
+		_paper.draw_set_transform(Vector2(760, 330), -0.25)
 		_paper.draw_string(f, Vector2(-120, 0), "KÖRÖZÖTT", HORIZONTAL_ALIGNMENT_LEFT, -1, 56, Color(0.75, 0.1, 0.1, 0.75))
 		_paper.draw_set_transform(Vector2.ZERO)
 
