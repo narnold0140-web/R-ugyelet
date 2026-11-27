@@ -32,6 +32,18 @@ func _ready() -> void:
 	if mode == "docs":
 		booth._tool_documents()
 		await get_tree().create_timer(0.3).timeout
+	if mode == "diaryall":  # minden naplóoldal külön képbe: <out>_01.png …
+		booth._open_diary()
+		var i := 1
+		while booth.overlay.visible:
+			booth.overlay._shown = 9999.0
+			await get_tree().create_timer(0.2).timeout
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(out.replace(".png", "_%02d.png" % i))
+			i += 1
+			booth.overlay._next()
+		get_tree().quit()
+		return
 	if mode == "diary":
 		booth._open_diary()
 		for i in 4:
