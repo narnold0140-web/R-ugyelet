@@ -13,7 +13,8 @@ var characters := {}        ## id -> Dictionary
 var nights: Array = []
 var endings := {}
 var date_prefix := ""
-var diary: Array = []        ## Vida naplója (data/vida_naplo.json)
+var diary: Array = []
+var village := {}            ## Röszke állapota (data/village.json)        ## Vida naplója (data/vida_naplo.json)
 
 # --- Futó állapot (mentésre kerül) ---
 var night := 1
@@ -46,6 +47,7 @@ func _load_data() -> void:
 	endings = n.endings
 	date_prefix = n.date_prefix
 	diary = JSON.parse_string(FileAccess.get_file_as_string("res://data/vida_naplo.json")).entries
+	village = JSON.parse_string(FileAccess.get_file_as_string("res://data/village.json")).places
 
 
 func reset() -> void:
@@ -257,6 +259,20 @@ func truth_lines() -> PackedStringArray:
 		if id == "novak_ikrek":
 			what = "Edit ember volt. Erzsi Hasonmás."
 		out.append("%d. éj · %s: %s. %s" % [int(c.night), c.name, verbs[decisions[id]], what])
+	return out
+
+
+## Röszke állapota: oldalanként összegzés + 4 háztartás (hogy kiférjen a képernyőre).
+func village_pages() -> Array:
+	var lines := PackedStringArray()
+	for id in decisions:
+		if village.has(id):
+			lines.append("%s\n   %s" % [village[id].place, village[id][decisions[id]]])
+	var head := "Kicserélt háztartások: %d   ·   Gyászoló családok: %d   ·   A hátsó ajtó mögött: %d" % [
+		replaced, guilt, isolated]
+	var out := []
+	for k in range(0, lines.size(), 4):
+		out.append(head + "\n\n" + "\n\n".join(lines.slice(k, k + 4)))
 	return out
 
 

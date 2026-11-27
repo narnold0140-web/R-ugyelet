@@ -239,6 +239,8 @@ func start_night() -> void:
 		for n in news:
 			lines.append("— " + String(n.text))
 		pages.append({"style": Overlay.Style.NEWS, "title": "REGGELI HÍREK – Röszkei rádió", "text": "\n\n".join(lines)})
+	for vt in gs.village_pages():
+		pages.append({"style": Overlay.Style.NEWS, "title": "RÖSZKE MA", "text": vt})
 	if gs.violations > 0 and gs.night > 1:
 		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – FIGYELMEZTETÉS",
 			"text": "A 2ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ" % gs.violations})
@@ -364,6 +366,8 @@ func end_night() -> void:
 				", ".join(returned) if returned.size() > 0 else "Idegen hangok, nevek nélkül")
 			pages.append({"style": Overlay.Style.ENDING, "title": e.title if i == 0 else "", "text": txt, "image": e.image})
 		pages.append({"style": Overlay.Style.NEWS, "title": "AZ IGAZSÁG", "text": "\n".join(gs.truth_lines())})
+		for vt in gs.village_pages():
+			pages.append({"style": Overlay.Style.NEWS, "title": "RÖSZKE, A HETEDIK NAP UTÁN", "text": vt})
 		var found := gs.endings_found()
 		var names := PackedStringArray()
 		for id in gs.endings:

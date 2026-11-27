@@ -185,6 +185,8 @@ func _run() -> void:
 	check(gs.replaced >= 3, "beengedett Hasonmások: %d" % gs.replaced)
 	check(result.ending == "kicserelt_falu", "befejezés: %s" % result.ending)
 	check(result.ending in gs.endings_found(), "a befejezés felfedezettként mentve")
+	var vp: Array = gs.village_pages()
+	check(vp.size() >= 4 and String(vp[0]).contains("Halászék") and String(vp[0]).contains("Kicserélt háztartások"), "Röszke állapota a döntésekből (%d oldal)" % vp.size())
 	check(gs.truth_lines().size() >= 20, "az igazság-oldal minden döntést felsorol (%d)" % gs.truth_lines().size())
 	check(not gs.has_save(), "a mentés törlődött a játék végén")
 
