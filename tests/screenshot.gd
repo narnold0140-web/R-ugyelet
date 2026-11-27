@@ -33,6 +33,9 @@ func _ready() -> void:
 			break
 		await get_tree().create_timer(0.25).timeout
 	await get_tree().create_timer(0.5).timeout
+	if mode == "reason":
+		booth._ask_reason()
+		await get_tree().create_timer(0.3).timeout
 	if mode == "docs":
 		booth._tool_documents()
 		await get_tree().create_timer(0.3).timeout

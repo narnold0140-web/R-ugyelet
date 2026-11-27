@@ -26,7 +26,13 @@ var isolated := 0           ## Ellenőrnek átadottak (összesen)
 var violations := 0         ## szabálysértések (az Ügyelet szerint)
 var comfort := 0            ## Dagi simogatása (tompítja a bűntudatot)
 var cat_fed := false
-var decisions := {}         ## char_id -> "let_in" | "return" | "isolate"
+## Visszairányítás okai (a valódi megtagadási okok mintájára)
+const REASONS := {"A": "nincs úti okmánya", "B": "lejárt vagy érvénytelen okmány",
+	"C": "hamis vagy hamisított okmány", "D": "az utazás célja nem igazolt", "E": "Hasonmás-gyanú"}
+
+var decisions := {}
+var reasons := {}            ## char_id -> visszairányítás oka (A–E)
+var pending_telex: Array = []  ## reggel az Ügyelet telexén         ## char_id -> "let_in" | "return" | "isolate"
 var pending_news: Array = []  ## a következő éjszaka elején felolvasandó hírek
 var tutorial_seen := {}
 
@@ -61,6 +67,8 @@ func reset() -> void:
 	cat_fed = false
 	decisions = {}
 	pending_news = []
+	reasons = {}
+	pending_telex = []
 	tutorial_seen = {}
 	quota_left = night_data().quota
 	changed.emit()
@@ -162,7 +170,7 @@ func isolate_cost(ch: Dictionary) -> int:
 # --- Döntés ----------------------------------------------------------------
 
 ## Rögzíti a döntést, frissíti a számlálókat, és visszaadja a következmény-szöveget.
-func decide(ch: Dictionary, d: Decision) -> String:
+func decide(ch: Dictionary, d: Decision, reason := "E") -> String:
 	var key: String = DECISION_KEYS[d]
 	decisions[ch.id] = key
 	var h = is_hasonmas(ch)
@@ -179,6 +187,14 @@ func decide(ch: Dictionary, d: Decision) -> String:
 				guilt += 1  # Edit ember volt
 			if is_wanted(ch):
 				violations += 1
+			# Az Ügyelet csak az iratokon alapuló okot tudja ellenőrizni (A, B).
+			var no_docs: bool = ch.get("documents", []).is_empty()
+			var wrong := (reason == "A" and not no_docs) or (reason == "B" and (no_docs or documents_valid(ch)))
+			if wrong:
+				violations += 1
+			reasons[ch.id] = reason
+			pending_telex.append("VISSZAIRÁNYÍTVA %s – %s%s" % [String(ch.name).to_upper(), String(REASONS[reason]).to_upper(),
+				"\nAZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK" if wrong else ""])
 		Decision.ISOLATE:
 			isolated += isolate_cost(ch)
 			quota_left -= isolate_cost(ch)
@@ -258,7 +274,10 @@ func truth_lines() -> PackedStringArray:
 		var what := "Senki sem tudja, mi volt." if h == null else ("Hasonmás volt." if h else "Ember volt.")
 		if id == "novak_ikrek":
 			what = "Edit ember volt. Erzsi Hasonmás."
-		out.append("%d. éj · %s: %s. %s" % [int(c.night), c.name, verbs[decisions[id]], what])
+		var verb: String = verbs[decisions[id]]
+		if reasons.has(id):
+			verb += " (%s)" % REASONS[reasons[id]]
+		out.append("%d. éj · %s: %s. %s" % [int(c.night), c.name, verb, what])
 	return out
 
 
@@ -323,6 +342,7 @@ func save() -> void:
 		"night": night, "replaced": replaced, "guilt": guilt, "isolated": isolated,
 		"violations": violations, "comfort": comfort, "decisions": decisions,
 		"pending_news": pending_news, "tutorial_seen": tutorial_seen,
+		"reasons": reasons, "pending_telex": pending_telex,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
@@ -348,6 +368,8 @@ func load_save() -> bool:
 	decisions = d.get("decisions", {})
 	pending_news = d.get("pending_news", [])
 	tutorial_seen = d.get("tutorial_seen", {})
+	reasons = d.get("reasons", {})
+	pending_telex = d.get("pending_telex", [])
 	visitor_index = 0
 	cat_fed = false
 	quota_left = night_data().quota

@@ -22,6 +22,7 @@ var stamp_btns := {}
 var tool_btns := {}
 var sub_bg: Panel
 var diary_btn: Button
+var reason_panel: VBoxContainer
 var _read_until := 0
 var breath_testing := false
 var stamp_fx: Label
@@ -109,6 +110,30 @@ func _build_ui() -> void:
 	tool_btns.special.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tool_btns.special.pressed.connect(_tool_special)
 	add_child(tool_btns.special)
+	reason_panel = VBoxContainer.new()
+	reason_panel.position = Vector2(250, 120)
+	reason_panel.size = Vector2(780, 380)
+	reason_panel.visible = false
+	reason_panel.add_theme_constant_override("separation", 6)
+	add_child(reason_panel)
+	var rl := Label.new()
+	rl.text = "A visszairányítás oka:"
+	rl.add_theme_font_size_override("font_size", 26)
+	rl.add_theme_color_override("font_outline_color", Color.BLACK)
+	rl.add_theme_constant_override("outline_size", 8)
+	reason_panel.add_child(rl)
+	for code in GameState.REASONS:
+		var rb := Button.new()
+		rb.text = "%s – %s" % [code, GameState.REASONS[code]]
+		rb.custom_minimum_size = Vector2(780, 62)
+		rb.add_theme_font_size_override("font_size", 25)
+		rb.pressed.connect(_decide.bind("return", code))
+		reason_panel.add_child(rb)
+	var cancel := Button.new()
+	cancel.text = "Mégse"
+	cancel.custom_minimum_size = Vector2(780, 56)
+	cancel.pressed.connect(func(): reason_panel.visible = false)
+	reason_panel.add_child(cancel)
 	diary_btn = Button.new()
 	diary_btn.position = Vector2(16, 424)
 	diary_btn.custom_minimum_size = Vector2(226, 84)
@@ -141,7 +166,7 @@ func _build_ui() -> void:
 	stamps_box.add_theme_constant_override("separation", 8)
 	add_child(stamps_box)
 	stamp_btns.let_in = _stamp(Color(0.25, 0.45, 0.25), "BELÉPTETEM", func(): _decide("let_in"))
-	stamp_btns["return"] = _stamp(Color(0.55, 0.18, 0.15), "VISSZA-\nIRÁNYÍTOM", func(): _decide("return"))
+	stamp_btns["return"] = _stamp(Color(0.55, 0.18, 0.15), "VISSZA-\nIRÁNYÍTOM", _ask_reason)
 	stamp_btns.isolate = _stamp(Color(0.12, 0.12, 0.12), "ELKÜLÖNÍTETT\nELLENŐRZÉS", func(): _decide("isolate"))
 
 	stamp_fx = Label.new()
@@ -217,6 +242,7 @@ func _set_inspect_enabled(on: bool) -> void:
 		b.disabled = not on
 	if not on:
 		questions_panel.visible = false
+		reason_panel.visible = false
 		if tool_btns.flashlight.button_pressed:
 			tool_btns.flashlight.button_pressed = false
 	_refresh_ui()
@@ -241,9 +267,12 @@ func start_night() -> void:
 		pages.append({"style": Overlay.Style.NEWS, "title": "REGGELI HÍREK – Röszkei rádió", "text": "\n\n".join(lines)})
 	for vt in gs.village_pages():
 		pages.append({"style": Overlay.Style.NEWS, "title": "RÖSZKE MA", "text": vt})
+	var tx := PackedStringArray(gs.pending_telex)
+	gs.pending_telex.clear()
 	if gs.violations > 0 and gs.night > 1:
-		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – FIGYELMEZTETÉS",
-			"text": "A 2ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ" % gs.violations})
+		tx.append("A 2ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ" % gs.violations)
+	if not tx.is_empty():
+		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – NYILVÁNTARTÁS", "text": "\n\n".join(tx)})
 	var letter: Dictionary = gs.letter_for_night()
 	Music.play("letter" if not letter.is_empty() else "night_%d" % gs.night)
 	if not letter.is_empty():
@@ -311,7 +340,16 @@ func _build_questions() -> void:
 		questions_panel.add_child(b)
 
 
-func _decide(key: String) -> void:
+## A visszairányítás okát meg kell jelölni (A–E).
+func _ask_reason() -> void:
+	if busy or ch.is_empty():
+		return
+	questions_panel.visible = false
+	reason_panel.visible = not reason_panel.visible
+
+
+func _decide(key: String, reason := "E") -> void:
+	reason_panel.visible = false
 	if busy or ch.is_empty():
 		return
 	var gs = GameState
@@ -327,12 +365,12 @@ func _decide(key: String) -> void:
 	Input.vibrate_handheld(80)
 	await get_tree().create_timer(0.9).timeout
 	var was_human: bool = gs.is_hasonmas(decided) == false
-	gs.decide(decided, GS_DECISION[key])
+	gs.decide(decided, GS_DECISION[key], reason)
 	match key:
 		"let_in":
 			_say("", "Felnyitod a sorompót. %s elindul a falu felé." % decided.name)
 		"return":
-			_say("", "Visszaküldöd. %s megfordul, és belesétál a ködbe." % decided.name)
+			_say("", "Visszairányítod (%s). %s megfordul, és belesétál a ködbe." % [gs.REASONS[reason], decided.name])
 		"isolate":
 			_say("", "Kinyitod a hátsó ajtót. Bentről meleg, sárga fény árad. %s belép. Az ajtó becsukódik." % decided.name)
 	if visitor:

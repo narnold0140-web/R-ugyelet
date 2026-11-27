@@ -11,11 +11,12 @@
         "documents",
         "questions"
       ],
-      "telex": "ÜGYELET – 2ES ÁTKELŐ\nÜDVÖZÖLJÜK LUKÁCS ANDRÁS HATÁRRENDÉSZT\nVIDA FERENC ŐRMESTER SZOLGÁLATON KÍVÜL TÁVOZOTT KÉRDÉSEKET NEM FOGADUNK\nA KÖD 19 ÓRAKOR ÉRKEZIK\nJÓ SZOLGÁLATOT",
+      "telex": "ÜGYELET – 2ES ÁTKELŐ\nÜDVÖZÖLJÜK LUKÁCS ANDRÁS HATÁRRENDÉSZT\nVIDA FERENC ŐRMESTER SZOLGÁLATON KÍVÜL TÁVOZOTT KÉRDÉSEKET NEM FOGADUNK\nA KÖD 19 ÓRAKOR ÉRKEZIK\nA VISSZAIRÁNYÍTÁS OKÁT MINDEN ESETBEN MEG KELL JELÖLNI\nJÓ SZOLGÁLATOT",
       "rules": [
         "Csak érvényes irattal rendelkező személy léptethető be.",
         "Irat nélküli személy visszairányítandó.",
-        "Kétes esetben a személy átadandó az Elkülönített Ellenőrzésnek. Éjszakai keret: 2 fő."
+        "Kétes esetben a személy átadandó az Elkülönített Ellenőrzésnek. Éjszakai keret: 2 fő.",
+        "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, D – az utazás célja nem igazolt, E – Hasonmás-gyanú."
       ],
       "letter": {
         "genuine": true,

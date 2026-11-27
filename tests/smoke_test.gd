@@ -77,6 +77,15 @@ func _run() -> void:
 	check(not gs.documents_valid(gs.characters.rozi_neni) or gs.night > 99, "Rozi néni irata lejárt")
 	check(not gs.documents_valid(gs.characters.tucsok), "Tücsöknek nincs irata")
 
+	# --- Visszairányítás oka ---
+	gs.reset()
+	gs.decide(gs.characters.tucsok, gs.Decision.RETURN, "A")
+	check(gs.violations == 0, "Tücsök, A (nincs irat): helyes indoklás")
+	gs.decide(gs.characters.kardos_ilona, gs.Decision.RETURN, "B")
+	check(gs.violations == 1, "Kardos, B (lejárt irat): hibás indoklás, szabálysértés")
+	check(" ".join(gs.pending_telex).contains("KARDOS ILONA") and " ".join(gs.pending_telex).contains("NEM FELEL MEG"), "a reggeli telex idézi az okot")
+	check(" ".join(gs.truth_lines()).contains("nincs úti okmánya"), "az igazság-oldalon az ok is látszik")
+
 	# --- Befejezés-logika ---
 	gs.reset()
 	gs.decisions = {"postas_kalman": "isolate", "anya": "let_in"}
