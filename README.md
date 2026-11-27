@@ -21,7 +21,7 @@ Godot 4.4 · iOS / Android / web
 Minden koppintással megy (egérrel is):
 - **Iratok / Lehelet / Lámpa:** az ellenőrző eszközök. A lámpánál húzd az ujjad az ablakon, és figyeld az árnyékot.
 - **Kérdezés:** 3 kérdés minden utazónak.
-- **A fülke tárgyai is érinthetők:** telex, szabálylapok, napló, fiók (Vida levele), fénykép, rádió, ajtó, kályha, óra, Dagi.
+- **A fülke tárgyai is érinthetők:** ajtó, rádió, kályha, Dagi; a telex (és a szabályzat) a Telex gombról.
 
 ## Teszt
 ```bash

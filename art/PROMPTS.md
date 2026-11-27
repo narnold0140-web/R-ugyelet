@@ -8,7 +8,7 @@ Eszköz: `tools/sd_gen.py` – SDXL-Turbo, CPU-n, 4 lépés, guidance 0 (ingyene
 | Kép | Prompt | Seed | Méret |
 |---|---|---|---|
 | Karakterek | `upper body of <a karakter "prompt" mezője a data/characters.json-ban> standing at night, plain dark background` | 7 vagy 13 (lásd lent) | 576×768 |
-| `env/interior.png` | `first person view from a chair inside a small guard booth, one large window straight ahead in the middle of the wall, foggy night outside, walls with papers on both sides, desk edge at the bottom` → `tools/make_interior.py env/interior_source.jpg 292 58 1232 424 0.2` | 8 | 1024×576 |
+| `env/interior.png` | `first person view from a chair inside a small guard booth, one large window straight ahead in the middle of the wall, foggy night outside, walls with papers on both sides, desk edge at the bottom` → `tools/make_interior.py env/interior_source.png 292 58 1232 424 0.2` | 8 | 1024×576 |
 | `env/outside.jpg` | `night view of a muddy border crossing in thick fog, red and white barrier pole, lonely street lamp, reeds, river, no people` | 5 | 1024×576 |
 | `props/*` | `<tárgy>, isolated on plain white background`, majd `rembg` (u2net) háttér-eltávolítás | 4 / 17 | 640×512 |
 

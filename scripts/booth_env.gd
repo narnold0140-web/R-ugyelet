@@ -40,8 +40,7 @@ var _drag_in_window := false
 
 ## Érinthető tárgyak (a festett kép valódi tárgyain)
 var prop_rects := {
-	"door": Rect2(42, 112, 130, 420),
-	"telex": Rect2(40, 500, 150, 110),
+	"door": Rect2(54, 119, 125, 520),
 	"radio": Rect2(880, 452, 96, 84),
 	"heater": Rect2(1030, 520, 100, 94),
 	"cat": Rect2(1130, 520, 150, 100),
@@ -56,7 +55,6 @@ func _ready() -> void:
 	opening = Rect2(cfg.opening[0], cfg.opening[1], cfg.opening[2], cfg.opening[3])
 	_build_window()
 	_add_tex("res://art/env/interior.png", Rect2(0, 0, W, H), Color.WHITE, TextureRect.STRETCH_SCALE)
-	_add_door()
 	_add_tex("res://art/props/radio.png", prop_rects.radio, Color(0.8, 0.8, 0.74))
 	heater_tex = _add_tex("res://art/props/heater.png", prop_rects.heater, Color.WHITE)
 	props = Node2D.new()
@@ -80,20 +78,8 @@ func _add_tex(path: String, r: Rect2, mod: Color, mode := TextureRect.STRETCH_KE
 	return t
 
 
-## Az ajtó a bal oldalfalon, perspektívában: a közeli éle magasabb, a sarok felé
-## rövidül; az alja az írógépes asztal mögött tűnik el.
-const DOOR_QUAD := [Vector2(42, 108), Vector2(176, 150), Vector2(176, 524), Vector2(42, 536)]
-
-
-func _add_door() -> void:
-	var tex: Texture2D = load("res://art/props/door.png")
-	var poly := Polygon2D.new()
-	poly.texture = tex
-	poly.polygon = PackedVector2Array(DOOR_QUAD)
-	var ts := Vector2(tex.get_size())
-	poly.uv = PackedVector2Array([Vector2.ZERO, Vector2(ts.x, 0), ts, Vector2(0, ts.y)])
-	poly.color = Color(0.6, 0.62, 0.55)
-	add_child(poly)
+## Az ajtó a festett kép része (tools/inpaint_door.py); itt csak a rés fénye.
+const DOOR_SEAM := [Vector2(176, 140), Vector2(176, 600)]
 
 
 # --- Ablak, külvilág, csúszó üveg ----------------------------------------------
@@ -138,7 +124,7 @@ func _build_window() -> void:
 	window_view.add_child(fog)
 
 	visitor_root = Node2D.new()
-	visitor_root.position = Vector2(opening.get_center().x - window_rect.position.x, window_rect.size.y + 125)
+	visitor_root.position = Vector2(opening.get_center().x - window_rect.position.x, window_rect.size.y + 60)
 	window_view.add_child(visitor_root)
 
 	fog_front = ColorRect.new()
@@ -294,8 +280,8 @@ func _draw_light() -> void:
 func _draw_props() -> void:
 	# Az Ellenőr ajtaja: a rés mentén szivárgó fény az átadásokkal nő
 	var gap := 1.5 + isolated_level * 1.4
-	var a: Vector2 = DOOR_QUAD[1] + Vector2(-2, 6)
-	var b: Vector2 = DOOR_QUAD[2] + Vector2(-2, -4)
+	var a: Vector2 = DOOR_SEAM[0]
+	var b: Vector2 = DOOR_SEAM[1]
 	props.draw_line(a, b, Color(1.0, 0.88, 0.6, 0.55 + 0.1 * sin(_t * 2.0)), gap)
 	# Kályha: pislákoló narancs fény a padlón
 	var glow := (0.7 + 0.3 * sin(_t * 7.0) * sin(_t * 3.3)) if heater_lit else 0.0

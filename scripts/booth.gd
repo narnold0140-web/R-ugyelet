@@ -108,6 +108,13 @@ func _build_ui() -> void:
 	tool_btns.breath = _btn(tools_box, "Lehelet", _tool_breath)
 	tool_btns.flashlight = _btn(tools_box, "Lámpa", _tool_flashlight, true)
 
+	var telex_btn := Button.new()
+	telex_btn.text = "Telex"
+	telex_btn.custom_minimum_size = Vector2(112, 72)
+	telex_btn.position = Vector2(400, 626)
+	telex_btn.pressed.connect(func(): _on_prop("telex"))
+	add_child(telex_btn)
+
 	ask_btn = Button.new()
 	ask_btn.text = "Kérdezés"
 	ask_btn.custom_minimum_size = Vector2(150, 72)

@@ -7,7 +7,7 @@ class_name Visitor
 signal arrived
 signal left
 
-const DISPLAY_H := 470.0
+const DISPLAY_H := 330.0  # néhány méterre az ablaktól: derékig látszik
 const SHADOW_FAST := 14.0
 const SHADOW_LATE := 1.2
 

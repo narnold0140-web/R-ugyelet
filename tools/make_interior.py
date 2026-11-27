@@ -9,9 +9,10 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 src = Image.open(sys.argv[1]).convert("RGB")
-bx, by = int(src.width * 0.025), int(src.height * 0.03)
-src = src.crop((bx, by, src.width - bx, src.height - by))
 W, H = 1280, 720
+if src.size != (W, H):  # nyers generált kép: papírkeret le, teljes képernyőre
+    bx, by = int(src.width * 0.025), int(src.height * 0.03)
+    src = src.crop((bx, by, src.width - bx, src.height - by))
 canvas = src.resize((W, H), Image.LANCZOS)
 x0, y0, x1, y1 = map(int, sys.argv[2:6])
 thr = float(sys.argv[6]) if len(sys.argv) > 6 else 0.4

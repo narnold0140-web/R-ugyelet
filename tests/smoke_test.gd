@@ -62,7 +62,7 @@ func _run() -> void:
 		if not ResourceLoader.exists("res://art/characters/%s.jpg" % id):
 			missing.append(id)
 	check(missing.is_empty(), "minden karakternek van festett portréja %s" % str(missing))
-	for p in ["res://art/env/interior.png", "res://art/env/outside.jpg", "res://art/props/cat_sit.png", "res://art/props/door.png"]:
+	for p in ["res://art/env/interior.png", "res://art/env/outside.jpg", "res://art/props/cat_sit.png", "res://art/props/radio.png"]:
 		check(ResourceLoader.exists(p), "kép: " + p)
 	check(gs.documents_valid(gs.characters.kardos_ilona), "Kardos iratai érvényesek")
 	check(not gs.documents_valid(gs.characters.rozi_neni) or gs.night > 99, "Rozi néni irata lejárt")
