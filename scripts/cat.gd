@@ -174,12 +174,5 @@ func _draw_sprite() -> void:
 			var z := fmod(_t, 3.0)
 			draw_string(font, Vector2(-sz.x / 2 + 8, -sz.y + 20 - z * 10), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 18,
 				Color(0.95, 0.92, 0.85, 1.0 - z / 3.0))
-		Mood.PURR:
-			draw_string(font, Vector2(sz.x / 2 - 20, -sz.y + 20), "rrrr", HORIZONTAL_ALIGNMENT_LEFT, -1, 16,
-				Color(0.95, 0.9, 0.75, 0.85))
-		Mood.HISS:
-			draw_string(font, Vector2(sz.x / 2 - 30, -sz.y + 10), "SSSZ!", HORIZONTAL_ALIGNMENT_LEFT, -1, 20,
-				Color(1.0, 0.45, 0.35, 0.95))
-		Mood.YAWN:
-			draw_string(font, Vector2(sz.x / 2 - 20, -sz.y + 20), "...", HORIZONTAL_ALIGNMENT_LEFT, -1, 18,
-				Color(0.9, 0.9, 0.85, 0.8))
+		_:
+			pass  # a többi hangulatot a mozgás mutatja (remegés, felborzolódás), felirat nélkül

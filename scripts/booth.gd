@@ -489,14 +489,14 @@ func _on_prop(name: String) -> void:
 		"cat":
 			if not ch.is_empty() and gs.has_tool("cat") and not busy:
 				env.cat.react(String(tells_now.get("cat", "ignore")))
-				var txt: String = {"purr": "Dagi odasétál az ablakhoz, és dorombolni kezd.",
-					"hiss": "Dagi szőre felborzolódik. Fúj, aztán bebújik az asztal alá.",
-					"ignore": "Dagi ásít. Nem érdekli."}.get(String(tells_now.get("cat", "ignore")), "")
-				_say("Dagi", txt)
+				var txt: String = {"purr": "Dagi odasétál az ablakhoz, és dorombolva a lábadhoz dörgölőzik.",
+					"hiss": "Dagi szőre felborzolódik. Fúj egyet az ablak felé, aztán bebújik az asztal alá.",
+					"ignore": "Dagi felemeli a fejét, ásít egyet, és visszaalszik."}.get(String(tells_now.get("cat", "ignore")), "")
+				_say("", txt)
 			else:
 				env.cat.pet()
 				gs.pet_cat()
-				_say("Dagi", "Megsimogatod. Dorombol. Egy kicsit könnyebb.")
+				_say("", "Megvakarod Dagi füle tövét. Dorombolni kezd, és egy kicsit könnyebb lesz minden.")
 		"telex":
 			var rules := PackedStringArray()
 			for n in gs.night:
