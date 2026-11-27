@@ -71,9 +71,15 @@ func _build_ui() -> void:
 	top_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	add_child(top_label)
 
+	var hud := ColorRect.new()
+	hud.position = Vector2(0, 614)
+	hud.size = Vector2(1280, 106)
+	hud.color = Color(0.03, 0.035, 0.03, 0.9)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(hud)
 	var sub_bg := Panel.new()
-	sub_bg.position = Vector2(402, 440)
-	sub_bg.size = Vector2(590, 96)
+	sub_bg.position = Vector2(300, 530)
+	sub_bg.size = Vector2(680, 80)
 	sub_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.03, 0.04, 0.04, 0.82)
@@ -81,13 +87,13 @@ func _build_ui() -> void:
 	sub_bg.add_theme_stylebox_override("panel", sb)
 	add_child(sub_bg)
 	speaker = Label.new()
-	speaker.position = Vector2(416, 442)
+	speaker.position = Vector2(316, 532)
 	speaker.add_theme_font_size_override("font_size", 17)
 	speaker.add_theme_color_override("font_color", Color(0.85, 0.65, 0.4))
 	add_child(speaker)
 	subtitle = Label.new()
-	subtitle.position = Vector2(416, 466)
-	subtitle.size = Vector2(564, 66)
+	subtitle.position = Vector2(316, 554)
+	subtitle.size = Vector2(650, 54)
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	subtitle.add_theme_font_size_override("font_size", 18)
 	subtitle.add_theme_color_override("font_color", Color(0.9, 0.88, 0.8))
@@ -109,7 +115,7 @@ func _build_ui() -> void:
 	ask_btn.pressed.connect(func(): questions_panel.visible = not questions_panel.visible)
 	add_child(ask_btn)
 	questions_panel = VBoxContainer.new()
-	questions_panel.position = Vector2(330, 390)
+	questions_panel.position = Vector2(330, 330)
 	questions_panel.size = Vector2(620, 220)
 	questions_panel.visible = false
 	questions_panel.add_theme_constant_override("separation", 6)
@@ -222,6 +228,8 @@ func start_night() -> void:
 		pages.append({"style": Overlay.Style.LETTER, "title": "Levél anyádtól – " + gs.date_string(),
 			"text": letter.text, "genuine": letter.genuine})
 	pages.append({"style": Overlay.Style.TELEX, "title": "TELEX – " + gs.date_string(), "text": String(nd.telex)})
+	pages.append({"style": Overlay.Style.LETTER, "title": "A fiókban, Vida írása",
+		"text": VIDA_DRAWER[clampi(gs.night - 1, 0, VIDA_DRAWER.size() - 1)], "genuine": false})
 	overlay.show_pages(pages)
 	await overlay.finished
 	_say("", "A Köd megérkezett. Valaki jön a nádas felől.")
@@ -244,6 +252,8 @@ func next_visitor() -> void:
 	_build_questions()
 	env.cat.wake()
 	await visitor.arrived
+	env.open_sash()
+	await get_tree().create_timer(0.6).timeout
 	_say(String(ch.name) + " – " + String(ch.title), String(ch.greeting))
 	visitor.speak(2.5)
 	_set_inspect_enabled(true)
@@ -294,6 +304,7 @@ func _decide(key: String) -> void:
 		visitor.leave(key)
 		await visitor.left
 		visitor = null
+	env.close_sash()
 	if key == "return" and was_human:
 		await get_tree().create_timer(0.8).timeout
 		_say("", "...a ködből egy hosszú sikoly hallatszik. Aztán csend.")
@@ -384,32 +395,15 @@ func _on_prop(name: String) -> void:
 				gs.pet_cat()
 				_say("Dagi", "Megsimogatod. Dorombol. Egy kicsit könnyebb.")
 		"telex":
-			overlay.show_pages([{"style": Overlay.Style.TELEX, "title": "TELEX – " + gs.date_string(), "text": String(gs.night_data().telex)}])
-		"rules":
 			var rules := PackedStringArray()
 			for n in gs.night:
 				for r in gs.nights[n].rules:
 					rules.append("• " + String(r))
-			overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "SZABÁLYZAT – 2-es átkelő", "text": "\n".join(rules)}])
-		"logbook":
-			var lines := PackedStringArray()
-			for id in gs.decisions:
-				var c: Dictionary = gs.characters[id]
-				lines.append("%d. éj – %s: %s" % [int(c.night), c.name,
-					{"let_in": "beléptetve", "return": "visszairányítva", "isolate": "elkülönítve"}[gs.decisions[id]]])
-			overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "Szolgálati napló",
-				"text": "\n".join(lines) if lines.size() > 0 else "Még üres. Vida utolsó bejegyzése: „Az ember lehelete látszik a hidegben.”"}])
-		"drawer":
-			overlay.show_pages([{"style": Overlay.Style.LETTER, "title": "A fiókban",
-				"text": VIDA_DRAWER[clampi(gs.night - 1, 0, VIDA_DRAWER.size() - 1)], "genuine": false}])
-		"photo":
-			_say("", "Anyád és te, a révfalui búcsúban. A hátoldalán: „Gyere haza épségben.”" if gs.replaced < 3
-				else "A fényképen két arc van. Nem emlékszel, hogy mosolyogtatok volna.")
+			overlay.show_pages([{"style": Overlay.Style.TELEX, "title": "TELEX – " + gs.date_string(), "text": String(gs.night_data().telex)},
+				{"style": Overlay.Style.NEWS, "title": "SZABÁLYZAT – 2-es átkelő", "text": "\n".join(rules)}])
 		"radio":
 			_say("Rádió", ["...recsegés... népzene ...", "...a Révfalui Tanács közleménye: kérjük a lakosságot, éjjel ne nyissanak ajtót...",
 				"...suttogás a frekvenciák között: ...andrás... ...andrás...", "...csend. Valaki lélegzik a hangszóróban."][randi() % 4])
-		"wanted":
-			_say("", "Körözési tábla. " + ("A te arcod is ott van." if "lukacs_andras" in gs.night_data().env.get("wanted", []) else "Idegen arcok."))
 		"door":
 			_say("", ["Bekopogsz. Csend. Aztán valaki visszakopog, pontosan ugyanúgy.", "A kilincs magától lenyomódik, aztán visszaugrik.",
 				"Az ajtó mögül halk telexkattogás hallatszik."][randi() % 3])
@@ -419,10 +413,6 @@ func _on_prop(name: String) -> void:
 				_say("", "Újra begyújtod a kályhát. Lassan melegszik.")
 			else:
 				_say("", "A kályha ég. Petróleumszag.")
-		"clock":
-			_say("", "Az óra megállt. Hajnali 3:17." if env.clock_stopped else "Ketyeg. Mintha lassabban, mint kellene.")
-		"mug":
-			_say("", {"warm": "Vida bögréje. Valaki teát főzött bele. Nem te.", "cold": "Hideg tea.", "empty": "Üres. A fenekén egy szó, karcolva: NE."}.get(env.tea_state, ""))
 
 
 # --- Felirat és pecsét-effekt ---------------------------------------------------

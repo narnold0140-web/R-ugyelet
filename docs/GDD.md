@@ -33,7 +33,7 @@
 Befejezések: **Hajnal**, **A kicserélt falu**, **A Köd**, **Az új Ellenőr**, **Anya** (titkos).
 
 ## Környezet (éjszakánként változik)
-Esőerősség / hó / álló köd, egyre közelebbi túlparti fény, gyűlő szabálylapok, körözési tábla (a 6. éjjel a te arcod), megálló óra, kialvó kályha, Vida levelének lapjai a fiókban, Dagi viselkedése.
+Egyetlen festett belső tér (asztal, ajtó, ablak egy perspektívában). A középső ablaktábla csúszik: a látogató érkezésekor félrehúzódik, hogy tisztán látsszon. Éjszakánként változik: eső / hó / álló köd, egyre közelebbi túlparti fény, repedés és tenyérnyomok az üvegen (bűntudat), szélesedő fénycsík az Ellenőr ajtaja mentén (átadások), kialvó kályha, Dagi viselkedése, Vida levelének újabb lapja.
 
 ## Grafika
 Minden kép ingyenes, helyben futó AI-val (SDXL-Turbo, CPU) készült, egységes stílus-előtaggal; a promptok és seedek: [`art/PROMPTS.md`](../art/PROMPTS.md). A mozgás kódból jön: légzés, ringás, remegés, rángás, csöpögés, késő árnyék, beúszás a ködből, Dagi hangulatai.

@@ -2,7 +2,8 @@
 """A kiválasztott fülke-képből 1280x720-as belső teret készít (a papírkeretet
 levágja, teljes képernyőre méretez), és az ablaktáblák helyét átlátszóvá vágja
 a megadott ablak-téglalapon belül. A befoglaló téglalapot a data/environment.json-ba írja.
-Használat: make_interior.py <forrás.png> <x0> <y0> <x1> <y1> [küszöb]"""
+Használat: make_interior.py <forrás> <x0> <y0> <x1> <y1> <küszöb> [nyílás: ox0 oy0 ox1 oy1]
+A nyílás téglalapja keretestül átlátszó lesz: oda kerül a csúszó üvegtábla."""
 import json, sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -22,6 +23,11 @@ mask = (lum > thr) & (sat < 0.4)
 roi = np.zeros_like(mask)
 roi[y0:y1, x0:x1] = True
 mask &= roi
+opening = None
+if len(sys.argv) > 10:
+    ox0, oy0, ox1, oy1 = map(int, sys.argv[7:11])
+    mask[oy0:oy1, ox0:ox1] = True
+    opening = [ox0, oy0, ox1 - ox0, oy1 - oy0]
 m = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
 m = m.filter(ImageFilter.GaussianBlur(1.0))
 alpha = 255 - np.asarray(m)
@@ -30,5 +36,7 @@ Image.fromarray(rgba, "RGBA").save("art/env/interior.png")
 ys, xs = np.where(np.asarray(m) > 128)
 cfg = json.load(open("data/environment.json"))
 cfg["window"] = [int(xs.min()), int(ys.min()), int(xs.max() - xs.min()), int(ys.max() - ys.min())]
+if opening:
+    cfg["opening"] = opening
 json.dump(cfg, open("data/environment.json", "w"), ensure_ascii=False, indent=2)
 print("ablak:", cfg["window"])
