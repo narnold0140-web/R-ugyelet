@@ -1,0 +1,453 @@
+extends Control
+class_name Booth
+## A játék magja: egy éjszaka menete a fülkében.
+## telex/levél/hírek → látogatók (vizsgálat, döntés) → hajnal → következő éjszaka.
+
+signal game_over(ending_id: String)
+
+const GS_DECISION := {"let_in": 0, "return": 1, "isolate": 2}
+
+const VIDA_DRAWER := [
+	"Vida félbehagyott levele, 1. lap:\n„Ha ezt olvasod, akkor leváltottak. Ne haragudj a Központra. Ők sem tudják, kinek dolgoznak.”",
+	"2. lap:\n„Az első évben mindenkit beengedtem, akinek rendben volt a papírja. A falu fele ma is köszön nekem. A másik fele is. Csak az a fele nem tudja, hogyan kell pislogni.”",
+	"3. lap:\n„A hátsó ajtó mögött nem az van, amit gondolsz. Ott nincs semmi. Ott VALAKI van, aki semmit csinál azokból, akiket bead neki az ember.”",
+	"4. lap:\n„Ha visszajövök, ne higgy nekem. Ha nem jövök vissza, akkor se.”",
+	"5. lap:\n„Daginak adj enni. Ő az egyetlen, aki sosem hazudott ebben a fülkében. Csak tévedett. Az más.”",
+	"6. lap:\n„A Központ telexei egyre rövidebbek. Egyszer majd csak a nevemet írja ki. Utána a tiédet.”",
+	"7. lap (az alja elszakadt):\n„Ne nézz a szemébe. Ne nézz a sz”",
+]
+
+var env: BoothEnv
+var visitor: Visitor
+var overlay: Overlay
+var doc_view: DocumentView
+var subtitle: Label
+var speaker: Label
+var top_label: Label
+var tools_box: HBoxContainer
+var ask_btn: Button
+var questions_panel: VBoxContainer
+var stamps_box: HBoxContainer
+var stamp_btns := {}
+var tool_btns := {}
+var stamp_fx: Label
+
+var ch: Dictionary = {}
+var tells_now: Dictionary = {}
+var asked := {}
+var busy := false
+var flashlight_mode := false
+var _sub_full := ""
+var _sub_shown := 0.0
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	env = BoothEnv.new()
+	add_child(env)
+	env.prop_tapped.connect(_on_prop)
+	env.window_dragged.connect(_on_window_drag)
+	env.window_released.connect(func():
+		if flashlight_mode and visitor:
+			pass)
+	_build_ui()
+	doc_view = DocumentView.new()
+	add_child(doc_view)
+	overlay = Overlay.new()
+	add_child(overlay)
+	GameState.changed.connect(_refresh_ui)
+
+
+# --- UI ---------------------------------------------------------------------
+
+func _build_ui() -> void:
+	top_label = Label.new()
+	top_label.position = Vector2(330, 8)
+	top_label.size = Vector2(620, 40)
+	top_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	top_label.add_theme_font_size_override("font_size", 20)
+	top_label.add_theme_color_override("font_color", Color(0.85, 0.82, 0.72))
+	top_label.add_theme_constant_override("outline_size", 6)
+	top_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	add_child(top_label)
+
+	var sub_bg := Panel.new()
+	sub_bg.position = Vector2(402, 440)
+	sub_bg.size = Vector2(590, 96)
+	sub_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.03, 0.04, 0.04, 0.82)
+	sb.set_corner_radius_all(4)
+	sub_bg.add_theme_stylebox_override("panel", sb)
+	add_child(sub_bg)
+	speaker = Label.new()
+	speaker.position = Vector2(416, 442)
+	speaker.add_theme_font_size_override("font_size", 17)
+	speaker.add_theme_color_override("font_color", Color(0.85, 0.65, 0.4))
+	add_child(speaker)
+	subtitle = Label.new()
+	subtitle.position = Vector2(416, 466)
+	subtitle.size = Vector2(564, 66)
+	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	subtitle.add_theme_font_size_override("font_size", 18)
+	subtitle.add_theme_color_override("font_color", Color(0.9, 0.88, 0.8))
+	add_child(subtitle)
+
+	# Alsó sáv: eszközök | kérdezés | pecsétek
+	tools_box = HBoxContainer.new()
+	tools_box.position = Vector2(16, 626)
+	tools_box.add_theme_constant_override("separation", 8)
+	add_child(tools_box)
+	tool_btns.documents = _btn(tools_box, "Iratok", _tool_documents)
+	tool_btns.breath = _btn(tools_box, "Lehelet", _tool_breath)
+	tool_btns.flashlight = _btn(tools_box, "Lámpa", _tool_flashlight, true)
+
+	ask_btn = Button.new()
+	ask_btn.text = "Kérdezés"
+	ask_btn.custom_minimum_size = Vector2(150, 72)
+	ask_btn.position = Vector2(565, 626)
+	ask_btn.pressed.connect(func(): questions_panel.visible = not questions_panel.visible)
+	add_child(ask_btn)
+	questions_panel = VBoxContainer.new()
+	questions_panel.position = Vector2(330, 390)
+	questions_panel.size = Vector2(620, 220)
+	questions_panel.visible = false
+	questions_panel.add_theme_constant_override("separation", 6)
+	add_child(questions_panel)
+
+	stamps_box = HBoxContainer.new()
+	stamps_box.position = Vector2(760, 618)
+	stamps_box.add_theme_constant_override("separation", 8)
+	add_child(stamps_box)
+	stamp_btns.let_in = _stamp(Color(0.25, 0.45, 0.25), "BELÉPTETEM", func(): _decide("let_in"))
+	stamp_btns["return"] = _stamp(Color(0.55, 0.18, 0.15), "VISSZA-\nIRÁNYÍTOM", func(): _decide("return"))
+	stamp_btns.isolate = _stamp(Color(0.12, 0.12, 0.12), "ELKÜLÖNÍTETT\nELLENŐRZÉS", func(): _decide("isolate"))
+
+	stamp_fx = Label.new()
+	stamp_fx.set_anchors_preset(Control.PRESET_CENTER)
+	stamp_fx.position = Vector2(340, 160)
+	stamp_fx.size = Vector2(600, 140)
+	stamp_fx.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stamp_fx.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	stamp_fx.add_theme_font_size_override("font_size", 64)
+	stamp_fx.modulate.a = 0.0
+	stamp_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(stamp_fx)
+	_set_inspect_enabled(false)
+
+
+func _btn(parent: Control, t: String, cb: Callable, toggle := false) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.toggle_mode = toggle
+	b.custom_minimum_size = Vector2(112, 72)
+	if toggle:
+		b.toggled.connect(func(on): cb.call(on))
+	else:
+		b.pressed.connect(cb)
+	parent.add_child(b)
+	return b
+
+
+func _stamp(col: Color, t: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.custom_minimum_size = Vector2(162, 88)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = col
+	sb.set_corner_radius_all(6)
+	sb.border_color = Color(0.85, 0.8, 0.65, 0.6)
+	sb.set_border_width_all(2)
+	var hover := sb.duplicate()
+	hover.bg_color = col.lightened(0.15)
+	b.add_theme_stylebox_override("normal", sb)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", hover)
+	b.add_theme_font_size_override("font_size", 16)
+	b.pressed.connect(cb)
+	stamps_box.add_child(b)
+	return b
+
+
+func _refresh_ui() -> void:
+	var gs = GameState
+	top_label.text = "%d. éjszaka  ·  %s  ·  Elkülönítés: %d" % [gs.night, gs.date_string(), gs.quota_left]
+	tool_btns.breath.visible = gs.has_tool("breath")
+	tool_btns.flashlight.visible = gs.has_tool("flashlight")
+	if ch.size() > 0:
+		stamp_btns.isolate.disabled = gs.quota_left < gs.isolate_cost(ch) or busy
+	env.update_counters(gs)
+	var guilt_v := clampf(gs.effective_guilt() / 4.0, 0.0, 1.0)
+	var post: ColorRect = get_parent().get_node_or_null("PostFX/Rect")
+	if post:
+		post.material.set_shader_parameter("guilt", guilt_v)
+		post.material.set_shader_parameter("darkness", clampf(gs.isolated / 10.0, 0.0, 0.8))
+
+
+func _set_inspect_enabled(on: bool) -> void:
+	for b in tool_btns.values():
+		b.disabled = not on
+	ask_btn.disabled = not on
+	for b in stamp_btns.values():
+		b.disabled = not on
+	if not on:
+		questions_panel.visible = false
+		if tool_btns.flashlight.button_pressed:
+			tool_btns.flashlight.button_pressed = false
+	_refresh_ui()
+
+
+# --- Éjszaka menete -------------------------------------------------------------
+
+func start_night() -> void:
+	var gs = GameState
+	var nd: Dictionary = gs.night_data()
+	env.apply_night(nd, gs)
+	env.heater_lit = true
+	ch = {}
+	_say("", "")
+	_refresh_ui()
+	var pages := [{"style": Overlay.Style.TITLE, "title": "%d. ÉJSZAKA" % gs.night, "text": gs.date_string()}]
+	var news: Array = gs.take_news()
+	if not news.is_empty():
+		var lines := PackedStringArray()
+		for n in news:
+			lines.append("— " + String(n.text))
+		pages.append({"style": Overlay.Style.NEWS, "title": "REGGELI HÍREK – Révfalui rádió", "text": "\n\n".join(lines)})
+	if gs.violations > 0 and gs.night > 1:
+		pages.append({"style": Overlay.Style.TELEX, "title": "KÖZPONT – FIGYELMEZTETÉS",
+			"text": "A 2ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ" % gs.violations})
+	var letter: Dictionary = gs.letter_for_night()
+	if not letter.is_empty():
+		pages.append({"style": Overlay.Style.LETTER, "title": "Levél anyádtól – " + gs.date_string(),
+			"text": letter.text, "genuine": letter.genuine})
+	pages.append({"style": Overlay.Style.TELEX, "title": "TELEX – " + gs.date_string(), "text": String(nd.telex)})
+	overlay.show_pages(pages)
+	await overlay.finished
+	_say("", "A Köd megérkezett. Valaki jön a nádas felől.")
+	await get_tree().create_timer(1.2).timeout
+	next_visitor()
+
+
+func next_visitor() -> void:
+	var gs = GameState
+	ch = gs.current_visitor()
+	if ch.is_empty():
+		end_night()
+		return
+	tells_now = gs.tells(ch)
+	asked = {}
+	busy = false
+	visitor = Visitor.new()
+	visitor.setup(ch, tells_now)
+	env.visitor_root.add_child(visitor)
+	_build_questions()
+	env.cat.wake()
+	await visitor.arrived
+	_say(String(ch.name) + " – " + String(ch.title), String(ch.greeting))
+	visitor.speak(2.5)
+	_set_inspect_enabled(true)
+
+
+func _build_questions() -> void:
+	for c in questions_panel.get_children():
+		c.queue_free()
+	for i in ch.get("questions", []).size():
+		var q: Dictionary = ch.questions[i]
+		var b := Button.new()
+		b.text = String(q.q)
+		b.custom_minimum_size = Vector2(620, 60)
+		b.pressed.connect(func():
+			questions_panel.visible = false
+			asked[i] = true
+			b.disabled = true
+			_say(String(ch.name), String(q.a))
+			visitor.speak(3.0))
+		questions_panel.add_child(b)
+
+
+func _decide(key: String) -> void:
+	if busy or ch.is_empty():
+		return
+	var gs = GameState
+	if key == "isolate" and gs.quota_left < gs.isolate_cost(ch):
+		_say("", "Ma éjjel már nincs több hely az Elkülönített Ellenőrzésnél.")
+		return
+	busy = true
+	_set_inspect_enabled(false)
+	flashlight_mode = false
+	env.flashlight_pos = null
+	var decided := ch
+	_stamp_fx(key)
+	Input.vibrate_handheld(80)
+	await get_tree().create_timer(0.9).timeout
+	var was_human: bool = gs.is_hasonmas(decided) == false
+	gs.decide(decided, GS_DECISION[key])
+	match key:
+		"let_in":
+			_say("", "Felnyitod a sorompót. %s elindul a falu felé." % decided.name)
+		"return":
+			_say("", "Visszaküldöd. %s megfordul, és belesétál a ködbe." % decided.name)
+		"isolate":
+			_say("", "Kinyitod a hátsó ajtót. Bentről meleg, sárga fény árad. %s belép. Az ajtó becsukódik." % decided.name)
+	if visitor:
+		visitor.leave(key)
+		await visitor.left
+		visitor = null
+	if key == "return" and was_human:
+		await get_tree().create_timer(0.8).timeout
+		_say("", "...a ködből egy hosszú sikoly hallatszik. Aztán csend.")
+		await get_tree().create_timer(2.2).timeout
+	# Éjjel a kályha kialudhat (3. éjszakától): a lehelet-próba ekkor nem működik
+	if gs.night >= 3 and randf() < 0.3:
+		env.heater_lit = false
+	ch = {}
+	await get_tree().create_timer(1.0).timeout
+	next_visitor()
+
+
+func end_night() -> void:
+	var gs = GameState
+	_set_inspect_enabled(false)
+	if gs.night >= gs.nights.size():
+		var end_id: String = gs.compute_ending()
+		var e: Dictionary = gs.endings[end_id]
+		gs.delete_save()
+		overlay.show_pages([{"style": Overlay.Style.ENDING, "title": e.title, "text": e.text}])
+		await overlay.finished
+		game_over.emit(end_id)
+		return
+	_say("", "Hajnalodik. A Köd visszahúzódik a folyóra.")
+	await get_tree().create_timer(2.0).timeout
+	overlay.show_pages([{"style": Overlay.Style.TITLE, "title": "HAJNAL", "text": "A szolgálat véget ért."}])
+	await overlay.finished
+	gs.next_night()
+	start_night()
+
+
+# --- Eszközök ---------------------------------------------------------------
+
+func _tool_documents() -> void:
+	if ch.is_empty():
+		return
+	var gs = GameState
+	doc_view.open(ch, tells_now, gs.has_tool("uv"), gs.date_string(), gs.is_wanted(ch))
+
+
+func _tool_breath() -> void:
+	if ch.is_empty() or visitor == null:
+		return
+	_say(String(ch.name), "(Közel hajol, és az üvegre lehel.)")
+	var b = tells_now.get("breath", true)
+	var mouth := visitor.mouth_global_position()
+	if not env.heater_lit:
+		_say("", "Az üveg nem párásodik. ...A kályha kialudt. Túl hideg van bent is.")
+		return
+	if b is String:  # ikrek: csak az egyikük lehel
+		env.breath_puff(mouth + Vector2(-70, 10), true)
+		env.breath_puff(mouth + Vector2(70, 10), false)
+	else:
+		env.breath_puff(mouth, bool(b))
+
+
+func _tool_flashlight(on: bool) -> void:
+	flashlight_mode = on
+	if not on:
+		env.flashlight_pos = null
+		if visitor:
+			visitor.set_light(null)
+	else:
+		_say("", "Húzd az ujjad az ablakon: a lámpa követi. Figyeld az árnyékot.")
+
+
+func _on_window_drag(pos: Vector2) -> void:
+	if not flashlight_mode or visitor == null:
+		return
+	env.flashlight_pos = pos
+	visitor.set_light(pos)
+
+
+# --- Tárgyak a fülkében ---------------------------------------------------------
+
+func _on_prop(name: String) -> void:
+	var gs = GameState
+	match name:
+		"cat":
+			if not ch.is_empty() and gs.has_tool("cat") and not busy:
+				env.cat.react(String(tells_now.get("cat", "ignore")))
+				var txt: String = {"purr": "Dagi odasétál az ablakhoz, és dorombolni kezd.",
+					"hiss": "Dagi szőre felborzolódik. Fúj, aztán bebújik az asztal alá.",
+					"ignore": "Dagi ásít. Nem érdekli."}.get(String(tells_now.get("cat", "ignore")), "")
+				_say("Dagi", txt)
+			else:
+				env.cat.pet()
+				gs.pet_cat()
+				_say("Dagi", "Megsimogatod. Dorombol. Egy kicsit könnyebb.")
+		"telex":
+			overlay.show_pages([{"style": Overlay.Style.TELEX, "title": "TELEX – " + gs.date_string(), "text": String(gs.night_data().telex)}])
+		"rules":
+			var rules := PackedStringArray()
+			for n in gs.night:
+				for r in gs.nights[n].rules:
+					rules.append("• " + String(r))
+			overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "SZABÁLYZAT – 2-es átkelő", "text": "\n".join(rules)}])
+		"logbook":
+			var lines := PackedStringArray()
+			for id in gs.decisions:
+				var c: Dictionary = gs.characters[id]
+				lines.append("%d. éj – %s: %s" % [int(c.night), c.name,
+					{"let_in": "beléptetve", "return": "visszairányítva", "isolate": "elkülönítve"}[gs.decisions[id]]])
+			overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "Szolgálati napló",
+				"text": "\n".join(lines) if lines.size() > 0 else "Még üres. Vida utolsó bejegyzése: „Az ember lehelete látszik a hidegben.”"}])
+		"drawer":
+			overlay.show_pages([{"style": Overlay.Style.LETTER, "title": "A fiókban",
+				"text": VIDA_DRAWER[clampi(gs.night - 1, 0, VIDA_DRAWER.size() - 1)], "genuine": false}])
+		"photo":
+			_say("", "Anyád és te, a révfalui búcsúban. A hátoldalán: „Gyere haza épségben.”" if gs.replaced < 3
+				else "A fényképen két arc van. Nem emlékszel, hogy mosolyogtatok volna.")
+		"radio":
+			_say("Rádió", ["...recsegés... népzene ...", "...a Révfalui Tanács közleménye: kérjük a lakosságot, éjjel ne nyissanak ajtót...",
+				"...suttogás a frekvenciák között: ...andrás... ...andrás...", "...csend. Valaki lélegzik a hangszóróban."][randi() % 4])
+		"wanted":
+			_say("", "Körözési tábla. " + ("A te arcod is ott van." if "lukacs_andras" in gs.night_data().env.get("wanted", []) else "Idegen arcok."))
+		"door":
+			_say("", ["Bekopogsz. Csend. Aztán valaki visszakopog, pontosan ugyanúgy.", "A kilincs magától lenyomódik, aztán visszaugrik.",
+				"Az ajtó mögül halk telexkattogás hallatszik."][randi() % 3])
+		"heater":
+			if not env.heater_lit:
+				env.heater_lit = true
+				_say("", "Újra begyújtod a kályhát. Lassan melegszik.")
+			else:
+				_say("", "A kályha ég. Petróleumszag.")
+		"clock":
+			_say("", "Az óra megállt. Hajnali 3:17." if env.clock_stopped else "Ketyeg. Mintha lassabban, mint kellene.")
+		"mug":
+			_say("", {"warm": "Vida bögréje. Valaki teát főzött bele. Nem te.", "cold": "Hideg tea.", "empty": "Üres. A fenekén egy szó, karcolva: NE."}.get(env.tea_state, ""))
+
+
+# --- Felirat és pecsét-effekt ---------------------------------------------------
+
+func _say(who: String, text: String) -> void:
+	speaker.text = who
+	_sub_full = text
+	_sub_shown = 0.0
+
+
+func _process(delta: float) -> void:
+	_sub_shown = minf(_sub_shown + delta * 55.0, _sub_full.length())
+	subtitle.text = _sub_full.substr(0, int(_sub_shown))
+
+
+func _stamp_fx(key: String) -> void:
+	stamp_fx.text = {"let_in": "BELÉPTETVE", "return": "VISSZAIRÁNYÍTVA", "isolate": "ELKÜLÖNÍTVE"}[key]
+	stamp_fx.add_theme_color_override("font_color", {"let_in": Color(0.35, 0.7, 0.35), "return": Color(0.8, 0.2, 0.15),
+		"isolate": Color(0.85, 0.85, 0.8)}[key])
+	stamp_fx.rotation = randf_range(-0.12, 0.12)
+	stamp_fx.pivot_offset = stamp_fx.size / 2
+	stamp_fx.scale = Vector2(1.6, 1.6)
+	stamp_fx.modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_property(stamp_fx, "modulate:a", 1.0, 0.08)
+	tw.parallel().tween_property(stamp_fx, "scale", Vector2.ONE, 0.12)
+	tw.tween_interval(0.7)
+	tw.tween_property(stamp_fx, "modulate:a", 0.0, 0.4)

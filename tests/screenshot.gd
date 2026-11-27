@@ -1,17 +1,41 @@
 extends Node
-## Képernyőkép készítése: godot --path . res://tests/screenshot.tscn -- out.png [touch]
+## Képernyőkép: godot --path . res://tests/screenshot.tscn -- <out.png> [éjszaka] [látogató-index] [menu|docs|letter]
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var out := args[0] if args.size() > 0 else "user://shot.png"
-	GameState.touch_enabled = args.has("touch")
+	var night := int(args[1]) if args.size() > 1 else 1
+	var vi := int(args[2]) if args.size() > 2 else 0
+	var mode := args[3] if args.size() > 3 else ""
 	var main = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
-	await get_tree().create_timer(0.5).timeout
-	main.player.global_position = Vector3(1.5, 0.1, 27)
-	main.player.cam_yaw = deg_to_rad(-15)
-	main.player.cam_pitch = -0.25
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(0.3).timeout
+	if mode == "menu":
+		await _shot(out)
+		return
+	GameState.reset()
+	GameState.night = night
+	GameState.visitor_index = vi
+	GameState.quota_left = GameState.night_data().quota
+	main._start()
+	var booth: Booth = main.booth
+	await get_tree().create_timer(0.3).timeout
+	if mode == "letter":
+		await get_tree().create_timer(2.5).timeout
+		await _shot(out)
+		return
+	while booth.overlay.visible:
+		booth.overlay._queue.clear()
+		booth.overlay._next()
+		await get_tree().process_frame
+	await get_tree().create_timer(4.5).timeout
+	if mode == "docs":
+		booth._tool_documents()
+		await get_tree().create_timer(0.3).timeout
+	await _shot(out)
+
+
+func _shot(out: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(out)
 	get_tree().quit()

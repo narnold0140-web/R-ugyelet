@@ -1,0 +1,90 @@
+{
+  "_schema": "tools: mely ellenőrző eszközök érhetők el. quota: hány fő adható át az Elkülönített Ellenőrnek. weather: drizzle|rain|snow|still. rules: a falra kerülő szabályok (kumulatív). letter: anyád levele az éjszaka elején (genuine = az ő kézírása).",
+  "date_prefix": "1978. november",
+  "nights": [
+    {
+      "n": 1, "day": 10, "weather": "drizzle", "quota": 2,
+      "tools": ["documents", "questions"],
+      "telex": "KÖZPONT – 2ES ÁTKELŐ\nÜDVÖZÖLJÜK LUKÁCS ANDRÁS HATÁRRENDÉSZT\nVIDA FERENC ŐRMESTER SZOLGÁLATON KÍVÜL TÁVOZOTT KÉRDÉSEKET NEM FOGADUNK\nA KÖD 19 ÓRAKOR ÉRKEZIK\nJÓ SZOLGÁLATOT",
+      "rules": [
+        "Csak érvényes irattal rendelkező személy léptethető be.",
+        "Irat nélküli személy visszairányítandó.",
+        "Kétes esetben a személy átadandó az Elkülönített Ellenőrzésnek. Éjszakai keret: 2 fő."
+      ],
+      "letter": {"genuine": true, "text": "Drága Andriskám!\nRemélem, eleget eszel. A kabátod belső zsebébe tettem két pogácsát, ne felejtsd el. A szomszéd Juliska néni kérdezte, hogy te vagy-e az új határőr. Mondtam, hogy igen, és büszke voltam.\nVigyázz magadra éjjel.\nCsókol: Anyád"},
+      "env": {"cigarettes": 3, "tea": "warm", "rule_sheets": 1, "fog_light_distance": 1.0}
+    },
+    {
+      "n": 2, "day": 11, "weather": "drizzle", "quota": 2,
+      "tools": ["documents", "questions", "breath"],
+      "telex": "KÖZPONT – 2ES ÁTKELŐ\nÚJ ELJÁRÁS LEHELET PRÓBA\nA SZEMÉLY LEHELJEN AZ ÜVEGRE\nA KÁLYHA ÉGJEN A PRÓBA ALATT\nA HASONMÁS NEM LÉLEGZIK",
+      "rules": [
+        "Lehelet-próba: kérje meg a személyt, hogy leheljen az üvegre. A kályha égjen."
+      ],
+      "letter": {"genuine": true, "text": "Drága fiam!\nTegnap éjjel valaki kopogott Juliska néninél. Reggel nagyon csendes volt a ház. Biztos csak fáradt szegény.\nSzombaton kalácsot sütök. Tudom, tudom, túl édes lesz.\nCsókol: Anyád"},
+      "env": {"cigarettes": 5, "tea": "cold", "rule_sheets": 2, "fog_light_distance": 0.85}
+    },
+    {
+      "n": 3, "day": 12, "weather": "rain", "quota": 2,
+      "tools": ["documents", "questions", "breath", "flashlight"],
+      "telex": "KÖZPONT – 2ES ÁTKELŐ\nÚJ ELJÁRÁS ZSEBLÁMPA\nA HASONMÁS ÁRNYÉKA KÉSIK\nKÖRÖZÖTT SZEMÉLY FEHÉR ÁDÁM SZÖKÖTT SORKATONA\nKÖRÖZÖTT SZEMÉLY ELKÜLÖNÍTENDŐ",
+      "rules": [
+        "Zseblámpa: világítson a személyre, és figyelje az árnyékát.",
+        "Körözött személy minden esetben átadandó az Elkülönített Ellenőrzésnek."
+      ],
+      "letter": {"genuine": true, "text": "Fiam!\nA plébános úr azt mondta, imádkozzak érted. Mondtam neki, hogy te nem hiszel az ilyesmiben. Azt mondta, nem baj, ők se.\nNem értettem. Pap Lőrinc mostanában furcsákat mond.\nCsókol: Anyád"},
+      "env": {"cigarettes": 8, "tea": "empty", "rule_sheets": 3, "fog_light_distance": 0.7, "wanted": ["feher_adam"]}
+    },
+    {
+      "n": 4, "day": 13, "weather": "rain", "quota": 2,
+      "tools": ["documents", "questions", "breath", "flashlight", "uv"],
+      "telex": "KÖZPONT – 2ES ÁTKELŐ\nÚJ ELJÁRÁS UV LÁMPA\nA HASONMÁS PECSÉTJE NEM SZÁRAD\nA HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST\nVIDA FERENC ŐRMESTER NEM TÉR VISSZA",
+      "rules": [
+        "UV-lámpa: a Hasonmás iratán a pecsét tintája futni kezd.",
+        "A határrendész személyes kapcsolatai nem befolyásolhatják a döntést."
+      ],
+      "letter": {"genuine": true, "text": "Andriskám!\nNem tudok aludni. Az egész falu olyan csendes. A boltban mindenki mosolyog, és senki nem beszél. Szentes doktor azt mondta, ez a november.\nGyere haza vasárnap. Ha lehet.\nAnyád"},
+      "env": {"cigarettes": 11, "tea": "empty", "rule_sheets": 4, "fog_light_distance": 0.55}
+    },
+    {
+      "n": 5, "day": 14, "weather": "snow", "quota": 3,
+      "tools": ["documents", "questions", "breath", "flashlight", "uv", "cat"],
+      "telex": "KÖZPONT – 2ES ÁTKELŐ\nDAGI SZOLGÁLATI MACSKA BEVETÉSRE KERÜL\nAZ ÁLLAT VISELKEDÉSE TÁJÉKOZTATÓ JELLEGŰ\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE 3 FŐ\nA POSTAI KÉZBESÍTÉS SZÜNETEL",
+      "rules": [
+        "Dagi: figyelje a macska viselkedését. Tájékoztató jellegű.",
+        "A postai kézbesítés szünetel."
+      ],
+      "letter": null,
+      "env": {"cigarettes": 14, "tea": "empty", "rule_sheets": 5, "fog_light_distance": 0.4}
+    },
+    {
+      "n": 6, "day": 15, "weather": "still", "quota": 1,
+      "tools": ["documents", "questions", "breath", "flashlight", "uv", "cat"],
+      "telex": "KÖZPONT – 2ES ÁTKELŐ\nKÖZPONTI ELLENŐRZÉS ÉRKEZIK\nKÖRÖZÖTT SZEMÉLYEK\nFEHÉR ÁDÁM\nVIDA FERENC\nLUKÁCS ANDRÁS\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE 1 FŐ",
+      "rules": [
+        "Körözött: Lukács András.",
+        "Az Elkülönített Ellenőrzés kerete: 1 fő."
+      ],
+      "letter": {"genuine": "depends:postas_kalman", "text": "Fiam!\nMiért nem jöttél haza? Kálmán azt mondta, nem vetted át a levelemet. Kálmán azóta nem hord postát. Senki nem hord. Írom ezt, és nem tudom, hogyan jut el hozzád.\nAnyád",
+        "text_if_replaced": "Drága fiam!\nMinden rendben. Mindenki vár. A kapu nyitva.\nAnyád"},
+      "env": {"cigarettes": 18, "tea": "empty", "rule_sheets": 6, "fog_light_distance": 0.2, "wanted": ["feher_adam", "vida_ferenc", "lukacs_andras"]}
+    },
+    {
+      "n": 7, "day": 16, "weather": "still", "quota": 1,
+      "tools": ["documents", "questions", "breath", "flashlight", "uv", "cat"],
+      "telex": "KÖZPONT – 2ES ÁTKELŐ\nUTOLSÓ ÉJSZAKA\nHAJNALBAN VÁLTÁS ÉRKEZIK\n\n\nNE NÉZZEN A SZEMÉBE",
+      "rules": [
+        "Utolsó éjszaka."
+      ],
+      "letter": null,
+      "env": {"cigarettes": 20, "tea": "empty", "rule_sheets": 7, "fog_light_distance": 0.05, "clock_stopped": true}
+    }
+  ],
+  "endings": {
+    "hajnal": {"title": "Hajnal", "text": "A hetedik éjszaka után hajnalban egy alak jön a falu felől, egyenruhában. A váltásod. Felismered a járásáról: Vida az. Megáll a sorompónál, és rád néz. A lehelete látszik a hidegben.\nTalán."},
+    "kicserelt_falu": {"title": "A kicserélt falu", "text": "Hazamész. Révfaluban mindenki köszön, mindenki mosolyog. Juliska néni kalácsot hoz. Anyád megterített. A konyhaablak üvege tiszta, pedig hideg van odakint.\nSenki nem lehel rá párát."},
+    "kod": {"title": "A Köd", "text": "Az utolsó éjszakán már nem tudod megkülönböztetni a kopogást az üvegen a saját szívverésedtől. Felemeled a sorompót. Odaát valaki számol, valaki harmonikázik, valaki egy nevet kiabál.\nÁtsétálsz."},
+    "uj_ellenor": {"title": "Az új Ellenőr", "text": "Az utolsó éjszakán a hátsó ajtó magától kinyílik. Bent egy asztal, egy szék, egy telex. A széken nem ül senki. A telexen egyetlen sor:\nÜDVÖZÖLJÜK ELKÜLÖNÍTETT ELLENŐR"},
+    "anya": {"title": "Anya", "text": "Kinyitod a sorompót. Anyád megfogja a kezed. Hideg a keze, de a lehelete látszik, és ez elég. Mögöttetek a fülkében Dagi felugrik az asztalra, és ráül a pecsétekre.\nA telex egész éjjel kattog. Senki nem olvassa."}
+  }
+}

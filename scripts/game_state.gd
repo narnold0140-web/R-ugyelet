@@ -1,157 +1,283 @@
 extends Node
-## Globális játékállapot: pecsétek, checkpoint, input-buffer, érintéses bemenet.
+## Globális állapot: adatok (karakterek, éjszakák), rejtett számlálók,
+## döntések naplója, mentés/betöltés, befejezés kiszámítása.
 
-signal seals_changed(carried: int)
-signal message(text: String, duration: float)
-signal rested
-signal player_died
+signal changed
 
-const BUFFER_TIME := 0.25
+const SAVE_PATH := "user://save.json"
 
-var seals := 0                 ## nálad lévő pecsétek (elveszhetnek)
-var level := 1                 ## rangfokozat
-var stats := {"kitartas": 0, "fegyelem": 0, "ero": 0}
-var mercy := 0                 ## rejtett: hány utazót engedtél át
-var confiscations := 0         ## rejtett: hány iratot koboztál el
+enum Decision { LET_IN, RETURN, ISOLATE }
+const DECISION_KEYS := {Decision.LET_IN: "let_in", Decision.RETURN: "return", Decision.ISOLATE: "isolate"}
 
-var spawn_point := Vector3(0, 1, 38)
-var bag: Node3D = null         ## az elejtett irattáska (ha van)
+var characters := {}        ## id -> Dictionary
+var nights: Array = []
+var endings := {}
+var date_prefix := ""
 
-# Érintéses bemenet (TouchControls írja, Player olvassa)
-var touch_move := Vector2.ZERO
-var touch_look := Vector2.ZERO
-var touch_roll_held := false
+# --- Futó állapot (mentésre kerül) ---
+var night := 1
+var visitor_index := 0
+var quota_left := 2
+var replaced := 0           ## beengedett Hasonmások
+var guilt := 0              ## visszaküldött emberek
+var isolated := 0           ## Ellenőrnek átadottak (összesen)
+var violations := 0         ## szabálysértések (a Központ szerint)
+var comfort := 0            ## Dagi simogatása (tompítja a bűntudatot)
+var cat_fed := false
+var decisions := {}         ## char_id -> "let_in" | "return" | "isolate"
+var pending_news: Array = []  ## a következő éjszaka elején felolvasandó hírek
+var tutorial_seen := {}
+
 var touch_enabled := false
-
-var _buffer := {}              ## action -> hátralévő idő
 
 
 func _ready() -> void:
-	_setup_input_map()
 	touch_enabled = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")
+	_load_data()
 
 
-func _process(delta: float) -> void:
-	for k in _buffer.keys():
-		_buffer[k] -= delta
-		if _buffer[k] <= 0.0:
-			_buffer.erase(k)
+func _load_data() -> void:
+	var c: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/characters.json"))
+	for ch in c.characters:
+		characters[ch.id] = ch
+	var n: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/nights.json"))
+	nights = n.nights
+	endings = n.endings
+	date_prefix = n.date_prefix
 
 
-func buffer_action(action: String) -> void:
-	_buffer[action] = BUFFER_TIME
+func reset() -> void:
+	night = 1
+	visitor_index = 0
+	replaced = 0
+	guilt = 0
+	isolated = 0
+	violations = 0
+	comfort = 0
+	cat_fed = false
+	decisions = {}
+	pending_news = []
+	quota_left = night_data().quota
+	changed.emit()
 
 
-func consume_action(action: String) -> bool:
-	if _buffer.has(action):
-		_buffer.erase(action)
+# --- Lekérdezések ------------------------------------------------------
+
+func night_data() -> Dictionary:
+	return nights[clampi(night - 1, 0, nights.size() - 1)]
+
+
+func has_tool(tool: String) -> bool:
+	return tool in night_data().tools
+
+
+func date_string() -> String:
+	return "%s %d." % [date_prefix, int(night_data().day)]
+
+
+## Az adott éjszaka látogatói, sorrendben. A feltételes karakterek
+## (pl. a Menyasszony csak akkor jön, ha a vőlegényt beengedted) kimaradhatnak.
+func visitors_for_night(n: int) -> Array:
+	var out := []
+	for id in characters:
+		var ch: Dictionary = characters[id]
+		if int(ch.night) != n:
+			continue
+		if ch.has("requires") and decisions.get(ch.requires, "") != "let_in":
+			continue
+		out.append(ch)
+	return out
+
+
+func current_visitor() -> Dictionary:
+	var v := visitors_for_night(night)
+	if visitor_index < v.size():
+		return v[visitor_index]
+	return {}
+
+
+## Igaz, ha a karakter Hasonmás. null = kétértelmű (Vida).
+func is_hasonmas(ch: Dictionary):
+	var h = ch.get("human")
+	if h is String and h.begins_with("depends:"):
+		var dep: String = h.substr(8)
+		return decisions.get(dep, "") == "let_in"
+	if h == null:
+		if ch.has("twin_hasonmas"):
+			return true  # az ikrek egyike Hasonmás
+		return null
+	return not bool(h)
+
+
+func tells(ch: Dictionary) -> Dictionary:
+	if ch.has("tells"):
+		return ch.tells
+	var h = is_hasonmas(ch)
+	return ch.tells_if_hasonmas if h else ch.tells_if_human
+
+
+func is_wanted(ch: Dictionary) -> bool:
+	if ch.get("wanted", false):
 		return true
-	return false
+	var w: Array = night_data().get("env", {}).get("wanted", [])
+	return ch.id in w
 
 
-func clear_buffer() -> void:
-	_buffer.clear()
-
-
-func add_seals(amount: int) -> void:
-	seals += amount
-	seals_changed.emit(seals)
-
-
-func spend_seals(amount: int) -> bool:
-	if seals < amount:
+## Van-e érvényes irata az aktuális dátum szerint?
+func documents_valid(ch: Dictionary) -> bool:
+	var docs: Array = ch.get("documents", [])
+	if docs.is_empty():
 		return false
-	seals -= amount
-	seals_changed.emit(seals)
+	var today := 19781100 + int(night_data().day)
+	for d in docs:
+		var v := _date_num(String(d.valid))
+		if v > 0 and v < today:
+			return false
 	return true
 
 
-func level_cost() -> int:
-	return 100 + (level - 1) * 60
+func _date_num(s: String) -> int:
+	var digits := []
+	for part in s.replace(".", " ").split(" ", false):
+		if part.is_valid_int():
+			digits.append(int(part))
+	if digits.size() < 3:
+		return 0
+	return digits[0] * 10000 + digits[1] * 100 + digits[2]
 
 
-func say(text: String, duration := 2.5) -> void:
-	message.emit(text, duration)
+func isolate_cost(ch: Dictionary) -> int:
+	if ch.id == "novak_ikrek":
+		return 2
+	if ch.id == "korus":
+		return 3
+	return 1
 
 
-# --- Input map kódból, hogy a project.godot olvasható maradjon ---------------
+# --- Döntés ----------------------------------------------------------------
 
-func _setup_input_map() -> void:
-	_key("move_forward", [KEY_W, KEY_UP])
-	_key("move_back", [KEY_S, KEY_DOWN])
-	_key("move_left", [KEY_A, KEY_LEFT])
-	_key("move_right", [KEY_D, KEY_RIGHT])
-	_axis("move_forward", JOY_AXIS_LEFT_Y, -1.0)
-	_axis("move_back", JOY_AXIS_LEFT_Y, 1.0)
-	_axis("move_left", JOY_AXIS_LEFT_X, -1.0)
-	_axis("move_right", JOY_AXIS_LEFT_X, 1.0)
-
-	_key("look_left", [KEY_J])
-	_key("look_right", [KEY_L])
-	_key("look_up", [KEY_I])
-	_key("look_down", [KEY_K])
-	_axis("look_left", JOY_AXIS_RIGHT_X, -1.0)
-	_axis("look_right", JOY_AXIS_RIGHT_X, 1.0)
-	_axis("look_up", JOY_AXIS_RIGHT_Y, -1.0)
-	_axis("look_down", JOY_AXIS_RIGHT_Y, 1.0)
-
-	_key("attack_light", [KEY_U])
-	_mouse("attack_light", MOUSE_BUTTON_LEFT)
-	_joy("attack_light", JOY_BUTTON_RIGHT_SHOULDER)
-
-	_key("attack_heavy", [KEY_O])
-	_mouse("attack_heavy", MOUSE_BUTTON_RIGHT)
-	_axis("attack_heavy", JOY_AXIS_TRIGGER_RIGHT, 1.0)
-
-	_key("roll", [KEY_SPACE])
-	_joy("roll", JOY_BUTTON_B)
-
-	_key("heal", [KEY_R])
-	_joy("heal", JOY_BUTTON_X)
-
-	_key("interact", [KEY_E])
-	_joy("interact", JOY_BUTTON_Y)
-
-	_key("lock_on", [KEY_Q, KEY_TAB])
-	_mouse("lock_on", MOUSE_BUTTON_MIDDLE)
-	_joy("lock_on", JOY_BUTTON_RIGHT_STICK)
-
-	_key("pause", [KEY_ESCAPE])
-	_joy("pause", JOY_BUTTON_START)
-
-	_key("toggle_touch", [KEY_F1])
+## Rögzíti a döntést, frissíti a számlálókat, és visszaadja a következmény-szöveget.
+func decide(ch: Dictionary, d: Decision) -> String:
+	var key: String = DECISION_KEYS[d]
+	decisions[ch.id] = key
+	var h = is_hasonmas(ch)
+	match d:
+		Decision.LET_IN:
+			if h == true:
+				replaced += 1
+			if not documents_valid(ch) or is_wanted(ch):
+				violations += 1
+		Decision.RETURN:
+			if h == false:
+				guilt += 1
+			elif ch.id == "novak_ikrek":
+				guilt += 1  # Edit ember volt
+			if is_wanted(ch):
+				violations += 1
+		Decision.ISOLATE:
+			isolated += isolate_cost(ch)
+			quota_left -= isolate_cost(ch)
+	var text: String = ch.outcomes.get(key, "")
+	if text != "" and text != "ENDING":
+		pending_news.append({"name": ch.name, "text": text})
+	visitor_index += 1
+	changed.emit()
+	return text
 
 
-func _ensure(action: String) -> void:
-	if not InputMap.has_action(action):
-		InputMap.add_action(action, 0.25)
+func pet_cat() -> void:
+	if comfort < night:  # éjszakánként legfeljebb egy pont
+		comfort += 1
+		changed.emit()
 
 
-func _key(action: String, keys: Array) -> void:
-	_ensure(action)
-	for k in keys:
-		var ev := InputEventKey.new()
-		ev.physical_keycode = k
-		InputMap.action_add_event(action, ev)
+## A bűntudat, Dagi vigasztalásával csökkentve.
+func effective_guilt() -> int:
+	return maxi(guilt - comfort / 3, 0)
 
 
-func _mouse(action: String, button: int) -> void:
-	_ensure(action)
-	var ev := InputEventMouseButton.new()
-	ev.button_index = button
-	InputMap.action_add_event(action, ev)
+func next_night() -> void:
+	night += 1
+	visitor_index = 0
+	cat_fed = false
+	quota_left = night_data().quota
+	changed.emit()
+	save()
 
 
-func _joy(action: String, button: int) -> void:
-	_ensure(action)
-	var ev := InputEventJoypadButton.new()
-	ev.button_index = button
-	InputMap.action_add_event(action, ev)
+func take_news() -> Array:
+	var n := pending_news.duplicate()
+	pending_news.clear()
+	return n
 
 
-func _axis(action: String, axis: int, value: float) -> void:
-	_ensure(action)
-	var ev := InputEventJoypadMotion.new()
-	ev.axis = axis
-	ev.axis_value = value
-	InputMap.action_add_event(action, ev)
+## Anyád levele erre az éjszakára (vagy üres).
+func letter_for_night() -> Dictionary:
+	var l = night_data().get("letter")
+	if l == null:
+		return {}
+	var genuine = l.genuine
+	if genuine is String and genuine.begins_with("depends:"):
+		var replaced_mother: bool = decisions.get(genuine.substr(8), "") == "let_in"
+		if replaced_mother:
+			return {"genuine": false, "text": l.text_if_replaced}
+		return {"genuine": true, "text": l.text}
+	return {"genuine": bool(genuine), "text": l.text}
+
+
+func compute_ending() -> String:
+	var mom_choice: String = decisions.get("anya", "")
+	var mom_hasonmas: bool = is_hasonmas(characters.get("anya", {})) == true
+	if isolated >= 8 or mom_choice == "isolate":
+		return "uj_ellenor"
+	if replaced >= 3 or (mom_choice == "let_in" and mom_hasonmas):
+		return "kicserelt_falu"
+	if effective_guilt() >= 3 or (mom_choice == "return" and not mom_hasonmas):
+		return "kod"
+	if mom_choice == "let_in" and not mom_hasonmas:
+		return "anya"
+	return "hajnal"
+
+
+# --- Mentés ----------------------------------------------------------------
+
+func save() -> void:
+	var data := {
+		"night": night, "replaced": replaced, "guilt": guilt, "isolated": isolated,
+		"violations": violations, "comfort": comfort, "decisions": decisions,
+		"pending_news": pending_news, "tutorial_seen": tutorial_seen,
+	}
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(data))
+
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+
+func load_save() -> bool:
+	if not has_save():
+		return false
+	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if typeof(d) != TYPE_DICTIONARY:
+		return false
+	night = int(d.get("night", 1))
+	replaced = int(d.get("replaced", 0))
+	guilt = int(d.get("guilt", 0))
+	isolated = int(d.get("isolated", 0))
+	violations = int(d.get("violations", 0))
+	comfort = int(d.get("comfort", 0))
+	decisions = d.get("decisions", {})
+	pending_news = d.get("pending_news", [])
+	tutorial_seen = d.get("tutorial_seen", {})
+	visitor_index = 0
+	cat_fed = false
+	quota_left = night_data().quota
+	changed.emit()
+	return true
+
+
+func delete_save() -> void:
+	if has_save():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))

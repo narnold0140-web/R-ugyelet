@@ -1,43 +1,35 @@
-# Sorompó
+# Sorompó – Hét éjszaka a 2-es átkelőn
 
-**Határőr souls-like.** Te vagy az utolsó határőr egy olyan határon, amelyről már senki sem tudja, mit választ el mitől.
+Döntésalapú 2D horror. Te vagy az új határrendész egy átkelőn, ahová minden este megérkezik a Köd, és vele azok, akik hazajönnének. Egy részük ember. A többi Hasonmás.
 
-Godot 4.4 · Mobile renderer · iOS / Android / web / PC
+**Három döntés:** beléptetem · visszairányítom · átadom az Elkülönített Ellenőrzésnek.
 
-A teljes terv: [docs/GDD.md](docs/GDD.md)
+▶ **Játszd böngészőből (telefonon is):** https://narnold0140-web.github.io/Hrsz-souls-like/
+
+Godot 4.4 · iOS / Android / web
+
+- Világ és történet: [docs/LORE.md](docs/LORE.md)
+- Karakterek: [docs/KARAKTEREK.md](docs/KARAKTEREK.md)
+- Játéktervezés: [docs/GDD.md](docs/GDD.md)
+- Képgenerálás (ingyenes, helyben futó AI): [art/PROMPTS.md](art/PROMPTS.md)
 
 ## Futtatás
-
 1. Töltsd le a [Godot 4.4-et](https://godotengine.org/download).
-2. Import → válaszd ki ezt a mappát (`project.godot`).
-3. F5.
+2. Import → ez a mappa (`project.godot`) → F5.
 
 ## Irányítás
-
-| | Billentyűzet / egér | Kontroller | Érintés |
-|---|---|---|---|
-| Mozgás | WASD | bal kar | bal oldali joystick |
-| Kamera | egér (kattintás után) / IJKL | jobb kar | jobb oldal húzása |
-| Könnyű ütés | bal klikk / U | R1 | ÜTÉS koppintás |
-| Nehéz ütés | jobb klikk / O | R2 | ÜTÉS nyomva tartás |
-| Gurulás / futás | Space (koppint / tart) | B / ○ | GURUL |
-| Lámpaolaj (gyógyítás) | R | X / □ | OLAJ |
-| Interakció | E | Y / △ | E |
-| Célpont-rögzítés | Q / Tab / középső klikk | R3 | CÉL |
-| Érintéses gombok asztali gépen | F1 | | |
+Minden koppintással megy (egérrel is):
+- **Iratok / Lehelet / Lámpa:** az ellenőrző eszközök. A lámpánál húzd az ujjad az ablakon, és figyeld az árnyékot.
+- **Kérdezés:** 3 kérdés minden utazónak.
+- **A fülke tárgyai is érinthetők:** telex, szabálylapok, napló, fiók (Vida levele), fénykép, rádió, ajtó, kályha, óra, Dagi.
 
 ## Teszt
-
 ```bash
 godot --headless --path . res://tests/smoke_test.tscn
 ```
+Végigjátssza a 7 éjszakát, és ellenőrzi az adatokat, a képeket, az eszközöket, a következményeket és a befejezéseket.
 
-Végigpróbálja a gurulást, az ütéseket, a halált és az irattáskát, az igazoltatást, a pihenést és szintlépést, valamint az érintéses gombokat.
-
-## Webes build telefonon
-
-Minden push után a GitHub Actions lefuttatja a tesztet, és webes buildet készít. Ha a repóban be van kapcsolva a GitHub Pages (**Settings → Pages → Source: GitHub Actions**), a játék böngészőből elérhető, iPhone-on is.
-
-## iOS
-
-Az iOS-buildhez Mac és Xcode kell, valamint Apple Developer fiók. A Godot-ban: **Project → Export → iOS**, majd az Xcode-projektből telepíthető a telefonra. Automatikus TestFlight-feltöltés a 6. ütemtervi lépésben jön.
+## Fejlesztés
+- Tartalom: `data/characters.json`, `data/nights.json`. Új karakter vagy éjszaka kód nélkül hozzáadható.
+- Képek: `tools/sd_gen.py` (SDXL-Turbo, CPU), `tools/make_interior.py` (az ablak kivágása).
+- A korábbi 3D souls-like prototípus az `archiv/souls-like-3d` ágon van.
