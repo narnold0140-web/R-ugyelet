@@ -314,6 +314,13 @@ func _run() -> void:
 	check(picks.size() >= 2, "Kórus: a Hasonmás gyerek seedenként változik (%s)" % str(picks.keys()))
 	check(not gs.visitors_for_night(5).any(func(c): return c.id.begins_with("korus_")), "a gyerekek nem jönnek külön")
 
+	# --- Rövid jelenetek ---
+	gs.reset(); _no_random(gs)
+	gs.decisions = {"novak_erzsi": "return", "novak_edit": "let_in"}
+	check(gs.scenes_for_night(6).any(func(sc): return sc.id == "novak_edit_jelenet"), "Edit visszajön, ha Erzsit visszaküldted és őt beengedted")
+	gs.decisions = {"novak_erzsi": "let_in", "novak_edit": "let_in"}
+	check(not gs.scenes_for_night(6).any(func(sc): return sc.id == "novak_edit_jelenet") and gs.scenes_for_night(6).any(func(sc): return sc.id == "feher_anya"), "Edit nem jön, Ádám anyja mindig jön")
+
 	# --- Tanácsi kartoték ---
 	gs.reset()
 	_no_random(gs)

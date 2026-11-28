@@ -443,6 +443,8 @@ func start_night(resume := false) -> void:
 		await play_chatter(gs.radio.inspection.tier)
 	_say("", "A Köd megérkezett. Valaki jön a nádas felől.")
 	await _wait_read()
+	for sc in gs.scenes_for_night(gs.night):
+		await play_scene(sc)
 	next_visitor()
 
 
@@ -640,6 +642,56 @@ func _decide(key: String, reason := "E") -> void:
 
 
 var _lamp_panel: VBoxContainer
+signal scene_choice_made(idx: int)
+
+## Rövid jelenet pecsét nélkül: valaki az ablakhoz jön, mond valamit, és (ha van) választasz.
+func play_scene(sc: Dictionary) -> void:
+	var gs = GameState
+	gs.flags["scene_" + String(sc.id)] = true
+	var lines: Array = sc.get("lines", [])
+	if sc.has("by"):
+		var dec := String(gs.decisions.get(sc.by.char, ""))
+		lines = sc.by.lines.get(dec, sc.by.lines.get("", []))
+	visitor = Visitor.new()
+	visitor.setup({"id": String(sc.portrait), "anim": "still"}, {})
+	env.visitor_root.add_child(visitor)
+	await visitor.arrived
+	env.open_sash()
+	await get_tree().create_timer(0.6).timeout
+	for l in lines:
+		_say(String(sc.name), String(l))
+		visitor.speak(2.0)
+		await _wait_read()
+	if sc.has("choice"):
+		_say(String(sc.name), String(lines[-1]), true)
+		if _lamp_panel:
+			_lamp_panel.queue_free()
+		_lamp_panel = VBoxContainer.new()
+		_lamp_panel.position = Vector2(470, 320)
+		_lamp_panel.add_theme_constant_override("separation", 8)
+		add_child(_lamp_panel)
+		for i in sc.choice.size():
+			var b := Button.new()
+			b.text = String(sc.choice[i].label)
+			b.custom_minimum_size = Vector2(340, 70)
+			b.add_theme_font_size_override("font_size", 26)
+			b.pressed.connect(func(): scene_choice_made.emit(i))
+			_lamp_panel.add_child(b)
+		var idx: int = await scene_choice_made
+		_lamp_panel.queue_free()
+		_lamp_panel = null
+		var ch_opt: Dictionary = sc.choice[idx]
+		gs.guilt += int(ch_opt.get("guilt", 0))
+		if ch_opt.has("village"):
+			gs.village_override[String(sc.get("village_of", "novak_edit"))] = String(ch_opt.village)
+		_say("", String(ch_opt.say))
+		await _wait_read()
+	visitor.leave("return" if sc.has("choice") else "let_in")
+	await visitor.left
+	visitor = null
+	env.close_sash()
+	await get_tree().create_timer(0.8).timeout
+
 
 func _ask_lamp() -> void:
 	if _lamp_panel:

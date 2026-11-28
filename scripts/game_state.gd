@@ -22,6 +22,7 @@ var ambiguous_notes: Array = []
 var radio := {}              ## data/radio.json (hívójelek, forgalmazások)
 var fragments: Array = []    ## a befejezések feltételes töredékei (data/nights.json)
 var reviews := {}            ## szolgálati értékelés szövegei
+var scenes: Array = []       ## rövid jelenetek pecsét nélkül (data/nights.json → scenes)
 
 # --- Futó állapot (mentésre kerül) ---
 var night := 1
@@ -80,6 +81,7 @@ func _load_data() -> void:
 	endings = n.endings
 	fragments = n.get("ending_fragments", [])
 	reviews = n.get("reviews", {})
+	scenes = n.get("scenes", [])
 	date_prefix = n.date_prefix
 	diary = JSON.parse_string(FileAccess.get_file_as_string("res://data/vida_naplo.json")).entries
 	village = JSON.parse_string(FileAccess.get_file_as_string("res://data/village.json")).places
@@ -206,8 +208,21 @@ func date_string() -> String:
 	return "%s %d." % [date_prefix, int(night_data().day)]
 
 
+## A ma éjjeli rövid jelenetek (pl. Edit visszatér, Ádám anyja), még le nem játszottak.
+func scenes_for_night(n: int) -> Array:
+	var out := []
+	for sc in scenes:
+		if int(sc.night) != n or flags.get("scene_" + String(sc.id), false):
+			continue
+		if sc.get("requires", []).all(func(c): return _cond_ok(c)):
+			out.append(sc)
+	return out
+
+
 ## Az adott éjszaka látogatói, sorrendben. A feltételes karakterek
 ## (pl. a Menyasszony csak akkor jön, ha a vőlegényt beengedted) kimaradhatnak.
+
+
 ## Melyik éjjel jön: a zöld kabátos (az Ügyelet) hamarabb érdeklődik, ha sokakat átadtál.
 func visit_night(ch: Dictionary) -> int:
 	if ch.get("id", "") == "zold_kabatos" and flags.get("zold_early", false):

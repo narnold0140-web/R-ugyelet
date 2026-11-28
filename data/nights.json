@@ -764,5 +764,67 @@
     "bad": {
       "text": "ÜGYELET – SZEMÉLYÜGY\nLUKÁCS ANDRÁS HATÁRRENDÉSZ\nFEGYELMI ELJÁRÁS\nSZABÁLYSÉRTÉS {violations}\nA HATÁRRENDÉSZ SZOLGÁLATON KÍVÜL\nKÉRDÉSEKET NEM FOGADUNK"
     }
-  }
+  },
+  "scenes": [
+    {
+      "id": "novak_edit_jelenet",
+      "night": 6,
+      "name": "Novák Edit",
+      "portrait": "novak_edit_jelenet",
+      "requires": [
+        {
+          "char": "novak_erzsi",
+          "decision": "return"
+        },
+        {
+          "char": "novak_edit",
+          "decision": "let_in"
+        }
+      ],
+      "lines": [
+        "Jó estét. Emlékszik rám? Edit vagyok. A testvéremmel jöttem, négy napja.",
+        "Erzsit visszaküldte. Tudom, hogy jól tette. Mégis minden éjjel hallom, ahogy a nevemet mondja a gát felől.",
+        "Nyissa fel nekem a sorompót a köd felé. Csak egyszer. Utána megyek."
+      ],
+      "choice": [
+        {
+          "label": "Kinyitom a sorompót",
+          "say": "Felnyitod a sorompót. Edit nem néz vissza. A ködben egy ideig két hang beszél, aztán csak egy.",
+          "guilt": 1,
+          "village": "Edit a ködbe ment a testvére után. A varrógép le van takarva."
+        },
+        {
+          "label": "Nem nyitom ki",
+          "say": "„Értem.” Edit sokáig áll a sorompónál, aztán hazaindul. Egyszer visszanéz.",
+          "village": "Edit hazament. Esténként két terítéket tesz az asztalra."
+        }
+      ]
+    },
+    {
+      "id": "feher_anya",
+      "night": 6,
+      "name": "Fehér Ádámné",
+      "portrait": "feher_anya",
+      "by": {
+        "char": "feher_adam",
+        "lines": {
+          "let_in": [
+            "Jó estét. Fehér Ádám anyja vagyok. A fiam hazaért. Azt mondta, maga engedte át.",
+            "Hoztam magának egy kis pogácsát. Ne szóljon senkinek, kérem. Senkinek."
+          ],
+          "return": [
+            "Jó estét. Fehér Ádám anyja vagyok. A fiamat keresem. Azt mondták, erre jött.",
+            "A ködbe ment? Akkor megvárom. Itt, a sorompónál, ha szabad."
+          ],
+          "isolate": [
+            "Jó estét. Fehér Ádám anyja vagyok. Azt mondják, a fiam ellenőrzésen van, itt, maguknál.",
+            "Megmondaná neki, hogy várom otthon? Nem kell, hogy válaszoljon. Csak mondja meg neki."
+          ],
+          "": [
+            "Jó estét. Fehér Ádám anyja vagyok. A fiamat keresem."
+          ]
+        }
+      }
+    }
+  ]
 }
