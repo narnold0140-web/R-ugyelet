@@ -91,6 +91,12 @@
       "flag": "inspection_seen",
       "date": "1977. május 30.",
       "text": "Ha a rádióban az Ügyelet az átkelő összes sávját keresi, és feszes szolgálatot kér, akkor valaki figyel.\nIlyenkor a következő két utasnál ne hibázz. Utána megint egyedül vagy."
+    },
+    {
+      "night": 7,
+      "flag": "pinter_let_in",
+      "date": "1964. július 23. (kitépett lap)",
+      "text": "Ma megint láttam. A buszmegállóban állt, és várt. Nem mentem oda.\nAzt mondta, Margit. Felírom, hogy el ne felejtsem, aztán kitépem, hogy más el ne olvassa.\nHa egyszer visszajön, és én nem leszek itt: M., ne várj."
     }
   ]
 }

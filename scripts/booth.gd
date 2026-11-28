@@ -507,6 +507,9 @@ func _build_questions() -> void:
 					ans = String(q.if_flag[fl])
 			if q.has("sets"):
 				GameState.flags[String(q.sets)] = true
+			var lamp: String = GameState.lamp_line_for(ch, i)
+			if lamp != "":
+				ans += " " + lamp
 			_say(String(ch.name), repeat_answer(ch, ans, asked[i]))
 			visitor.speak(3.0))
 		questions_panel.add_child(b)

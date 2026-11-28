@@ -557,6 +557,125 @@
       },
       "prio": 3,
       "text": "Novákéknál bevetett ágy vár valakit, aki nem jön."
+    },
+    {
+      "if": {
+        "char": "vak_gyuri",
+        "decision": "let_in"
+      },
+      "endings": [
+        "hajnal",
+        "anya"
+      ],
+      "prio": 3,
+      "text": "A kocsmában harmonikaszó van. Táncolnak is, rosszul, nevetve."
+    },
+    {
+      "if": {
+        "char": "vak_gyuri",
+        "decision": "let_in"
+      },
+      "endings": [
+        "kicserelt_falu"
+      ],
+      "prio": 3,
+      "text": "A kocsmában harmonikaszó van. Senki nem táncol a zenére. Ülnek, és hallgatják."
+    },
+    {
+      "if": [
+        {
+          "char": "toth_jolan",
+          "decision": "let_in"
+        },
+        {
+          "char": "korus",
+          "decision": "let_in"
+        }
+      ],
+      "prio": 4,
+      "text": "Tóthéknál egy kislány sír, három gyerek hamisan énekel neki."
+    },
+    {
+      "if": [
+        {
+          "char": "toth_jolan",
+          "decision": "let_in"
+        },
+        {
+          "char": "korus",
+          "decision": [
+            "return",
+            "isolate"
+          ]
+        }
+      ],
+      "prio": 4,
+      "text": "Jolán minden este kiáll a kapuba, a kislánnyal a karján, és a gát felé néz."
+    },
+    {
+      "if": [
+        {
+          "char": "varga_palne",
+          "decision": "isolate"
+        },
+        {
+          "char": "tucsok",
+          "decision": "let_in"
+        }
+      ],
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "prio": 4,
+      "text": "A gyermekotthon ablakában négyen ülnek. Három Varga-gyerek és egy kisfiú, aki számol. A legkisebb Varga megtanulta tőle."
+    },
+    {
+      "if": {
+        "char": "varga_palne",
+        "decision": "let_in"
+      },
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "prio": 2,
+      "text": "Vargáéknál a papucs minden este kint van az ajtó előtt. Reggelre mindig befelé fordul."
+    },
+    {
+      "if": {
+        "char": "lukacs_andras",
+        "decision": "let_in"
+      },
+      "endings": [
+        "anya"
+      ],
+      "prio": 6,
+      "text": "Anyád hosszan néz. „Tegnap is itt voltál” mondja. „Ugyanebben a kabátban.”"
+    },
+    {
+      "if": {
+        "char": "lukacs_andras",
+        "decision": "let_in"
+      },
+      "endings": [
+        "hajnal"
+      ],
+      "prio": 6,
+      "text": "A párkányon két sapka van. Az egyik a tiéd."
+    },
+    {
+      "if": {
+        "char": "barany_geza",
+        "decision": "let_in"
+      },
+      "endings": [
+        "kicserelt_falu"
+      ],
+      "prio": 5,
+      "text": "Minden házban új képkeret lóg a falon. Mindegyikben a te képed van, ebben az egyenruhában."
     }
   ],
   "reviews": {

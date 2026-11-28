@@ -103,7 +103,8 @@
         "Víz csepeg odabent, egyenletesen, mintha valaki egy vizes kabátot csavarna ki újra és újra.",
         "Valaki egy varsát foltoz. A cérna sercegése után egy hang: »Juliska vár.«"
       ],
-      "deceased": "ELHUNYT 1977. 11. 02."
+      "deceased": "ELHUNYT 1977. 11. 02.",
+      "lamp_line": "Egy lámpás ember mutatta az utat a ladikhoz."
     },
     {
       "id": "kardos_ilona",
@@ -320,7 +321,9 @@
           ]
         ],
         "stamp": "ELTŰNTNEK NYILVÁNÍTVA 1977. 10. 30."
-      }
+      },
+      "lamp_line": "Volt egy bácsi lámpával. De nem mentem oda. Anyu azt mondta, ne menjek.",
+      "lamp_line_human": true
     },
     {
       "id": "varga_pal",
@@ -569,7 +572,8 @@
       "behind_door": [
         "»Jó estét kívánok!« – mondja valaki odabent. Senkinek.",
         "Képkereteket raknak egymásra, halkan, gondosan. Egyet. Még egyet."
-      ]
+      ],
+      "lamp_line": "A lámpás úr ajánlotta magát. Jó estét kívánok!"
     },
     {
       "id": "novak_ikrek",
@@ -1179,7 +1183,8 @@
         "Valaki egy esküvői beszédet gyakorol. Mindig ugyanannál a mondatnál kezdi újra.",
         "Pohárcsengés, egy pohár. Koccintás, akivel nem koccint senki."
       ],
-      "deceased": "ELHUNYT 1977. 11. 12."
+      "deceased": "ELHUNYT 1977. 11. 12.",
+      "lamp_line": "A lámpás azt mondta, Kati itt vár."
     },
     {
       "id": "feher_adam",
@@ -1393,7 +1398,8 @@
       "behind_door": [
         "Egy fátyol súrolja a padlót, körbe-körbe.",
         "Csöpögés. Egy nő hangja: »Holnap.« Aztán megint: »Holnap.«"
-      ]
+      ],
+      "lamp_line": "A lámpás ember mondta, hogy erre jött."
     },
     {
       "id": "pap_lorinc",
@@ -1639,7 +1645,8 @@
       "behind_door": [
         "Rétesillat szivárog ki az ajtó alatt. Hideg.",
         "Egy lámpás ég odabent, ide-oda viszik, mintha keresnének valakit."
-      ]
+      ],
+      "lamp_line": "A gáton egy lámpás ember világított nekem. Kedves volt."
     },
     {
       "id": "doktor_szentes",
@@ -2281,7 +2288,8 @@
             "postai kézbesítő"
           ]
         ]
-      }
+      },
+      "lamp_line": "A lámpás ember adta ide a levelet. Ő mondta, hogy fontos."
     },
     {
       "id": "korus",
@@ -2951,7 +2959,8 @@
             "határrendész"
           ]
         ]
-      }
+      },
+      "lamp_line": "Egy lámpás ember mutatta az utat. Magának is megmutatja majd."
     },
     {
       "id": "pinter_margit",
@@ -3152,7 +3161,8 @@
           ]
         ],
         "stamp": "ELTŰNTNEK NYILVÁNÍTVA 1977. 10. 30."
-      }
+      },
+      "lamp_line": "Egy lámpás ember vezetett ki a ködből. Azt mondta, a fiam itt van."
     },
     {
       "id": "uj_kezbesito",
@@ -3307,7 +3317,8 @@
             "tanácsi kisegítő"
           ]
         ]
-      }
+      },
+      "lamp_line": "A táskát egy lámpás ember adta át a gáton."
     },
     {
       "id": "lampas_ember",
@@ -3547,7 +3558,8 @@
       "behind_door": [
         "Kalácsillat. Aztán valaki azt mondja: »Túl édes.« És nevet.",
         "Valaki a nevedet mondja, kétféleképpen. Andriskám. Fiam."
-      ]
+      ],
+      "lamp_line": "A gáton egy lámpás ember kísért. Azt mondta, hazavisz."
     }
   ]
 }

@@ -418,6 +418,8 @@ func decide(ch: Dictionary, d: Decision, reason := "E", advance := true) -> Stri
 				last_inspection = "ok"
 	if ch.id == "molnar_ornagy":
 		_molnar_consequence(key)
+	if ch.id == "pinter_margit" and key == "let_in":
+		tutorial_seen["pinter_let_in"] = true  # a 7. éjjel előkerül Vida kitépett naplólapja
 	var text: String = ch.outcomes.get(key, "")
 	if text != "" and text != "ENDING":
 		pending_news.append({"id": ch.id, "name": ch.name, "text": text})
@@ -531,6 +533,20 @@ func kartotek_cards(ch: Dictionary) -> Array:
 	if not docs.is_empty() and docs[0].has("photo"):
 		card.photo = docs[0].photo
 	return [card]
+
+
+## A Lámpás ember előrevetítése: a Hasonmások (és Tücsök, aki fél tőle) egyetlen válaszukba
+## beleszövik, hogy „egy lámpás ember mutatta az utat”. Seedből: 70%, melyik kérdésnél.
+func lamp_line_for(ch: Dictionary, qi: int) -> String:
+	if not ch.has("lamp_line"):
+		return ""
+	if is_hasonmas(ch) != true and not ch.get("lamp_line_human", false):
+		return ""
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value + String(ch.id).hash() + 77
+	if rng.randf() >= 0.7:
+		return ""
+	return String(ch.lamp_line) if qi == rng.randi() % ch.get("questions", [1]).size() else ""
 
 
 ## A ma éjjeli utazókra vonatkozó körözések és kitiltások az éjszaka átiratában.
@@ -747,7 +763,7 @@ func letter_for_night() -> Dictionary:
 func diary_entries() -> Array:
 	var base := diary.filter(func(e): return int(e.night) <= night and not e.has("flag"))
 	# feltételes oldalak (pl. az ellenőrzés kulcsa) a végére kerülnek, amikor feloldódnak
-	base.append_array(diary.filter(func(e): return e.has("flag") and tutorial_seen.get(String(e.flag), false)))
+	base.append_array(diary.filter(func(e): return e.has("flag") and int(e.night) <= night and tutorial_seen.get(String(e.flag), false)))
 	return base
 
 

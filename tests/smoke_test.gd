@@ -259,6 +259,15 @@ func _run() -> void:
 	check(String(gs.characters.tucsok.questions[2].a).contains("bádogkatona") and String(gs.characters.bodo_andras.special.text).contains("bádogkatona"), "Tücsök kabátja és Bodó próbája ugyanazt a tárgyat említi")
 	check(gs.characters.molnar_ornagy.questions.any(func(q): return q.get("show_if", {}).get("char", "") == "feher_adam"), "a hazugság-kérdés csak Ádám beengedése után")
 
+	var lamp_h := 0
+	var lamp_e := 0
+	for sd in 20:
+		gs.seed_value = sd
+		for qi in 3:
+			lamp_h += 1 if gs.lamp_line_for(gs.characters.barany_geza, qi) != "" else 0
+			lamp_e += 1 if gs.lamp_line_for(gs.characters.kardos_ilona, qi) != "" else 0
+	check(lamp_h > 5 and lamp_e == 0, "a Lámpás embert a Hasonmások emlegetik, az emberek nem (%d / %d)" % [lamp_h, lamp_e])
+
 	# --- Tanácsi kartoték ---
 	gs.reset()
 	_no_random(gs)
@@ -347,6 +356,7 @@ func _run() -> void:
 	gs.decide(gs.characters.kardos_ilona, gs.Decision.LET_IN)
 	gs.decide(gs.characters.varga_pal, gs.Decision.LET_IN)
 	check(gs.violations == 2 and gs.last_inspection == "ok", "két szabályos döntés: egy szabálysértés törlődik")
+	gs.night = 2
 	check(gs.diary_entries().any(func(e): return e.has("flag")), "az ellenőrzés után Vida naplójában ott a kulcs")
 
 	# --- Mentési helyek ---
