@@ -39,6 +39,8 @@ var _sub_shown := 0.0
 var _twin_step := 0          ## ikreknél: hányadik nővérről döntöttél már
 var _twin_keys := []
 var _radio_busy := false
+var _chatter_skip := false   ## koppintás a rádióra forgalmazás közben: a hátralévő sorok kimaradnak
+var _sub_speed := 55.0
 var menu_panel: Control
 var _sub_sticky := false  ## a köszönés kint marad; minden más olvasásnyi ideig látszik
 
@@ -443,7 +445,7 @@ func next_visitor() -> void:
 		gs.start_inspection()
 		var ann: Array = gs.radio.inspection.announce
 		await play_chatter(ann[randi() % ann.size()])
-	elif gs.visitor_index > 0 and randf() < 0.25:
+	elif gs.visitor_index > 0 and randf() < 0.15:
 		await play_chatter(gs.next_chatter())
 	tells_now = gs.tells(ch)
 	_twin_step = 0
@@ -622,10 +624,17 @@ func play_chatter(lines: Array) -> void:
 	_radio_busy = true
 	GameState.log_radio_chatter(lines)
 	env.radio_pulse()
+	_chatter_skip = false
 	for line in lines:
-		_say("Rádió – forgalmazás", String(line))
-		await _wait_read()
+		if _chatter_skip:
+			break
+		_say("Rádió – forgalmazás", String(line), false, 0.5)
+		var left := (_read_until - Time.get_ticks_msec()) / 1000.0
+		while left > 0.0 and not _chatter_skip:
+			await get_tree().process_frame
+			left -= get_process_delta_time()
 	_radio_busy = false
+	_chatter_skip = false
 
 
 func end_night() -> void:
@@ -688,6 +697,7 @@ func _tool_documents() -> void:
 func _open_radio() -> void:
 	var gs = GameState
 	if _radio_busy:
+		_chatter_skip = true
 		return
 	if gs.radio_has_new():
 		show_radio_log()
@@ -863,10 +873,14 @@ func _on_prop(name: String) -> void:
 # --- Felirat és pecsét-effekt ---------------------------------------------------
 
 ## Mennyi idő kell elolvasni: a gépelés + kb. 0,3 mp szavanként, legalább 2,5 mp.
-static func _read_seconds(text: String) -> float:
+## pace < 1: gyorsabb (forgalmazás): a gépelés és az olvasási idő is arányosan rövidebb.
+static func _read_seconds(text: String, pace := 1.0) -> float:
 	if text == "":
 		return 0.0
-	return text.length() / 55.0 + maxf(2.5, text.split(" ", false).size() * 0.3)
+	if pace < 1.0 and text.strip_edges().replace("…", "").replace(".", "") == "":
+		return 0.6
+	var t := text.length() / 55.0 + maxf(2.5, text.split(" ", false).size() * 0.3)
+	return maxf(t * pace, 1.1) if pace < 1.0 else t
 
 
 ## Megvárja, amíg az épp kiírt szöveget a játékos feltehetően elolvasta.
@@ -875,12 +889,13 @@ func _wait_read() -> void:
 	if left > 0.0:
 		await get_tree().create_timer(left).timeout
 
-func _say(who: String, text: String, sticky := false) -> void:
+func _say(who: String, text: String, sticky := false, pace := 1.0) -> void:
 	_sub_sticky = sticky
+	_sub_speed = 55.0 / pace
 	speaker.text = who
 	_sub_full = text
 	_sub_shown = 0.0
-	_read_until = Time.get_ticks_msec() + int(_read_seconds(text) * 1000.0)
+	_read_until = Time.get_ticks_msec() + int(_read_seconds(text, pace) * 1000.0)
 	# hosszú szöveg (pl. különleges próba): a feliratsáv felfelé nő, alja helyben marad
 	var h := ThemeDB.fallback_font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, 750, 24).y
 	var grow := maxf(h - 86.0, 0.0)
@@ -892,7 +907,7 @@ func _say(who: String, text: String, sticky := false) -> void:
 
 
 func _process(delta: float) -> void:
-	_sub_shown = minf(_sub_shown + delta * 55.0, _sub_full.length())
+	_sub_shown = minf(_sub_shown + delta * _sub_speed, _sub_full.length())
 	subtitle.text = _sub_full.substr(0, int(_sub_shown))
 	# olvasási idő után a felirat 0,6 mp alatt elhalványul (a köszönés kivétel)
 	var a := 1.0

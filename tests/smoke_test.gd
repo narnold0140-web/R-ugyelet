@@ -232,6 +232,12 @@ func _run() -> void:
 		lie_seen[gs.violations] = true
 	check(lie_seen.has(0) and lie_seen.has(2), "Molnár: hazugság után a seedtől függően 0 vagy +2 (%s)" % str(lie_seen.keys()))
 
+	# --- Gyorsabb forgalmazás ---
+	var tot := 0.0
+	for l in ["Szeged2511, itt Liget. Keresem a Besávot!", "…", "Liget, itt Besáv, hallak. Mondjad.", "Nálunk csend, köd. Vége."]:
+		tot += Booth._read_seconds(l, 0.5)
+	check(tot < 7.0, "egy 4 soros forgalmazás 7 mp alatt (%.1f)" % tot)
+
 	# --- Szabálysértés-szintek ---
 	gs.reset(); _no_random(gs)
 	gs.violations = 3
