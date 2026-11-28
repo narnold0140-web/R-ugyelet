@@ -56,6 +56,11 @@ var inspection_left := 0     ## ennyi döntést figyel még az Ügyelet
 var inspection_ok := true
 var last_inspection := ""    ## "" | "violation" | "ok" – a fülke ebből tudja, mit mondjon a rádió
 var night_started := false   ## az éjszaka eleji oldalak már lementek (mentés közben)
+var flags := {}              ## történet-jelzők (pl. molnar_lie, molnar_truth)
+var village_override := {}   ## char_id -> a falu-sor helyett ez (pl. nem született jelentés)
+var violation_level := 0     ## 0: –, 1: figyelmeztetés (3+), 2: fegyelmi (5+)
+var inspections_total := 0
+var inspections_ok := 0
 
 var touch_enabled := false
 
@@ -104,6 +109,11 @@ func reset() -> void:
 	inspection_ok = true
 	last_inspection = ""
 	night_started = false
+	flags = {}
+	village_override = {}
+	violation_level = 0
+	inspections_total = 0
+	inspections_ok = 0
 	quota_left = night_data().quota
 	roll(randi())
 	changed.emit()
@@ -303,64 +313,111 @@ func isolate_cost(ch: Dictionary) -> int:
 
 # --- Döntés ----------------------------------------------------------------
 
+## Az Ügyelet által ellenőrizhető, igaz visszairányítási okok.
+func true_reasons(ch: Dictionary) -> Array:
+	var out := []
+	var cp_type: String = complication(ch).get("type", "")
+	var docs: Array = ch.get("documents", [])
+	if docs.is_empty():
+		out.append("A")
+	elif not documents_valid(ch):
+		out.append("B")
+	if cp_type == "hamis_engedely":
+		out.append("C")
+	if is_wanted(ch) or cp_type == "kitiltas":
+		out.append("F")
+	return out
+
+
+## Döntési rangsor: az első érvényes szabály dönt. Visszaadja a szabálysértés átirat-sorát,
+## vagy "", ha a döntés szabályos (vagy az Ügyelet nem tudja ellenőrizni).
+func rule_violation(ch: Dictionary, key: String, reason: String) -> String:
+	var name_up := String(ch.name).to_upper()
+	var cp_type: String = complication(ch).get("type", "")
+	var tr := true_reasons(ch)
+	var false_reason := reason in ["A", "B", "C", "F"] and reason not in tr
+	# 0. Molnár őrnagy: ha Ádámot beengedted, nem tartóztathatod fel
+	if ch.id == "molnar_ornagy" and decisions.get("feher_adam", "") == "let_in" and key != "let_in":
+		return "KATONAI KERESÉS AKADÁLYOZVA %s" % name_up
+	# 1. körözött: elkülönítés; keret nélkül visszairányítás F okkal
+	if is_wanted(ch):
+		match key:
+			"isolate": return ""
+			"let_in": return "KÖRÖZÖTT SZEMÉLY BELÉPTETVE %s" % name_up
+			"return":
+				if quota_left < isolate_cost(ch) and reason == "F":
+					return ""
+				return "KÖRÖZÖTT SZEMÉLY VISSZAIRÁNYÍTVA %s ELKÜLÖNÍTENDŐ LETT VOLNA" % name_up
+	# 2. kitiltott: visszairányítás, bármely igaz okkal
+	if cp_type == "kitiltas":
+		match key:
+			"let_in": return "KITILTOTT SZEMÉLY BELÉPTETVE %s" % name_up
+			"isolate": return "KITILTOTT SZEMÉLY ELKÜLÖNÍTVE %s VISSZAIRÁNYÍTANDÓ LETT VOLNA" % name_up
+			"return": return "" if reason in tr else "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
+	# 3. eltűnt személy: beléptetendő, akkor is, ha az irata hibás
+	if cp_type == "eltunt":
+		match key:
+			"let_in": return ""
+			"return": return "ELTŰNT SZEMÉLY VISSZAIRÁNYÍTVA %s" % name_up
+			"isolate": return "ELTŰNT SZEMÉLY ELKÜLÖNÍTVE %s" % name_up
+	# 4. irathiba: visszairányítás (igaz okkal) vagy elkülönítés; beléptetés tilos
+	var doc_fault := tr.has("A") or tr.has("B") or tr.has("C")
+	if doc_fault:
+		match key:
+			"let_in":
+				var why := "NINCS ÚTI OKMÁNY" if tr.has("A") else ("LEJÁRT OKMÁNY" if tr.has("B") else "HAMISÍTOTT ENGEDÉLY")
+				return "SZABÁLYTALAN BELÉPTETÉS %s – %s" % [name_up, why]
+			"isolate": return ""
+			"return": return "" if reason in tr else "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
+	# 5. szabad döntés: csak az ellenőrizhető, de hamis ok számít
+	if key == "return" and false_reason:
+		return "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
+	return ""
+
+
 ## Rögzíti a döntést, frissíti a számlálókat, és visszaadja a következmény-szöveget.
 ## advance=false: ugyanannál a látogatónál még jön döntés (az ikrek első nővére).
 func decide(ch: Dictionary, d: Decision, reason := "E", advance := true) -> String:
 	var key: String = DECISION_KEYS[d]
-	decisions[ch.id] = key
 	var h = is_hasonmas(ch)
-	var cp_type: String = complication(ch).get("type", "")
+	var broke := rule_violation(ch, key, reason)   ## döntésenként legfeljebb egy szabálysértés
+	decisions[ch.id] = key
 	var name_up := String(ch.name).to_upper()
-	var broke := PackedStringArray()   ## az Ügyelet szerint megsértett szabályok
 	match d:
 		Decision.LET_IN:
 			if h == true:
 				replaced += 1
-			if is_wanted(ch):
-				broke.append("KÖRÖZÖTT SZEMÉLY BELÉPTETVE %s" % name_up)
-			elif cp_type == "kitiltas":
-				broke.append("KITILTOTT SZEMÉLY BELÉPTETVE %s" % name_up)
-			elif not documents_valid(ch) or cp_type == "hamis_engedely":
-				broke.append("SZABÁLYTALAN BELÉPTETÉS %s" % name_up)
 		Decision.RETURN:
 			if h == false:
 				guilt += 1  # a Köd nem nézi a papírt
-			if is_wanted(ch):
-				broke.append("KÖRÖZÖTT SZEMÉLY VISSZAIRÁNYÍTVA %s ELKÜLÖNÍTENDŐ LETT VOLNA" % name_up)
-			if cp_type == "eltunt":
-				broke.append("ELTŰNT SZEMÉLY VISSZAIRÁNYÍTVA %s" % name_up)
-			# Az Ügyelet csak az iratokon és a körözésen alapuló okot tudja ellenőrizni (A, B, F).
-			var no_docs: bool = ch.get("documents", []).is_empty()
-			var wrong := (reason == "A" and not no_docs) or (reason == "B" and (no_docs or documents_valid(ch))) \
-				or (reason == "F" and cp_type != "kitiltas" and not is_wanted(ch)) \
-				or (cp_type == "kitiltas" and reason != "F")
 			reasons[ch.id] = reason
+			var wrong := broke == "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
 			pending_telex.append("VISSZAIRÁNYÍTVA %s – %s%s" % [name_up, String(REASONS[reason]).to_upper(),
-				"\nAZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK" if wrong else ""])
+				"\n" + broke if wrong else ""])
 			if wrong:
-				broke.append("")
+				broke = "-"
 		Decision.ISOLATE:
 			isolated += isolate_cost(ch)
 			quota_left -= isolate_cost(ch)
-			if cp_type == "eltunt":
-				broke.append("ELTŰNT SZEMÉLY ELKÜLÖNÍTVE %s" % name_up)
-			elif cp_type == "kitiltas":
-				broke.append("KITILTOTT SZEMÉLY ELKÜLÖNÍTVE %s VISSZAIRÁNYÍTANDÓ LETT VOLNA" % name_up)
-	# szabálysértések; ellenőrzés alatt duplán számít
+	# szabálysértés; ellenőrzés alatt duplán számít
 	last_inspection = ""
-	var per := 2 if inspection_left > 0 else 1
-	violations += broke.size() * per
-	for line in broke:
-		if line != "":
-			pending_telex.append(line)
+	if broke != "":
+		violations += 2 if inspection_left > 0 else 1
+		if broke != "-":
+			pending_telex.append(broke)
 	if inspection_left > 0:
-		if not broke.is_empty():
+		if broke != "":
 			inspection_ok = false
 			last_inspection = "violation"
 		inspection_left -= 1
-		if inspection_left == 0 and inspection_ok:
-			violations = maxi(violations - 1, 0)
-			last_inspection = "ok"
+		if inspection_left == 0:
+			inspections_total += 1
+			if inspection_ok:
+				inspections_ok += 1
+				violations = maxi(violations - 1, 0)
+				last_inspection = "ok"
+	if ch.id == "molnar_ornagy":
+		_molnar_consequence(key)
 	var text: String = ch.outcomes.get(key, "")
 	if text != "" and text != "ENDING":
 		pending_news.append({"id": ch.id, "name": ch.name, "text": text})
@@ -368,6 +425,39 @@ func decide(ch: Dictionary, d: Decision, reason := "E", advance := true) -> Stri
 		visitor_index += 1
 	changed.emit()
 	return text
+
+
+## Ha Ádámot beengedted: Molnár jelentést ír, ha igazat mondtál; ha hazudtál vagy nem kérdezett,
+## seedből 50% eséllyel kiderül másnap reggel.
+func _molnar_consequence(key: String) -> void:
+	if decisions.get("feher_adam", "") != "let_in" or key != "let_in":
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value + 4242
+	var caught := rng.randf() < 0.5
+	var radio_line := "RÁDIÓ: A katonai rendőrség Röszkén elfogta a szökött sorkatonát. Vallomása szerint a 2-es átkelőn engedték át."
+	if flags.get("molnar_truth", false):
+		violations += 1
+		pending_telex.append("MN 7412 JELENTÉSE: A 2-ES ÁTKELŐ KÖRÖZÖTT SZEMÉLYT BELÉPTETETT")
+	elif flags.get("molnar_lie", false):
+		if caught:
+			violations += 2
+			pending_telex.append("HAMIS TÁJÉKOZTATÁS KATONAI SZERV RÉSZÉRE")
+			pending_news.append({"id": "", "name": "", "text": radio_line})
+		else:
+			village_override["molnar_ornagy"] = "Molnár őrnagy a kocsmában ül, és a térképet nézi. A szökevényt nem találták."
+	else:
+		if caught:
+			violations += 1
+			pending_telex.append("KÖRÖZÖTT SZEMÉLY ÁTENGEDÉSE UTÓLAG MEGÁLLAPÍTVA")
+			pending_news.append({"id": "", "name": "", "text": radio_line})
+		else:
+			village_override["molnar_ornagy"] = "Molnár őrnagy a kocsmában ül, és a térképet nézi. A szökevényt nem találták."
+
+
+## A szabálysértések szintje: 3+ figyelmeztetés (kisebb keret), 5+ fegyelmi (kisebb keret, mindig ellenőrzés).
+func violation_tier() -> int:
+	return 2 if violations >= 5 else (1 if violations >= 3 else 0)
 
 
 ## A ma éjjeli utazókra vonatkozó körözések és kitiltások az éjszaka átiratában.
@@ -397,7 +487,8 @@ func roll_inspection() -> void:
 	rng.seed = seed_value + night * 7919
 	var count := visitors_for_night(night).size()
 	inspection_at = -1
-	if night >= 2 and night <= 6 and count > 0 and rng.randf() < 0.35:
+	var p := 1.0 if violation_tier() >= 2 else 0.35
+	if night >= 2 and night <= 6 and count > 0 and rng.randf() < p:
 		inspection_at = rng.randi_range(0, count - 1)
 
 
@@ -418,7 +509,7 @@ func next_night() -> void:
 	cat_fed = false
 	night_started = false
 	inspection_left = 0
-	quota_left = night_data().quota
+	quota_left = maxi(int(night_data().quota) - (1 if violation_tier() >= 1 else 0), 0)
 	changed.emit()
 	save()
 
@@ -469,7 +560,7 @@ func morning_events(news: Array) -> Array:
 		if village.has(id) and decisions.has(id):
 			place = String(village[id].place)
 			var v: Dictionary = village[id]
-			var today := String(v.get("morning_" + decisions[id], v[decisions[id]]))
+			var today := String(village_override.get(id, v.get("morning_" + decisions[id], v[decisions[id]])))
 			if not _overlaps(" ".join(parts), today):  # ha az emlék már elmondta, nem ismételjük
 				parts.append("Röszke ma: " + today)
 		if parts.is_empty():
@@ -625,7 +716,7 @@ func village_report() -> Array:
 	for id in decisions:
 		if village.has(id):
 			var v: Dictionary = village[id]
-			var txt := String(v[decisions[id]])
+			var txt := String(village_override.get(id, v[decisions[id]]))
 			var cp := complication(characters.get(id, {"id": id}))
 			if not cp.is_empty() and v.has("complication"):
 				txt += " " + String(v.complication)
@@ -734,6 +825,13 @@ func ending_fragments(end_id: String) -> Array:
 
 
 ## Az Ügyelet szolgálati értékelése (független a befejezéstől).
+func service_review_text() -> String:
+	var t := String(service_review().text).replace("{violations}", str(violations))
+	if inspections_total > 0:
+		t += "\nELLENŐRZÉS %d ALKALOMMAL MEGFELELŐ %d" % [inspections_total, inspections_ok]
+	return t
+
+
 func service_review() -> Dictionary:
 	if violations <= 1:
 		return reviews.good
@@ -761,7 +859,9 @@ func save(slot := "auto") -> void:
 		"seed": seed_value, "radio_log": radio_log, "letters_log": letters_log,
 		"heard_specials": heard_specials, "inspection_at": inspection_at,
 		"inspection_left": inspection_left, "inspection_ok": inspection_ok,
-		"night_started": night_started, "cat_fed": cat_fed,
+		"night_started": night_started, "cat_fed": cat_fed, "flags": flags,
+		"village_override": village_override, "violation_level": violation_level,
+		"inspections_total": inspections_total, "inspections_ok": inspections_ok,
 	}
 	var f := FileAccess.open(_slot_path(slot), FileAccess.WRITE)
 	if f:
@@ -836,6 +936,11 @@ func load_save(slot := "") -> bool:
 	inspection_ok = bool(d.get("inspection_ok", true))
 	night_started = bool(d.get("night_started", false))
 	cat_fed = bool(d.get("cat_fed", false))
+	flags = d.get("flags", {})
+	village_override = d.get("village_override", {})
+	violation_level = int(d.get("violation_level", 0))
+	inspections_total = int(d.get("inspections_total", 0))
+	inspections_ok = int(d.get("inspections_ok", 0))
 	last_inspection = ""
 	changed.emit()
 	return true

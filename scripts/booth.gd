@@ -391,7 +391,10 @@ func start_night(resume := false) -> void:
 	tx.append_array(gs.pending_telex)
 	gs.pending_telex.clear()
 	if gs.violations > 0 and gs.night > 1:
-		tx.append("A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ" % gs.violations)
+		var tier: int = gs.violation_tier()
+		tx.append(["A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ",
+			"A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nUTOLSÓ FIGYELMEZTETÉS\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE CSÖKKENTVE",
+			"A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nFEGYELMI ELJÁRÁS MEGINDULT\nA 2-ES ÁTKELŐ FOKOZOTT FELÜGYELET ALATT"][tier] % gs.violations)
 	if not tx.is_empty():
 		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – NYILVÁNTARTÁS", "text": "\n\n".join(tx)})
 	var letter: Dictionary = gs.letter_for_night()
@@ -421,6 +424,9 @@ func start_night(resume := false) -> void:
 	if gs.radio_has_new():
 		_say("Rádió", "…recsegés… A rádióban a reggeli hírek mennek.")
 		await _wait_read()
+	if gs.violation_tier() > gs.violation_level:  # az Ügyelet egyszer, szárazon reagál a szintváltásra
+		gs.violation_level = gs.violation_tier()
+		await play_chatter(gs.radio.inspection.tier)
 	_say("", "A Köd megérkezett. Valaki jön a nádas felől.")
 	await _wait_read()
 	next_visitor()
@@ -464,8 +470,13 @@ func next_visitor() -> void:
 func _build_questions() -> void:
 	for c in questions_panel.get_children():
 		c.queue_free()
+	var shown := 0
 	for i in ch.get("questions", []).size():
 		var q: Dictionary = ch.questions[i]
+		# "show_if": a kérdés csak egy korábbi döntés után látszik (pl. a hazugság Molnárnak)
+		if q.has("show_if") and GameState.decisions.get(q.show_if.char, "") != q.show_if.decision:
+			continue
+		shown += 1
 		var b := Button.new()
 		b.text = String(q.q)
 		b.custom_minimum_size = Vector2(780, 80)
@@ -482,9 +493,16 @@ func _build_questions() -> void:
 				if GameState.decisions.get(cnd.char, "") == cnd.decision:
 					ans = String(cnd.a)
 					break
+			# "if_flag": a válasz egy korábbi kérdésedtől függ; "sets": a kérdés jelzőt állít
+			for fl in q.get("if_flag", {}):
+				if GameState.flags.get(fl, false):
+					ans = String(q.if_flag[fl])
+			if q.has("sets"):
+				GameState.flags[String(q.sets)] = true
 			_say(String(ch.name), repeat_answer(ch, ans, asked[i]))
 			visitor.speak(3.0))
 		questions_panel.add_child(b)
+	questions_panel.position.y = 228.0 - maxf(shown - 3, 0) * 86.0
 
 
 ## Ismételt kérdés: az ember 2. alkalommal frusztrált, 3.-tól ingerült; a Hasonmás elhúzza,
@@ -632,9 +650,8 @@ func end_night() -> void:
 			var txt := String(body[i]).replace("{visszakuldottek}",
 				", ".join(returned) if returned.size() > 0 else "Idegen hangok, nevek nélkül")
 			pages.append({"style": Overlay.Style.ENDING, "title": e.title if i == 0 else "", "text": txt, "image": e.image})
-		var rv: Dictionary = gs.service_review()
 		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – SZOLGÁLATI ÉRTÉKELÉS",
-			"text": String(rv.text).replace("{violations}", str(gs.violations))})
+			"text": gs.service_review_text()})
 		pages.append({"style": Overlay.Style.NEWS, "title": "AZ IGAZSÁG", "text": "\n".join(gs.truth_lines())})
 		for vp in gs.village_report_pages():
 			pages.append({"style": Overlay.Style.REPORT, "title": "RÖSZKE, A HETEDIK NAP UTÁN", "items": vp})

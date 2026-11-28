@@ -187,6 +187,10 @@
     "ok": [
       "R2, itt Ügyelet. A szolgálatellátás megfelelő.",
       "Vétel vége."
+    ],
+    "tier": [
+      "R2, itt Ügyelet. A sáv szolgálatellátását fokozottan figyeljük.",
+      "Vétel vége."
     ]
   },
   "flavor": [

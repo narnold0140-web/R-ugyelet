@@ -14,10 +14,9 @@
       "telex": "ÜGYELET – 2-ES ÁTKELŐ\nÜDVÖZÖLJÜK LUKÁCS ANDRÁS HATÁRRENDÉSZT\nVIDA FERENC ŐRMESTER SZOLGÁLATON KÍVÜL KÉRDÉSEKET NEM FOGADUNK\nA KÖD 19 ÓRAKOR ÉRKEZIK\nA VISSZAIRÁNYÍTÁS OKÁT MINDEN ESETBEN MEG KELL JELÖLNI\nJÓ SZOLGÁLATOT",
       "rules": [
         "Csak érvényes irattal rendelkező személy léptethető be.",
-        "Irat nélküli személy visszairányítandó.",
-        "Kétes esetben a személy átadandó az Elkülönített Ellenőrzésnek. Éjszakai keret: 2 fő.",
-        "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, D – az utazás célja nem igazolt, E – Hasonmás-gyanú.",
-        "Visszairányításnál az okot meg kell jelölni (A–F). Körözött vagy kitiltott személy: F."
+        "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, D – az utazás célja nem igazolt, E – Hasonmás-gyanú, F – körözött vagy kitiltott személy.",
+        "Elkülönített Ellenőrzés: körözött személy esetén kötelező. Kétes esetben, ha az iratok rendben vannak, de a próbák ellentmondanak, javasolt. Eltűnt vagy kitiltott személynél tilos. Éjszakai keret: 2 fő.",
+        "Több ok esetén: körözött → Elkülönített Ellenőrzés; kitiltott → visszairányítás; eltűnt személy → beléptethető; irathiba → visszairányítás vagy Elkülönített Ellenőrzés."
       ],
       "letter": {
         "genuine": true,
@@ -76,7 +75,7 @@
       "telex": "ÜGYELET – 2-ES ÁTKELŐ\nZSEBLÁMPA KIUTALVA\nAZ IGÉNYLÉS 1977 ÓTA FOLYAMATBAN\nAZ ELEMET TAKARÉKOSAN HASZNÁLJA\nA HASONMÁS ÁRNYÉKA KÉSIK\nKÖRÖZÖTT SZEMÉLY FEHÉR ÁDÁM SZÖKÖTT SORKATONA\nKÖRÖZÖTT SZEMÉLY ELKÜLÖNÍTENDŐ",
       "rules": [
         "Zseblámpa: világítson a személyre, és figyelje az árnyékát.",
-        "Körözött személy minden esetben átadandó az Elkülönített Ellenőrzésnek."
+        "Körözött személy minden esetben átadandó az Elkülönített Ellenőrzésnek. Keret hiányában visszairányítandó, F ok."
       ],
       "letter": {
         "genuine": true,

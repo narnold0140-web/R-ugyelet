@@ -1968,7 +1968,20 @@
               "decision": "return",
               "a": "„Visszaküldte a ködbe? Akkor már nem kell keresnem.” Leveszi a kesztyűjét, és sokáig nem szól."
             }
-          ]
+          ],
+          "sets": "molnar_truth"
+        },
+        {
+          "q": "Fehér Ádám? Nem járt erre.",
+          "show_if": {
+            "char": "feher_adam",
+            "decision": "let_in"
+          },
+          "sets": "molnar_lie",
+          "a": "„Értem.” Hosszan rád néz. „Akkor tovább keresem.”",
+          "if_flag": {
+            "molnar_truth": "„Az előbb még azt mondta, itt járt.” Felírja valamit a noteszébe."
+          }
         },
         {
           "q": "Miért küldtek embereket a ködbe?",

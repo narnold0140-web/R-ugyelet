@@ -69,7 +69,7 @@ func _run() -> void:
 	for id in gs.characters:
 		var c: Dictionary = gs.characters[id]
 		ids[c.name] = true
-		check(c.questions.size() == 3 and c.has("greeting") and c.has("outcomes"), "teljes karakter: " + id)
+		check(c.questions.size() >= 3 and c.has("greeting") and c.has("outcomes"), "teljes karakter: " + id)
 		check(c.has("special") and String(c.special.button) != "", "egyedi próba: " + id)
 		for doc in c.get("documents", []):
 			check(doc.get("fields", []).size() >= 6, "részletes irat: %s – %s" % [id, doc.type])
@@ -170,6 +170,82 @@ func _run() -> void:
 	_no_random(gs)
 	gs.complications = {"kardos_ilona": {"type": "elfogato", "detail": "sikkasztás"}}
 	check(gs.is_wanted(kp) and gs.complication_telex().size() == 1 or gs.night != 1, "elfogatóparancs: körözött, az átiratban szerepel")
+
+	# --- Döntési rangsor ---
+	var kd: Dictionary = gs.characters.kardos_ilona
+	var cases := [
+		[{"kardos_ilona": {"type": "eltunt", "detail": ""}}, "lejart", "let_in", "E", 0, "eltűnt + lejárt irat, beléptetve: szabályos"],
+		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "lejart", "return", "B", 0, "kitiltott + lejárt irat, B ok: szabályos"],
+		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "return", "D", 1, "kitiltott, D ok: szabálysértés"],
+		[{"kardos_ilona": {"type": "elfogato", "detail": ""}}, "", "let_in", "E", 1, "körözött beléptetve: szabálysértés"],
+		[{"kardos_ilona": {"type": "lejart", "detail": ""}}, "", "let_in", "E", 1, "irathibás beléptetve: szabálysértés"],
+		[{"kardos_ilona": {"type": "lejart", "detail": ""}}, "", "isolate", "E", 0, "irathibás elkülönítve: szabályos"],
+		[{"kardos_ilona": {"type": "lejart", "detail": ""}}, "", "return", "C", 1, "irathiba, C ok hamisítás nélkül: szabálysértés"],
+		[{"kardos_ilona": {"type": "eltunt", "detail": ""}}, "", "isolate", "E", 1, "eltűnt elkülönítve: szabálysértés"],
+		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "isolate", "E", 1, "kitiltott elkülönítve: szabálysértés"],
+		[{}, "", "return", "D", 0, "szabad döntés, D ok: szabályos"],
+		[{}, "", "isolate", "E", 0, "szabad elkülönítés: szabályos"],
+	]
+	for cs in cases:
+		gs.reset()
+		_no_random(gs)
+		gs.complications = cs[0]
+		var view: Dictionary = gs.visitor_view(kd)
+		if cs[1] == "lejart":
+			view.documents[0].valid = "1977. 01. 01."
+		gs.decide(view, gs.DECISION_KEYS.find_key(cs[2]), cs[3])
+		check(gs.violations == cs[4], "rangsor: %s (%d)" % [cs[5], gs.violations])
+	gs.reset()
+	_no_random(gs)
+	gs.decide(gs.characters.feher_adam, gs.Decision.LET_IN)
+	check(gs.violations == 1 and String(gs.pending_telex[-1]).contains("KÖRÖZÖTT"), "körözött beléptetve: egy pont, egy sor")
+	gs.reset()
+	_no_random(gs)
+	gs.quota_left = 0
+	gs.decide(gs.characters.feher_adam, gs.Decision.RETURN, "F")
+	check(gs.violations == 0, "körözött, keret nélkül, F okkal visszaküldve: szabályos")
+	gs.reset()
+	_no_random(gs)
+	gs.decide(gs.characters.feher_adam, gs.Decision.RETURN, "B")
+	check(gs.violations == 1, "körözött rossz okkal visszaküldve: egy pont (nem kettő)")
+	gs.reset()
+	_no_random(gs)
+	gs.complications = {"kardos_ilona": {"type": "iratok_elvesztek", "detail": ""}}
+	gs.decide(gs.visitor_view(kd), gs.Decision.LET_IN)
+	check(" ".join(gs.pending_telex).contains("NINCS ÚTI OKMÁNY"), "irathibás beléptetés: az átirat megnevezi az okot")
+
+	# --- Molnár őrnagy ---
+	var mo: Dictionary = gs.characters.molnar_ornagy
+	gs.reset(); _no_random(gs); gs.decisions = {"feher_adam": "let_in"}; gs.flags = {"molnar_truth": true}
+	gs.decide(mo, gs.Decision.LET_IN)
+	check(gs.violations == 1 and " ".join(gs.pending_telex).contains("MN 7412"), "Molnár: igazat mondtál, beengedted → jelentés, +1")
+	gs.reset(); _no_random(gs); gs.decisions = {"feher_adam": "let_in"}
+	gs.decide(mo, gs.Decision.RETURN, "D")
+	check(gs.violations == 1 and " ".join(gs.pending_telex).contains("AKADÁLYOZVA"), "Molnár: Ádám beengedve, Molnár visszaküldve → +1")
+	gs.reset(); _no_random(gs); gs.decisions = {"feher_adam": "isolate"}
+	gs.decide(mo, gs.Decision.RETURN, "D")
+	check(gs.violations == 0, "Molnár: Ádám elkülönítve, Molnár visszaküldve → 0")
+	var lie_seen := {}
+	for sd in 12:
+		gs.reset(); _no_random(gs); gs.seed_value = sd; gs.decisions = {"feher_adam": "let_in"}; gs.flags = {"molnar_lie": true}
+		gs.decide(mo, gs.Decision.LET_IN)
+		lie_seen[gs.violations] = true
+	check(lie_seen.has(0) and lie_seen.has(2), "Molnár: hazugság után a seedtől függően 0 vagy +2 (%s)" % str(lie_seen.keys()))
+
+	# --- Szabálysértés-szintek ---
+	gs.reset(); _no_random(gs)
+	gs.violations = 3
+	gs.next_night()
+	check(gs.quota_left == int(gs.nights[1].quota) - 1, "3 szabálysértés után kisebb a keret")
+	gs.violations = 5
+	gs.night = 3
+	var always := true
+	for sd in 10:
+		gs.seed_value = sd
+		gs.roll_inspection()
+		always = always and gs.inspection_at >= 0
+	check(always, "5 szabálysértés után mindig van ellenőrzés")
+	gs.delete_all_saves()
 
 	# --- UV és pecsét: nem egyértelmű ---
 	var human_runs := false
