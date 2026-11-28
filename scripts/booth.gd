@@ -41,6 +41,9 @@ var _twin_keys := []
 var _radio_busy := false
 var _chatter_skip := false   ## koppintás a rádióra forgalmazás közben: a hátralévő sorok kimaradnak
 var _sub_speed := 55.0
+var _peep: TextureRect       ## kémlelőnyílás: az átadott utazó elmosódott képe
+var _peep_on := false
+var _last_door_line := ""
 var menu_panel: Control
 var _sub_sticky := false  ## a köszönés kint marad; minden más olvasásnyi ideig látszik
 
@@ -578,6 +581,8 @@ func _decide(key: String, reason := "E") -> void:
 		var n0: String = gs.characters[twins[0]].name
 		var n1: String = gs.characters[twins[1]].name
 		_say("", "%s %s. %s %s." % [n0, TWIN_VERB[_twin_keys[0]], n1, TWIN_VERB[_twin_keys[1]]])
+		if "isolate" in _twin_keys:
+			env.door_flash()
 		key = _twin_keys[1] if _twin_keys[0] == _twin_keys[1] else ("return" if "return" in _twin_keys else _twin_keys[1])
 		_twin_step = 2
 	else:
@@ -588,6 +593,7 @@ func _decide(key: String, reason := "E") -> void:
 				_say("", "Visszairányítod (%s). %s megfordul, és belesétál a ködbe." % [gs.REASONS[reason], decided.name])
 			"isolate":
 				_say("", "Kinyitod a hátsó ajtót. Bentről meleg, sárga fény árad. %s belép. Az ajtó becsukódik." % decided.name)
+				env.door_flash()
 	if visitor:
 		visitor.leave(key)
 		await visitor.left
@@ -748,6 +754,68 @@ func _open_letters() -> void:
 	overlay.show_pages(pages, pages.size() - 1)
 
 
+## Az ajtóra koppintva: ha már adtál át valakit, egyikükről hallasz/látsz valamit (behind_door).
+func _behind_door() -> void:
+	var gs = GameState
+	var ids := []
+	for id in gs.decisions:
+		if gs.decisions[id] == "isolate" and gs.characters.has(id) and gs.characters[id].has("behind_door"):
+			ids.append(id)
+	if ids.is_empty():
+		_say("", ["Bekopogsz. Csend. Aztán valaki visszakopog, pontosan ugyanúgy.", "A kilincs magától lenyomódik, aztán visszaugrik.",
+			"Az ajtó mögül a távközlő eszköz halk kattogása hallatszik."][randi() % 3])
+		return
+	var id: String = ids[-1] if randf() < 0.5 else ids[randi() % ids.size()]
+	var lines: Array = gs.characters[id].behind_door
+	var line := String(lines[randi() % lines.size()])
+	if line == _last_door_line and lines.size() > 1:
+		line = String(lines[(lines.find(line) + 1) % lines.size()])
+	_last_door_line = line
+	_say("A hátsó ajtó mögül", line)
+	_show_peep(String(gs.characters[id].get("photo_of", id)))
+	env.door_flash()
+
+
+func _show_peep(portrait_id: String) -> void:
+	if _peep == null:
+		_peep = TextureRect.new()
+		_peep.position = Vector2(196, 120)
+		_peep.size = Vector2(230, 230)
+		_peep.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_peep.stretch_mode = TextureRect.STRETCH_SCALE
+		_peep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var sh := Shader.new()
+		# kerek nyílás, halszem-torzítás, meleg sárga fény, sötét szél
+		sh.code = """shader_type canvas_item;
+uniform vec2 rect_size = vec2(230.0, 230.0);
+varying vec2 luv;
+void vertex() { luv = VERTEX / rect_size; }
+void fragment() {
+	vec2 c = luv - 0.5;
+	float r = length(c);
+	vec4 col = texture(TEXTURE, UV);
+	float lum = dot(col.rgb, vec3(0.3, 0.55, 0.15));
+	vec3 warm = vec3(1.0, 0.78, 0.45) * lum * 1.1;
+	float vign = smoothstep(0.5, 0.2, r);
+	vec3 rgb = mix(vec3(0.22, 0.15, 0.06), warm, col.a) * vign;
+	if (r > 0.46) { rgb = vec3(0.1, 0.08, 0.06); }
+	COLOR = vec4(rgb, step(r, 0.5));
+}"""
+		var mat := ShaderMaterial.new()
+		mat.shader = sh
+		_peep.material = mat
+		add_child(_peep)
+	# az arc környéke négyzetes kivágásban (a portré felső közepe)
+	var tex: Texture2D = Visitor.load_portrait(portrait_id)
+	var at := AtlasTexture.new()
+	at.atlas = tex
+	var w := float(tex.get_width())
+	var side := minf(w * 0.7, float(tex.get_height()) * 0.55)
+	at.region = Rect2(w * 0.5 - side * 0.5, tex.get_height() * 0.04, side, side)
+	_peep.texture = at
+	_peep_on = true
+
+
 func _open_diary() -> void:
 	var gs = GameState
 	var pages := []
@@ -860,8 +928,7 @@ func _on_prop(name: String) -> void:
 		"envelope":
 			_open_letters()
 		"door":
-			_say("", ["Bekopogsz. Csend. Aztán valaki visszakopog, pontosan ugyanúgy.", "A kilincs magától lenyomódik, aztán visszaugrik.",
-				"Az ajtó mögül a távközlő eszköz halk kattogása hallatszik."][randi() % 3])
+			_behind_door()
 		"heater":
 			if not env.heater_lit:
 				env.heater_lit = true
@@ -890,6 +957,7 @@ func _wait_read() -> void:
 		await get_tree().create_timer(left).timeout
 
 func _say(who: String, text: String, sticky := false, pace := 1.0) -> void:
+	_peep_on = false
 	_sub_sticky = sticky
 	_sub_speed = 55.0 / pace
 	speaker.text = who
@@ -918,6 +986,12 @@ func _process(delta: float) -> void:
 	sub_bg.modulate.a = a
 	speaker.modulate.a = a
 	subtitle.modulate.a = a
+	if _peep:
+		_peep.visible = _peep_on and a > 0.01
+		_peep.modulate.a = a
+		(_peep.material as ShaderMaterial).set_shader_parameter("t", Time.get_ticks_msec() / 1000.0)
+		if a <= 0.01:
+			_peep_on = false
 
 
 func _stamp_fx(key: String) -> void:

@@ -232,6 +232,11 @@ func _run() -> void:
 		lie_seen[gs.violations] = true
 	check(lie_seen.has(0) and lie_seen.has(2), "Molnár: hazugság után a seedtől függően 0 vagy +2 (%s)" % str(lie_seen.keys()))
 
+	for c in gs.characters.values():
+		if c.get("visit", true) and c.id != "novak_ikrek":
+			check(c.get("behind_door", []).size() >= 2, "ajtó mögötti sorok: " + c.id) if c.get("behind_door", []).size() < 2 else null
+	check(gs.characters.values().all(func(c): return not c.get("visit", true) or c.id == "novak_ikrek" or c.get("behind_door", []).size() >= 2), "minden utazónak legalább 2 ajtó mögötti sora")
+
 	# --- Gyorsabb forgalmazás ---
 	var tot := 0.0
 	for l in ["Szeged2511, itt Liget. Keresem a Besávot!", "…", "Liget, itt Besáv, hallak. Mondjad.", "Nálunk csend, köd. Vége."]:
@@ -499,6 +504,10 @@ func _run() -> void:
 	check(booth.overlay.visible and booth.overlay._style == Overlay.Style.LETTER and booth.overlay._history.size() == 1, "a boríték a legutolsó levélen nyílik, az előző visszalapozható")
 	booth.overlay._queue.clear()
 	booth.overlay._next()
+	booth._on_prop("door")
+	await _frames(1)
+	check(booth.speaker.text == "A hátsó ajtó mögül" and gs.characters.tucsok.behind_door.has(booth._sub_full), "ajtóra koppintva: az átadott Tücsök a kémlelőnyíláson át")
+	check(booth._peep != null and booth._peep.visible, "a kémlelőnyílás-kép látszik")
 	var long_text := "\n\n".join(PackedStringArray(range(40).map(func(i): return "Hosszú sor %d, ami nem fér ki egy képernyőre." % i)))
 	booth.overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "TESZT", "text": long_text}, {"style": Overlay.Style.TITLE, "title": "VÉGE"}])
 	await _frames(2)

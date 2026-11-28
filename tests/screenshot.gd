@@ -17,6 +17,29 @@ func _ready() -> void:
 	GameState.night = night
 	GameState.visitor_index = vi
 	GameState.quota_left = GameState.night_data().quota
+	if mode == "door":  # az ajtó fénye 0, 2, 4, 6, 9 átadásnál: <out>_<n>.png
+		main._start()
+		await get_tree().create_timer(0.3).timeout
+		var bo: Booth = main.booth
+		bo.overlay.skip()
+		for n in [0, 2, 4, 6, 9]:
+			GameState.isolated = n
+			bo.env.update_counters(GameState)
+			await get_tree().create_timer(0.6).timeout
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(out.replace(".png", "_%d.png" % n))
+		for i in 80:
+			if not bo.ask_btn.disabled:
+				break
+			await get_tree().create_timer(0.25).timeout
+		await get_tree().create_timer(4.0).timeout
+		GameState.decisions = {"kardos_ilona": "isolate"}
+		bo._behind_door()
+		await get_tree().create_timer(1.5).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(out.replace(".png", "_peep.png"))
+		get_tree().quit()
+		return
 	if mode == "mornings":  # minden reggel minden eseménye külön képbe: <out>_n<éj>_<i>.png
 		var gs = GameState
 		gs.roll(11)

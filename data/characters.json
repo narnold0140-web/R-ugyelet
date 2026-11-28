@@ -98,6 +98,10 @@
         0.56,
         0.1,
         0.12
+      ],
+      "behind_door": [
+        "Víz csepeg odabent, egyenletesen, mintha valaki egy vizes kabátot csavarna ki újra és újra.",
+        "Valaki egy varsát foltoz. A cérna sercegése után egy hang: »Juliska vár.«"
       ]
     },
     {
@@ -236,7 +240,11 @@
       "repeat": {
         "2": "Másodszor mondom, jegyezze fel. {a}",
         "3": "Ha a dolgozatban is ennyit kérdezne, megbuktatnám. Kérdezzen mást, vagy pecsételjen."
-      }
+      },
+      "behind_door": [
+        "Valaki dolgozatot javít. Hallod a toll sercegését, aztán egy hangot, ami számol: »Harmincnyolc ép, négy vízfoltos.«",
+        "Krétacsikorgás. Valaki ugyanazt a szót írja a falra, újra és újra."
+      ]
     },
     {
       "id": "tucsok",
@@ -288,7 +296,11 @@
         "2": "(halkabban, mintha ő hibázott volna) {a}",
         "3": "Ne haragudj, bácsi… Egy, kettő, három, négy, öt…"
       },
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Egy gyerekhang számol a falnál. Ezernél nem áll meg.",
+        "Valaki kicsi léptekkel körbejár a szobában, és egy kabátot húz maga után."
+      ]
     },
     {
       "id": "varga_pal",
@@ -426,7 +438,11 @@
       "repeat": {
         "2": "Mint az anyósom, az is mindent kétszer kérdez. {a}",
         "3": "Na jó. Vagy én megyek, vagy maga megy, de valamelyikünk most elindul."
-      }
+      },
+      "behind_door": [
+        "Motorhang, mintha egy traktort próbálnának beindítani. Odabent nincs traktor.",
+        "Egy termosz kupakja csavarodik le és fel, le és fel."
+      ]
     },
     {
       "id": "barany_geza",
@@ -529,7 +545,11 @@
       "repeat": {
         "2": "…\n\n…\n\nJó estét kívánok! {a}",
         "3": "…\n\nJó estét kívánok! Jó estét kívánok! {a}"
-      }
+      },
+      "behind_door": [
+        "»Jó estét kívánok!« – mondja valaki odabent. Senkinek.",
+        "Képkereteket raknak egymásra, halkan, gondosan. Egyet. Még egyet."
+      ]
     },
     {
       "id": "novak_ikrek",
@@ -784,7 +804,11 @@
         "return": "A ködből Edit hangja hallatszott, a testvére nevét kiabálta. Egy idő után abbahagyta.",
         "isolate": "ÁTIRAT: ÁTVÉVE. Edit a hátsó ajtóban még visszanézett a testvérére."
       },
-      "photo_of": "novak_ikrek"
+      "photo_of": "novak_ikrek",
+      "behind_door": [
+        "Varrógép zakatol, aztán megáll, és valaki azt kérdezi: »Erzsi?«",
+        "Egy hang két szólamban dúdol, mintha ketten volnának. Az egyik elhallgat."
+      ]
     },
     {
       "id": "novak_erzsi",
@@ -883,7 +907,11 @@
         "return": "Erzsi szó nélkül megfordult, és elindult a ködbe. Nem nézett vissza.",
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
-      "photo_of": "novak_ikrek"
+      "photo_of": "novak_ikrek",
+      "behind_door": [
+        "Valaki varr odabent. Csak a gép hangja hallatszik, lélegzet nem.",
+        "Nedves szövet csattan a padlón. Aztán megint varrás."
+      ]
     },
     {
       "id": "rozi_neni",
@@ -987,7 +1015,11 @@
         "2": "Süket vagy, kölyök? {a}",
         "3": "Vida se kérdezett ennyit, pedig ő hülye volt. Adj tüzet, vagy engedj tovább."
       },
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Gyufa sercen, egyszer, kétszer, háromszor. Cigarettafüst nem jön ki az ajtó alatt.",
+        "Köhögés, hosszan. Aztán valaki azt mondja: »Na látod, kölyök.«"
+      ]
     },
     {
       "id": "kerekes_jani",
@@ -1121,6 +1153,10 @@
         0.5,
         0.22,
         0.36
+      ],
+      "behind_door": [
+        "Valaki egy esküvői beszédet gyakorol. Mindig ugyanannál a mondatnál kezdi újra.",
+        "Pohárcsengés, egy pohár. Koccintás, akivel nem koccint senki."
       ]
     },
     {
@@ -1226,7 +1262,11 @@
         "2": "Azt akarja, hogy mást mondjak? {a}",
         "3": "Ők is így kérdeztek. Odaát. Egyszer, kétszer, aztán már nem kérdeztek semmit."
       },
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "A kémlelőnyíláson át látod, ahogy vigyázzban áll a fal felé fordulva. Nem mozdul.",
+        "Valaki halkan számol: egy, kettő, három. Háromnál elhallgat, és kezdi elölről."
+      ]
     },
     {
       "id": "menyasszony",
@@ -1327,7 +1367,11 @@
         0.15,
         0.22
       ],
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Egy fátyol súrolja a padlót, körbe-körbe.",
+        "Csöpögés. Egy nő hangja: »Holnap.« Aztán megint: »Holnap.«"
+      ]
     },
     {
       "id": "pap_lorinc",
@@ -1426,6 +1470,10 @@
         0.42,
         0.22,
         0.2
+      ],
+      "behind_door": [
+        "Halk, latin szavak. Nem imádkozik, csak neveket mond, ábécérendben.",
+        "Egy lámpás üvege koccan a falhoz. Valaki a Miatyánkot mondja, és mindig ugyanott akad el."
       ]
     },
     {
@@ -1549,7 +1597,11 @@
         0.2,
         0.33
       ],
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Rétesillat szivárog ki az ajtó alatt. Hideg.",
+        "Egy lámpás ég odabent, ide-oda viszik, mintha keresnének valakit."
+      ]
     },
     {
       "id": "doktor_szentes",
@@ -1687,7 +1739,11 @@
       "repeat": {
         "2": "Rövid távú emlékezetzavar. Érdekes tünet, kolléga. {a}",
         "3": "Holnap jöjjön be a rendelőbe, megnézem. Most viszont döntsön."
-      }
+      },
+      "behind_door": [
+        "Egy zsebóra ketyeg az ajtó mögött. Minden percben kihagy egyet.",
+        "Fém koccan fémen, mint amikor egy orvos a műszereit rendezi. Utána valaki jegyzetel."
+      ]
     },
     {
       "id": "vida_ferenc",
@@ -1791,7 +1847,11 @@
         "2": "Ezt maga is tudja, Lukács. {a}",
         "3": "Én is ennyiszer kérdeztem. Nem lett tőle jobb."
       },
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Két hang beszélget odabent. Mindkettő Vidáé.",
+        "Valaki egy naplóba ír. A toll sercegése után egy pont, határozottan."
+      ]
     },
     {
       "id": "vak_gyuri",
@@ -1890,6 +1950,10 @@
         0.5,
         0.22,
         0.3
+      ],
+      "behind_door": [
+        "Harmonikaszó, egy lassú csárdás. Ugyanannál a hangnál akad meg, újra és újra.",
+        "Valaki tapsol, egyedül, ütemre."
       ]
     },
     {
@@ -2014,7 +2078,11 @@
         "2": "Itt én kérdezek, elvtárs. {a}",
         "3": "Ezt jelenteni fogom. A nevét már felírtam."
       },
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Valaki ugyanazt a számot diktálja: hét, négy, egy, kettő. Senki nem írja le.",
+        "Egy kesztyű húzódik le és fel egy kézre, bőr nyikorog."
+      ]
     },
     {
       "id": "postas_kalman",
@@ -2116,7 +2184,11 @@
         0.1,
         0.13
       ],
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Papírzörgés, borítékok. Valaki a nevedet olvassa fel, harmincszor.",
+        "Egy pecsételő koppan, ütemesen. Bélyegző nincs alatta."
+      ]
     },
     {
       "id": "korus",
@@ -2218,7 +2290,11 @@
         "2": "– Már – mondtuk! – {a}",
         "3": "(harmadszorra egyszerre mondják, hibátlanul, egy hangon) {a}"
       },
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Gyerekdal, három hangon, egy ütemre. Hamis hang nincs benne.",
+        "Három gyerek nevet egyszerre, pontosan ugyanakkor hagyják abba."
+      ]
     },
     {
       "id": "toth_jolan",
@@ -2323,6 +2399,10 @@
         0.5,
         0.28,
         0.34
+      ],
+      "behind_door": [
+        "Valaki bölcsődalt dúdol egy üres bölcsőnek.",
+        "Egy asszony nevekkel szólít: Ági, Bence, Csilla. Senki nem felel."
       ]
     },
     {
@@ -2422,6 +2502,10 @@
         0.52,
         0.17,
         0.3
+      ],
+      "behind_door": [
+        "Pecsételés hangja, ütemesen, órákig. Aztán egy aláírás sercegése.",
+        "Egy anyakönyv lapjait forgatják. Valaki halkan azt mondja: »Ez sem.«"
       ]
     },
     {
@@ -2527,6 +2611,10 @@
         0.47,
         0.17,
         0.31
+      ],
+      "behind_door": [
+        "Egy pár papucsot raknak az ajtó elé. Odabentről.",
+        "Valaki egy termoszt rázogat, aztán kitölti, és nem iszik belőle."
       ]
     },
     {
@@ -2615,7 +2703,11 @@
         0.12,
         0.18
       ],
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Gépel. A papíron a te neved áll.",
+        "A kémlelőnyíláson át egy arc nélküli alakot látsz az asztalnál. Ugyanazt az átiratot írja, amit reggel kapsz."
+      ]
     },
     {
       "id": "lukacs_andras",
@@ -2711,7 +2803,11 @@
         0.22,
         0.3
       ],
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Valaki a te hangodon azt mondja: »Jó estét. Lukács András vagyok.« Újra és újra.",
+        "Egy sapkát tesznek le az asztalra. Aztán még egyet."
+      ]
     },
     {
       "id": "pinter_margit",
@@ -2826,6 +2922,10 @@
         0.5,
         0.2,
         0.33
+      ],
+      "behind_door": [
+        "Nevetés, két emberé. Az egyik a tiéd.",
+        "Valaki egy fényképet simít ki az asztalon, hosszan."
       ]
     },
     {
@@ -2885,7 +2985,11 @@
         0.11,
         0.15
       ],
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Valaki kétszázig számol, aztán megáll, és várja, hogy valaki folytassa.",
+        "Dióhéj reccsen. Egy, aztán még egy."
+      ]
     },
     {
       "id": "uj_kezbesito",
@@ -3006,7 +3110,11 @@
         0.17,
         0.29
       ],
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Leveleket bontanak fel odabent. Mindet ugyanaz a kéz írta.",
+        "Valaki halkan, sokszor elmondja: »Önnek szól. Mind önnek szól.«"
+      ]
     },
     {
       "id": "lampas_ember",
@@ -3097,7 +3205,11 @@
         0.17,
         0.31
       ],
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Az ajtó alatti fény lejjebb ereszkedik, mintha valaki letenné a lámpát a padlóra.",
+        "Egy kötél feszül meg odabent, és nyikorog."
+      ]
     },
     {
       "id": "anya",
@@ -3205,7 +3317,11 @@
         0.25,
         0.3
       ],
-      "no_complication": true
+      "no_complication": true,
+      "behind_door": [
+        "Kalácsillat. Aztán valaki azt mondja: »Túl édes.« És nevet.",
+        "Valaki a nevedet mondja, kétféleképpen. Andriskám. Fiam."
+      ]
     }
   ]
 }
