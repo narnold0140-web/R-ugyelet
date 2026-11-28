@@ -28,6 +28,16 @@ var reason_panel: VBoxContainer
 var _read_until := 0
 var breath_testing := false
 var stamp_fx: Label
+var desk: Desk                   ## az asztal: tárgyak a gombok helyett
+var stamp_desk: StampDesk        ## kézi bélyegzés
+var legacy: Control              ## a régi gombok: rejtve, de működnek (tesztek)
+var _last_stamp_tap := {"key": "", "ms": 0}
+const SUB_X := 300.0
+const SUB_W := 680.0
+const SUB_BOTTOM := 426.0
+const TUT_NOTES := {"documents": "Ez az irata. Nézd meg a lejáratot.", "questions": "Ha kétséged van, kérdezz.",
+	"stamp_return": "A piros bélyegzőn állítsd be, miért küldöd vissza.", "breath": "Az élő ember lehelete párát hagy.",
+	"diary": "A régi füzetem. Olvasd, ha ráérsz."}
 
 var ch: Dictionary = {}
 var tells_now: Dictionary = {}
@@ -38,6 +48,9 @@ var _sub_full := ""
 var _sub_shown := 0.0
 var _twin_step := 0          ## ikreknél: hányadik nővérről döntöttél már
 var _twin_keys := []
+var _member := ""             ## csoportnál a kiválasztott tag ("" = Együtt)
+var _member_keys := {}        ## tag-id -> döntés (tetszőleges sorrendben)
+var member_tabs: HBoxContainer
 var _radio_busy := false
 var _chatter_skip := false   ## koppintás a rádióra forgalmazás közben: a hátralévő sorok kimaradnak
 var _sub_speed := 55.0
@@ -80,11 +93,20 @@ func _ready() -> void:
 # --- UI ---------------------------------------------------------------------
 
 func _build_ui() -> void:
+	legacy = Control.new()
+	legacy.visible = false
+	legacy.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(legacy)
+	desk = Desk.new()
+	add_child(desk)
+	desk.item_tapped.connect(_on_desk_item)
+	desk.stamp_picked.connect(_on_stamp_picked)
 	top_label = Label.new()
-	top_label.position = Vector2(280, 6)
-	top_label.size = Vector2(720, 44)
+	top_label.position = Vector2(340, 8)
+	top_label.size = Vector2(600, 34)
 	top_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	top_label.add_theme_font_size_override("font_size", 26)
+	top_label.add_theme_font_override("font", Desk.typewriter())
+	top_label.add_theme_font_size_override("font_size", 21)
 	top_label.add_theme_color_override("font_color", Color(0.85, 0.82, 0.72))
 	top_label.add_theme_constant_override("outline_size", 6)
 	top_label.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -95,24 +117,25 @@ func _build_ui() -> void:
 	hud.size = Vector2(1280, 106)
 	hud.color = Color(0.03, 0.035, 0.03, 0.9)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(hud)
+	legacy.add_child(hud)
 	sub_bg = Panel.new()
-	sub_bg.position = Vector2(250, 492)
-	sub_bg.size = Vector2(780, 118)
+	sub_bg.position = Vector2(SUB_X, SUB_BOTTOM - 96)
+	sub_bg.size = Vector2(SUB_W, 96)
 	sub_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.03, 0.04, 0.04, 0.82)
+	sb.bg_color = Color(0.05, 0.05, 0.045, 0.78)
 	sb.set_corner_radius_all(4)
 	sub_bg.add_theme_stylebox_override("panel", sb)
 	add_child(sub_bg)
 	speaker = Label.new()
-	speaker.position = Vector2(266, 494)
-	speaker.add_theme_font_size_override("font_size", 23)
+	speaker.position = Vector2(SUB_X + 14, SUB_BOTTOM - 94)
+	speaker.add_theme_font_override("font", Desk.typewriter())
+	speaker.add_theme_font_size_override("font_size", 19)
 	speaker.add_theme_color_override("font_color", Color(0.85, 0.65, 0.4))
 	add_child(speaker)
 	subtitle = Label.new()
-	subtitle.position = Vector2(266, 522)
-	subtitle.size = Vector2(750, 86)
+	subtitle.position = Vector2(SUB_X + 14, SUB_BOTTOM - 68)
+	subtitle.size = Vector2(SUB_W - 28, 64)
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	subtitle.add_theme_font_size_override("font_size", 24)
 	subtitle.add_theme_color_override("font_color", Color(0.9, 0.88, 0.8))
@@ -122,7 +145,7 @@ func _build_ui() -> void:
 	tools_box = HBoxContainer.new()
 	tools_box.position = Vector2(16, 626)
 	tools_box.add_theme_constant_override("separation", 8)
-	add_child(tools_box)
+	legacy.add_child(tools_box)
 	tool_btns.documents = _btn(tools_box, "Iratok", _tool_documents)
 	tool_btns.breath = _btn(tools_box, "Lehelet", _tool_breath)
 	tool_btns.flashlight = _btn(tools_box, "Lámpa", _tool_flashlight, true)
@@ -134,13 +157,13 @@ func _build_ui() -> void:
 	tool_btns.special.add_theme_font_size_override("font_size", 20)
 	tool_btns.special.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tool_btns.special.pressed.connect(_tool_special)
-	add_child(tool_btns.special)
+	legacy.add_child(tool_btns.special)
 	reason_panel = VBoxContainer.new()
 	reason_panel.position = Vector2(250, 60)
 	reason_panel.size = Vector2(780, 440)
 	reason_panel.visible = false
 	reason_panel.add_theme_constant_override("separation", 6)
-	add_child(reason_panel)
+	legacy.add_child(reason_panel)
 	var rl := Label.new()
 	rl.text = "A visszairányítás oka:"
 	rl.add_theme_font_size_override("font_size", 26)
@@ -164,13 +187,13 @@ func _build_ui() -> void:
 	diary_btn.custom_minimum_size = Vector2(226, 84)
 	diary_btn.add_theme_font_size_override("font_size", 21)
 	diary_btn.pressed.connect(_open_diary)
-	add_child(diary_btn)
+	legacy.add_child(diary_btn)
 	radio_btn = Button.new()
 	radio_btn.position = Vector2(16, 330)
 	radio_btn.custom_minimum_size = Vector2(226, 84)
 	radio_btn.add_theme_font_size_override("font_size", 21)
 	radio_btn.pressed.connect(show_radio_log)
-	add_child(radio_btn)
+	legacy.add_child(radio_btn)
 
 	var telex_btn := Button.new()
 	telex_btn.text = "Átirat"
@@ -178,25 +201,30 @@ func _build_ui() -> void:
 	telex_btn.position = Vector2(146, 8)
 	telex_btn.add_theme_font_size_override("font_size", 22)
 	telex_btn.pressed.connect(func(): _on_prop("telex"))
-	add_child(telex_btn)
+	legacy.add_child(telex_btn)
 
 	ask_btn = Button.new()
 	ask_btn.text = "Kérdezés"
 	ask_btn.custom_minimum_size = Vector2(170, 80)
 	ask_btn.position = Vector2(566, 626)
 	ask_btn.pressed.connect(func(): questions_panel.visible = not questions_panel.visible)
-	add_child(ask_btn)
+	legacy.add_child(ask_btn)
 	questions_panel = VBoxContainer.new()
-	questions_panel.position = Vector2(250, 228)
-	questions_panel.size = Vector2(780, 260)
+	questions_panel.position = Vector2(SUB_X, 228)
+	questions_panel.size = Vector2(SUB_W, 260)
 	questions_panel.visible = false
 	questions_panel.add_theme_constant_override("separation", 6)
 	add_child(questions_panel)
+	member_tabs = HBoxContainer.new()
+	member_tabs.position = Vector2(SUB_X, 48)
+	member_tabs.add_theme_constant_override("separation", 4)
+	member_tabs.visible = false
+	add_child(member_tabs)
 
 	stamps_box = HBoxContainer.new()
 	stamps_box.position = Vector2(760, 618)
 	stamps_box.add_theme_constant_override("separation", 8)
-	add_child(stamps_box)
+	legacy.add_child(stamps_box)
 	stamp_btns.let_in = _stamp(Color(0.25, 0.45, 0.25), "BELÉPTETEM", func(): _decide("let_in"))
 	stamp_btns["return"] = _stamp(Color(0.55, 0.18, 0.15), "VISSZA-\nIRÁNYÍTOM", _ask_reason)
 	stamp_btns.isolate = _stamp(Color(0.12, 0.12, 0.12), "ELKÜLÖNÍTETT\nELLENŐRZÉS", func(): _decide("isolate"))
@@ -228,7 +256,10 @@ func _build_ui() -> void:
 	menu_btn.custom_minimum_size = Vector2(120, 56)
 	menu_btn.add_theme_font_size_override("font_size", 22)
 	menu_btn.pressed.connect(_open_menu)
-	add_child(menu_btn)
+	legacy.add_child(menu_btn)
+	stamp_desk = StampDesk.new()
+	add_child(stamp_desk)
+	stamp_desk.stamped.connect(func(k, r): _decide(k, r, true))
 	_set_inspect_enabled(false)
 
 
@@ -339,7 +370,7 @@ func _refresh_ui() -> void:
 	var gs = GameState
 	top_label.text = "%d. éjszaka  ·  %s  ·  Elkülönítés: %d" % [gs.night, gs.date_string(), gs.quota_left]
 	if ch.has("twins"):
-		top_label.text = "Döntés: %s" % gs.characters[ch.twins[mini(_twin_step, ch.twins.size() - 1)]].name
+		top_label.text = ("Kiről döntesz? Válassz fület." if _member == "" else "Döntés: %s" % gs.characters[_member].name)
 	env.radio_glow = gs.radio_has_new()
 	env.envelope_visible = not gs.letters_log.is_empty()
 	tool_btns.breath.visible = gs.has_tool("breath")
@@ -350,6 +381,17 @@ func _refresh_ui() -> void:
 	radio_btn.text = "Rádiónapló\n(új hír!)" if gs.radio_has_new() else "Rádiónapló"
 	if ch.has("special"):
 		tool_btns.special.text = "» " + String(ch.special.button)
+	desk.visible_items.breath = gs.has_tool("breath")
+	desk.visible_items.flashlight = gs.has_tool("flashlight")
+	desk.visible_items.kartotek = gs.has_tool("kartotek")
+	desk.visible_items.uv = gs.has_tool("uv")
+	var cur := _cur()
+	desk.visible_items.special = cur.has("special")
+	desk.visible_items.wallet = false  # M1/b: a saját igazolvány
+	desk.special_label = String(cur.special.button) if cur.has("special") else ""
+	desk.badges.diary = gs.diary_has_new()
+	var iso_ok: bool = ch.size() > 0 and gs.quota_left >= (1 if ch.has("twins") else gs.isolate_cost(ch))
+	desk.enabled.stamp_isolate = desk.enabled.get("stamp_let_in", false) and iso_ok
 	if ch.size() > 0:
 		stamp_btns.isolate.disabled = gs.quota_left < (1 if ch.has("twins") else gs.isolate_cost(ch)) or busy
 	env.update_counters(gs)
@@ -363,6 +405,9 @@ func _refresh_ui() -> void:
 func _set_inspect_enabled(on: bool) -> void:
 	for b in tool_btns.values():
 		b.disabled = not on
+	for n in ["documents", "uv", "breath", "flashlight", "kartotek", "questions", "special",
+			"stamp_let_in", "stamp_return", "stamp_isolate"]:
+		desk.enabled[n] = on
 	ask_btn.disabled = not on
 	for b in stamp_btns.values():
 		b.disabled = not on
@@ -399,6 +444,8 @@ func start_night(resume := false) -> void:
 	env.heater_lit = true
 	ch = {}
 	_say("", "")
+	desk.badges.telex = true
+	_apply_tutorial_notes()
 	_refresh_ui()
 	if resume and gs.night_started:
 		overlay.show_pages([{"style": Overlay.Style.TITLE, "title": "%d. ÉJSZAKA" % gs.night, "text": gs.date_string()}])
@@ -441,6 +488,9 @@ func start_night(resume := false) -> void:
 	if not extra.is_empty():
 		night_tx += "\n\n" + "\n\n".join(extra)
 	pages.append({"style": Overlay.Style.TELEX, "title": "ÁTIRAT – " + gs.date_string(), "text": night_tx})
+	if gs.night == 1:  # tanuló éjszaka: Vida cetlije az első utazó előtt
+		pages.append({"style": Overlay.Style.LETTER, "title": "Cetli a párkányon", "genuine": false, "hand": "vida",
+			"text": "Andris!\n\nAz első embert nézd meg alaposan. Nem sietünk.\n\nAz asztalon minden kéznél van: a dossziéban az irata, a jegyzettömbön a kérdések, a bélyegzők a párnán. Ha vissza kell küldeni valakit, a piros bélyegzőn állítsd be, miért.\n\nA szabályzat az átirat alatt van, a falon.\n\nV. F."})
 	gs.roll_inspection()
 	overlay.show_pages(pages)
 	await overlay.finished
@@ -481,12 +531,15 @@ func next_visitor() -> void:
 	tells_now = gs.tells(ch)
 	_twin_step = 0
 	_twin_keys = []
+	_member = ""
+	_member_keys = {}
 	asked = {}
 	busy = false
 	visitor = Visitor.new()
 	visitor.setup(ch, tells_now)
 	env.visitor_root.add_child(visitor)
 	_build_questions()
+	_build_member_tabs()
 	env.cat.wake()
 	await visitor.arrived
 	env.open_sash()
@@ -500,26 +553,139 @@ func next_visitor() -> void:
 	_set_inspect_enabled(true)
 
 
+## Papírlap-stílusú gomb (kérdés-panel, okválasztó): kartonháttér, gépelt betű, aláhúzott sor.
+func _paper_button(b: Button, size: int) -> void:
+	b.custom_minimum_size = Vector2(SUB_W, 68)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_override("font", Desk.typewriter())
+	b.add_theme_font_size_override("font_size", size)
+	var n := StyleBoxFlat.new()
+	n.bg_color = Color(0.9, 0.87, 0.77)
+	n.border_color = Color(0.35, 0.45, 0.6, 0.5)
+	n.border_width_bottom = 2
+	n.content_margin_left = 22
+	n.content_margin_right = 16
+	n.shadow_color = Color(0, 0, 0, 0.35)
+	n.shadow_size = 4
+	var h: StyleBoxFlat = n.duplicate()
+	h.bg_color = Color(0.97, 0.94, 0.84)
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", h)
+	b.add_theme_stylebox_override("disabled", n)
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(c, Color(0.12, 0.11, 0.1))
+
+
+## Az aktív szereplő: csoportnál a kiválasztott tag (sorsolt ember/Hasonmás nézettel), különben a látogató.
+func _cur() -> Dictionary:
+	if _member != "" and ch.has("twins"):
+		return GameState.visitor_view(GameState.characters[_member])
+	return ch
+
+
+## „Ma éjjel eddig”: a mai döntések (név, pecsét, ok) a jegyzettömb hátulján.
+func night_so_far_lines() -> PackedStringArray:
+	var gs = GameState
+	var out := PackedStringArray()
+	var word := {"let_in": "BELÉPTETVE", "return": "VISSZAIRÁNYÍTVA", "isolate": "ELKÜLÖNÍTVE"}
+	for id in gs.decisions:
+		var c: Dictionary = gs.characters.get(id, {})
+		if c.is_empty() or int(c.get("night", 0)) != gs.night or c.has("twins"):
+			continue
+		var line := "%s – %s" % [String(c.name), word.get(gs.decisions[id], "?")]
+		if gs.decisions[id] == "return" and gs.reasons.has(id):
+			line += " (%s)" % gs.reasons[id]
+		out.append(line)
+	return out
+
+
+func show_night_so_far() -> void:
+	var lines := night_so_far_lines()
+	var txt := "Még senkiről nem döntöttél." if lines.is_empty() else "\n".join(lines)
+	overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "MA ÉJJEL EDDIG – " + GameState.date_string(), "text": txt}])
+
+
+## Az első még eldöntetlen csoporttag ("" ha mind megvan).
+func _next_member() -> String:
+	for t in ch.get("twins", []):
+		if not _member_keys.has(t):
+			return t
+	return ""
+
+
+## Csoportnál fülek: tagonként (saját kérdések, próba, döntés) és „Együtt”.
+func _build_member_tabs() -> void:
+	for c in member_tabs.get_children():
+		c.queue_free()
+	member_tabs.visible = ch.has("twins") and not ch.is_empty()
+	if not member_tabs.visible:
+		return
+	var ids: Array = ch.twins.duplicate()
+	ids.append("")
+	for id in ids:
+		var b := Button.new()
+		var nm: String = "Együtt" if id == "" else String(GameState.characters[id].name).split(" (")[0].split(" ")[-1]
+		if id != "" and _member_keys.has(id):
+			nm += " · " + {"let_in": "BE", "return": "VISSZA", "isolate": "ELKÜL."}[_member_keys[id]]
+			b.modulate = Color(1, 1, 1, 0.55)
+		b.text = nm
+		b.toggle_mode = true
+		b.button_pressed = id == _member
+		b.custom_minimum_size = Vector2(0, 44)
+		b.add_theme_font_override("font", Desk.typewriter())
+		b.add_theme_font_size_override("font_size", 19)
+		var normal := StyleBoxFlat.new()
+		normal.bg_color = Color(0.78, 0.74, 0.62)
+		normal.set_corner_radius_all(0)
+		normal.corner_radius_top_left = 8
+		normal.corner_radius_top_right = 8
+		normal.content_margin_left = 14
+		normal.content_margin_right = 14
+		var on: StyleBoxFlat = normal.duplicate()
+		on.bg_color = Color(0.93, 0.9, 0.8)
+		b.add_theme_stylebox_override("normal", normal)
+		b.add_theme_stylebox_override("hover", on)
+		b.add_theme_stylebox_override("pressed", on)
+		b.add_theme_color_override("font_color", Color(0.15, 0.13, 0.1))
+		b.add_theme_color_override("font_pressed_color", Color(0.05, 0.05, 0.05))
+		b.add_theme_color_override("font_hover_color", Color(0.05, 0.05, 0.05))
+		b.pressed.connect(select_member.bind(id))
+		member_tabs.add_child(b)
+
+
+func select_member(id: String) -> void:
+	_member = id
+	_build_questions()
+	_build_member_tabs()
+	_refresh_ui()
+
+
 func _build_questions() -> void:
 	for c in questions_panel.get_children():
 		c.queue_free()
 	var shown := 0
-	for i in ch.get("questions", []).size():
-		var q: Dictionary = ch.questions[i]
+	var cur := _cur()
+	var pre: String = "" if _member == "" else _member + ":"
+	for i in cur.get("questions", []).size():
+		var q: Dictionary = cur.questions[i]
+		var ak: Variant = i if pre == "" else pre + str(i)
 		# "show_if": a kérdés csak egy korábbi döntés után látszik (pl. a hazugság Molnárnak)
 		if q.has("show_if") and GameState.decisions.get(q.show_if.char, "") != q.show_if.decision:
 			continue
 		shown += 1
 		var b := Button.new()
 		b.text = String(q.q)
-		b.custom_minimum_size = Vector2(780, 80)
-		b.add_theme_font_size_override("font_size", 27)
+		_paper_button(b, 26)
 		b.pressed.connect(func():
 			questions_panel.visible = false
-			asked[i] = int(asked.get(i, 0)) + 1
+			asked[ak] = int(asked.get(ak, 0)) + 1
 			b.text = String(q.q) + "  (már kérdezted)"
 			b.modulate = Color(1, 1, 1, 0.6)
 			var ans := String(q.a)
+			if q.has("a_hasonmas") and GameState.is_hasonmas(cur) == true:
+				ans = String(q.a_hasonmas)
 			# a válasz egy korábbi döntésedtől függhet ("if": egy feltétel vagy feltételek listája)
 			var conds: Array = q["if"] if q.get("if") is Array else ([q["if"]] if q.has("if") else [])
 			for cnd in conds:
@@ -532,13 +698,21 @@ func _build_questions() -> void:
 					ans = String(q.if_flag[fl])
 			if q.has("sets"):
 				GameState.flags[String(q.sets)] = true
-			var lamp: String = GameState.lamp_line_for(ch, i)
+			var lamp: String = GameState.lamp_line_for(ch, i) if pre == "" else ""
 			if lamp != "":
 				ans += " " + lamp
-			_say(String(ch.name), repeat_answer(ch, ans, asked[i]))
+			_say(String(cur.name), repeat_answer(cur, ans, asked[ak]))
 			visitor.speak(3.0))
 		questions_panel.add_child(b)
-	questions_panel.position.y = 228.0 - maxf(shown - 3, 0) * 86.0
+	var so_far := Button.new()
+	so_far.text = "Ma éjjel eddig…  (a jegyzettömb hátulja)"
+	_paper_button(so_far, 18)
+	so_far.custom_minimum_size.y = 46
+	so_far.pressed.connect(func():
+		questions_panel.visible = false
+		show_night_so_far())
+	questions_panel.add_child(so_far)
+	questions_panel.position = Vector2(SUB_X, SUB_BOTTOM - shown * 74.0 - 50.0)
 
 
 ## Ismételt kérdés: az ember 2. alkalommal frusztrált, 3.-tól ingerült; a Hasonmás elhúzza,
@@ -571,7 +745,7 @@ const TWIN_VERB := {"let_in": "elindul a falu felé", "return": "megfordul, és 
 	"isolate": "belép a hátsó ajtón"}
 
 
-func _decide(key: String, reason := "E") -> void:
+func _decide(key: String, reason := "E", from_desk := false) -> void:
 	reason_panel.visible = false
 	if busy or ch.is_empty():
 		return
@@ -586,25 +760,36 @@ func _decide(key: String, reason := "E") -> void:
 	flashlight_mode = false
 	env.flashlight_pos = null
 	var decided := ch
-	_stamp_fx(key)
-	Input.vibrate_handheld(80)
-	await get_tree().create_timer(0.9).timeout
-	if not twins.is_empty() and _twin_step < twins.size() - 1:
-		# csoport (ikrek, Kórus): egyenként döntesz; a portré csak az utolsó döntés után megy el
-		var cur: Dictionary = gs.visitor_view(gs.characters[twins[_twin_step]])
-		gs.decide(cur, GS_DECISION[key], reason, false)
-		_twin_keys.append(key)
-		_twin_step += 1
-		busy = false
-		_set_inspect_enabled(true)
-		await _inspection_reaction()
-		_say("", "%s döntése megvan. Most %s következik." % [cur.name, gs.characters[twins[_twin_step]].name])
-		return
-	var people := [decided] if twins.is_empty() else [gs.visitor_view(gs.characters[twins[-1]])]
+	if not from_desk:
+		_stamp_fx(key)
+		Input.vibrate_handheld(80)
+		await get_tree().create_timer(0.9).timeout
+	if not twins.is_empty():
+		# csoport (ikrek, Kórus): tagonként, tetszőleges sorrendben; a portré csak az utolsó döntés után megy el
+		var cid: String = _member if _member != "" and not _member_keys.has(_member) else _next_member()
+		var cur: Dictionary = gs.visitor_view(gs.characters[cid])
+		_member_keys[cid] = key
+		_twin_step = _member_keys.size()
+		var nxt := _next_member()
+		if nxt != "":
+			gs.decide(cur, GS_DECISION[key], reason, false)
+			busy = false
+			_member = nxt
+			_build_questions()
+			_build_member_tabs()
+			_set_inspect_enabled(true)
+			await _inspection_reaction()
+			_say("", "%s döntése megvan. Most %s következik, vagy válassz másik fület." % [cur.name, gs.characters[nxt].name])
+			return
+		_twin_keys = []
+		for t in twins:
+			_twin_keys.append(_member_keys[t])
+		decided = cur
+	var people := [decided]
 	var was_human: bool = gs.is_hasonmas(people[0]) == false
 	gs.decide(people[0], GS_DECISION[key], reason)
 	if not twins.is_empty():
-		_twin_keys.append(key)
+		member_tabs.visible = false
 		was_human = false
 		var parts := PackedStringArray()
 		for i in twins.size():
@@ -832,6 +1017,78 @@ func end_night() -> void:
 
 # --- Eszközök ---------------------------------------------------------------
 
+# --- Az asztal tárgyai ------------------------------------------------------------
+
+func _on_desk_item(n: String) -> void:
+	GameState.flags["tut_" + n] = true
+	match n:
+		"documents": _tool_documents()
+		"uv":
+			_tool_documents()
+			if doc_view.visible and doc_view.uv_available:
+				doc_view.uv_on = true
+		"breath": _tool_breath()
+		"flashlight": tool_btns.flashlight.button_pressed = not tool_btns.flashlight.button_pressed
+		"kartotek": _tool_kartotek()
+		"diary": _open_diary()
+		"questions":
+			if not ch.is_empty() and not busy:
+				questions_panel.visible = not questions_panel.visible
+		"special": _tool_special()
+		"menu": _open_menu()
+		"telex": _on_prop("telex")
+
+
+## Bélyegző az asztalról: az okmány a lapra kerül, a bélyegző a kézbe. Dupla koppintás: azonnal üt.
+func _on_stamp_picked(key: String) -> void:
+	GameState.flags["tut_stamp_" + key] = true
+	if busy or ch.is_empty():
+		return
+	var gs = GameState
+	if key == "isolate" and gs.quota_left < (1 if ch.has("twins") else gs.isolate_cost(ch)):
+		_say("", "Ma éjjel már nincs több hely az Elkülönített Ellenőrzésnél.")
+		return
+	if ch.has("twins") and (_member == "" or _member_keys.has(_member)):
+		_say("", "Válaszd ki a füleken, kiről döntesz." if _member == "" else "Róla már döntöttél. Válassz másik fület.")
+		return
+	questions_panel.visible = false
+	var now := Time.get_ticks_msec()
+	var dbl: bool = _last_stamp_tap.key == key and now - int(_last_stamp_tap.ms) < 400
+	_last_stamp_tap = {"key": key, "ms": now}
+	open_stamp_desk(key)
+	if dbl:
+		stamp_desk.stamp(key, stamp_desk.reason, stamp_desk.paper.get_center())
+
+
+func open_stamp_desk(key: String) -> void:
+	var who: Dictionary = ch
+	if ch.has("twins"):
+		who = GameState.characters[_member if _member != "" else _next_member()]
+	var docs: Array = who.get("documents", [])
+	var title := "Ideiglenes nyilatkozat"
+	var lines := PackedStringArray()
+	if not docs.is_empty():
+		var d: Dictionary = docs[0]
+		title = String(d.get("type", "Okmány"))
+		for k in [["born", "Született"], ["valid", "Érvényes"], ["stamp", "Kiállította"]]:
+			if d.has(k[0]):
+				lines.append("%s: %s" % [k[1], d[k[0]]])
+	else:
+		lines.append("Úti okmány nélkül érkezett.")
+		lines.append("Kelt: Röszke, " + GameState.date_string())
+	stamp_desk.begin(key, title, String(who.get("name", "")), lines)
+
+
+func _apply_tutorial_notes() -> void:
+	desk.notes.clear()
+	if GameState.night != 1:
+		return
+	for n in TUT_NOTES:
+		var flag: String = "tut_stamp_return" if n == "stamp_return" else "tut_" + n
+		if not GameState.flags.get(flag, false):
+			desk.notes[n] = TUT_NOTES[n]
+
+
 func _tool_documents() -> void:
 	if ch.is_empty():
 		return
@@ -978,9 +1235,10 @@ func _open_diary() -> void:
 
 
 func _tool_special() -> void:
-	if ch.is_empty() or visitor == null or not ch.has("special"):
+	var cur := _cur()
+	if ch.is_empty() or visitor == null or not cur.has("special"):
 		return
-	var sp: Dictionary = ch.special
+	var sp: Dictionary = cur.special
 	var gs = GameState
 	var text := String(sp.text)
 	if sp.has("depends"):
@@ -990,7 +1248,7 @@ func _tool_special() -> void:
 		for t in ch.twins:
 			if gs.is_hasonmas(gs.characters[t]) == true and sp.by_hasonmas.has(t):
 				text = String(sp.by_hasonmas[t])
-	if sp.has("text_hasonmas") and gs.is_hasonmas(ch) == true:
+	if sp.has("text_hasonmas") and gs.is_hasonmas(cur) == true:
 		text = String(sp.text_hasonmas)
 		effect = String(sp.get("effect_hasonmas", effect))
 	match effect:
@@ -1082,6 +1340,7 @@ func _on_prop(name: String) -> void:
 				gs.pet_cat()
 				_say("", "Megvakarod Dagi füle tövét. Dorombolni kezd, és egy kicsit könnyebb lesz minden.")
 		"telex":
+			desk.badges.telex = false
 			var rules := PackedStringArray()
 			for n in gs.night:
 				for r in gs.nights[n].rules:
@@ -1130,13 +1389,13 @@ func _say(who: String, text: String, sticky := false, pace := 1.0) -> void:
 	_sub_shown = 0.0
 	_read_until = Time.get_ticks_msec() + int(_read_seconds(text, pace) * 1000.0)
 	# hosszú szöveg (pl. különleges próba): a feliratsáv felfelé nő, alja helyben marad
-	var h := ThemeDB.fallback_font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, 750, 24).y
-	var grow := maxf(h - 86.0, 0.0)
-	sub_bg.position.y = 492.0 - grow
-	sub_bg.size.y = 118.0 + grow
-	speaker.position.y = 494.0 - grow
-	subtitle.position.y = 522.0 - grow
-	subtitle.size.y = 86.0 + grow
+	var h := ThemeDB.fallback_font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, SUB_W - 28, 24).y
+	var grow := maxf(h - 64.0, 0.0)
+	sub_bg.position.y = SUB_BOTTOM - 96.0 - grow
+	sub_bg.size.y = 96.0 + grow
+	speaker.position.y = SUB_BOTTOM - 94.0 - grow
+	subtitle.position.y = SUB_BOTTOM - 68.0 - grow
+	subtitle.size.y = 64.0 + grow
 
 
 func _input(event: InputEvent) -> void:

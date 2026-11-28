@@ -605,7 +605,45 @@ func _run() -> void:
 			check(puff_seen, "ember: pára az üvegen (a csukott táblán)")
 			while booth.breath_testing:
 				await _frames(1)
-		booth._decide(plan.get(id, "let_in"))
+		if id == "varga_pal":
+			check(booth.night_so_far_lines().size() == 3 and " ".join(booth.night_so_far_lines()).contains("Halász Mihály – VISSZAIRÁNYÍTVA (E)"), "Ma éjjel eddig: a mai döntések okkal")
+		if id == "halasz_mihaly":
+			# az asztal: Vida cédulái, a tárgyak, a kézi bélyegzés
+			check(booth.desk.notes.has("documents") and booth.desk.notes.has("stamp_return"), "1. éj: Vida cédulái a tárgyakon")
+			check(not booth.desk.visible_items.flashlight and not booth.desk.visible_items.kartotek, "1. éj: zseblámpa és kartoték még nincs az asztalon")
+			booth.desk.item_tapped.emit("questions")
+			check(booth.questions_panel.visible, "a jegyzettömbre koppintva nyílik a kérdés-panel")
+			booth.desk.item_tapped.emit("questions")
+			booth.desk.notes.erase("documents")
+			booth._on_desk_item("documents")
+			check(booth.doc_view.visible and gs.flags.get("tut_documents", false), "a dossziéra koppintva nyílik az irat, a cédula többé nem jön")
+			booth.doc_view.close()
+			booth._apply_tutorial_notes()
+			check(not booth.desk.notes.has("documents"), "folytatáskor a használt tárgy cédulája nem jön vissza")
+			var sd: StampDesk = booth.stamp_desk
+			booth._on_stamp_picked("return")
+			check(sd.visible and sd.key == "return" and sd.doc_name == "Halász Mihály", "a piros bélyegző a kézben, az okmány a lapon")
+			sd.stamp("return", "E", Vector2(20, 20))
+			check(not sd.visible and gs.decisions.get("halasz_mihaly", "") == "", "az okmány mellé engedve: nincs döntés")
+			booth._last_stamp_tap.ms = 0  # ne számítson dupla koppintásnak
+			booth._on_stamp_picked("return")
+			for i in 5:
+				sd.cycle_reason()
+			check(sd.reason == "D", "a betűkerék körbefordul (E → F → A … D)")
+			sd.cycle_reason()
+			sd.cycle_reason()
+			check(sd.reason == "F", "F után A, majd tovább")
+			sd.reason = "E"
+			var pos := sd.paper.get_center() + Vector2(40, 30)
+			sd.stamp("return", "E", pos)
+			for i in 120:
+				await _frames(1)
+				if gs.decisions.has("halasz_mihaly"):
+					break
+			check(gs.decisions.get("halasz_mihaly", "") == "return" and gs.reasons.get("halasz_mihaly", "") == "E", "kézi bélyegzés: vissza, E ok")
+			check(sd._impressions.size() == 1 and sd._impressions[0].pos == pos, "a lenyomat az okmányon, a megadott helyen")
+		else:
+			booth._decide(plan.get(id, "let_in"))
 		seen += 1
 		await _frames(5)
 	check(seen == 4, "1. éjszaka: 4 látogató")
@@ -654,6 +692,7 @@ func _run() -> void:
 	var result := {"ending": ""}
 	main.booth.game_over.connect(func(e): result.ending = e)
 	var guard := 0
+	var tabs_done := {"twins": false, "korus": false}
 	await _wait_inspect(booth)
 	while result.ending == "" and guard < 60:
 		guard += 1
@@ -661,6 +700,35 @@ func _run() -> void:
 			break
 		if booth.ch.id == "menyasszony":
 			check(gs.decisions.get("kerekes_jani") == "let_in", "a Menyasszony csak a vőlegény után jön")
+		if booth.ch.id == "novak_ikrek" and not tabs_done.twins:
+			tabs_done.twins = true
+			check(booth.member_tabs.visible and booth.member_tabs.get_child_count() == 3, "ikrek: fülsor (Edit | Erzsi | Együtt)")
+			booth._on_stamp_picked("let_in")
+			check(not booth.stamp_desk.visible, "Együtt állásban a bélyegző nem üt")
+			booth.select_member("novak_erzsi")
+			await _frames(1)
+			var qb2: Button = booth.questions_panel.get_child(0)
+			check(qb2.text == String(gs.characters.novak_erzsi.questions[0].q), "Erzsi fülén Erzsi saját kérdései")
+			qb2.pressed.emit()
+			check(booth._sub_full.contains("simák"), "Erzsi saját válasza")
+			check(booth.desk.special_label == String(gs.characters.novak_erzsi.special.button), "Erzsi saját próbája a párkányon")
+			var vi: int = gs.visitor_index
+			booth._decide("let_in")
+			for i in 120:
+				await _frames(1)
+				if gs.decisions.has("novak_erzsi"):
+					break
+			await _frames(2)
+			check(gs.decisions.has("novak_erzsi") and not gs.decisions.has("novak_edit") and gs.visitor_index == vi, "előbb Erzsi: rögzül, a sor még nem lép")
+			check(booth._member == "novak_edit", "a következő eldöntetlen tag fülére vált")
+			continue
+		if booth.ch.id == "korus" and not tabs_done.korus:
+			tabs_done.korus = true
+			var hk: String = gs.characters.korus.twins.filter(func(t): return gs.is_hasonmas(gs.characters[t]) == true)[0]
+			booth.select_member(hk)
+			await _frames(1)
+			(booth.questions_panel.get_child(0) as Button).pressed.emit()
+			check(booth._sub_full == String(gs.characters[hk].questions[0].a_hasonmas), "Kórus: a sorsolt Hasonmás gyerek a_hasonmas választ ad (%s)" % hk)
 		booth._decide("let_in")
 		await _frames(5)
 	for i in 300:

@@ -145,6 +145,22 @@ func _ready() -> void:
 			break
 		await get_tree().create_timer(0.25).timeout
 	await get_tree().create_timer(0.5).timeout
+	if mode == "stamp":  # kézi bélyegzés: a lap a kézben lévő piros bélyegzővel, aztán a lenyomat
+		booth.open_stamp_desk("return")
+		booth.stamp_desk.cycle_reason()
+		booth.stamp_desk._hand = Vector2(640, 330)
+		await get_tree().create_timer(0.3).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(out.replace(".png", "_hand.png"))
+		booth.stamp_desk.stamp("return", "F", Vector2(600, 360))
+		await get_tree().create_timer(0.35).timeout
+	if mode == "tabs":  # csoport: Erzsi füle kiválasztva, a kérdés-panel nyitva
+		booth.select_member(booth.ch.twins[-1])
+		booth._on_desk_item("questions")
+		await get_tree().create_timer(0.3).timeout
+	if mode == "questions":
+		booth._on_desk_item("questions")
+		await get_tree().create_timer(0.3).timeout
 	if mode == "reason":
 		booth._ask_reason()
 		await get_tree().create_timer(0.3).timeout

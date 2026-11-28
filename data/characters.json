@@ -747,22 +747,22 @@
       "greeting": "Edit: Jó estét. – Erzsi: Jó estét. – Edit: Együtt jöttünk. – Erzsi: Együtt megyünk.",
       "questions": [
         {
-          "q": "Melyikük az idősebb?",
-          "a": "Edit: Én, tíz perccel. – Erzsi: Én, tíz perccel. – Edit: ...Erzsi, ez nem igaz."
-        },
-        {
-          "q": "Hol jártak?",
-          "a": "Edit: Apánk sírjánál, a túlparti temetőben. – Erzsi: Apánk vár minket."
+          "q": "Mit dolgozik?",
+          "a": "Varrónő vagyok a szegedi ruhagyárban. Nézze az ujjaimat, tele van tűszúrással. (Erzsi közben nem szól, csak a testvérét nézi.)"
         },
         {
           "q": "Mi történt márciusban?",
-          "a": "Edit: Erzsi beesett a jeges Tiszába. Kihúzták. Ugye kihúztak, Erzsi? – Erzsi: Kihúztak."
+          "a": "Erzsi beszakadt a jégen, a révnél. Ott voltam, láttam. Kihúzták, három hétig feküdt a kórházban. Azóta nem fázik. Pedig mindig fázós volt."
+        },
+        {
+          "q": "Miért most mennek át?",
+          "a": "Apánk sírjánál voltunk. Erzsi akarta, hogy ma menjünk. Egész nap sürgetett."
         }
       ],
       "special": {
-        "button": "Külön kikérdezés",
-        "effect": "glitch",
-        "text": "Egyenként kérdezed őket: mikor temették az apjukat? Edit: „Hetvenegy tavaszán, esett az eső.” Erzsi: „Hetvenegy tavaszán, esett az eső.” Erzsi akkor nem volt ott, a kórházban feküdt. Edit megfordul, és a testvérére néz."
+        "button": "Edit keze",
+        "effect": "none",
+        "text": "Megkéred, tegye a kezét a párkányra. Az ujjbegyei tele apró tűszúrással, a középső ujján a gyűszű kopott nyoma. A keze meleg, és kicsit remeg."
       },
       "documents": [
         {
@@ -845,22 +845,23 @@
       "greeting": "Edit: Jó estét. – Erzsi: Jó estét. – Edit: Együtt jöttünk. – Erzsi: Együtt megyünk.",
       "questions": [
         {
-          "q": "Melyikük az idősebb?",
-          "a": "Edit: Én, tíz perccel. – Erzsi: Én, tíz perccel. – Edit: ...Erzsi, ez nem igaz."
-        },
-        {
-          "q": "Hol jártak?",
-          "a": "Edit: Apánk sírjánál, a túlparti temetőben. – Erzsi: Apánk vár minket."
+          "q": "Mit dolgozik?",
+          "a": "Varrónők vagyunk a szegedi ruhagyárban. Nézze az ujjainkat. (Kinyújtja a kezét. Az ujjai simák, egyetlen szúrás sincs rajtuk.)"
         },
         {
           "q": "Mi történt márciusban?",
-          "a": "Edit: Erzsi beesett a jeges Tiszába. Kihúzták. Ugye kihúztak, Erzsi? – Erzsi: Kihúztak."
+          "a": "Beszakadtunk a jégen. Kihúztak minket. Három hétig feküdtünk. Azóta nem fázunk."
+        },
+        {
+          "q": "Miért most mennek át?",
+          "a": "Apánk vár minket. Ma kell mennünk. Ma."
         }
       ],
       "special": {
-        "button": "Külön kikérdezés",
-        "effect": "glitch",
-        "text": "Egyenként kérdezed őket: mikor temették az apjukat? Edit: „Hetvenegy tavaszán, esett az eső.” Erzsi: „Hetvenegy tavaszán, esett az eső.” Erzsi akkor nem volt ott, a kórházban feküdt. Edit megfordul, és a testvérére néz."
+        "button": "Zárójelentés",
+        "effect": "page",
+        "title": "ZÁRÓJELENTÉS – Szegedi Kórház",
+        "text": "Novák Erzsébet, született 1931-ben. Felvéve 1978. március 3-án: kihűlés, vízbe fulladás közeli állapot.\n\nA lap nedves, a tinta szétfutott. Az utolsó rovat még olvasható:\n\n„Távozott: ”\n\nA rovat üres. Csak egy vízfolt van a helyén."
       },
       "documents": [
         {
@@ -2428,27 +2429,26 @@
       "greeting": "– Jó – estét – bácsi! – Mi – a nagymamához – megyünk!",
       "questions": [
         {
-          "q": "Miért beszéltek egyszerre?",
-          "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – azt mondja – szép!",
-          "if": {
-            "char": "kardos_ilona",
-            "decision": "return",
-            "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – mondta – hogy szép. – Most már – nincs – tanárnő."
-          }
+          "q": "Hány éves vagy?",
+          "a": "Tizenegy. Én vigyázok rájuk, anyu megmondta. (Közben megigazítja Bence sapkáját.)",
+          "a_hasonmas": "Tizenegy. Én vigyázok rájuk. (Nem mozdul. Bence sapkája félrecsúszott, nem igazítja meg.)"
         },
         {
-          "q": "Hol a nagymamátok?",
-          "a": "– Odaát! – Nem, ide át! – Ott, ahol – a köd – nincs."
+          "q": "Mit mondott anyukád, mikor elindultatok?",
+          "a": "Hogy ne engedjem el a kezüket, és sötétedés előtt érjünk oda. Elkéstünk. Ugye nem lesz baj?",
+          "a_hasonmas": "Hogy ne engedjem el a kezüket. Hogy ne engedjem el a kezüket."
         },
         {
-          "q": "Énekeltek nekem valamit?",
-          "a": "(Egy régi gyerekdalt énekelnek. Hamisan, egyenetlenül, ahogy a gyerekek. Az egyik nevet a végén.)"
+          "q": "Fázol?",
+          "a": "Nagyon. Bence kesztyűje elveszett, odaadtam neki az egyiket.",
+          "a_hasonmas": "Nem. Mi nem fázunk."
         }
       ],
       "special": {
-        "button": "„Énekeljetek”",
+        "button": "Ági kesztyűje",
         "effect": "none",
-        "text": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi, Ági rájuk szól, és mindhárman nevetnek. Hamis, egyenetlen, élő."
+        "text": "Megnézed Ági kezét. Az egyiken kötött kesztyű van, a másik csupasz és piros a hidegtől. A kesztyű párja Bence kezén van.",
+        "text_hasonmas": "Megnézed Ági kezét. Mindkettőn kesztyű, szárazon, egy hópehely sincs rajtuk. Bence keze csupasz."
       },
       "documents": [
         {
@@ -2529,27 +2529,26 @@
       "greeting": "– Jó – estét – bácsi! – Mi – a nagymamához – megyünk!",
       "questions": [
         {
-          "q": "Miért beszéltek egyszerre?",
-          "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – azt mondja – szép!",
-          "if": {
-            "char": "kardos_ilona",
-            "decision": "return",
-            "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – mondta – hogy szép. – Most már – nincs – tanárnő."
-          }
+          "q": "Te hány éves vagy?",
+          "a": "Nyolc és fél! (Felmutat nyolc ujjat, aztán még egy felet, és nevet.)",
+          "a_hasonmas": "Nyolc. (Nyolc ujjat mutat. Nem nevet.)"
         },
         {
-          "q": "Hol a nagymamátok?",
-          "a": "– Odaát! – Nem, ide át! – Ott, ahol – a köd – nincs."
+          "q": "Mi van a zsebedben?",
+          "a": "Csúzli! De ne mondja meg anyunak. (Elpirul.)",
+          "a_hasonmas": "Semmi. (A kabátzsebe sötét a víztől.)"
         },
         {
-          "q": "Énekeltek nekem valamit?",
-          "a": "(Egy régi gyerekdalt énekelnek. Hamisan, egyenetlenül, ahogy a gyerekek. Az egyik nevet a végén.)"
+          "q": "Hova mentek?",
+          "a": "A nagymamához! Mákost sütött, Ági mondta.",
+          "a_hasonmas": "A nagymamához. Oda, ahol a köd nincs."
         }
       ],
       "special": {
-        "button": "„Énekeljetek”",
+        "button": "Bence zsebe",
         "effect": "none",
-        "text": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi, Ági rájuk szól, és mindhárman nevetnek. Hamis, egyenetlen, élő."
+        "text": "Bence kifordítja a zsebét: csúzli, két kavics, egy összegyűrt cukorkapapír. Bűntudatosan vigyorog.",
+        "text_hasonmas": "Bence kifordítja a zsebét. Víz csorog belőle, és egy sima, szürke tiszai kavics. Bence úgy néz a kavicsra, mintha most látná először."
       },
       "documents": [
         {
@@ -2630,27 +2629,26 @@
       "greeting": "– Jó – estét – bácsi! – Mi – a nagymamához – megyünk!",
       "questions": [
         {
-          "q": "Miért beszéltek egyszerre?",
-          "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – azt mondja – szép!",
-          "if": {
-            "char": "kardos_ilona",
-            "decision": "return",
-            "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – mondta – hogy szép. – Most már – nincs – tanárnő."
-          }
+          "q": "Hogy hívnak?",
+          "a": "Csilla. (Ági mögé bújik, onnan kukucskál ki.)",
+          "a_hasonmas": "Csilla. (Egyenesen rád néz, és nem pislog.)"
         },
         {
-          "q": "Hol a nagymamátok?",
-          "a": "– Odaát! – Nem, ide át! – Ott, ahol – a köd – nincs."
+          "q": "Mit énekeltek a kórusban?",
+          "a": "A „Lánc, lánc, eszterláncot”! Én mindig elrontom a végét. (Elénekli, és tényleg elrontja.)",
+          "a_hasonmas": "„Lánc, lánc, eszterlánc.” (Elénekli tisztán, hibátlanul, egy felnőtt hangján.)"
         },
         {
-          "q": "Énekeltek nekem valamit?",
-          "a": "(Egy régi gyerekdalt énekelnek. Hamisan, egyenetlenül, ahogy a gyerekek. Az egyik nevet a végén.)"
+          "q": "Félsz?",
+          "a": "Kicsit. A köd olyan, mintha nézne.",
+          "a_hasonmas": "Nem. A ködben jó."
         }
       ],
       "special": {
-        "button": "„Énekeljetek”",
+        "button": "Csilla babája",
         "effect": "none",
-        "text": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi, Ági rájuk szól, és mindhárman nevetnek. Hamis, egyenetlen, élő."
+        "text": "Csilla egy rongybabát szorongat, és megmutatja: a baba haja fonott, a ruhája foltos, látszik, hogy nagyon szeretik.",
+        "text_hasonmas": "Csilla egy rongybabát szorongat. A baba csuromvizes, az egyik gombszeme hiányzik. Csilla nem veszi észre, hogy csöpög róla a víz."
       },
       "documents": [
         {
