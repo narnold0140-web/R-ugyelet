@@ -303,6 +303,17 @@ func _run() -> void:
 	gs.decisions = {"zold_kabatos": "isolate"}
 	check(gs.service_review_text().contains("L. A."), "zöld kabátos elkülönítve: te írod alá az értékelést")
 
+	# --- A Kórus: három gyerek, egy Hasonmás ---
+	var picks := {}
+	for sd in 12:
+		gs.roll(sd)
+		var hs: Array = gs.characters.korus.twins.filter(func(t): return gs.is_hasonmas(gs.characters[t]) == true)
+		check(hs.size() == 1, "Kórus: pontosan egy Hasonmás (%d. seed)" % sd) if hs.size() != 1 else null
+		if hs.size() == 1:
+			picks[hs[0]] = true
+	check(picks.size() >= 2, "Kórus: a Hasonmás gyerek seedenként változik (%s)" % str(picks.keys()))
+	check(not gs.visitors_for_night(5).any(func(c): return c.id.begins_with("korus_")), "a gyerekek nem jönnek külön")
+
 	# --- Tanácsi kartoték ---
 	gs.reset()
 	_no_random(gs)

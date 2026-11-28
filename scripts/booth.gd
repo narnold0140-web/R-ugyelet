@@ -320,7 +320,7 @@ func _refresh_ui() -> void:
 	var gs = GameState
 	top_label.text = "%d. éjszaka  ·  %s  ·  Elkülönítés: %d" % [gs.night, gs.date_string(), gs.quota_left]
 	if ch.has("twins"):
-		top_label.text = "Döntés: %s" % gs.characters[ch.twins[mini(_twin_step, 1)]].name
+		top_label.text = "Döntés: %s" % gs.characters[ch.twins[mini(_twin_step, ch.twins.size() - 1)]].name
 	env.radio_glow = gs.radio_has_new()
 	env.envelope_visible = not gs.letters_log.is_empty()
 	tool_btns.breath.visible = gs.has_tool("breath")
@@ -570,33 +570,44 @@ func _decide(key: String, reason := "E") -> void:
 	_stamp_fx(key)
 	Input.vibrate_handheld(80)
 	await get_tree().create_timer(0.9).timeout
-	if not twins.is_empty() and _twin_step == 0:
-		# ikrek: előbb az egyik nővér, aztán a másik – a portré csak a második döntés után megy el
-		var first: Dictionary = gs.visitor_view(gs.characters[twins[0]])
-		gs.decide(first, GS_DECISION[key], reason, false)
+	if not twins.is_empty() and _twin_step < twins.size() - 1:
+		# csoport (ikrek, Kórus): egyenként döntesz; a portré csak az utolsó döntés után megy el
+		var cur: Dictionary = gs.visitor_view(gs.characters[twins[_twin_step]])
+		gs.decide(cur, GS_DECISION[key], reason, false)
 		_twin_keys.append(key)
-		_twin_step = 1
+		_twin_step += 1
 		busy = false
 		_set_inspect_enabled(true)
 		await _inspection_reaction()
-		_say("", "%s döntése megvan. Most %s következik." % [first.name, gs.characters[twins[1]].name])
+		_say("", "%s döntése megvan. Most %s következik." % [cur.name, gs.characters[twins[_twin_step]].name])
 		return
-	var people := [decided] if twins.is_empty() else [gs.visitor_view(gs.characters[twins[1]])]
+	var people := [decided] if twins.is_empty() else [gs.visitor_view(gs.characters[twins[-1]])]
 	var was_human: bool = gs.is_hasonmas(people[0]) == false
 	gs.decide(people[0], GS_DECISION[key], reason)
 	if not twins.is_empty():
 		_twin_keys.append(key)
 		was_human = false
-		for i in 2:
+		var parts := PackedStringArray()
+		for i in twins.size():
 			if _twin_keys[i] == "return" and gs.is_hasonmas(gs.characters[twins[i]]) == false:
 				was_human = true
-		var n0: String = gs.characters[twins[0]].name
-		var n1: String = gs.characters[twins[1]].name
-		_say("", "%s %s. %s %s." % [n0, TWIN_VERB[_twin_keys[0]], n1, TWIN_VERB[_twin_keys[1]]])
+			parts.append("%s %s." % [String(gs.characters[twins[i]].name).split(" (")[0], TWIN_VERB[_twin_keys[i]]])
+		_say("", " ".join(parts))
 		if "isolate" in _twin_keys:
 			env.door_flash()
-		key = _twin_keys[1] if _twin_keys[0] == _twin_keys[1] else ("return" if "return" in _twin_keys else _twin_keys[1])
-		_twin_step = 2
+		var same: bool = _twin_keys.all(func(k2): return k2 == _twin_keys[0])
+		key = _twin_keys[0] if same else ("return" if "return" in _twin_keys else _twin_keys[-1])
+		# a csoport összesített döntése (a Kórusra hivatkozó szövegek miatt): a leggyakoribb
+		if ch.get("seed_group", false):
+			var counts := {}
+			for k2 in _twin_keys:
+				counts[k2] = int(counts.get(k2, 0)) + 1
+			var best: String = _twin_keys[0]
+			for k2 in counts:
+				if counts[k2] > counts[best]:
+					best = k2
+			gs.decisions[ch.id] = best
+		_twin_step = twins.size()
 	else:
 		match key:
 			"let_in":
@@ -890,6 +901,10 @@ func _tool_special() -> void:
 	if sp.has("depends"):
 		text = String(sp.texts.get(gs.decisions.get(sp.depends, ""), sp.text))
 	var effect := String(sp.effect)
+	if sp.has("by_hasonmas") and ch.has("twins"):
+		for t in ch.twins:
+			if gs.is_hasonmas(gs.characters[t]) == true and sp.by_hasonmas.has(t):
+				text = String(sp.by_hasonmas[t])
 	if sp.has("text_hasonmas") and gs.is_hasonmas(ch) == true:
 		text = String(sp.text_hasonmas)
 		effect = String(sp.get("effect_hasonmas", effect))
@@ -934,11 +949,12 @@ func _tool_breath() -> void:
 		_say("", "Közel hajol, és az üvegre lehel. Az üveg nem párásodik… A kályha kialudt, bent is túl hideg van.")
 	else:
 		_say(String(ch.name), "(Közel hajol, és az üvegre lehel.)")
-		if b is String:  # ikrek: csak az egyikük lehel
-			# ikrek: két külön üvegmezőbe (bal alsó / jobb alsó), hogy látszódjon, ki lehel
+		if ch.has("twins"):  # csoport: tagonként külön üvegmezőbe, csak az emberek párája látszik
 			var mid := env.window_rect.position + env.sash.position + env.opening.size * 0.5
-			env.breath_puff(Vector2(mid.x - 140, mid.y + 80), b == "edit")
-			env.breath_puff(Vector2(mid.x + 140, mid.y + 80), b != "edit")
+			var n: int = ch.twins.size()
+			for i in n:
+				var dx := (i - (n - 1) / 2.0) * (280.0 / maxf(n - 1, 1))
+				env.breath_puff(Vector2(mid.x + dx, mid.y + 80), GameState.is_hasonmas(GameState.characters[ch.twins[i]]) != true)
 		else:
 			env.breath_puff(mouth, bool(b))
 	await _wait_read()

@@ -2378,16 +2378,21 @@
         "uv": "dry",
         "cat": "hiss"
       },
-      "hint": "Dagi fúj rájuk. De a gyerekek hamisan énekelnek, és nevetnek. A Hasonmások nem tudnak hamisan énekelni.",
+      "hint": "Három gyerek, három pecsét. Egyikük nem az, akinek látszik.",
       "outcomes": {
-        "let_in": "RÁDIÓ: A röszkei iskolai kórus vasárnap fellép. A tanárnő szerint idén különösen hamisan énekelnek. Ez jó jel.",
-        "return": "Sokáig hallottad a dalt a ködben. Aztán már nem volt hamis.",
-        "isolate": "ÁTIRAT: ÁTVÉVE ÁTVÉVE ÁTVÉVE"
+        "let_in": "",
+        "return": "",
+        "isolate": ""
       },
       "special": {
         "button": "„Énekeljetek”",
         "effect": "none",
-        "text": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi, Ági rájuk szól, és mindhárman nevetnek. Hamis, egyenetlen, élő."
+        "text": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi, Ági rájuk szól, és mindhárman nevetnek. Hamis, egyenetlen, élő.",
+        "by_hasonmas": {
+          "korus_agi": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi. Ági nem szól rájuk. Ági hangja tiszta, egyetlen hamis hang nélkül, és nem nevet a végén.",
+          "korus_bence": "Rákezdenek egy gyerekdalra. Csilla túl magasan kezdi, Ági rájuk szól. Bence egy szótagot sem késik. Az ő hangja olyan tiszta, mintha lemezről szólna.",
+          "korus_csilla": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Ági rájuk szól, és ketten nevetnek. Csilla nem kezdi túl magasan. Csilla pontosan kezdi, és pontosan hagyja abba."
+        }
       },
       "photo_rect": [
         0.0,
@@ -2400,6 +2405,315 @@
         "3": "(harmadszorra egyszerre mondják, hibátlanul, egy hangon) {a}"
       },
       "no_complication": true,
+      "behind_door": [
+        "Gyerekdal, három hangon, egy ütemre. Hamis hang nincs benne.",
+        "Három gyerek nevet egyszerre, pontosan ugyanakkor hagyják abba."
+      ],
+      "twins": [
+        "korus_agi",
+        "korus_bence",
+        "korus_csilla"
+      ],
+      "seed_group": true
+    },
+    {
+      "id": "korus_agi",
+      "night": 5,
+      "name": "Tóth Ágnes (Ági)",
+      "title": "a legnagyobb, ő fogja a többiek kezét",
+      "visit": false,
+      "no_complication": true,
+      "photo_of": "korus",
+      "human_seeded_group": "korus",
+      "greeting": "– Jó – estét – bácsi! – Mi – a nagymamához – megyünk!",
+      "questions": [
+        {
+          "q": "Miért beszéltek egyszerre?",
+          "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – azt mondja – szép!",
+          "if": {
+            "char": "kardos_ilona",
+            "decision": "return",
+            "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – mondta – hogy szép. – Most már – nincs – tanárnő."
+          }
+        },
+        {
+          "q": "Hol a nagymamátok?",
+          "a": "– Odaát! – Nem, ide át! – Ott, ahol – a köd – nincs."
+        },
+        {
+          "q": "Énekeltek nekem valamit?",
+          "a": "(Egy régi gyerekdalt énekelnek. Hamisan, egyenetlenül, ahogy a gyerekek. Az egyik nevet a végén.)"
+        }
+      ],
+      "special": {
+        "button": "„Énekeljetek”",
+        "effect": "none",
+        "text": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi, Ági rájuk szól, és mindhárman nevetnek. Hamis, egyenetlen, élő."
+      },
+      "documents": [
+        {
+          "type": "Iskolai igazolvány",
+          "name": "Tóth Ági, Tóth Bence, Tóth Csilla",
+          "born": "1968 / 1970 / 1971",
+          "issued": "1978. 09. 01.",
+          "valid": "1979. 06. 30.",
+          "stamp": "Röszkei Általános Iskola",
+          "note": "Az igazgatói aláírás: Kardos Ilona.",
+          "fields": [
+            [
+              "Tanuló 1",
+              "Tóth Ágnes, 4. osztály, kórustag"
+            ],
+            [
+              "Tanuló 2",
+              "Tóth Bence, 2. osztály"
+            ],
+            [
+              "Tanuló 3",
+              "Tóth Csilla, 1. osztály"
+            ],
+            [
+              "Anyjuk",
+              "Tóth Jolán"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Bajcsy-Zsilinszky u. 30."
+            ],
+            [
+              "Osztályfőnök",
+              "Kardos Ilona"
+            ],
+            [
+              "Igazgató",
+              "Kardos Ilona (h.)"
+            ],
+            [
+              "Megjegyzés",
+              "Ági kézírásával a hátoldalon: „Nagymama vár”"
+            ]
+          ]
+        }
+      ],
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "outcomes": {
+        "let_in": "RÁDIÓ: Tóth Ágnes hazaért a nagymamához. A szomszédok szerint hamisan énekel, ahogy mindig.",
+        "return": "Tóth Ágnes hangja még sokáig szólt a ködben. Egy idő után már nem volt hamis.",
+        "isolate": "ÁTIRAT: ÁTVÉVE"
+      },
+      "behind_door": [
+        "Gyerekdal, három hangon, egy ütemre. Hamis hang nincs benne.",
+        "Három gyerek nevet egyszerre, pontosan ugyanakkor hagyják abba."
+      ]
+    },
+    {
+      "id": "korus_bence",
+      "night": 5,
+      "name": "Tóth Bence",
+      "title": "a középső",
+      "visit": false,
+      "no_complication": true,
+      "photo_of": "korus",
+      "human_seeded_group": "korus",
+      "greeting": "– Jó – estét – bácsi! – Mi – a nagymamához – megyünk!",
+      "questions": [
+        {
+          "q": "Miért beszéltek egyszerre?",
+          "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – azt mondja – szép!",
+          "if": {
+            "char": "kardos_ilona",
+            "decision": "return",
+            "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – mondta – hogy szép. – Most már – nincs – tanárnő."
+          }
+        },
+        {
+          "q": "Hol a nagymamátok?",
+          "a": "– Odaát! – Nem, ide át! – Ott, ahol – a köd – nincs."
+        },
+        {
+          "q": "Énekeltek nekem valamit?",
+          "a": "(Egy régi gyerekdalt énekelnek. Hamisan, egyenetlenül, ahogy a gyerekek. Az egyik nevet a végén.)"
+        }
+      ],
+      "special": {
+        "button": "„Énekeljetek”",
+        "effect": "none",
+        "text": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi, Ági rájuk szól, és mindhárman nevetnek. Hamis, egyenetlen, élő."
+      },
+      "documents": [
+        {
+          "type": "Iskolai igazolvány",
+          "name": "Tóth Ági, Tóth Bence, Tóth Csilla",
+          "born": "1968 / 1970 / 1971",
+          "issued": "1978. 09. 01.",
+          "valid": "1979. 06. 30.",
+          "stamp": "Röszkei Általános Iskola",
+          "note": "Az igazgatói aláírás: Kardos Ilona.",
+          "fields": [
+            [
+              "Tanuló 1",
+              "Tóth Ágnes, 4. osztály, kórustag"
+            ],
+            [
+              "Tanuló 2",
+              "Tóth Bence, 2. osztály"
+            ],
+            [
+              "Tanuló 3",
+              "Tóth Csilla, 1. osztály"
+            ],
+            [
+              "Anyjuk",
+              "Tóth Jolán"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Bajcsy-Zsilinszky u. 30."
+            ],
+            [
+              "Osztályfőnök",
+              "Kardos Ilona"
+            ],
+            [
+              "Igazgató",
+              "Kardos Ilona (h.)"
+            ],
+            [
+              "Megjegyzés",
+              "Ági kézírásával a hátoldalon: „Nagymama vár”"
+            ]
+          ]
+        }
+      ],
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "outcomes": {
+        "let_in": "RÁDIÓ: Tóth Bence hazaért a nagymamához. A szomszédok szerint hamisan énekel, ahogy mindig.",
+        "return": "Tóth Bence hangja még sokáig szólt a ködben. Egy idő után már nem volt hamis.",
+        "isolate": "ÁTIRAT: ÁTVÉVE"
+      },
+      "behind_door": [
+        "Gyerekdal, három hangon, egy ütemre. Hamis hang nincs benne.",
+        "Három gyerek nevet egyszerre, pontosan ugyanakkor hagyják abba."
+      ]
+    },
+    {
+      "id": "korus_csilla",
+      "night": 5,
+      "name": "Tóth Csilla",
+      "title": "a legkisebb",
+      "visit": false,
+      "no_complication": true,
+      "photo_of": "korus",
+      "human_seeded_group": "korus",
+      "greeting": "– Jó – estét – bácsi! – Mi – a nagymamához – megyünk!",
+      "questions": [
+        {
+          "q": "Miért beszéltek egyszerre?",
+          "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – azt mondja – szép!",
+          "if": {
+            "char": "kardos_ilona",
+            "decision": "return",
+            "a": "– Mert – a kórusban – így – tanultuk! – Kardos tanárnő – mondta – hogy szép. – Most már – nincs – tanárnő."
+          }
+        },
+        {
+          "q": "Hol a nagymamátok?",
+          "a": "– Odaát! – Nem, ide át! – Ott, ahol – a köd – nincs."
+        },
+        {
+          "q": "Énekeltek nekem valamit?",
+          "a": "(Egy régi gyerekdalt énekelnek. Hamisan, egyenetlenül, ahogy a gyerekek. Az egyik nevet a végén.)"
+        }
+      ],
+      "special": {
+        "button": "„Énekeljetek”",
+        "effect": "none",
+        "text": "Rákezdenek egy gyerekdalra. Bence lemarad egy szótaggal, Csilla túl magasan kezdi, Ági rájuk szól, és mindhárman nevetnek. Hamis, egyenetlen, élő."
+      },
+      "documents": [
+        {
+          "type": "Iskolai igazolvány",
+          "name": "Tóth Ági, Tóth Bence, Tóth Csilla",
+          "born": "1968 / 1970 / 1971",
+          "issued": "1978. 09. 01.",
+          "valid": "1979. 06. 30.",
+          "stamp": "Röszkei Általános Iskola",
+          "note": "Az igazgatói aláírás: Kardos Ilona.",
+          "fields": [
+            [
+              "Tanuló 1",
+              "Tóth Ágnes, 4. osztály, kórustag"
+            ],
+            [
+              "Tanuló 2",
+              "Tóth Bence, 2. osztály"
+            ],
+            [
+              "Tanuló 3",
+              "Tóth Csilla, 1. osztály"
+            ],
+            [
+              "Anyjuk",
+              "Tóth Jolán"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Bajcsy-Zsilinszky u. 30."
+            ],
+            [
+              "Osztályfőnök",
+              "Kardos Ilona"
+            ],
+            [
+              "Igazgató",
+              "Kardos Ilona (h.)"
+            ],
+            [
+              "Megjegyzés",
+              "Ági kézírásával a hátoldalon: „Nagymama vár”"
+            ]
+          ]
+        }
+      ],
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "outcomes": {
+        "let_in": "RÁDIÓ: Tóth Csilla hazaért a nagymamához. A szomszédok szerint hamisan énekel, ahogy mindig.",
+        "return": "Tóth Csilla hangja még sokáig szólt a ködben. Egy idő után már nem volt hamis.",
+        "isolate": "ÁTIRAT: ÁTVÉVE"
+      },
       "behind_door": [
         "Gyerekdal, három hangon, egy ütemre. Hamis hang nincs benne.",
         "Három gyerek nevet egyszerre, pontosan ugyanakkor hagyják abba."

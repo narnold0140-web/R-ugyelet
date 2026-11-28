@@ -133,6 +133,20 @@ func roll(s: int) -> void:
 	for id in characters:
 		if characters[id].get("human_seeded", false):
 			seeded_hasonmas[id] = absi(hash(str(s) + id)) % 2 == 0
+	# csoport (a Kórus): pontosan egy tagja Hasonmás, sorsolva
+	var groups := {}
+	for id in characters:
+		var g := String(characters[id].get("human_seeded_group", ""))
+		if g != "":
+			if not groups.has(g):
+				groups[g] = []
+			groups[g].append(id)
+	for g in groups:
+		var members: Array = groups[g]
+		members.sort()
+		var pick: String = members[absi(hash(str(s) + g)) % members.size()]
+		for m in members:
+			seeded_hasonmas[m] = m == pick
 	# 0/b: éjszakánként 1–2 körülmény a sorsolható utazókra
 	var kinds: Array = complication_types.keys()
 	kinds.sort()
@@ -806,7 +820,7 @@ func truth_lines() -> PackedStringArray:
 	var out := PackedStringArray()
 	var verbs := {"let_in": "beengedted", "return": "visszaküldted", "isolate": "elkülönítetted"}
 	for id in characters:
-		if not decisions.has(id):
+		if not decisions.has(id) or characters[id].has("twins"):
 			continue
 		var c: Dictionary = characters[id]
 		var h = is_hasonmas(c)
