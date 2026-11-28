@@ -32,14 +32,22 @@ func _skip_overlay(booth: Booth) -> void:
 		await _frames(2)
 
 
+## Megvárja, amíg a következő utazót vizsgálni lehet. Időalapú (a feliratok olvasási ideje valós
+## időben telik, így a képkockaszám gépenként más); a köztes jelenetek választását az első gomb adja.
 func _wait_inspect(booth: Booth) -> bool:
-	for i in 600:
+	var start := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < 90000:
 		await _frames(1)
 		if not is_instance_valid(booth):
 			return false
 		if booth.overlay.visible:
 			await _skip_overlay(booth)
-		if is_instance_valid(booth) and not booth.ask_btn.disabled:
+		if not is_instance_valid(booth):
+			return false
+		if booth._lamp_panel != null and booth.ch.is_empty() and booth._lamp_panel.get_child_count() > 0:
+			(booth._lamp_panel.get_child(0) as Button).pressed.emit()  # jelenet: az első választás
+		booth._read_until = mini(booth._read_until, Time.get_ticks_msec())  # a teszt nem olvas
+		if not booth.ask_btn.disabled:
 			return true
 	return false
 

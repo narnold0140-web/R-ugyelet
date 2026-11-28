@@ -25,7 +25,6 @@ var glass_mat: ShaderMaterial
 var scars: Node2D           ## repedés, tenyérnyomok – az üvegen
 var light_cone: Node2D
 var props: Node2D
-var heater_tex: TextureRect
 var cat: Cat
 
 var guilt_level := 0
@@ -51,11 +50,11 @@ var door_dark := false   ## a Lámpás ember hazament: az ajtó alatti fény kia
 
 ## Érinthető tárgyak (a festett kép valódi tárgyain)
 var prop_rects := {
-	"door": Rect2(54, 119, 125, 520),
-	"radio": Rect2(880, 452, 96, 84),
-	"envelope": Rect2(996, 440, 92, 48),
-	"heater": Rect2(1030, 520, 100, 94),
-	"cat": Rect2(1130, 520, 150, 100),
+	"door": Rect2(56, 88, 140, 586),
+	"radio": Rect2(696, 440, 102, 76),
+	"envelope": Rect2(872, 512, 84, 42),
+	"heater": Rect2(1030, 588, 70, 120),
+	"cat": Rect2(1104, 556, 150, 100),
 }
 
 
@@ -75,16 +74,15 @@ func _ready() -> void:
 	dark_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dark_overlay.visible = false
 	add_child(dark_overlay)
-	_add_tex("res://art/props/radio.png", prop_rects.radio, Color(0.8, 0.8, 0.74))
+	# a rádió és a kályha a festett háttér része (art/env/interior.png); itt csak a fényük rajzolódik
 	envelope_tex = _add_tex("res://art/props/envelope.png", prop_rects.envelope, Color(0.82, 0.8, 0.72))
 	envelope_tex.rotation = -0.06
 	envelope_tex.visible = false
-	heater_tex = _add_tex("res://art/props/heater.png", prop_rects.heater, Color.WHITE)
 	props = Node2D.new()
 	props.draw.connect(_draw_props)
 	add_child(props)
 	cat = Cat.new()
-	cat.position = Vector2(1200, 602)
+	cat.position = Vector2(1180, 644)
 	add_child(cat)
 
 
@@ -104,8 +102,8 @@ func _add_tex(path: String, r: Rect2, mod: Color, mode := TextureRect.STRETCH_KE
 ## Az ajtó a festett kép része (tools/inpaint_door.py); itt csak a rés fénye.
 const DOOR_SEAM := [Vector2(176, 140), Vector2(176, 600)]
 ## A festett ajtó lapja (a résekhez, a kulcslyukhoz, a deszkákhoz) – képernyőképről lőve be.
-const DOOR_RECT := Rect2(56, 120, 122, 490)
-const KEYHOLE := Vector2(86, 312)
+const DOOR_RECT := Rect2(76, 126, 106, 430)
+const KEYHOLE := Vector2(91, 321)
 var _door_flash := 0.0
 var _dust: Array = []
 
@@ -333,7 +331,11 @@ func _draw_props() -> void:
 			props.draw_circle(rc, 30.0 + i * 16.0, Color(1.0, 0.8, 0.4, 0.07 * rg))
 	# Kályha: pislákoló narancs fény a padlón
 	var glow := (0.7 + 0.3 * sin(_t * 7.0) * sin(_t * 3.3)) if heater_lit else 0.0
-	heater_tex.modulate = Color(0.6 + 0.4 * glow, 0.55 + 0.3 * glow, 0.5 + 0.1 * glow) if heater_lit else Color(0.4, 0.42, 0.42)
+	if not heater_lit:  # kialudt: a festett kályha besötétül
+		props.draw_rect(prop_rects.heater, Color(0.02, 0.03, 0.03, 0.55))
+	else:  # a kályha üvegének pislákoló fénye
+		var hr: Rect2 = prop_rects.heater
+		props.draw_rect(Rect2(hr.position + Vector2(18, 44), Vector2(hr.size.x - 36, 40)), Color(1.0, 0.65, 0.25, 0.18 + 0.2 * glow))
 	if heater_lit:
 		var hc: Vector2 = prop_rects.heater.get_center()
 		for i in 4:
