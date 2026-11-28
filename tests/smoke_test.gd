@@ -289,6 +289,20 @@ func _run() -> void:
 	gs.flags = {}
 	check(" ".join(gs.ending_fragments("anya")).contains("jövőre is"), "Lámpás visszaküldve: a fény jövőre is ott lesz")
 
+	# --- A zöld kabátos ---
+	gs.reset(); _no_random(gs)
+	gs.flags = {"zold_early": true}
+	check(gs.visitors_for_night(4).any(func(c): return c.id == "zold_kabatos") and not gs.visitors_for_night(6).any(func(c): return c.id == "zold_kabatos"), "sok átadás után a zöld kabátos már a 4. éjjel jön")
+	gs.flags = {}
+	gs.decisions = {"zold_kabatos": "let_in"}
+	gs.night = 6
+	gs.next_night()
+	check(gs.quota_left == 0, "zöld kabátos beengedve: a 7. éjjel nincs keret")
+	gs.decisions = {"zold_kabatos": "return"}
+	check(gs.radio_silent() and gs.next_chatter().is_empty(), "zöld kabátos visszaküldve: a 7. éjjel néma a rádió")
+	gs.decisions = {"zold_kabatos": "isolate"}
+	check(gs.service_review_text().contains("L. A."), "zöld kabátos elkülönítve: te írod alá az értékelést")
+
 	# --- Tanácsi kartoték ---
 	gs.reset()
 	_no_random(gs)

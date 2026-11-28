@@ -387,6 +387,8 @@ func start_night(resume := false) -> void:
 		Music.play("night_%d" % gs.night)
 		next_visitor()
 		return
+	if gs.night == 4 and gs.isolated >= 5:  # az Ügyelet érdeklődik: a zöld kabátos már most jön
+		gs.flags["zold_early"] = true
 	var pages := [{"style": Overlay.Style.TITLE, "title": "%d. ÉJSZAKA" % gs.night, "text": gs.date_string()}]
 	var news: Array = gs.take_news()
 	var split: Dictionary = gs.split_news(news)
@@ -412,6 +414,10 @@ func start_night(resume := false) -> void:
 		gs.log_letter(lt, letter.text, letter.genuine)
 		pages.append({"style": Overlay.Style.LETTER, "title": lt, "text": letter.text, "genuine": letter.genuine})
 	var night_tx := String(nd.telex)
+	if gs.radio_silent():
+		night_tx = ""  # az Ügyelet nincs: üres papír
+	elif gs.flags.get("megbizott", false):
+		night_tx += "\nCÍMZETT LUKÁCS A. MEGBÍZOTT"
 	var extra: PackedStringArray = gs.complication_telex()
 	if not extra.is_empty():
 		night_tx += "\n\n" + "\n\n".join(extra)
@@ -898,6 +904,9 @@ func _tool_special() -> void:
 		"page":
 			overlay.show_pages([{"style": Overlay.Style.NEWS, "title": String(sp.get("title", sp.button)), "text": text}])
 			return
+		"hand_papers":  # a zöld kabátosnak átadod a saját iratodat: tiszta lap, de a neved a Megbízott rovatba kerül
+			gs.violations = 0
+			gs.flags["megbizott"] = true
 		"lamp_trade":  # a Lámpás ember elkéri a fülke lámpáját
 			_say(String(ch.name), text, true)
 			visitor.speak(2.5)

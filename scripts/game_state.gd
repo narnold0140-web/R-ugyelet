@@ -192,11 +192,18 @@ func date_string() -> String:
 
 ## Az adott éjszaka látogatói, sorrendben. A feltételes karakterek
 ## (pl. a Menyasszony csak akkor jön, ha a vőlegényt beengedted) kimaradhatnak.
+## Melyik éjjel jön: a zöld kabátos (az Ügyelet) hamarabb érdeklődik, ha sokakat átadtál.
+func visit_night(ch: Dictionary) -> int:
+	if ch.get("id", "") == "zold_kabatos" and flags.get("zold_early", false):
+		return 4
+	return int(ch.night)
+
+
 func visitors_for_night(n: int) -> Array:
 	var out := []
 	for id in characters:
 		var ch: Dictionary = characters[id]
-		if int(ch.night) != n or not ch.get("visit", true):
+		if visit_night(ch) != n or not ch.get("visit", true):
 			continue
 		if ch.has("requires"):
 			# "requires": "id" = csak ha beengedted; {"char", "decisions"} = ha ezek egyikét döntötted
@@ -568,6 +575,11 @@ func complication_telex() -> PackedStringArray:
 	return out
 
 
+## Ha a zöld kabátost (az Ügyeletet) visszaküldted: a 7. éjjel néma a rádió, nincs ellenőrzés, üres az átirat.
+func radio_silent() -> bool:
+	return night >= 7 and decisions.get("zold_kabatos", "") == "return"
+
+
 ## Az ellenőrzés indul: a következő két döntést az Ügyelet is nézi.
 func start_inspection() -> void:
 	inspection_at = -1
@@ -584,6 +596,8 @@ func roll_inspection() -> void:
 	var count := visitors_for_night(night).size()
 	inspection_at = -1
 	var p := 1.0 if violation_tier() >= 2 else 0.35
+	if radio_silent():
+		p = 0.0
 	if night >= 2 and night <= 6 and count > 0 and rng.randf() < p:
 		inspection_at = rng.randi_range(0, count - 1)
 
@@ -606,6 +620,8 @@ func next_night() -> void:
 	night_started = false
 	inspection_left = 0
 	quota_left = maxi(int(night_data().quota) - (1 if violation_tier() >= 1 else 0), 0)
+	if night >= 7 and decisions.get("zold_kabatos", "") == "let_in":
+		quota_left = 0  # az Ügyelet beengedve: az utolsó éjjel nincs keret
 	changed.emit()
 	save()
 
@@ -735,6 +751,8 @@ func routine_chatter(rng: RandomNumberGenerator = null) -> Array:
 
 ## A következő forgalmazás: néha egy még el nem hangzott különleges, egyébként rutin.
 func next_chatter() -> Array:
+	if radio_silent():
+		return []
 	var avail: Array = radio.specials.filter(func(sp): return int(sp.min_night) <= night and not heard_specials.has(sp.id))
 	if not avail.is_empty() and randf() < 0.3 + 0.08 * night:
 		var sp: Dictionary = avail[randi() % avail.size()]
@@ -861,7 +879,8 @@ func ending_scores() -> Dictionary:
 		"hajnal": 3.0 + comfort * 0.3,
 		"kicserelt_falu": replaced * 1.5 + (9.0 if mom_choice == "let_in" and mom_hasonmas else 0.0),
 		"kod": effective_guilt() * 1.5 + (9.0 if mom_choice == "return" and not mom_hasonmas else 0.0),
-		"uj_ellenor": isolated * 0.5 + (10.0 if mom_choice == "isolate" else 0.0),
+		"uj_ellenor": isolated * 0.5 + (10.0 if mom_choice == "isolate" else 0.0)
+			+ (4.0 if decisions.get("zold_kabatos", "") == "isolate" else 0.0) + (4.0 if flags.get("megbizott", false) else 0.0),
 		"anya": 9.5 if mom_choice == "let_in" and not mom_hasonmas else 0.0,
 	}
 
@@ -937,6 +956,10 @@ func service_review_text() -> String:
 	var t := String(service_review().text).replace("{violations}", str(violations))
 	if inspections_total > 0:
 		t += "\nELLENŐRZÉS %d ALKALOMMAL MEGFELELŐ %d" % [inspections_total, inspections_ok]
+	match String(decisions.get("zold_kabatos", "")):
+		"let_in": t += "\nALÁÍRÁS E."
+		"isolate": t += "\nALÁÍRÁS L. A."
+		"return": t += "\nELLENŐR NÉLKÜL HIÁNYOSAN"
 	return t
 
 

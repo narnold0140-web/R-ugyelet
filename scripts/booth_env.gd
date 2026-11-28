@@ -255,6 +255,8 @@ func apply_night(nd: Dictionary, gs) -> void:
 func update_counters(gs) -> void:
 	guilt_level = gs.effective_guilt()
 	isolated_level = gs.isolated
+	if gs.night >= 7 and gs.decisions.get("zold_kabatos", "") == "isolate":
+		isolated_level = maxi(isolated_level, 10)  # az Ügyeletet átadtad: az ajtó nyitva maradt
 	scars.queue_redraw()
 
 

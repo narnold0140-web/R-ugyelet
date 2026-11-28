@@ -2837,8 +2837,8 @@
       },
       "special": {
         "button": "Saját iratod átadása",
-        "effect": "glitch",
-        "text": "Átadod a szolgálati igazolványodat. Végigsimít rajta kesztyűs ujjal, és a megbízólevélbe a „Megbízott” rovatba beírja: Lukács András. A tinta nem szárad. Aztán visszaadja. „Köszönöm, ellenőr úr.”"
+        "effect": "hand_papers",
+        "text": "Átadod a szolgálati igazolványodat. Végigsimít rajta kesztyűs ujjal, és a megbízólevélbe a „Megbízott” rovatba beírja: Lukács András. A tinta nem szárad. Aztán visszaadja. „Köszönöm, ellenőr úr.” A nyilvántartásodból eltűnnek a szabálysértések. Helyettük egy sor áll: MEGBÍZOTT."
       },
       "photo": [
         0.42,
