@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lgyp5o1ekucd"
-path="res://.godot/imported/dosszie.png-20bcdb1f4bfcead20a35e980397b3602.ctex"
+uid="uid://dan4uvi0cyafp"
+path="res://.godot/imported/interior_v1.png-65bca9174e00f74f1162eb27b22217b1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/dosszie.png"
-dest_files=["res://.godot/imported/dosszie.png-20bcdb1f4bfcead20a35e980397b3602.ctex"]
+source_file="res://art/env/interior_v1.png"
+dest_files=["res://.godot/imported/interior_v1.png-65bca9174e00f74f1162eb27b22217b1.ctex"]
 
 [params]
 

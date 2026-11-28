@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cj8tebasn8rpc"
-path="res://.godot/imported/tintaparna.png-64cfc68c78879930a1438608f19364c8.ctex"
+uid="uid://cl2udwhhl4bri"
+path="res://.godot/imported/desk_kartotek.png-2b3a83eb61ce8b25aee989b6cb7cccc7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/tintaparna.png"
-dest_files=["res://.godot/imported/tintaparna.png-64cfc68c78879930a1438608f19364c8.ctex"]
+source_file="res://art/props/desk_kartotek.png"
+dest_files=["res://.godot/imported/desk_kartotek.png-2b3a83eb61ce8b25aee989b6cb7cccc7.ctex"]
 
 [params]
 

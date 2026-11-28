@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biedh51q1f0vy"
-path="res://.godot/imported/sapka.png-ce69f09ba65873d642f705ed371b5445.ctex"
+uid="uid://cy0l1prrayj0c"
+path="res://.godot/imported/desk_stamp_isolate.png-5bc5c8303d127450dfe3799537c9881e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/sapka.png"
-dest_files=["res://.godot/imported/sapka.png-ce69f09ba65873d642f705ed371b5445.ctex"]
+source_file="res://art/props/desk_stamp_isolate.png"
+dest_files=["res://.godot/imported/desk_stamp_isolate.png-5bc5c8303d127450dfe3799537c9881e.ctex"]
 
 [params]
 

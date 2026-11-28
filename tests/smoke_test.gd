@@ -611,6 +611,34 @@ func _run() -> void:
 			# az asztal: Vida cédulái, a tárgyak, a kézi bélyegzés
 			check(booth.desk.notes.has("documents") and booth.desk.notes.has("stamp_return"), "1. éj: Vida cédulái a tárgyakon")
 			check(not booth.desk.visible_items.flashlight and not booth.desk.visible_items.kartotek, "1. éj: zseblámpa és kartoték még nincs az asztalon")
+			var rects: Array = []
+			var scr := Rect2(0, 0, 1280, 720)
+			for n in booth.desk.items:
+				var r: Rect2 = booth.desk.items[n].rect
+				if n == "wallet":
+					continue
+				check(scr.encloses(r), "tárgy a képernyőn: " + n)
+				rects.append([n, r])
+			var overlap := []
+			for i in rects.size():
+				for j in range(i + 1, rects.size()):
+					if rects[i][1].intersects(rects[j][1]):
+						overlap.append("%s/%s" % [rects[i][0], rects[j][0]])
+			check(overlap.is_empty(), "a tárgyak koppintási területei nem fedik egymást %s" % str(overlap))
+			var dq: PackedVector2Array = booth.env.door_quad
+			check(dq.size() == 4, "ajtó: négy sarokpont")
+			var convex := true
+			for i in 4:
+				var e1: Vector2 = dq[(i + 1) % 4] - dq[i]
+				var e2: Vector2 = dq[(i + 2) % 4] - dq[(i + 1) % 4]
+				convex = convex and e1.cross(e2) > 0.0
+			check(convex, "ajtó: a négyszög konvex")
+			var lay: Dictionary = booth.env.layout
+			var vp := Vector2(lay.vp[0], lay.vp[1])
+			# az ajtó alsó éle a padló–fal vonalon: az enyészpont felé mutat
+			var bottom_dir: Vector2 = (dq[2] - dq[3]).normalized()
+			var to_vp: Vector2 = (vp - dq[3]).normalized()
+			check(absf(bottom_dir.angle_to(to_vp)) < 0.03, "ajtó: az alja a padló vonalán, az enyészpont felé fut")
 			booth.desk.item_tapped.emit("questions")
 			check(booth.questions_panel.visible, "a jegyzettömbre koppintva nyílik a kérdés-panel")
 			booth.desk.item_tapped.emit("questions")

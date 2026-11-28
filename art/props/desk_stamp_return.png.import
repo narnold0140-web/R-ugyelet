@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djka0d8k6lcjl"
-path="res://.godot/imported/uv_lampa.png-403ad9abfd7e4c2eb5aa3e9c0fc4b165.ctex"
+uid="uid://dvmv8ekte5s8l"
+path="res://.godot/imported/desk_stamp_return.png-293622146f1a26ea4b2fa5301f2bc997.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/uv_lampa.png"
-dest_files=["res://.godot/imported/uv_lampa.png-403ad9abfd7e4c2eb5aa3e9c0fc4b165.ctex"]
+source_file="res://art/props/desk_stamp_return.png"
+dest_files=["res://.godot/imported/desk_stamp_return.png-293622146f1a26ea4b2fa5301f2bc997.ctex"]
 
 [params]
 

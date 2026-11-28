@@ -25,7 +25,7 @@ var _anim_pos := Vector2.ZERO
 var _shake := 0.0
 var _busy := false
 var _font: Font
-var _stamp_tex: Texture2D
+var _stamp_tex := {}   ## key -> a festett bélyegző kivágott képe
 var _wheel := Rect2()
 var _armed := false
 var _skip_release := false
@@ -38,8 +38,10 @@ func _ready() -> void:
 	visible = false
 	z_index = 20
 	_font = Desk.typewriter()
-	if ResourceLoader.exists("res://art/props/belyegzo.png"):
-		_stamp_tex = load("res://art/props/belyegzo.png")
+	for k in ["let_in", "return", "isolate"]:
+		var p := "res://art/props/desk_stamp_%s.png" % k
+		if ResourceLoader.exists(p):
+			_stamp_tex[k] = load(p)
 
 
 ## Az okmány az asztalra kerül, a megadott bélyegző a kézbe.
@@ -163,9 +165,9 @@ func _draw() -> void:
 		draw_set_transform(p + Vector2(0, 6), 0.0, Vector2(1.0, 0.35))
 		draw_circle(Vector2.ZERO, 40.0 + lift * 0.6, Color(0, 0, 0, 0.18 + 0.2 * sh))  # árnyék
 		draw_set_transform(Vector2.ZERO)
-		var body := Rect2(p + Vector2(-48, -130 - lift), Vector2(96, 132))
-		if _stamp_tex:
-			draw_texture_rect(_stamp_tex, body, false, col.lightened(0.35))
+		var body := Rect2(p + Vector2(-36, -124 - lift), Vector2(72, 124))
+		if _stamp_tex.has(key):
+			draw_texture_rect(_stamp_tex[key], body, false)
 		else:
 			draw_rect(Rect2(p + Vector2(-44, -34 - lift), Vector2(88, 34)), col.darkened(0.2))
 			draw_rect(Rect2(p + Vector2(-14, -90 - lift), Vector2(28, 58)), Color(0.45, 0.3, 0.18))

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4a5s1e0qb5lr"
-path="res://.godot/imported/belyegzo.png-ea82557c32a9af24183f65e9989e11a1.ctex"
+uid="uid://312dcaiisfgd"
+path="res://.godot/imported/desk_flashlight.png-3e54084affe23e2fa0d89ab3fb9835c4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/belyegzo.png"
-dest_files=["res://.godot/imported/belyegzo.png-ea82557c32a9af24183f65e9989e11a1.ctex"]
+source_file="res://art/props/desk_flashlight.png"
+dest_files=["res://.godot/imported/desk_flashlight.png-3e54084affe23e2fa0d89ab3fb9835c4.ctex"]
 
 [params]
 
