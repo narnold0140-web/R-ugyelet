@@ -694,6 +694,64 @@
       ],
       "prio": 5,
       "text": "Minden házban új képkeret lóg a falon. Mindegyikben a te képed van, ebben az egyenruhában."
+    },
+    {
+      "if": {
+        "char": "lampas_ember",
+        "decision": "let_in"
+      },
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "prio": 9,
+      "text": "Röszkén minden ablakban petróleumlámpa ég, éjjel-nappal. A tiédben is. Nem emlékszel, mikor gyújtottad meg."
+    },
+    {
+      "if": [
+        {
+          "char": "lampas_ember",
+          "decision": "let_in"
+        },
+        {
+          "flag": "lamp_traded"
+        }
+      ],
+      "prio": 10,
+      "text": "A túlparton állsz, a lámpával a kezedben. A fülkében egy fiatal határőr ül, és nem néz feléd. Leengeded a lámpát. Nem engeded le."
+    },
+    {
+      "if": {
+        "char": "lampas_ember",
+        "decision": "isolate"
+      },
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "prio": 9,
+      "text": "A fülke ajtaja alatt már nincs fény. Az Ellenőr hazament a helyére."
+    },
+    {
+      "if": {
+        "char": "lampas_ember",
+        "decision": "isolate"
+      },
+      "endings": [
+        "uj_ellenor"
+      ],
+      "prio": 9,
+      "text": "A szék üres, a lámpa a padlón. Te nem ülsz le. Az Ellenőr visszaült a helyére, és neked nem jut szék."
+    },
+    {
+      "if": {
+        "char": "lampas_ember",
+        "decision": "return"
+      },
+      "prio": 9,
+      "text": "A túlparton jövőre is ott lesz a fény. Egy kicsit közelebb."
     }
   ],
   "reviews": {

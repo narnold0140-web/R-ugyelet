@@ -3396,9 +3396,9 @@
         }
       ],
       "special": {
-        "button": "Az arca",
-        "effect": "glitch",
-        "text": "A lámpa fénye egyre erősebb. Mögötte az arc hol Vidáé, hol a tiéd, hol egy idegené. Megkéred, engedje le a lámpát. Nem engedi."
+        "button": "A lámpa",
+        "effect": "lamp_trade",
+        "text": "Felemeli a lámpáját, és a te lámpádra néz. „Cseréljünk, határőr. Maga az enyémet viszi, én a magáét.”"
       },
       "tells": {
         "breath": false,

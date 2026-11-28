@@ -600,6 +600,9 @@ func _decide(key: String, reason := "E") -> void:
 			"isolate":
 				_say("", "Kinyitod a hátsó ajtót. Bentről meleg, sárga fény árad. %s belép. Az ajtó becsukódik." % decided.name)
 				env.door_flash()
+				if decided.id == "lampas_ember":  # az első Ellenőr hazament: az ajtó alatti fény kialszik
+					env.door_dark = true
+					_say("", "Bakó Imre belép, és leül. Az ajtó alatti fény egy pillanat alatt kialszik.")
 	if visitor:
 		visitor.leave(key)
 		await visitor.left
@@ -617,6 +620,36 @@ func _decide(key: String, reason := "E") -> void:
 	await get_tree().create_timer(1.0).timeout
 	await _wait_read()
 	next_visitor()
+
+
+var _lamp_panel: VBoxContainer
+
+func _ask_lamp() -> void:
+	if _lamp_panel:
+		_lamp_panel.queue_free()
+	_lamp_panel = VBoxContainer.new()
+	_lamp_panel.position = Vector2(470, 320)
+	_lamp_panel.add_theme_constant_override("separation", 8)
+	add_child(_lamp_panel)
+	for opt in [["Odaadom", true], ["Nem adom", false]]:
+		var b := Button.new()
+		b.text = opt[0]
+		b.custom_minimum_size = Vector2(340, 70)
+		b.add_theme_font_size_override("font_size", 28)
+		b.pressed.connect(lamp_choice.bind(opt[1]))
+		_lamp_panel.add_child(b)
+
+
+func lamp_choice(give: bool) -> void:
+	if _lamp_panel:
+		_lamp_panel.queue_free()
+		_lamp_panel = null
+	if give:
+		GameState.flags["lamp_traded"] = true
+		env.dark_overlay.visible = true
+		_say("Bakó Imre", "Elveszi a lámpádat, és a sajátját a kezedbe adja. A fülke elsötétül. Az ő lámpája nem világít, csak meleg.")
+	else:
+		_say("Bakó Imre", "„Akkor én sem engedem le az enyémet.” A lámpája tovább ég.")
 
 
 ## Ellenőrzés alatt az Ügyelet szárazon reagál a rádióban.
@@ -864,6 +897,11 @@ func _tool_special() -> void:
 			env.breath_puff(visitor.mouth_global_position() + Vector2(60, 60), true, false)
 		"page":
 			overlay.show_pages([{"style": Overlay.Style.NEWS, "title": String(sp.get("title", sp.button)), "text": text}])
+			return
+		"lamp_trade":  # a Lámpás ember elkéri a fülke lámpáját
+			_say(String(ch.name), text, true)
+			visitor.speak(2.5)
+			_ask_lamp()
 			return
 	_say(String(ch.name), text)
 	visitor.speak(2.5)

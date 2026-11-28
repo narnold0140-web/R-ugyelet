@@ -888,6 +888,8 @@ func _cond_ok(c: Dictionary) -> bool:
 	if c.has("char"):
 		var ds: Array = c.decision if c.decision is Array else [c.decision]
 		return decisions.get(c.char, "") in ds
+	if c.has("flag"):
+		return bool(flags.get(c.flag, false))
 	if c.has("hasonmas"):
 		return (is_hasonmas(characters.get(c.hasonmas, {})) == true) == bool(c["is"])
 	if c.has("stat"):

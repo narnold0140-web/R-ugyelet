@@ -46,6 +46,8 @@ var envelope_visible := false:  ## anyád levelei a borítékban
 			envelope_tex.visible = v
 var envelope_tex: TextureRect
 var _radio_pulse := 0.0
+var dark_overlay: ColorRect
+var door_dark := false   ## a Lámpás ember hazament: az ajtó alatti fény kialszik
 
 ## Érinthető tárgyak (a festett kép valódi tárgyain)
 var prop_rects := {
@@ -65,6 +67,14 @@ func _ready() -> void:
 	opening = Rect2(cfg.opening[0], cfg.opening[1], cfg.opening[2], cfg.opening[3])
 	_build_window()
 	_add_tex("res://art/env/interior.png", Rect2(0, 0, W, H), Color.WHITE, TextureRect.STRETCH_SCALE)
+	# ha a Lámpás embernek odaadtad a lámpádat: a fülke elsötétül (a kályha és az ajtó fénye marad)
+	dark_overlay = ColorRect.new()
+	dark_overlay.position = Vector2.ZERO
+	dark_overlay.size = Vector2(W, H)
+	dark_overlay.color = Color(0, 0, 0, 0.82)
+	dark_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dark_overlay.visible = false
+	add_child(dark_overlay)
 	_add_tex("res://art/props/radio.png", prop_rects.radio, Color(0.8, 0.8, 0.74))
 	envelope_tex = _add_tex("res://art/props/envelope.png", prop_rects.envelope, Color(0.82, 0.8, 0.72))
 	envelope_tex.rotation = -0.06
@@ -379,6 +389,8 @@ func radio_pulse() -> void:
 
 ## Az Ellenőr ajtaja: a fény fokozatonként eszkalálódik az átadások számával (isolated_level).
 func _draw_door_light() -> void:
+	if door_dark:
+		return
 	var lv := isolated_level
 	var dt := get_process_delta_time()
 	_door_flash = maxf(_door_flash - dt / 1.5, 0.0)

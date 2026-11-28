@@ -279,6 +279,16 @@ func _run() -> void:
 	gs.decisions = {"vida_ferenc": "let_in"}
 	check(" ".join(gs.ending_pages("hajnal")).contains("bepárásodik") == (vh == false), "Hajnal: a beengedett Vida párája a kilététől függ")
 
+	gs.reset(); _no_random(gs)
+	gs.decisions = {"lampas_ember": "isolate"}
+	check(" ".join(gs.ending_fragments("hajnal")).contains("nincs fény"), "Lámpás elkülönítve: az ajtó alatt nincs fény")
+	gs.decisions = {"lampas_ember": "let_in"}
+	gs.flags = {"lamp_traded": true}
+	check(" ".join(gs.ending_fragments("kod")).contains("túlparton állsz"), "Lámpás beengedve, lámpa odaadva: a záró kép a túlparti")
+	gs.decisions = {"lampas_ember": "return"}
+	gs.flags = {}
+	check(" ".join(gs.ending_fragments("anya")).contains("jövőre is"), "Lámpás visszaküldve: a fény jövőre is ott lesz")
+
 	# --- Tanácsi kartoték ---
 	gs.reset()
 	_no_random(gs)
