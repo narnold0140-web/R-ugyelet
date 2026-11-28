@@ -144,7 +144,9 @@ func roll(s: int) -> void:
 	for g in groups:
 		var members: Array = groups[g]
 		members.sort()
-		var pick: String = members[absi(hash(str(s) + g)) % members.size()]
+		var grng := RandomNumberGenerator.new()
+		grng.seed = s + g.hash()
+		var pick: String = members[grng.randi() % members.size()]
 		for m in members:
 			seeded_hasonmas[m] = m == pick
 	# 0/b: éjszakánként 1–2 körülmény a sorsolható utazókra
