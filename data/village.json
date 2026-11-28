@@ -21,13 +21,13 @@
     "tucsok": {
       "place": "Gyermekotthon",
       "let_in": "Egy kisfiú ül az ablakban, és számol.",
-      "return": "A leégett tanya romjai között egy felnőtt kabát ázik.",
+      "return": "A gyermekotthonban vártak egy kisfiút. A gáton reggel egy bádogkatonát találtak.",
       "isolate": "Vártak egy kisfiút. Nem érkezett meg."
     },
     "varga_pal": {
       "place": "Vörös Csillag Tsz., gépműhely",
       "let_in": "A traktort kihúzták. Varga Pál esténként a kocsmában meséli, hogy valaki integetett neki.",
-      "return": "A műhelyben hiányzik egy ember. A felesége három gyerekkel várja haza.",
+      "return": "A műhelyben hiányzik egy ember. A felesége három gyerekkel várja haza. A gáton egy termoszt találtak.",
       "isolate": "A nyilvántartásban Varga Pál neve mellett ennyi áll: átvéve. A traktor még a sárban van.",
       "complication": "Reggel a rendőrség is kérdezősködött utána.",
       "morning_let_in": "A traktort reggel kihúzták. Varga Pál a kocsmában meséli, hogy valaki integetett neki."

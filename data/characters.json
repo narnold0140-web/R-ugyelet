@@ -264,11 +264,11 @@
         },
         {
           "q": "Hol van az anyukád?",
-          "a": "Bement a ködbe, hogy megkeresse aput. Azt mondta, számoljak százig. Én ezerig számoltam."
+          "a": "Bement a ködbe, hogy megkeresse aput. Apu ment el először, éjjel, amikor égett a ház. Anyu azt mondta, számoljak százig. Én ezerig számoltam."
         },
         {
           "q": "Kié ez a kabát?",
-          "a": "Az apué. Azt mondta, vigyázzak rá, amíg visszajön. Meleg."
+          "a": "Az apué. Rám adta, mielőtt bement. Azt mondta, vigyázzak rá. A bal belső zsebben van egy bádogkatona, a jobb külsőben három szem dió. Kettőt megettem."
         }
       ],
       "tells": {
@@ -286,7 +286,7 @@
       "special": {
         "button": "Ideiglenes nyilatkozat",
         "effect": "none",
-        "text": "Kitöltöd vele a nyilatkozatot. Név: Bodó Ferenc. Anyja neve: Bodó Mária. Lakcím: Röszke, Tanya 112. A tanya tavaly ősszel leégett, a szülei azóta „ismeretlen helyen”. A gyerek reszket. A tollat a markában tartja, nem engedi el."
+        "text": "Kitöltöd vele a nyilatkozatot. Név: Bodó Ferenc. Anyja neve: Bodó Mária. Lakcím: Röszke, Tanya 112. A tanya tavaly ősszel leégett, a szülei azóta „ismeretlen helyen”. A gyerek reszket. A tollat a markában tartja, nem engedi el. A gyerek ugyanabban a ruhában van, amit a nyilvántartás szerint a tűz éjszakáján viselt. A ruháján hamu van. A hamu egy éve hullott."
       },
       "photo": [
         0.6,
@@ -442,7 +442,7 @@
       "hint": "Bizonytalan a születésnapjában, ami emberi.",
       "outcomes": {
         "let_in": "RÁDIÓ: A Vörös Csillag Tsz. traktorát kihúzták a sárból. Varga Pál szerint „a túloldalon valaki integetett”. Nem integetett vissza.",
-        "return": "A termoszát hajnalban a sorompó mellett találtad. Még meleg volt.",
+        "return": "Hajnalban a gáton egy termosz feküdt. Még meleg volt.",
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
@@ -1572,7 +1572,7 @@
         },
         {
           "q": "Mi van a kosárban?",
-          "a": "Mákos rétes. Szombaton sütöttem, Mihály kedvence. Hátha éhes.",
+          "a": "Mákos rétes. Ma délután sütöttem, Mihály kedvence. Hátha éhes.",
           "if": {
             "char": "halasz_mihaly",
             "decision": "let_in",
@@ -1587,6 +1587,22 @@
             "decision": "let_in",
             "a": "Erzsike. Ő is vár téged. Mindenki vár."
           }
+        },
+        {
+          "q": "Honnan jön most?",
+          "a": "A templomtól. Ma nem szólt a harang.",
+          "if": [
+            {
+              "char": "pap_lorinc",
+              "decision": "let_in",
+              "a": "A plébános úr miséje után indultam el, egyenesen a templomtól."
+            },
+            {
+              "char": "pap_lorinc",
+              "decision": "isolate",
+              "a": "Ma nem volt mise. A templom zárva, gondoltam, akkor kijövök ide."
+            }
+          ]
         }
       ],
       "special": {
@@ -1594,7 +1610,7 @@
         "effect": "steam",
         "effect_hasonmas": "glitch",
         "text": "Felhajtod a kendőt. A rétesből gőz száll fel, a mák illata betölti a fülkét. Juliska néni zavartan mosolyog: „Még meleg. Mihálynak sütöttem.”",
-        "text_hasonmas": "Felhajtod a kendőt. A rétes jéghideg és nedves, mintha a Tiszából húzták volna ki. Pedig azt mondta, ma sütötte."
+        "text_hasonmas": "Felhajtod a kendőt. A rétes jéghideg és nedves, mintha a Tiszából húzták volna ki. Pedig azt mondta, ma délután sütötte."
       },
       "tells_if_human": {
         "breath": true,
@@ -1729,7 +1745,19 @@
         },
         {
           "q": "Kit kezelt odaát?",
-          "a": "Egy kisfiút, aki ezerig számolt. Vagy kétszázig? Lázas volt, összefolytak a számok."
+          "a": "Egy kisfiút, aki ezerig számolt. Vagy kétszázig? Lázas volt, összefolytak a számok.",
+          "if": [
+            {
+              "char": "tucsok",
+              "decision": "let_in",
+              "a": "Egy kisfiút a gyermekotthonban. Még mindig számol, már kétezer fölött jár. Lázas, de nem beteg."
+            },
+            {
+              "char": "tucsok",
+              "decision": "isolate",
+              "a": "Egy kisfiút, aki ezerig számolt. Azóta nem láttam, és senki nem tudja megmondani, hol van."
+            }
+          ]
         },
         {
           "q": "Látott már Hasonmást közelről?",
@@ -1962,7 +1990,14 @@
         },
         {
           "q": "Kiknek játszott?",
-          "a": "Odaát lakodalmat tartottak. Szép volt, csak senki nem táncolt. Ültek, és hallgattak. Taps se volt."
+          "a": "Odaát lakodalmat tartottak. Szép volt, csak senki nem táncolt. Ültek, és hallgattak. Taps se volt.",
+          "if": [
+            {
+              "char": "kerekes_jani",
+              "decision": "let_in",
+              "a": "Odaát lakodalmat tartottak. A vőlegény húros volt, a menyasszony fátyla csöpögött. Szép volt, csak senki nem táncolt. Taps se volt."
+            }
+          ]
         },
         {
           "q": "Hány éves?",
@@ -2003,7 +2038,7 @@
       "title": "őrnagy, Fehér Ádám parancsnoka",
       "human": true,
       "anim": "still",
-      "greeting": "Molnár őrnagy, MN 7412. Egy szökött sorkatonát keresek, Fehér Ádámot. Ugye nem járt erre?",
+      "greeting": "Molnár őrnagy, MN 7412. Délután kimentem a ködbe egy szökött sorkatona után, Fehér Ádám a neve. Ketten indultunk, egyedül jöttem vissza. Ugye erre nem járt?",
       "documents": [
         {
           "type": "Katonai igazolvány",
@@ -2044,7 +2079,7 @@
             ],
             [
               "Különös ismertetőjel",
-              "bal kezén kesztyű, nem veszi le"
+              "bal kezén kesztyű, nem szívesen veszi le"
             ],
             [
               "Irat száma",
@@ -2070,7 +2105,7 @@
             {
               "char": "feher_adam",
               "decision": "return",
-              "a": "„Visszaküldte a ködbe? Akkor már nem kell keresnem.” Leveszi a kesztyűjét, és sokáig nem szól."
+              "a": "„Visszaküldte a ködbe? Akkor már nem kell keresnem.” Leveszi a bal kesztyűjét. A keze szürke és ráncos, mint akit sokáig áztattak. „A ködben hagytam a társamat. Ezt hoztam vissza helyette.” Visszahúzza a kesztyűt."
             }
           ],
           "sets": "molnar_truth"
@@ -2177,7 +2212,7 @@
             ],
             [
               "Megjegyzés",
-              "kézzel: „1978. 11. 01-től szabadságon” – a dátum utólag átírva"
+              "—"
             ],
             [
               "Aláírás",
@@ -2531,11 +2566,39 @@
         },
         {
           "q": "Van, akit nem ön anyakönyvezett?",
-          "a": "Bárány Gézát. Ilyen ember nincs Röszkén. Az igazolványán mégis az én számsorom áll: AA 000001. Ilyen számot soha nem adtunk ki."
+          "a": "Bárány Gézát. Ilyen ember nincs Röszkén. Az igazolványán mégis az én számsorom áll: AA 000001. Ilyen számot soha nem adtunk ki.",
+          "if": [
+            {
+              "char": "barany_geza",
+              "decision": "let_in",
+              "a": "Bárány Gézát. Ilyen ember nincs Röszkén. Az igazolványán mégis az én számsorom áll: AA 000001. Ilyen számot soha nem adtunk ki. És most mégis ott lakik a Jókai utcában, a 19-es számon, ami nincs."
+            }
+          ]
         },
         {
           "q": "Ismeri anyámat?",
           "a": "Erzsikét? Hogyne. Minden reggel ugyanazt kérdezi a postán: jött-e levél a fiától."
+        },
+        {
+          "q": "Hogy van az iskola?",
+          "a": "Az iskolában rendben mennek a dolgok.",
+          "if": [
+            {
+              "char": "kardos_ilona",
+              "decision": "let_in",
+              "a": "Kardos tanárnő még tanít. Holnap is dolgozatot írat, mint mindig."
+            },
+            {
+              "char": "kardos_ilona",
+              "decision": "return",
+              "a": "Kardos tanárnő már nem tanít. Szegedről jár ki egy helyettes."
+            },
+            {
+              "char": "kardos_ilona",
+              "decision": "isolate",
+              "a": "Kardos tanárnő ellenőrzésen van, azt mondják. Az iskolát bezárták."
+            }
+          ]
         }
       ],
       "special": {
@@ -2580,7 +2643,7 @@
           "isolate"
         ]
       },
-      "greeting": "Varga Pálné vagyok. Az uram itt jött át, ugye? A traktor miatt. Nem ért haza. Ezt a termoszt a gáton találtam.",
+      "greeting": "Varga Pálné vagyok. Az uram itt jött át, ugye? A traktor miatt. Nem ért haza.",
       "documents": [
         {
           "type": "Személyi igazolvány",
@@ -2651,7 +2714,12 @@
       "special": {
         "button": "A termosz",
         "effect": "none",
-        "text": "A termosz félig tele van, kakukkfű és pálinka, kihűlve. A kupakon ott a férje harapásnyoma. „Mindig ráharapott, ha ideges volt” mondja az asszony, és nem sír."
+        "text": "A termosz félig tele van, kakukkfű és pálinka, kihűlve. A kupakon ott a férje harapásnyoma. „Mindig ráharapott, ha ideges volt” mondja az asszony, és nem sír.",
+        "depends": "varga_pal",
+        "texts": {
+          "return": "Megmutatja a termoszt. „A gáton találtam.” Félig tele van, kakukkfű és pálinka, kihűlve. A kupakon ott a férje harapásnyoma. „Mindig ráharapott, ha ideges volt” mondja, és nem sír.",
+          "isolate": "Megmutatja a termoszt. „Az átkelőnél adták ide reggel, üresen.” A kupakon ott a férje harapásnyoma. „Mindig ráharapott, ha ideges volt” mondja, és nem sír."
+        }
       },
       "tells": {
         "breath": true,
@@ -3042,7 +3110,7 @@
       "special": {
         "button": "A kabát",
         "effect": "glitch",
-        "text": "A bal belső zseb, a bádogkatona: egyezik. A kabátról pedig senkinek nem beszéltél. Megkérdezed, milyen színű a fia szeme. Nem tudja. Aztán a sajátjáét sem."
+        "text": "Előveszed Ferike első éjszakai nyilatkozatát. A bádogkatona stimmel. A dióból Ferike szerint három volt, ő ebből kettőt megevett. Bodó kettőt mond, és arról, ki ment el először a ködbe, a fia mást mondott. Megkérdezed, milyen színű a fia szeme. Nem tudja. Aztán a sajátjáét sem."
       },
       "tells": {
         "breath": false,
@@ -3172,7 +3240,19 @@
         },
         {
           "q": "Mióta kézbesít?",
-          "a": "Három napja. Előtte a tanácson dolgoztam, Szabó Bélánénál."
+          "a": "Tegnap óta. Előtte a tanácson dolgoztam, Szabó Bélánénál.",
+          "if": [
+            {
+              "char": "szabo_belane",
+              "decision": "isolate",
+              "a": "Tegnap óta. A tanácson úgysincs, aki aláírjon, Szabónét ellenőrzésre vitték."
+            },
+            {
+              "char": "menyasszony",
+              "decision": "isolate",
+              "a": "Tegnap óta. A postán eggyel kevesebb a kézbesítő, ezért vettek fel engem."
+            }
+          ]
         }
       ],
       "special": {
@@ -3293,7 +3373,7 @@
         },
         {
           "q": "Mi van a hátsó ajtó mögött?",
-          "a": "Ott ültem le elsőként. Utána már senki nem kérdezte, ki ül ott."
+          "a": "Az én székem. Egy fiatal ül rajta, aki sosem volt ott. Valakinek ott kell ülnie, határőr. Vagy nekem, vagy magának."
         }
       ],
       "special": {
@@ -3409,11 +3489,25 @@
       "questions": [
         {
           "q": "Miért nem jött levél?",
-          "a": "Írtam. Minden nap írtam. Valaki más hordta ki őket."
+          "a": "Írtam. Minden nap írtam. Valaki más hordta ki őket.",
+          "if": [
+            {
+              "char": "doktor_szentes",
+              "decision": "let_in",
+              "a": "Írtam. Minden nap írtam. Valaki más hordta ki őket. Szentes doktor azt mondta, ez a november, és hogy ne aggódjak."
+            }
+          ]
         },
         {
-          "q": "Mi az apám kedvenc dala?",
-          "a": "Nem volt neki. Fütyülni sem tudott. Te is ezt örökölted."
+          "q": "Honnan van a heg a kezemen?",
+          "a": "A kerti kapától, hétéves voltál. Sírtál, és utána kalácsot kaptál.",
+          "if": [
+            {
+              "char": "postas_kalman",
+              "decision": "let_in",
+              "a": "Milyen heg? …Nincs is a kezeden heg, fiam."
+            }
+          ]
         },
         {
           "q": "Milyen a kalácsod?",

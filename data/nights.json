@@ -85,7 +85,24 @@
       ],
       "letter": {
         "genuine": true,
-        "text": "Andriskám!\nA plébános úr azt mondta, imádkozzak érted. Mondtam neki, hogy te nem hiszel az ilyesmiben. Azt mondta, nem baj, ők se.\nNem értettem. Pap Lőrinc mostanában furcsákat mond.\nCsókol: Anyád"
+        "text": "Andriskám!\nA plébános úr azt mondta, imádkozzak érted. Mondtam neki, hogy te nem hiszel az ilyesmiben. Azt mondta, nem baj, ők se.\nNem értettem. Pap Lőrinc mostanában furcsákat mond.\nCsókol: Anyád",
+        "append_if": [
+          {
+            "char": "rozi_neni",
+            "decision": "let_in",
+            "text": "Rozi néni megint leszidott a boltban, mert nem köszöntem elég hangosan. Szóval minden a régi."
+          },
+          {
+            "char": "rozi_neni",
+            "decision": "return",
+            "text": "Rozi néni padján reggel egy elnyomott csikk volt. Őt magát senki nem látta."
+          },
+          {
+            "char": "rozi_neni",
+            "decision": "isolate",
+            "text": "Rozi néni dohányát a szomszéd hordja be. Azt mondják, ellenőrzésen van."
+          }
+        ]
       },
       "env": {
         "cigarettes": 8,
@@ -119,7 +136,24 @@
       ],
       "letter": {
         "genuine": true,
-        "text": "Andriskám!\nNem tudok aludni. Az egész falu olyan csendes. A boltban mindenki mosolyog, és senki nem beszél. Szentes doktor azt mondta, ez a november.\nGyere haza vasárnap. Ha lehet.\nAnyád"
+        "text": "Andriskám!\nNem tudok aludni. Az egész falu olyan csendes. A boltban mindenki mosolyog, és senki nem beszél. Szentes doktor azt mondta, ez a november.\nGyere haza vasárnap. Ha lehet.\nAnyád",
+        "append_if": [
+          {
+            "char": "juliska",
+            "decision": "let_in",
+            "text": "Juliska néni hazaért. Este átjött egy kis rétessel, de nem ült le."
+          },
+          {
+            "char": "juliska",
+            "decision": "return",
+            "text": "Juliska néni nem jött haza. A lámpást most a szomszédok gyújtják meg az ablakában."
+          },
+          {
+            "char": "juliska",
+            "decision": "isolate",
+            "text": "Juliska nénit elvitték valami ellenőrzésre. A háza sötét."
+          }
+        ]
       },
       "env": {
         "cigarettes": 11,
@@ -176,7 +210,24 @@
       "letter": {
         "genuine": "depends:postas_kalman",
         "text": "Andriskám!\nMiért nem jöttél haza? Kálmán azt mondta, nem vetted át a levelemet. Kálmán azóta nem hord postát. Senki nem hord. Írom ezt, és nem tudom, hogyan jut el hozzád.\nAnyád",
-        "text_if_replaced": "Drága fiam!\nMinden rendben. Mindenki vár. A kapu nyitva.\nAnyád"
+        "text_if_replaced": "Drága fiam!\nMinden rendben. Mindenki vár. A kapu nyitva.\nAnyád",
+        "append_if": [
+          {
+            "char": "toth_jolan",
+            "decision": "let_in",
+            "text": "Tóth Jolánnak kislánya született hajnalban. Azt mondják, a testvérei énekeltek neki."
+          },
+          {
+            "char": "toth_jolan",
+            "decision": "return",
+            "text": "Tóth Jolán nem jött haza. A házban három gyerekágy és egy bölcső vár."
+          },
+          {
+            "char": "toth_jolan",
+            "decision": "isolate",
+            "text": "Tóth Jolánt ellenőrzésre vitték. A bába hiába várt."
+          }
+        ]
       },
       "env": {
         "cigarettes": 18,

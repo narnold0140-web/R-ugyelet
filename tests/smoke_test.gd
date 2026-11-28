@@ -251,6 +251,14 @@ func _run() -> void:
 	check(not hit, "a pára nem kerül a keresztléc alá (%s)" % str(sp2))
 	envn.queue_free()
 
+	# --- Karakter-visszhangok ---
+	gs.reset(); _no_random(gs)
+	gs.night = 3
+	gs.decisions = {"rozi_neni": "return"}
+	check(gs.letter_for_night().text.contains("csikk") and gs.letter_for_night().text.ends_with("Anyád"), "anyád levele: Rozi néni sora az aláírás előtt")
+	check(String(gs.characters.tucsok.questions[2].a).contains("bádogkatona") and String(gs.characters.bodo_andras.special.text).contains("bádogkatona"), "Tücsök kabátja és Bodó próbája ugyanazt a tárgyat említi")
+	check(gs.characters.molnar_ornagy.questions.any(func(q): return q.get("show_if", {}).get("char", "") == "feher_adam"), "a hazugság-kérdés csak Ádám beengedése után")
+
 	# --- Tanácsi kartoték ---
 	gs.reset()
 	_no_random(gs)

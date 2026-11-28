@@ -159,6 +159,15 @@
         "Liget, ez nem a te dolgod.",
         "Értettem. Közelebb van."
       ]
+    },
+    {
+      "id": "kotel",
+      "min_night": 3,
+      "lines": [
+        "Liget, itt Nádas. A túlparton valaki lámpával áll a víz szélén.",
+        "Nem mozdul. Kötelet tart a kezében.",
+        "Nádas, ne világíts rá. Vétel vége."
+      ]
     }
   ],
   "inspection": {

@@ -725,15 +725,22 @@ func letter_for_night() -> Dictionary:
 	var l = night_data().get("letter")
 	if l == null:
 		return {}
+	var out := {"genuine": true, "text": String(l.text)}
 	var genuine = l.genuine
 	if genuine is String and genuine.begins_with("depends:"):
-		var replaced_mother: bool = decisions.get(genuine.substr(8), "") == "let_in"
-		if replaced_mother:
+		if decisions.get(genuine.substr(8), "") == "let_in":
 			return {"genuine": false, "text": l.text_if_replaced}
-		return {"genuine": true, "text": l.text}
-	if l.has("if") and decisions.get(l["if"].char, "") == l["if"].decision:
-		return {"genuine": bool(genuine), "text": l["if"].text}
-	return {"genuine": bool(genuine), "text": l.text}
+	else:
+		out.genuine = bool(genuine)
+		if l.has("if") and decisions.get(l["if"].char, "") == l["if"].decision:
+			out.text = String(l["if"].text)
+	# "append_if": egy korábbi döntéstől függő sor, az aláírás elé
+	for ap in l.get("append_if", []):
+		if decisions.get(ap.char, "") == ap.decision:
+			var lines := String(out.text).split("\n")
+			lines.insert(lines.size() - 1, String(ap.text))
+			out.text = "\n".join(lines)
+	return out
 
 
 ## Vida naplójának eddig olvasható oldalai.
