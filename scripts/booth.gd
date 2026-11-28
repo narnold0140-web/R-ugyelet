@@ -28,8 +28,7 @@ var reason_panel: VBoxContainer
 var _read_until := 0
 var breath_testing := false
 var stamp_fx: Label
-var stamp_desk: StampDesk        ## kézi bélyegzés
-var _last_stamp_tap := {"key": "", "ms": 0}
+
 var ch: Dictionary = {}
 var tells_now: Dictionary = {}
 var asked := {}
@@ -39,9 +38,6 @@ var _sub_full := ""
 var _sub_shown := 0.0
 var _twin_step := 0          ## ikreknél: hányadik nővérről döntöttél már
 var _twin_keys := []
-var _member := ""             ## csoportnál a kiválasztott tag ("" = Együtt)
-var _member_keys := {}        ## tag-id -> döntés (tetszőleges sorrendben)
-var member_tabs: HBoxContainer
 var _radio_busy := false
 var _chatter_skip := false   ## koppintás a rádióra forgalmazás közben: a hátralévő sorok kimaradnak
 var _sub_speed := 55.0
@@ -196,19 +192,14 @@ func _build_ui() -> void:
 	questions_panel.visible = false
 	questions_panel.add_theme_constant_override("separation", 6)
 	add_child(questions_panel)
-	member_tabs = HBoxContainer.new()
-	member_tabs.position = Vector2(290, 52)
-	member_tabs.add_theme_constant_override("separation", 4)
-	member_tabs.visible = false
-	add_child(member_tabs)
 
 	stamps_box = HBoxContainer.new()
 	stamps_box.position = Vector2(760, 618)
 	stamps_box.add_theme_constant_override("separation", 8)
 	add_child(stamps_box)
-	stamp_btns.let_in = _stamp(Color(0.25, 0.45, 0.25), "BELÉPTETEM", func(): _on_stamp_picked("let_in"))
-	stamp_btns["return"] = _stamp(Color(0.55, 0.18, 0.15), "VISSZA-\nIRÁNYÍTOM", func(): _on_stamp_picked("return"))
-	stamp_btns.isolate = _stamp(Color(0.12, 0.12, 0.12), "ELKÜLÖNÍTETT\nELLENŐRZÉS", func(): _on_stamp_picked("isolate"))
+	stamp_btns.let_in = _stamp(Color(0.25, 0.45, 0.25), "BELÉPTETEM", func(): _decide("let_in"))
+	stamp_btns["return"] = _stamp(Color(0.55, 0.18, 0.15), "VISSZA-\nIRÁNYÍTOM", _ask_reason)
+	stamp_btns.isolate = _stamp(Color(0.12, 0.12, 0.12), "ELKÜLÖNÍTETT\nELLENŐRZÉS", func(): _decide("isolate"))
 
 	stamp_fx = Label.new()
 	stamp_fx.set_anchors_preset(Control.PRESET_CENTER)
@@ -238,9 +229,6 @@ func _build_ui() -> void:
 	menu_btn.add_theme_font_size_override("font_size", 22)
 	menu_btn.pressed.connect(_open_menu)
 	add_child(menu_btn)
-	stamp_desk = StampDesk.new()
-	add_child(stamp_desk)
-	stamp_desk.stamped.connect(func(k, r): _decide(k, r, true))
 	_set_inspect_enabled(false)
 
 
@@ -351,7 +339,7 @@ func _refresh_ui() -> void:
 	var gs = GameState
 	top_label.text = "%d. éjszaka  ·  %s  ·  Elkülönítés: %d" % [gs.night, gs.date_string(), gs.quota_left]
 	if ch.has("twins"):
-		top_label.text = ("Kiről döntesz? Válassz fület." if _member == "" else "Döntés: %s" % gs.characters[_member].name)
+		top_label.text = "Döntés: %s" % gs.characters[ch.twins[mini(_twin_step, ch.twins.size() - 1)]].name
 	env.radio_glow = gs.radio_has_new()
 	env.envelope_visible = not gs.letters_log.is_empty()
 	tool_btns.breath.visible = gs.has_tool("breath")
@@ -362,13 +350,6 @@ func _refresh_ui() -> void:
 	radio_btn.text = "Rádiónapló\n(új hír!)" if gs.radio_has_new() else "Rádiónapló"
 	if ch.has("special"):
 		tool_btns.special.text = "» " + String(ch.special.button)
-	var cur := _cur()
-	tool_btns.special.visible = cur.has("special")
-	if cur.has("special"):
-		tool_btns.special.text = "» " + String(cur.special.button)
-	var iso_ok: bool = ch.size() > 0 and gs.quota_left >= (1 if ch.has("twins") else gs.isolate_cost(ch))
-	if not iso_ok and ch.size() > 0:
-		stamp_btns.isolate.disabled = true
 	if ch.size() > 0:
 		stamp_btns.isolate.disabled = gs.quota_left < (1 if ch.has("twins") else gs.isolate_cost(ch)) or busy
 	env.update_counters(gs)
@@ -460,9 +441,6 @@ func start_night(resume := false) -> void:
 	if not extra.is_empty():
 		night_tx += "\n\n" + "\n\n".join(extra)
 	pages.append({"style": Overlay.Style.TELEX, "title": "ÁTIRAT – " + gs.date_string(), "text": night_tx})
-	if gs.night == 1:  # tanuló éjszaka: Vida cetlije az első utazó előtt
-		pages.append({"style": Overlay.Style.LETTER, "title": "Cetli a párkányon", "genuine": false, "hand": "vida",
-			"text": "Andris!\n\nAz első embert nézd meg alaposan. Nem sietünk.\n\nAz asztalon minden kéznél van: a dossziéban az irata, a jegyzettömbön a kérdések, a bélyegzők a párnán. Ha vissza kell küldeni valakit, a piros bélyegzőn állítsd be, miért.\n\nA szabályzat az átirat alatt van, a falon.\n\nV. F."})
 	gs.roll_inspection()
 	overlay.show_pages(pages)
 	await overlay.finished
@@ -503,15 +481,12 @@ func next_visitor() -> void:
 	tells_now = gs.tells(ch)
 	_twin_step = 0
 	_twin_keys = []
-	_member = ""
-	_member_keys = {}
 	asked = {}
 	busy = false
 	visitor = Visitor.new()
 	visitor.setup(ch, tells_now)
 	env.visitor_root.add_child(visitor)
 	_build_questions()
-	_build_member_tabs()
 	env.cat.wake()
 	await visitor.arrived
 	env.open_sash()
@@ -525,84 +500,12 @@ func next_visitor() -> void:
 	_set_inspect_enabled(true)
 
 
-## Az aktív szereplő: csoportnál a kiválasztott tag (sorsolt ember/Hasonmás nézettel), különben a látogató.
-func _cur() -> Dictionary:
-	if _member != "" and ch.has("twins"):
-		return GameState.visitor_view(GameState.characters[_member])
-	return ch
-
-
-## „Ma éjjel eddig”: a mai döntések (név, pecsét, ok) a jegyzettömb hátulján.
-func night_so_far_lines() -> PackedStringArray:
-	var gs = GameState
-	var out := PackedStringArray()
-	var word := {"let_in": "BELÉPTETVE", "return": "VISSZAIRÁNYÍTVA", "isolate": "ELKÜLÖNÍTVE"}
-	for id in gs.decisions:
-		var c: Dictionary = gs.characters.get(id, {})
-		if c.is_empty() or int(c.get("night", 0)) != gs.night or c.has("twins"):
-			continue
-		var line := "%s – %s" % [String(c.name), word.get(gs.decisions[id], "?")]
-		if gs.decisions[id] == "return" and gs.reasons.has(id):
-			line += " (%s)" % gs.reasons[id]
-		out.append(line)
-	return out
-
-
-func show_night_so_far() -> void:
-	var lines := night_so_far_lines()
-	var txt := "Még senkiről nem döntöttél." if lines.is_empty() else "\n".join(lines)
-	overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "MA ÉJJEL EDDIG – " + GameState.date_string(), "text": txt}])
-
-
-## Az első még eldöntetlen csoporttag ("" ha mind megvan).
-func _next_member() -> String:
-	for t in ch.get("twins", []):
-		if not _member_keys.has(t):
-			return t
-	return ""
-
-
-## Csoportnál fülek: tagonként (saját kérdések, próba, döntés) és „Együtt”.
-func _build_member_tabs() -> void:
-	for c in member_tabs.get_children():
-		c.queue_free()
-	member_tabs.visible = ch.has("twins") and not ch.is_empty()
-	if not member_tabs.visible:
-		return
-	var ids: Array = ch.twins.duplicate()
-	ids.append("")
-	for id in ids:
-		var b := Button.new()
-		var nm: String = "Együtt" if id == "" else String(GameState.characters[id].name).split(" (")[0].split(" ")[-1]
-		if id != "" and _member_keys.has(id):
-			nm += " · " + {"let_in": "BE", "return": "VISSZA", "isolate": "ELKÜL."}[_member_keys[id]]
-			b.modulate = Color(1, 1, 1, 0.55)
-		b.text = nm
-		b.toggle_mode = true
-		b.button_pressed = id == _member
-		b.custom_minimum_size = Vector2(0, 44)
-		b.custom_minimum_size = Vector2(120, 48)
-		b.add_theme_font_size_override("font_size", 21)
-		b.pressed.connect(select_member.bind(id))
-		member_tabs.add_child(b)
-
-
-func select_member(id: String) -> void:
-	_member = id
-	_build_questions()
-	_build_member_tabs()
-	_refresh_ui()
-
-
 func _build_questions() -> void:
 	for c in questions_panel.get_children():
 		c.queue_free()
 	var shown := 0
-	var cur := _cur()
-	var pre: String = "" if _member == "" else _member + ":"
-	for i in cur.get("questions", []).size():
-		var q: Dictionary = cur.questions[i]
-		var ak: Variant = i if pre == "" else pre + str(i)
+	for i in ch.get("questions", []).size():
+		var q: Dictionary = ch.questions[i]
 		# "show_if": a kérdés csak egy korábbi döntés után látszik (pl. a hazugság Molnárnak)
 		if q.has("show_if") and GameState.decisions.get(q.show_if.char, "") != q.show_if.decision:
 			continue
@@ -613,12 +516,10 @@ func _build_questions() -> void:
 		b.add_theme_font_size_override("font_size", 27)
 		b.pressed.connect(func():
 			questions_panel.visible = false
-			asked[ak] = int(asked.get(ak, 0)) + 1
+			asked[i] = int(asked.get(i, 0)) + 1
 			b.text = String(q.q) + "  (már kérdezted)"
 			b.modulate = Color(1, 1, 1, 0.6)
 			var ans := String(q.a)
-			if q.has("a_hasonmas") and GameState.is_hasonmas(cur) == true:
-				ans = String(q.a_hasonmas)
 			# a válasz egy korábbi döntésedtől függhet ("if": egy feltétel vagy feltételek listája)
 			var conds: Array = q["if"] if q.get("if") is Array else ([q["if"]] if q.has("if") else [])
 			for cnd in conds:
@@ -631,21 +532,13 @@ func _build_questions() -> void:
 					ans = String(q.if_flag[fl])
 			if q.has("sets"):
 				GameState.flags[String(q.sets)] = true
-			var lamp: String = GameState.lamp_line_for(ch, i) if pre == "" else ""
+			var lamp: String = GameState.lamp_line_for(ch, i)
 			if lamp != "":
 				ans += " " + lamp
-			_say(String(cur.name), repeat_answer(cur, ans, asked[ak]))
+			_say(String(ch.name), repeat_answer(ch, ans, asked[i]))
 			visitor.speak(3.0))
 		questions_panel.add_child(b)
-	var so_far := Button.new()
-	so_far.text = "Ma éjjel eddig…  (a jegyzettömb hátulja)"
-	so_far.custom_minimum_size = Vector2(780, 56)
-	so_far.add_theme_font_size_override("font_size", 22)
-	so_far.pressed.connect(func():
-		questions_panel.visible = false
-		show_night_so_far())
-	questions_panel.add_child(so_far)
-	questions_panel.position.y = 228.0 - maxf(shown - 3, 0) * 86.0 - 62.0
+	questions_panel.position.y = 228.0 - maxf(shown - 3, 0) * 86.0
 
 
 ## Ismételt kérdés: az ember 2. alkalommal frusztrált, 3.-tól ingerült; a Hasonmás elhúzza,
@@ -678,7 +571,7 @@ const TWIN_VERB := {"let_in": "elindul a falu felé", "return": "megfordul, és 
 	"isolate": "belép a hátsó ajtón"}
 
 
-func _decide(key: String, reason := "E", from_desk := false) -> void:
+func _decide(key: String, reason := "E") -> void:
 	reason_panel.visible = false
 	if busy or ch.is_empty():
 		return
@@ -693,36 +586,27 @@ func _decide(key: String, reason := "E", from_desk := false) -> void:
 	flashlight_mode = false
 	env.flashlight_pos = null
 	var decided := ch
-	if not from_desk:
-		_stamp_fx(key)
-		Input.vibrate_handheld(80)
-		await get_tree().create_timer(0.9).timeout
-	if not twins.is_empty():
-		# csoport (ikrek, Kórus): tagonként, tetszőleges sorrendben; a portré csak az utolsó döntés után megy el
-		var cid: String = _member if _member != "" and not _member_keys.has(_member) else _next_member()
-		var cur: Dictionary = gs.visitor_view(gs.characters[cid])
-		_member_keys[cid] = key
-		_twin_step = _member_keys.size()
-		var nxt := _next_member()
-		if nxt != "":
-			gs.decide(cur, GS_DECISION[key], reason, false)
-			busy = false
-			_member = nxt
-			_build_questions()
-			_build_member_tabs()
-			_set_inspect_enabled(true)
-			await _inspection_reaction()
-			_say("", "%s döntése megvan. Most %s következik, vagy válassz másik fület." % [cur.name, gs.characters[nxt].name])
-			return
-		_twin_keys = []
-		for t in twins:
-			_twin_keys.append(_member_keys[t])
-		decided = cur
-	var people := [decided]
+	_stamp_fx(key)
+	Input.vibrate_handheld(80)
+	await get_tree().create_timer(0.9).timeout
+	if not twins.is_empty() and _twin_step < twins.size() - 1:
+		# csoport (ikrek, Kórus): egyenként döntesz; a portré csak az utolsó döntés után megy el
+		var cur: Dictionary = gs.visitor_view(gs.characters[twins[_twin_step]])
+		gs.decide(cur, GS_DECISION[key], reason, false)
+		_twin_keys.append(key)
+		_twin_step += 1
+		# a következő tag nevét most rögzítjük: a reakció alatt már újabb döntés is jöhet
+		var next_name := String(gs.characters[twins[_twin_step]].name)
+		busy = false
+		_set_inspect_enabled(true)
+		await _inspection_reaction()
+		_say("", "%s döntése megvan. Most %s következik." % [cur.name, next_name])
+		return
+	var people := [decided] if twins.is_empty() else [gs.visitor_view(gs.characters[twins[-1]])]
 	var was_human: bool = gs.is_hasonmas(people[0]) == false
 	gs.decide(people[0], GS_DECISION[key], reason)
 	if not twins.is_empty():
-		member_tabs.visible = false
+		_twin_keys.append(key)
 		was_human = false
 		var parts := PackedStringArray()
 		for i in twins.size():
@@ -950,48 +834,6 @@ func end_night() -> void:
 
 # --- Eszközök ---------------------------------------------------------------
 
-# --- Az asztal tárgyai ------------------------------------------------------------
-
-## Bélyegző-gomb: az okmány a lapra kerül, a bélyegző a kézbe. Dupla koppintás: azonnal üt.
-func _on_stamp_picked(key: String) -> void:
-	GameState.flags["tut_stamp_" + key] = true
-	if busy or ch.is_empty():
-		return
-	var gs = GameState
-	if key == "isolate" and gs.quota_left < (1 if ch.has("twins") else gs.isolate_cost(ch)):
-		_say("", "Ma éjjel már nincs több hely az Elkülönített Ellenőrzésnél.")
-		return
-	if ch.has("twins") and (_member == "" or _member_keys.has(_member)):
-		_say("", "Válaszd ki a füleken, kiről döntesz." if _member == "" else "Róla már döntöttél. Válassz másik fület.")
-		return
-	questions_panel.visible = false
-	var now := Time.get_ticks_msec()
-	var dbl: bool = _last_stamp_tap.key == key and now - int(_last_stamp_tap.ms) < 400
-	_last_stamp_tap = {"key": key, "ms": now}
-	open_stamp_desk(key)
-	if dbl:
-		stamp_desk.stamp(key, stamp_desk.reason, stamp_desk.paper.get_center())
-
-
-func open_stamp_desk(key: String) -> void:
-	var who: Dictionary = ch
-	if ch.has("twins"):
-		who = GameState.characters[_member if _member != "" else _next_member()]
-	var docs: Array = who.get("documents", [])
-	var title := "Ideiglenes nyilatkozat"
-	var lines := PackedStringArray()
-	if not docs.is_empty():
-		var d: Dictionary = docs[0]
-		title = String(d.get("type", "Okmány"))
-		for k in [["born", "Született"], ["valid", "Érvényes"], ["stamp", "Kiállította"]]:
-			if d.has(k[0]):
-				lines.append("%s: %s" % [k[1], d[k[0]]])
-	else:
-		lines.append("Úti okmány nélkül érkezett.")
-		lines.append("Kelt: Röszke, " + GameState.date_string())
-	stamp_desk.begin(key, title, String(who.get("name", "")), lines)
-
-
 func _tool_documents() -> void:
 	if ch.is_empty():
 		return
@@ -1138,10 +980,9 @@ func _open_diary() -> void:
 
 
 func _tool_special() -> void:
-	var cur := _cur()
-	if ch.is_empty() or visitor == null or not cur.has("special"):
+	if ch.is_empty() or visitor == null or not ch.has("special"):
 		return
-	var sp: Dictionary = cur.special
+	var sp: Dictionary = ch.special
 	var gs = GameState
 	var text := String(sp.text)
 	if sp.has("depends"):
@@ -1151,7 +992,7 @@ func _tool_special() -> void:
 		for t in ch.twins:
 			if gs.is_hasonmas(gs.characters[t]) == true and sp.by_hasonmas.has(t):
 				text = String(sp.by_hasonmas[t])
-	if sp.has("text_hasonmas") and gs.is_hasonmas(cur) == true:
+	if sp.has("text_hasonmas") and gs.is_hasonmas(ch) == true:
 		text = String(sp.text_hasonmas)
 		effect = String(sp.get("effect_hasonmas", effect))
 	match effect:
