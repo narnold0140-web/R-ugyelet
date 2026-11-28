@@ -43,6 +43,9 @@ jobs:
           unzip -q -j /tmp/templates.tpz 'templates/web_nothreads_*' 'templates/version.txt' -d $D
           rm /tmp/godot.zip /tmp/templates.tpz
 
+      - name: Adat-ellenőrzés
+        run: python3 tools/validate_data.py
+
       - name: Importálás
         run: ~/godot/godot --headless --path . --import
 

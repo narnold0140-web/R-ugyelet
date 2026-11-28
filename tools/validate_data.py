@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Adat-validátor: a data/*.json kereszthivatkozásait és kötelező mezőit ellenőrzi.
+Egy elgépelt azonosító (if.char, requires, depends, show_if, töredék-feltétel, twins,
+photo_of, village-kulcs) különben csendben sosem teljesül. Hiba esetén 1-gyel lép ki (CI).
+Futtatás: python3 tools/validate_data.py"""
+import json, os, sys
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+DEC = {"let_in", "return", "isolate"}
+errors = []
+
+
+def load(name):
+    with open(os.path.join(ROOT, "data", name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def err(where, msg):
+    errors.append(f"{where}: {msg}")
+
+
+chars = {c["id"]: c for c in load("characters.json")["characters"]}
+nights = load("nights.json")
+village = load("village.json")["places"]
+radio = load("radio.json")
+comps = load("complications.json")["types"]
+
+
+def check_cond(where, c, allow_flag=True):
+    """Egy feltétel: {char, decision}, {stat}, {complication}, {flag}, {hasonmas, is}."""
+    if "char" in c:
+        if c["char"] not in chars:
+            err(where, f"ismeretlen szereplő: {c['char']}")
+        ds = c.get("decision")
+        ds = ds if isinstance(ds, list) else [ds]
+        for d in ds:
+            if d not in DEC:
+                err(where, f"ismeretlen döntés: {d}")
+    elif "stat" in c:
+        if c["stat"] not in {"guilt", "replaced", "isolated", "violations", "comfort"}:
+            err(where, f"ismeretlen számláló: {c['stat']}")
+    elif "complication" in c:
+        if c["complication"] not in comps:
+            err(where, f"ismeretlen körülmény: {c['complication']}")
+    elif "hasonmas" in c:
+        if c["hasonmas"] not in chars:
+            err(where, f"ismeretlen szereplő: {c['hasonmas']}")
+    elif "flag" in c:
+        if not allow_flag:
+            err(where, "itt nem lehet flag")
+    else:
+        err(where, f"értelmezhetetlen feltétel: {c}")
+
+
+def conds(x):
+    return x if isinstance(x, list) else [x]
+
+
+for cid, c in chars.items():
+    w = f"characters.{cid}"
+    for k in ("name", "night", "greeting", "questions", "outcomes", "special"):
+        if k not in c:
+            err(w, f"hiányzó mező: {k}")
+    if not isinstance(c.get("night"), int) or not 1 <= c.get("night", 0) <= 7:
+        err(w, "a night 1–7 közé essen")
+    for k in DEC:
+        if k not in c.get("outcomes", {}):
+            err(w, f"hiányzó kimenet: {k}")
+    h = c.get("human")
+    if isinstance(h, str):
+        if not h.startswith("depends:") or h[8:] not in chars:
+            err(w, f"hibás human: {h}")
+    if c.get("visit", True) and "tells" not in c and not ("tells_if_human" in c and "tells_if_hasonmas" in c):
+        err(w, "nincs tells (vagy tells_if_human + tells_if_hasonmas)")
+    rq = c.get("requires")
+    if isinstance(rq, str) and rq not in chars:
+        err(w, f"requires: ismeretlen {rq}")
+    if isinstance(rq, dict):
+        check_cond(w + ".requires", {"char": rq["char"], "decision": rq["decisions"]})
+    for t in c.get("twins", []):
+        if t not in chars:
+            err(w, f"twins: ismeretlen {t}")
+    if "photo_of" in c and c["photo_of"] not in chars:
+        err(w, f"photo_of: ismeretlen {c['photo_of']}")
+    for i, q in enumerate(c.get("questions", [])):
+        qw = f"{w}.questions[{i}]"
+        if "q" not in q or "a" not in q:
+            err(qw, "hiányzó q vagy a")
+        if "if" in q:
+            for cd in conds(q["if"]):
+                check_cond(qw + ".if", cd)
+                if "a" not in cd:
+                    err(qw + ".if", "hiányzó a")
+        if "show_if" in q:
+            check_cond(qw + ".show_if", q["show_if"])
+    sp = c.get("special", {})
+    if "depends" in sp:
+        if sp["depends"] not in chars:
+            err(w + ".special", f"depends: ismeretlen {sp['depends']}")
+        for k in sp.get("texts", {}):
+            if k not in DEC:
+                err(w + ".special.texts", f"ismeretlen döntés: {k}")
+    for t in sp.get("by_hasonmas", {}):
+        if t not in c.get("twins", []):
+            err(w + ".special.by_hasonmas", f"nem csoporttag: {t}")
+    if c.get("visit", True) and cid != "novak_ikrek" and len(c.get("behind_door", [])) < 2:
+        err(w, "legalább 2 behind_door sor kell")
+
+for pid, p in village.items():
+    if pid not in chars:
+        err(f"village.{pid}", "ismeretlen szereplő")
+    for k in p:
+        base = k[8:] if k.startswith("morning_") else k
+        if base not in DEC | {"place", "complication"}:
+            err(f"village.{pid}", f"ismeretlen kulcs: {k}")
+
+ending_ids = set(nights["endings"])
+for eid, e in nights["endings"].items():
+    for v in e.get("variants", []):
+        for cd in conds(v["if"]):
+            check_cond(f"endings.{eid}.variants", cd)
+    for x in e.get("echo_in", []):
+        if x not in ending_ids:
+            err(f"endings.{eid}.echo_in", f"ismeretlen befejezés: {x}")
+for i, f in enumerate(nights.get("ending_fragments", [])):
+    for cd in conds(f["if"]):
+        check_cond(f"ending_fragments[{i}]", cd)
+    for x in f.get("endings", []):
+        if x not in ending_ids:
+            err(f"ending_fragments[{i}]", f"ismeretlen befejezés: {x}")
+for n, nd in enumerate(nights["nights"], 1):
+    l = nd.get("letter")
+    if l:
+        if isinstance(l.get("genuine"), str) and l["genuine"][8:] not in chars:
+            err(f"nights[{n}].letter", "hibás genuine")
+        if "if" in l:
+            check_cond(f"nights[{n}].letter.if", l["if"])
+        for ap in l.get("append_if", []):
+            check_cond(f"nights[{n}].letter.append_if", ap)
+for sc in nights.get("scenes", []):
+    for cd in sc.get("requires", []):
+        check_cond(f"scenes.{sc['id']}", cd)
+    if "by" in sc and sc["by"]["char"] not in chars:
+        err(f"scenes.{sc['id']}", "by: ismeretlen szereplő")
+
+ids = [s["id"] for s in radio["specials"]]
+if len(ids) != len(set(ids)):
+    err("radio.specials", "ismétlődő id")
+for sign in radio["callsigns"]:
+    if sign not in radio.get("forms", {}):
+        err("radio.forms", f"hiányzik a ragozás: {sign}")
+
+if errors:
+    print("ADATHIBA (%d):" % len(errors))
+    for e in errors:
+        print("  - " + e)
+    sys.exit(1)
+print("Adatok rendben (%d szereplő, %d falu-sor, %d töredék)." % (len(chars), len(village), len(nights.get("ending_fragments", []))))
