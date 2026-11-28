@@ -437,6 +437,14 @@ func _run() -> void:
 	check(gs.has_save("auto") and gs.load_save("auto") and gs.night == 4, "a régi mentés automatikusként betölthető")
 	gs.delete_save()
 	check(gs.has_save("2") and not gs.has_save("auto"), "a játék végén csak az automatikus törlődik")
+	gs.night = 5
+	gs.save("3")
+	gs.night = 6
+	gs.save("3")
+	var broken := FileAccess.open(gs._slot_path("3"), FileAccess.WRITE)
+	broken.store_string("{félbe")
+	broken = null
+	check(gs.load_save("3") and gs.night == 5, "sérült mentésnél a tartalék töltődik be")
 	gs.delete_all_saves()
 
 	# --- Árnyalt befejezések ---

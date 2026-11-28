@@ -1028,19 +1028,52 @@ func save(slot := "auto") -> void:
 		"village_override": village_override, "violation_level": violation_level,
 		"inspections_total": inspections_total, "inspections_ok": inspections_ok,
 	}
-	var f := FileAccess.open(_slot_path(slot), FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(data))
+	_write_atomic(_slot_path(slot), JSON.stringify(data))
+
+
+## Atomi írás: ideiglenes fájlba írunk, a régi mentés tartalék (.bak) lesz, aztán átnevezzük.
+## Ha az írás félbeszakad, a régi mentés (vagy a tartalék) megmarad.
+static func _write_atomic(path: String, text: String) -> void:
+	var tmp := path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		push_warning("Mentés sikertelen: " + path)
+		return
+	f.store_string(text)
+	f.close()
+	var dir := DirAccess.open("user://")
+	if FileAccess.file_exists(path):
+		if FileAccess.file_exists(path + ".bak"):
+			dir.remove(path.get_file() + ".bak")
+		dir.rename(path.get_file(), path.get_file() + ".bak")
+	dir.rename(tmp.get_file(), path.get_file())
+
+
+static func _parse_save(path: String):
+	if not FileAccess.file_exists(path):
+		return null
+	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if typeof(d) == TYPE_DICTIONARY and d.has("night") else null
+
+
+## Mentés-verziók közötti átalakítás: a régi mezők hiánya alapértéket kap, a verzió frissül.
+static func _migrate(d: Dictionary) -> Dictionary:
+	var v := int(d.get("v", 1))
+	if v < 2:  # 1-es (egyetlen save.json): nincs látogató-sorszám, rádió, levelek
+		d["visitor_index"] = 0
+		d["night_started"] = false
+	d["v"] = SAVE_VERSION
+	return d
 
 
 func _read_slot(slot: String):
 	var path := _slot_path(slot)
 	if slot == "auto" and not FileAccess.file_exists(path) and FileAccess.file_exists(SAVE_PATH):
 		path = SAVE_PATH  # régi mentés
-	if not FileAccess.file_exists(path):
-		return null
-	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
-	return d if typeof(d) == TYPE_DICTIONARY else null
+	var d = _parse_save(path)
+	if d == null:
+		d = _parse_save(path + ".bak")  # sérült vagy hiányzó mentés: a tartalék
+	return _migrate(d) if d != null else null
 
 
 func has_save(slot := "") -> bool:
@@ -1115,13 +1148,14 @@ func load_save(slot := "") -> bool:
 
 ## A játék végén csak az automatikus mentés törlődik; a kézi helyek megmaradnak.
 func delete_save() -> void:
-	for path in [_slot_path("auto"), SAVE_PATH]:
+	for path in [_slot_path("auto"), _slot_path("auto") + ".bak", SAVE_PATH]:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 func delete_all_saves() -> void:
 	for sl in SLOTS:
-		if FileAccess.file_exists(_slot_path(sl)):
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(_slot_path(sl)))
+		for path in [_slot_path(sl), _slot_path(sl) + ".bak"]:
+			if FileAccess.file_exists(path):
+				DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	delete_save()
