@@ -32,12 +32,29 @@ var _skip_release := false
 var _start := Vector2.ZERO
 
 
+const TYPE_FONT := "res://fonts/special-elite-latin-400-normal.woff2"
+static var _type_font_cache: Font
+
+
+## Írógépbetű (Special Elite + magyar ékezetek).
+static func typewriter() -> Font:
+	if _type_font_cache:
+		return _type_font_cache
+	if not ResourceLoader.exists(TYPE_FONT):
+		return ThemeDB.fallback_font
+	var f := FontVariation.new()
+	f.base_font = load(TYPE_FONT)
+	f.fallbacks = [load("res://fonts/special-elite-latin-ext-400-normal.woff2"), ThemeDB.fallback_font]
+	_type_font_cache = f
+	return f
+
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
 	z_index = 20
-	_font = Desk.typewriter()
+	_font = typewriter()
 	for k in ["let_in", "return", "isolate"]:
 		var p := "res://art/props/desk_stamp_%s.png" % k
 		if ResourceLoader.exists(p):

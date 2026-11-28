@@ -608,48 +608,12 @@ func _run() -> void:
 		if id == "varga_pal":
 			check(booth.night_so_far_lines().size() == 3 and " ".join(booth.night_so_far_lines()).contains("Halász Mihály – VISSZAIRÁNYÍTVA (E)"), "Ma éjjel eddig: a mai döntések okkal")
 		if id == "halasz_mihaly":
-			# az asztal: Vida cédulái, a tárgyak, a kézi bélyegzés
-			check(booth.desk.notes.has("documents") and booth.desk.notes.has("stamp_return"), "1. éj: Vida cédulái a tárgyakon")
-			check(not booth.desk.visible_items.flashlight and not booth.desk.visible_items.kartotek, "1. éj: zseblámpa és kartoték még nincs az asztalon")
-			var rects: Array = []
-			var scr := Rect2(0, 0, 1280, 720)
-			for n in booth.desk.items:
-				var r: Rect2 = booth.desk.items[n].rect
-				if n == "wallet":
-					continue
-				check(scr.encloses(r), "tárgy a képernyőn: " + n)
-				rects.append([n, r])
-			var overlap := []
-			for i in rects.size():
-				for j in range(i + 1, rects.size()):
-					if rects[i][1].intersects(rects[j][1]):
-						overlap.append("%s/%s" % [rects[i][0], rects[j][0]])
-			check(overlap.is_empty(), "a tárgyak koppintási területei nem fedik egymást %s" % str(overlap))
-			var dq: PackedVector2Array = booth.env.door_quad
-			check(dq.size() == 4, "ajtó: négy sarokpont")
-			var convex := true
-			for i in 4:
-				var e1: Vector2 = dq[(i + 1) % 4] - dq[i]
-				var e2: Vector2 = dq[(i + 2) % 4] - dq[(i + 1) % 4]
-				convex = convex and e1.cross(e2) > 0.0
-			check(convex, "ajtó: a négyszög konvex")
-			var lay: Dictionary = booth.env.layout
-			var vp := Vector2(lay.vp[0], lay.vp[1])
-			# az ajtó alsó éle a padló–fal vonalon: az enyészpont felé mutat
-			var bottom_dir: Vector2 = (dq[2] - dq[3]).normalized()
-			var to_vp: Vector2 = (vp - dq[3]).normalized()
-			check(absf(bottom_dir.angle_to(to_vp)) < 0.03, "ajtó: az alja a padló vonalán, az enyészpont felé fut")
-			booth.desk.item_tapped.emit("questions")
-			check(booth.questions_panel.visible, "a jegyzettömbre koppintva nyílik a kérdés-panel")
-			booth.desk.item_tapped.emit("questions")
-			booth.desk.notes.erase("documents")
-			booth._on_desk_item("documents")
-			check(booth.doc_view.visible and gs.flags.get("tut_documents", false), "a dossziéra koppintva nyílik az irat, a cédula többé nem jön")
-			booth.doc_view.close()
-			booth._apply_tutorial_notes()
-			check(not booth.desk.notes.has("documents"), "folytatáskor a használt tárgy cédulája nem jön vissza")
+			# kézi bélyegzés: a bélyegző-gomb a lapot nyitja, a bélyegző a kézben
+			booth.ask_btn.pressed.emit()
+			check(booth.questions_panel.visible, "a Kérdezés gomb nyitja a kérdés-panelt")
+			booth.ask_btn.pressed.emit()
 			var sd: StampDesk = booth.stamp_desk
-			booth._on_stamp_picked("return")
+			booth.stamp_btns["return"].pressed.emit()
 			check(sd.visible and sd.key == "return" and sd.doc_name == "Halász Mihály", "a piros bélyegző a kézben, az okmány a lapon")
 			sd.stamp("return", "E", Vector2(20, 20))
 			check(not sd.visible and gs.decisions.get("halasz_mihaly", "") == "", "az okmány mellé engedve: nincs döntés")
@@ -739,7 +703,7 @@ func _run() -> void:
 			check(qb2.text == String(gs.characters.novak_erzsi.questions[0].q), "Erzsi fülén Erzsi saját kérdései")
 			qb2.pressed.emit()
 			check(booth._sub_full.contains("simák"), "Erzsi saját válasza")
-			check(booth.desk.special_label == String(gs.characters.novak_erzsi.special.button), "Erzsi saját próbája a párkányon")
+			check(booth.tool_btns.special.text.ends_with(String(gs.characters.novak_erzsi.special.button)), "Erzsi saját próbája a gombon")
 			var vi: int = gs.visitor_index
 			booth._decide("let_in")
 			for i in 120:

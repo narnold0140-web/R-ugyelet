@@ -156,10 +156,10 @@ func _ready() -> void:
 		await get_tree().create_timer(0.35).timeout
 	if mode == "tabs":  # csoport: Erzsi füle kiválasztva, a kérdés-panel nyitva
 		booth.select_member(booth.ch.twins[-1])
-		booth._on_desk_item("questions")
+		booth.ask_btn.pressed.emit()
 		await get_tree().create_timer(0.3).timeout
 	if mode == "questions":
-		booth._on_desk_item("questions")
+		booth.ask_btn.pressed.emit()
 		await get_tree().create_timer(0.3).timeout
 	if mode == "reason":
 		booth._ask_reason()

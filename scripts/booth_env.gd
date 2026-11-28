@@ -25,6 +25,7 @@ var glass_mat: ShaderMaterial
 var scars: Node2D           ## repedés, tenyérnyomok – az üvegen
 var light_cone: Node2D
 var props: Node2D
+var heater_tex: TextureRect
 var cat: Cat
 
 var guilt_level := 0
@@ -48,19 +49,14 @@ var _radio_pulse := 0.0
 var dark_overlay: ColorRect
 var door_dark := false   ## a Lámpás ember hazament: az ajtó alatti fény kialszik
 
-## Érinthető tárgyak (a festett kép valódi tárgyain); a data/booth_layout.json-ból töltődik
-## (tools/paint_booth.py írja ugyanabból a geometriából, amiből a kép készült).
+## Érinthető tárgyak (a festett kép valódi tárgyain)
 var prop_rects := {
-	"door": Rect2(32, 94, 168, 500),
-	"radio": Rect2(846, 432, 118, 92),
-	"envelope": Rect2(986, 470, 96, 44),
-	"heater": Rect2(126, 520, 96, 110),
-	"cat": Rect2(1140, 410, 140, 100),
+	"door": Rect2(54, 119, 125, 520),
+	"radio": Rect2(880, 452, 96, 84),
+	"envelope": Rect2(996, 440, 92, 48),
+	"heater": Rect2(1030, 520, 100, 94),
+	"cat": Rect2(1130, 520, 150, 100),
 }
-## Az ajtó lapja a mélybe futó bal falon: bal felső, jobb felső, jobb alsó, bal alsó.
-var door_quad := PackedVector2Array([Vector2(44, 107), Vector2(188, 150), Vector2(188, 519), Vector2(44, 580)])
-var keyhole := Vector2(170, 353)
-var layout := {}
 
 
 func _ready() -> void:
@@ -68,7 +64,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/environment.json"))
 	window_rect = Rect2(cfg.window[0], cfg.window[1], cfg.window[2], cfg.window[3])
-	_load_layout()
 	opening = Rect2(cfg.opening[0], cfg.opening[1], cfg.opening[2], cfg.opening[3])
 	_build_window()
 	_add_tex("res://art/env/interior.png", Rect2(0, 0, W, H), Color.WHITE, TextureRect.STRETCH_SCALE)
@@ -80,12 +75,16 @@ func _ready() -> void:
 	dark_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dark_overlay.visible = false
 	add_child(dark_overlay)
-	# a rádió, a boríték és a kályha a festett kép része; itt csak a fényük rajzolódik
+	_add_tex("res://art/props/radio.png", prop_rects.radio, Color(0.8, 0.8, 0.74))
+	envelope_tex = _add_tex("res://art/props/envelope.png", prop_rects.envelope, Color(0.82, 0.8, 0.72))
+	envelope_tex.rotation = -0.06
+	envelope_tex.visible = false
+	heater_tex = _add_tex("res://art/props/heater.png", prop_rects.heater, Color.WHITE)
 	props = Node2D.new()
 	props.draw.connect(_draw_props)
 	add_child(props)
 	cat = Cat.new()
-	cat.position = Vector2(prop_rects.cat.get_center().x, prop_rects.cat.end.y - 8)
+	cat.position = Vector2(1200, 602)
 	add_child(cat)
 
 
@@ -102,25 +101,11 @@ func _add_tex(path: String, r: Rect2, mod: Color, mode := TextureRect.STRETCH_KE
 	return t
 
 
-func _load_layout() -> void:
-	if not FileAccess.file_exists("res://data/booth_layout.json"):
-		return
-	layout = JSON.parse_string(FileAccess.get_file_as_string("res://data/booth_layout.json"))
-	var q := PackedVector2Array()
-	for pt in layout.door_quad:
-		q.append(Vector2(pt[0], pt[1]))
-	door_quad = q
-	keyhole = Vector2(layout.keyhole[0], layout.keyhole[1])
-	var bb := Rect2(q[0], Vector2.ZERO)
-	for pt in q:
-		bb = bb.expand(pt)
-	prop_rects.door = bb.grow(10)
-	for k in ["radio", "envelope"]:
-		var r: Array = layout.props[k]
-		prop_rects[k] = Rect2(r[0], r[1], r[2], r[3])
-	var h: Array = layout.heater
-	prop_rects.heater = Rect2(h[0], h[1], h[2], h[3])
-
+## Az ajtó a festett kép része (tools/inpaint_door.py); itt csak a rés fénye.
+const DOOR_SEAM := [Vector2(176, 140), Vector2(176, 600)]
+## A festett ajtó lapja (a résekhez, a kulcslyukhoz, a deszkákhoz) – képernyőképről lőve be.
+const DOOR_RECT := Rect2(56, 120, 122, 490)
+const KEYHOLE := Vector2(86, 312)
 var _door_flash := 0.0
 var _dust: Array = []
 
@@ -348,15 +333,9 @@ func _draw_props() -> void:
 			props.draw_circle(rc, 30.0 + i * 16.0, Color(1.0, 0.8, 0.4, 0.07 * rg))
 	# Kályha: pislákoló narancs fény a padlón
 	var glow := (0.7 + 0.3 * sin(_t * 7.0) * sin(_t * 3.3)) if heater_lit else 0.0
-	var hr: Rect2 = prop_rects.heater
-	var win := Rect2(hr.position + Vector2(26, 46), Vector2(hr.size.x - 52, 30))  # a kályha ablaka
+	heater_tex.modulate = Color(0.6 + 0.4 * glow, 0.55 + 0.3 * glow, 0.5 + 0.1 * glow) if heater_lit else Color(0.4, 0.42, 0.42)
 	if heater_lit:
-		props.draw_rect(win, Color(1.0, 0.6 + 0.2 * glow, 0.2, 0.35 + 0.4 * glow))
-	else:
-		props.draw_rect(win, Color(0.05, 0.05, 0.05, 0.85))
-		props.draw_rect(hr, Color(0, 0, 0, 0.25))
-	if heater_lit:
-		var hc: Vector2 = hr.get_center()
+		var hc: Vector2 = prop_rects.heater.get_center()
 		for i in 4:
 			props.draw_circle(hc, 60.0 + i * 50.0, Color(1.0, 0.55, 0.2, 0.045 * glow))
 
@@ -417,8 +396,7 @@ func _draw_door_light() -> void:
 	var lv := isolated_level
 	var dt := get_process_delta_time()
 	_door_flash = maxf(_door_flash - dt / 1.5, 0.0)
-	var q := door_quad
-	var c := (q[0] + q[1] + q[2] + q[3]) / 4.0
+	var r := DOOR_RECT
 	# lüktetés: 3-tól lassú, egyenetlen; 8-tól szívverés
 	var pulse := 1.0
 	if lv >= 8:
@@ -436,46 +414,38 @@ func _draw_door_light() -> void:
 	var col := Color(1.0, 0.85, 0.55)
 	var base := clampf(0.35 + lv * 0.08, 0.35, 1.0) * k
 	var w := 1.5 + minf(lv, 9) * 0.9
-	# jobb (távoli) rés mindig; a fény a falra vetül, a fal síkjában
-	props.draw_line(q[1], q[2], Color(col, base), w)
-	if lv >= 1:  # alsó (küszöb) és felső rés
-		props.draw_line(q[3], q[2], Color(col, base), w + 1.0)
-		props.draw_line(q[0], q[1], Color(col, base * 0.7), w * 0.7)
+	# jobb oldali rés (mindig)
+	props.draw_line(Vector2(r.end.x, r.position.y), Vector2(r.end.x, r.end.y), Color(col, base), w)
+	if lv >= 1:  # alsó és felső rés
+		props.draw_line(Vector2(r.position.x, r.end.y), r.end, Color(col, base), w + 1.0)
+		props.draw_line(r.position, Vector2(r.end.x, r.position.y), Color(col, base * 0.7), w * 0.7)
 	if lv >= 3:  # bal rés és a kulcslyuk
-		props.draw_line(q[0], q[3], Color(col, base * 0.8), w * 0.8)
+		props.draw_line(r.position, Vector2(r.position.x, r.end.y), Color(col, base * 0.8), w * 0.8)
 		for i in 4:
-			props.draw_circle(keyhole + Vector2(0, 16), 3.0 + i * 5.0, Color(col, 0.18 * k / (i + 1)))
-	if lv >= 5:  # a betétek mentén átszűrődő csíkok (perspektivikusan), porszemek a küszöb előtt
+			props.draw_circle(KEYHOLE, 3.0 + i * 5.0, Color(col, 0.18 * k / (i + 1)))
+	if lv >= 5:  # a deszkák között átszűrődő csíkok, porszemek a rés előtt
 		for i in 4:
-			var t := (i + 1) / 5.0
-			props.draw_line(q[0].lerp(q[1], t) + Vector2(0, 6), q[3].lerp(q[2], t) - Vector2(0, 6), Color(col, 0.12 * k), 1.5)
+			var x := r.position.x + r.size.x * (i + 1) / 5.0
+			props.draw_line(Vector2(x, r.position.y + 6), Vector2(x, r.end.y - 6), Color(col, 0.12 * k), 1.5)
 		if _dust.is_empty():
 			for i in 28:
-				_dust.append(Vector3(randf_range(q[3].x, q[2].x + 40), randf(), randf()))
-		for dd in _dust:
-			var x: float = dd.x + sin(_t * 0.5 + dd.z * 6.0) * 6.0
-			var floor_y: float = lerpf(q[3].y, q[2].y, clampf((x - q[3].x) / (q[2].x - q[3].x), 0.0, 1.2))
-			var y: float = floor_y - fmod(dd.y * 300.0 + _t * (6.0 + dd.z * 10.0), 300.0)
-			props.draw_circle(Vector2(x, y), 1.3, Color(col, 0.35 * k * (1.0 - (floor_y - y) / 300.0)))
-	# glória a falon az ajtó körül: a négyszög kifelé nagyítva
+				_dust.append(Vector3(randf_range(r.end.x, r.end.x + 70), randf_range(r.position.y, r.end.y), randf()))
+		for d in _dust:
+			var y: float = fmod(d.y - _t * (6.0 + d.z * 10.0), r.size.y) + r.position.y
+			var x: float = d.x + sin(_t * 0.5 + d.z * 6.0) * 6.0
+			props.draw_circle(Vector2(x, y), 1.3, Color(col, 0.35 * k * (1.0 - (x - r.end.x) / 80.0)))
+	# glória a falon az ajtó körül: a fokozattal nő
 	var halo := clampf(lv / 8.0, 0.0, 1.0) * k
 	if halo > 0.01:
 		for i in 6:
-			var g := 1.04 + i * 0.07
-			var ring := PackedVector2Array()
-			for pt in q:
-				ring.append(c + (pt - c) * g)
-			ring.append(ring[0])
-			props.draw_polyline(ring, Color(col, 0.05 * halo / (i * 0.5 + 1.0)), 10.0)
+			props.draw_rect(r.grow(6.0 + i * 10.0), Color(col, 0.05 * halo / (i * 0.5 + 1.0)), false, 10.0)
 	if lv >= 8:  # az egész keret izzik, a fény kiszivárog a fal mentén
-		var rim := PackedVector2Array(q)
-		rim.append(q[0])
-		props.draw_polyline(rim, Color(col, 0.5 * k), 4.0)
+		props.draw_rect(r.grow(2.0), Color(col, 0.5 * k), false, 4.0)
 		for i in 5:
-			props.draw_circle(c, 160.0 + i * 70.0, Color(col, 0.035 * k))
-	if _door_flash > 0.01:  # átadáskor: erős fény önti el a fülkét a küszöb felől
+			props.draw_circle(r.get_center(), 160.0 + i * 70.0, Color(col, 0.035 * k))
+	if _door_flash > 0.01:  # átadáskor: erős fény önti el a fülkét
 		for i in 6:
-			props.draw_circle(q[2].lerp(q[3], 0.4) - Vector2(0, 50), 80.0 + i * 90.0, Color(col, 0.1 * _door_flash))
+			props.draw_circle(Vector2(r.end.x, r.end.y - 60), 80.0 + i * 90.0, Color(col, 0.1 * _door_flash))
 
 
 ## Átadáskor: az ajtó felvillan, aztán visszahalványul az új fokozatra.
