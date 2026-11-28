@@ -251,6 +251,25 @@ func _run() -> void:
 	check(not hit, "a pára nem kerül a keresztléc alá (%s)" % str(sp2))
 	envn.queue_free()
 
+	# --- Tanácsi kartoték ---
+	gs.reset()
+	_no_random(gs)
+	check(gs.kartotek_cards(gs.characters.kardos_ilona)[0].fields[0][1] != "NINCS NYILVÁNTARTVA", "röszkei lakosnak van kartotékja")
+	check(gs.kartotek_cards(gs.characters.pinter_margit)[0].fields[0][1] == "NINCS NYILVÁNTARTVA", "szegedinek nincs kartotékja")
+	check(String(gs.kartotek_cards(gs.characters.halasz_mihaly)[0].note).contains("ELHUNYT"), "Halász lapján: ELHUNYT")
+	check(gs.kartotek_cards(gs.characters.novak_ikrek).size() == 2, "az ikreknek két lapja van")
+	var diff_h := 0
+	var diff_e := 0
+	for sd in 30:
+		gs.seed_value = sd
+		var hc: Dictionary = gs.kartotek_cards(gs.characters.barany_geza)[0]
+		var ec: Dictionary = gs.kartotek_cards(gs.characters.kardos_ilona)[0]
+		diff_h += 1 if JSON.stringify(hc) != JSON.stringify(gs.kartotek_cards(gs.characters.barany_geza)[0]) or hc.born != gs.characters.barany_geza.documents[0].born or hc.name != gs.characters.barany_geza.documents[0].name or not String(hc.fields[1][1]).contains("19.") else 0
+		diff_e += 1 if ec.born != gs.characters.kardos_ilona.documents[0].born or ec.name != gs.characters.kardos_ilona.documents[0].name or not String(ec.fields[1][1]).contains("1.") else 0
+	check(diff_h > diff_e, "Hasonmásnál gyakoribb az eltérés a kartotékon (%d vs %d)" % [diff_h, diff_e])
+	check(not gs.nights[2].tools.has("kartotek") and gs.nights[3].tools.has("kartotek"), "a kartoték a 4. éjtől")
+	check(gs.nights[0].tools.has("uv") and gs.nights[0].tools.has("cat"), "UV és Dagi az 1. éjtől")
+
 	# --- Gyorsabb forgalmazás ---
 	var tot := 0.0
 	for l in ["Szeged2511, itt Liget. Keresem a Besávot!", "…", "Liget, itt Besáv, hallak. Mondjad.", "Nálunk csend, köd. Vége."]:
@@ -469,7 +488,10 @@ func _run() -> void:
 			while booth.breath_testing:
 				await _frames(1)
 			check(booth.env.sash_open, "lehelet-próba után az ablak újra nyitva")
+			var keep: Dictionary = booth.ch
+			booth.ch = {}
 			booth._on_prop("cat")
+			booth.ch = keep
 			check(gs.comfort == 1, "Dagi megsimogatva")
 		if id == "kardos_ilona":
 			check(booth._sub_sticky, "a köszönés kint marad")

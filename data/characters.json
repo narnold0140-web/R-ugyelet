@@ -102,7 +102,8 @@
       "behind_door": [
         "Víz csepeg odabent, egyenletesen, mintha valaki egy vizes kabátot csavarna ki újra és újra.",
         "Valaki egy varsát foltoz. A cérna sercegése után egy hang: »Juliska vár.«"
-      ]
+      ],
+      "deceased": "ELHUNYT 1977. 11. 02."
     },
     {
       "id": "kardos_ilona",
@@ -300,7 +301,26 @@
       "behind_door": [
         "Egy gyerekhang számol a falnál. Ezernél nem áll meg.",
         "Valaki kicsi léptekkel körbejár a szobában, és egy kabátot húz maga után."
-      ]
+      ],
+      "kartotek": {
+        "name": "Bodó Ferenc",
+        "born": "1970. 05. 12.",
+        "fields": [
+          [
+            "Anyja neve",
+            "Bodó Mária"
+          ],
+          [
+            "Lakóhely",
+            "Röszke, Tanya 112."
+          ],
+          [
+            "Foglalkozás",
+            "tanuló"
+          ]
+        ],
+        "stamp": "ELTŰNTNEK NYILVÁNÍTVA 1977. 10. 30."
+      }
     },
     {
       "id": "varga_pal",
@@ -911,7 +931,8 @@
       "behind_door": [
         "Valaki varr odabent. Csak a gép hangja hallatszik, lélegzet nem.",
         "Nedves szövet csattan a padlón. Aztán megint varrás."
-      ]
+      ],
+      "deceased": "ELHUNYT 1978. 03. 03."
     },
     {
       "id": "rozi_neni",
@@ -1157,7 +1178,8 @@
       "behind_door": [
         "Valaki egy esküvői beszédet gyakorol. Mindig ugyanannál a mondatnál kezdi újra.",
         "Pohárcsengés, egy pohár. Koccintás, akivel nem koccint senki."
-      ]
+      ],
+      "deceased": "ELHUNYT 1977. 11. 12."
     },
     {
       "id": "feher_adam",
@@ -1851,7 +1873,25 @@
       "behind_door": [
         "Két hang beszélget odabent. Mindkettő Vidáé.",
         "Valaki egy naplóba ír. A toll sercegése után egy pont, határozottan."
-      ]
+      ],
+      "kartotek": {
+        "name": "Vida Ferenc",
+        "born": "1924. 10. 06.",
+        "fields": [
+          [
+            "Anyja neve",
+            "Kovács Ilona"
+          ],
+          [
+            "Lakóhely",
+            "Röszke, 2-es átkelő, szolgálati lakás"
+          ],
+          [
+            "Foglalkozás",
+            "határrendész őrmester"
+          ]
+        ]
+      }
     },
     {
       "id": "vak_gyuri",
@@ -2188,7 +2228,25 @@
       "behind_door": [
         "Papírzörgés, borítékok. Valaki a nevedet olvassa fel, harmincszor.",
         "Egy pecsételő koppan, ütemesen. Bélyegző nincs alatta."
-      ]
+      ],
+      "kartotek": {
+        "name": "Postás Kálmán",
+        "born": "1931. 09. 09.",
+        "fields": [
+          [
+            "Anyja neve",
+            "Szűcs Teréz"
+          ],
+          [
+            "Lakóhely",
+            "Röszke, Posta utca 2."
+          ],
+          [
+            "Foglalkozás",
+            "postai kézbesítő"
+          ]
+        ]
+      }
     },
     {
       "id": "korus",
@@ -2807,7 +2865,25 @@
       "behind_door": [
         "Valaki a te hangodon azt mondja: »Jó estét. Lukács András vagyok.« Újra és újra.",
         "Egy sapkát tesznek le az asztalra. Aztán még egyet."
-      ]
+      ],
+      "kartotek": {
+        "name": "Lukács András",
+        "born": "1955. 04. 17.",
+        "fields": [
+          [
+            "Anyja neve",
+            "Bodor Erzsébet"
+          ],
+          [
+            "Lakóhely",
+            "Röszke, Révész utca 5."
+          ],
+          [
+            "Foglalkozás",
+            "határrendész"
+          ]
+        ]
+      }
     },
     {
       "id": "pinter_margit",
@@ -2989,7 +3065,26 @@
       "behind_door": [
         "Valaki kétszázig számol, aztán megáll, és várja, hogy valaki folytassa.",
         "Dióhéj reccsen. Egy, aztán még egy."
-      ]
+      ],
+      "kartotek": {
+        "name": "Bodó András",
+        "born": "1941. 09. 03.",
+        "fields": [
+          [
+            "Anyja neve",
+            "Fehér Rozália"
+          ],
+          [
+            "Lakóhely",
+            "Röszke, Tanya 112."
+          ],
+          [
+            "Foglalkozás",
+            "tanyasi gazda"
+          ]
+        ],
+        "stamp": "ELTŰNTNEK NYILVÁNÍTVA 1977. 10. 30."
+      }
     },
     {
       "id": "uj_kezbesito",
@@ -3114,7 +3209,25 @@
       "behind_door": [
         "Leveleket bontanak fel odabent. Mindet ugyanaz a kéz írta.",
         "Valaki halkan, sokszor elmondja: »Önnek szól. Mind önnek szól.«"
-      ]
+      ],
+      "kartotek": {
+        "name": "Bajzát Imre",
+        "born": "1958. 02. 02.",
+        "fields": [
+          [
+            "Anyja neve",
+            "Tóth Erzsébet"
+          ],
+          [
+            "Lakóhely",
+            "Röszke, Tanácsház utca 6."
+          ],
+          [
+            "Foglalkozás",
+            "tanácsi kisegítő"
+          ]
+        ]
+      }
     },
     {
       "id": "lampas_ember",
@@ -3209,7 +3322,26 @@
       "behind_door": [
         "Az ajtó alatti fény lejjebb ereszkedik, mintha valaki letenné a lámpát a padlóra.",
         "Egy kötél feszül meg odabent, és nyikorog."
-      ]
+      ],
+      "kartotek": {
+        "name": "Bakó Imre",
+        "born": "1930. 08. 20.",
+        "fields": [
+          [
+            "Anyja neve",
+            "Bakó Julianna"
+          ],
+          [
+            "Lakóhely",
+            "Röszke, 2-es átkelő"
+          ],
+          [
+            "Foglalkozás",
+            "határőr őrvezető"
+          ]
+        ],
+        "stamp": "ELTŰNTNEK NYILVÁNÍTVA 1956. 12. 21."
+      }
     },
     {
       "id": "anya",

@@ -17,10 +17,11 @@
 |---|---|---|---|
 | 1 | Iratok | lejárt / furcsa irat | a tanítónő túl pontos |
 | 1 | Kérdések | túl pontos vagy lehetetlen hibák | a fáradt ember is téved |
+| 1 | UV-lámpa | a pecsét tintája fut | nedves irat (köd, Tisza) is futhat; jól sikerült másolat száraz; elkenődött = nem dönthető |
+| 1 | Dagi (senki nem mondja el) | fúj és elbújik | a Kórusra is fúj |
 | 2 | Lehelet | nincs pára az üvegen | Rozi néni alig lélegzik; ha a kályha kialszik, senkinél nincs |
-| 2 | UV-lámpa | a pecsét tintája fut | – |
 | 3 | Zseblámpa (az Ügyelet később adja, mint az UV-t) | az árnyék késik | Vida |
-| 5 | Dagi | fúj és elbújik | a Kórusra is fúj |
+| 4 | Tanácsi kartoték | egy mező apró eltérése; ELHUNYT / ELTŰNT bélyegző | a kartoték is téved (elírás); nem röszkeinek nincs lapja |
 
 ## Rejtett számlálók → befejezések
 | Számláló | Növeli | Hatás a fülkében |

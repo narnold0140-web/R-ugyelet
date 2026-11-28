@@ -118,6 +118,7 @@ func _build_ui() -> void:
 	tool_btns.documents = _btn(tools_box, "Iratok", _tool_documents)
 	tool_btns.breath = _btn(tools_box, "Lehelet", _tool_breath)
 	tool_btns.flashlight = _btn(tools_box, "Lámpa", _tool_flashlight, true)
+	tool_btns.kartotek = _btn(tools_box, "Kartoték", _tool_kartotek)
 	# karakterenként egyedi próba (data/characters.json → special)
 	tool_btns.special = Button.new()
 	tool_btns.special.position = Vector2(16, 520)
@@ -165,8 +166,9 @@ func _build_ui() -> void:
 
 	var telex_btn := Button.new()
 	telex_btn.text = "Átirat"
-	telex_btn.custom_minimum_size = Vector2(128, 80)
-	telex_btn.position = Vector2(428, 626)
+	telex_btn.custom_minimum_size = Vector2(130, 56)
+	telex_btn.position = Vector2(146, 8)
+	telex_btn.add_theme_font_size_override("font_size", 22)
 	telex_btn.pressed.connect(func(): _on_prop("telex"))
 	add_child(telex_btn)
 
@@ -285,7 +287,7 @@ func _btn(parent: Control, t: String, cb: Callable, toggle := false) -> Button:
 	var b := Button.new()
 	b.text = t
 	b.toggle_mode = toggle
-	b.custom_minimum_size = Vector2(128, 80)
+	b.custom_minimum_size = Vector2(118, 80)
 	if toggle:
 		b.toggled.connect(func(on): cb.call(on))
 	else:
@@ -323,6 +325,7 @@ func _refresh_ui() -> void:
 	env.envelope_visible = not gs.letters_log.is_empty()
 	tool_btns.breath.visible = gs.has_tool("breath")
 	tool_btns.flashlight.visible = gs.has_tool("flashlight")
+	tool_btns.kartotek.visible = gs.has_tool("kartotek")
 	tool_btns.special.visible = ch.has("special")
 	diary_btn.text = "Vida naplója\n(új oldal!)" if gs.diary_has_new() else "Vida naplója"
 	radio_btn.text = "Rádiónapló\n(új hír!)" if gs.radio_has_new() else "Rádiónapló"
@@ -814,6 +817,15 @@ void fragment() {
 	at.region = Rect2(w * 0.5 - side * 0.5, tex.get_height() * 0.04, side, side)
 	_peep.texture = at
 	_peep_on = true
+
+
+## A tanácsi kartoték (4. éjtől): az utazó nyilvántartási lapja, az iratnézetben.
+func _tool_kartotek() -> void:
+	if ch.is_empty() or not GameState.has_tool("kartotek"):
+		return
+	var fake := ch.duplicate()
+	fake.documents = GameState.kartotek_cards(ch)
+	doc_view.open(fake, {}, false, GameState.date_string(), false)
 
 
 func _open_diary() -> void:

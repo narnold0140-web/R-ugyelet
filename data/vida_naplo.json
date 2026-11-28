@@ -12,6 +12,11 @@
       "text": "Van. Két éve özvegy, az ura a Tiszába fulladt.\nAzt mondja, tegnap este hazajött, és most a kapuban ül. A kutyájuk azóta nem megy a közelébe, a pajtában alszik.\nJelentést nem írtam. Nem tudom, mit írtam volna bele."
     },
     {
+      "night": 1,
+      "date": "1969. november 21.",
+      "text": "Megjött az Ügyelet UV-lámpája, papír nélkül, csak egy cédula volt mellette: HASZNÁLNI.\nAz ő pecsétjük nem szárad meg. A lila fényben lefolyik, mint az eső az üvegen.\nSzentes doktor szerint ez babona. Szentes doktor sok mindent mond, és a zsebórája mindig késik egy percet."
+    },
+    {
       "night": 2,
       "date": "1959. február 2.",
       "text": "Ötödik napja ilyen hideg van. A kályhát éjjel kétszer kell rakni, különben bent is fagy.\nÉszrevettem valamit. Aki rendes ember, annak a lehelete bepárásítja az üveget, ha közel hajol. Akinél nem párásodik, annál a papír mindig hibátlan. Mindig."
@@ -25,6 +30,11 @@
       "night": 2,
       "date": "1961. március 14.",
       "text": "Bíróné megint átjött a dohányért. Alig homályosítja be az üveget, úgy szívja a cigarettát, mint egy gyárkémény.\nMégis ember, erre megesküszöm. Káromkodik, ha nem adok tüzet, és a Hasonmások nem káromkodnak.\nEgyetlen jelből többé nem ítélek."
+    },
+    {
+      "night": 2,
+      "date": "1972. április 18.",
+      "text": "A vámosoktól kaptam egy kölyökmacskát, mert a raktárban ették az egerek a nyomtatványokat. Dagi lett a neve, mert már akkor is kerek volt.\nA Hasonmásokra fúj. A Tóthék gyerekeire is fújt, pedig azok csak bőrig ázva jöttek haza a búcsúból.\nA macska fél, de nem tud mindent. Akárcsak én."
     },
     {
       "night": 3,
@@ -43,18 +53,13 @@
     },
     {
       "night": 4,
-      "date": "1969. november 21.",
-      "text": "Megjött az Ügyelet UV-lámpája, papír nélkül, csak egy cédula volt mellette: HASZNÁLNI.\nAz ő pecsétjük nem szárad meg. A lila fényben lefolyik, mint az eső az üvegen.\nSzentes doktor szerint ez babona. Szentes doktor sok mindent mond, és a zsebórája mindig késik egy percet."
-    },
-    {
-      "night": 4,
       "date": "1971. december 2.",
       "text": "Tegnap éjjel valaki az én nevemmel kopogott. Ugyanaz a kabát, a sapkája ugyanúgy félrecsúszva, mint az enyém.\nVisszaküldtem. Egész éjjel azon járt az eszem, hogy melyikünk ment el, és melyikünk maradt itt írni."
     },
     {
-      "night": 5,
-      "date": "1972. április 18.",
-      "text": "A vámosoktól kaptam egy kölyökmacskát, mert a raktárban ették az egerek a nyomtatványokat. Dagi lett a neve, mert már akkor is kerek volt.\nA Hasonmásokra fúj. A Tóthék gyerekeire is fújt, pedig azok csak bőrig ázva jöttek haza a búcsúból.\nA macska fél, de nem tud mindent. Akárcsak én."
+      "night": 4,
+      "date": "1975. február 3.",
+      "text": "Szabó Béláné kartotékja pontosabb az Ügyeletnél. Minden röszkeinek van lapja, még azoknak is, akik már nincsenek.\nDe ő is ember, és ő is fáradt. Egy elírás még nem Hasonmás."
     },
     {
       "night": 5,

@@ -151,6 +151,9 @@ func _ready() -> void:
 	if mode == "docs":
 		booth._tool_documents()
 		await get_tree().create_timer(0.3).timeout
+	if mode == "kartotek":
+		booth._tool_kartotek()
+		await get_tree().create_timer(0.3).timeout
 	if mode == "alldocs":  # minden karakter minden irata: <out>_<id>_<n>.png
 		var dv: DocumentView = booth.doc_view
 		for id in GameState.characters:

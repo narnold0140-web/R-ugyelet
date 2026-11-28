@@ -9,11 +9,15 @@
       "quota": 2,
       "tools": [
         "documents",
-        "questions"
+        "questions",
+        "uv",
+        "cat"
       ],
-      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nÜDVÖZÖLJÜK LUKÁCS ANDRÁS HATÁRRENDÉSZT\nVIDA FERENC ŐRMESTER SZOLGÁLATON KÍVÜL KÉRDÉSEKET NEM FOGADUNK\nA KÖD 19 ÓRAKOR ÉRKEZIK\nA VISSZAIRÁNYÍTÁS OKÁT MINDEN ESETBEN MEG KELL JELÖLNI\nJÓ SZOLGÁLATOT",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nÜDVÖZÖLJÜK LUKÁCS ANDRÁS HATÁRRENDÉSZT\nVIDA FERENC ŐRMESTER SZOLGÁLATON KÍVÜL KÉRDÉSEKET NEM FOGADUNK\nA KÖD 19 ÓRAKOR ÉRKEZIK\nA VISSZAIRÁNYÍTÁS OKÁT MINDEN ESETBEN MEG KELL JELÖLNI\nÚJ ELJÁRÁS UV LÁMPA\nA HASONMÁS PECSÉTJE NEM SZÁRAD\nJÓ SZOLGÁLATOT",
       "rules": [
         "Csak érvényes irattal rendelkező személy léptethető be.",
+        "UV-lámpa: a Hasonmás iratán a pecsét tintája rendszerint futni kezd. Nedves irat tintája is futhat.",
+        "A szolgálati macska a fülkében tartózkodik.",
         "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, D – az utazás célja nem igazolt, E – Hasonmás-gyanú, F – körözött vagy kitiltott személy.",
         "Elkülönített Ellenőrzés: körözött személy esetén kötelező. Kétes esetben, ha az iratok rendben vannak, de a próbák ellentmondanak, javasolt. Eltűnt vagy kitiltott személynél tilos. Éjszakai keret: 2 fő.",
         "Több ok esetén: körözött → Elkülönített Ellenőrzés; kitiltott → visszairányítás; eltűnt személy → beléptethető; irathiba → visszairányítás vagy Elkülönített Ellenőrzés."
@@ -37,13 +41,13 @@
       "tools": [
         "documents",
         "questions",
-        "breath",
-        "uv"
+        "uv",
+        "cat",
+        "breath"
       ],
-      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nÚJ ELJÁRÁS LEHELET PRÓBA\nA SZEMÉLY LEHELJEN AZ ÜVEGRE\nA KÁLYHA ÉGJEN A PRÓBA ALATT\nÚJ ELJÁRÁS UV LÁMPA\nA HASONMÁS PECSÉTJE NEM SZÁRAD\nA HASONMÁS NEM LÉLEGZIK",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nÚJ ELJÁRÁS LEHELET PRÓBA\nA SZEMÉLY LEHELJEN AZ ÜVEGRE\nA KÁLYHA ÉGJEN A PRÓBA ALATT\nA HASONMÁS NEM LÉLEGZIK",
       "rules": [
-        "Lehelet-próba: kérje meg a személyt, hogy leheljen az üvegre. A kályha égjen.",
-        "UV-lámpa: a Hasonmás iratán a pecsét tintája rendszerint futni kezd. Nedves irat tintája is futhat."
+        "Lehelet-próba: kérje meg a személyt, hogy leheljen az üvegre. A kályha égjen."
       ],
       "letter": {
         "genuine": true,
@@ -69,6 +73,8 @@
       "tools": [
         "documents",
         "questions",
+        "uv",
+        "cat",
         "breath",
         "flashlight"
       ],
@@ -90,7 +96,7 @@
           "feher_adam"
         ]
       },
-      "thought": "Furcsa. UV-lámpát hamarabb adott az Ügyelet, mint zseblámpát."
+      "thought": "Furcsa. UV-lámpát már az első éjjel adott az Ügyelet. Zseblámpára harmadnapig kellett várni."
     },
     {
       "n": 4,
@@ -100,13 +106,16 @@
       "tools": [
         "documents",
         "questions",
+        "uv",
+        "cat",
         "breath",
         "flashlight",
-        "uv"
+        "kartotek"
       ],
-      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nA HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST\nVIDA FERENC ŐRMESTER NEM TÉR VISSZA\nHA MÉGIS VISSZATÉR LÁSD KÖRÖZÖTT SZEMÉLYEK",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nA HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST\nVIDA FERENC ŐRMESTER NEM TÉR VISSZA\nHA MÉGIS VISSZATÉR LÁSD KÖRÖZÖTT SZEMÉLYEK\nÚJ ELJÁRÁS TANÁCSI KARTOTÉK\nAZ IRATOT VESSE ÖSSZE A NYILVÁNTARTÁSSAL\nA NYILVÁNTARTÁS HIÁNYOS LEHET",
       "rules": [
-        "A határrendész személyes kapcsolatai nem befolyásolhatják a döntést."
+        "A határrendész személyes kapcsolatai nem befolyásolhatják a döntést.",
+        "Kartoték: röszkei lakosnál az iratot össze kell vetni a tanácsi nyilvántartással. Eltérés esetén kétes eset."
       ],
       "letter": {
         "genuine": true,
@@ -127,14 +136,14 @@
       "tools": [
         "documents",
         "questions",
+        "uv",
+        "cat",
         "breath",
         "flashlight",
-        "uv",
-        "cat"
+        "kartotek"
       ],
-      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nDAGI SZOLGÁLATI MACSKA BEVETÉSRE KERÜL\nAZ ÁLLAT VISELKEDÉSE TÁJÉKOZTATÓ JELLEGŰ\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE 3 FŐ\nA POSTAI KÉZBESÍTÉS SZÜNETEL",
+      "telex": "ÜGYELET – 2-ES ÁTKELŐ\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE 3 FŐ\nA POSTAI KÉZBESÍTÉS SZÜNETEL",
       "rules": [
-        "Dagi: figyelje a macska viselkedését. Tájékoztató jellegű.",
         "A postai kézbesítés szünetel."
       ],
       "letter": null,
@@ -153,10 +162,11 @@
       "tools": [
         "documents",
         "questions",
+        "uv",
+        "cat",
         "breath",
         "flashlight",
-        "uv",
-        "cat"
+        "kartotek"
       ],
       "telex": "ÜGYELET – 2-ES ÁTKELŐ\nÜGYELETI ELLENŐRZÉS ÉRKEZIK\nKÖRÖZÖTT SZEMÉLYEK\nFEHÉR ÁDÁM\nVIDA FERENC\nLUKÁCS ANDRÁS\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE 1 FŐ",
       "rules": [
@@ -188,10 +198,11 @@
       "tools": [
         "documents",
         "questions",
+        "uv",
+        "cat",
         "breath",
         "flashlight",
-        "uv",
-        "cat"
+        "kartotek"
       ],
       "telex": "ÜGYELET – 2-ES ÁTKELŐ\nUTOLSÓ ÉJSZAKA\nHAJNALBAN VÁLTÁS ÉRKEZIK\n\n\nNE NÉZZEN A SZEMÉBE",
       "rules": [

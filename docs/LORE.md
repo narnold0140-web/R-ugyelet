@@ -54,7 +54,7 @@ Van, aki tényleg ő maga. Van, aki csak úgy néz ki.
 
 ### A SZOLGÁLAT
 
-Minden utazót megvizsgálsz: iratok, kérdések, és mindenkinél egy saját próba (» gomb). A második éjszakától lehelet-próba és UV-lámpa, a harmadiktól zseblámpa. Dagira az ötödiktől számíthatsz.
+Minden utazót megvizsgálsz: iratok, kérdések, és mindenkinél egy saját próba (» gomb). Az első éjtől UV-lámpa és Dagi, a másodiktól lehelet-próba, a harmadiktól zseblámpa, a negyediktől a tanácsi kartoték.
 
 Három pecséted van. Beléptethetsz. Visszairányíthatsz, de az okát meg kell jelölnöd. Átadhatod az Elkülönített Ellenőrzésnek, ha a keret engedi.
 
@@ -124,11 +124,11 @@ Dagi a Hasonmásokra fúj, és bebújik az asztal alá. Az emberekhez odadörgö
 
 | Éjszaka | Időjárás | Ami változik |
 |---|---|---|
-| 1. | szitál | megismered a fülkét, a szabályokat, az első utazókat |
-| 2. | szitál | megkapod a pára-próbát és az UV-lámpát; az első hír a faluból |
-| 3. | szakad | végre zseblámpa (furcsa, hogy az UV-lámpa hamarabb jött); a Köd közelebb jön, a túlparti fény is |
-| 4. | szakad | Vida visszajön |
-| 5. | hó | Dagi szolgálatba áll; levél anyádtól, de a kézírás más |
+| 1. | szitál | megismered a fülkét, a szabályokat, az első utazókat; az UV-lámpa és Dagi már ott van |
+| 2. | szitál | megkapod a lehelet-próbát; az első hír a faluból |
+| 3. | szakad | végre zseblámpa (furcsa, hogy az UV-lámpát már az első éjjel adták); a Köd közelebb jön, a túlparti fény is |
+| 4. | szakad | Vida visszajön; megérkezik a tanácsi kartoték |
+| 5. | hó | a posta leáll; levél anyádtól, de a kézírás más |
 | 6. | áll a köd, csend | az átirat téged is körözöttnek ír |
 | 7. | áll a köd, csend, az óra megáll | anyád áll az ablaknál |
 

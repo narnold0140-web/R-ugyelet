@@ -460,6 +460,79 @@ func violation_tier() -> int:
 	return 2 if violations >= 5 else (1 if violations >= 3 else 0)
 
 
+## Tanácsi kartoték (4. éjtől): röszkei lakosnak van lapja. A Hasonmás lapján gyakran apró eltérés,
+## az emberén ritkán elírás (seedből). Halottak, eltűntek, kitiltottak bélyegzővel.
+func kartotek_cards(ch: Dictionary) -> Array:
+	if ch.has("twins"):
+		var out := []
+		for t in ch.twins:
+			out.append_array(kartotek_cards(characters[t]))
+		return out
+	var card := {"type": "Tanácsi kartoték", "issued": "—", "valid": "—", "note": ""}
+	var docs: Array = ch.get("documents", [])
+	var src := {}
+	if ch.has("kartotek"):
+		src = ch.kartotek
+	elif not docs.is_empty():
+		var f := {}
+		for pair in docs[0].get("fields", []):
+			f[String(pair[0])] = String(pair[1])
+		var home := String(f.get("Lakóhely", f.get("Lakcím", "")))
+		if home.contains("Röszke"):
+			src = {"name": docs[0].name, "born": docs[0].born,
+				"fields": [["Anyja neve", f.get("Anyja neve", "—")], ["Lakóhely", home], ["Foglalkozás", f.get("Foglalkozás", "—")]]}
+	if src.is_empty():
+		card.name = String(ch.name)
+		card.born = "—"
+		card.fields = [["Nyilvántartás", "NINCS NYILVÁNTARTVA"]]
+		card.stamp = "Röszke Községi Tanács"
+		return [card]
+	card.name = String(src.name)
+	card.born = String(src.born)
+	var fields: Array = src.fields.duplicate(true)
+	# eltérés vagy elírás: a születési nap, a házszám vagy egy betű a névben
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value + String(ch.id).hash()
+	var h = is_hasonmas(ch)
+	if rng.randf() < (0.7 if h == true else 0.15):
+		match rng.randi() % 3:
+			0:
+				var b := String(card.born)
+				if b.length() >= 12 and b.substr(10, 2).is_valid_int():
+					card.born = b.substr(0, 10) + "%02d." % ((int(b.substr(10, 2)) % 28) + 1)
+			1:
+				for pair in fields:
+					if pair[0] == "Lakóhely":  # a házszám (az utolsó szám a címben) kettővel arrébb
+						var re := RegEx.new()
+						re.compile("(\\d+)\\.?\\s*$")
+						var m := re.search(String(pair[1]))
+						if m:
+							var addr := String(pair[1])
+							pair[1] = addr.substr(0, m.get_start(1)) + str(int(m.get_string(1)) + 2) + addr.substr(m.get_end(1))
+			2:
+				var n := String(card.name)
+				var i := n.length() / 2
+				card.name = n.substr(0, i) + n[i] + n.substr(i)
+	var clerk := "Szabó B.-né"
+	if decisions.get("szabo_belane", "") == "return" and night >= 6:
+		clerk = "K. Tóthné"
+	fields.append(["Ügyintéző", clerk])
+	card.fields = fields
+	card.stamp = "Röszke Községi Tanács"
+	var stamps := PackedStringArray()
+	if ch.has("deceased"):
+		stamps.append(String(ch.deceased))
+	if src.has("stamp"):
+		stamps.append(String(src.stamp))
+	match String(complication(ch).get("type", "")):
+		"eltunt": stamps.append("ELTŰNTNEK NYILVÁNÍTVA")
+		"kitiltas": stamps.append("KITILTVA RÖSZKE KÖZSÉG TERÜLETÉRŐL")
+	card.note = "\n".join(stamps)
+	if not docs.is_empty() and docs[0].has("photo"):
+		card.photo = docs[0].photo
+	return [card]
+
+
 ## A ma éjjeli utazókra vonatkozó körözések és kitiltások az éjszaka átiratában.
 func complication_telex() -> PackedStringArray:
 	var out := PackedStringArray()
