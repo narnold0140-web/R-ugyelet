@@ -41,6 +41,12 @@ var _twin_keys := []
 var _radio_busy := false
 var _chatter_skip := false   ## koppintás a rádióra forgalmazás közben: a hátralévő sorok kimaradnak
 var _sub_speed := 55.0
+var radio_sub: Label             ## a rádió saját sávja
+var _radio_text := ""
+var _radio_shown := 0.0
+var _last_input_ms := 0
+var _last_chatter_ms := 0
+var _idle_tick := 0.0
 var _peep: TextureRect       ## kémlelőnyílás: az átadott utazó elmosódott képe
 var _peep_on := false
 var _last_door_line := ""
@@ -53,6 +59,8 @@ const REPEAT_3 := ["Ezt már háromszor kérdezte. Vagy engedjen át, vagy küld
 
 
 func _ready() -> void:
+	_last_input_ms = Time.get_ticks_msec()
+	_last_chatter_ms = Time.get_ticks_msec()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	env = BoothEnv.new()
 	add_child(env)
@@ -203,6 +211,17 @@ func _build_ui() -> void:
 	stamp_fx.modulate.a = 0.0
 	stamp_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(stamp_fx)
+	radio_sub = Label.new()
+	radio_sub.position = Vector2(690, 392)
+	radio_sub.size = Vector2(440, 54)
+	radio_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	radio_sub.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	radio_sub.add_theme_font_size_override("font_size", 19)
+	radio_sub.add_theme_color_override("font_color", Color(1.0, 0.82, 0.5))
+	radio_sub.add_theme_constant_override("outline_size", 6)
+	radio_sub.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.02))
+	radio_sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(radio_sub)
 	var menu_btn := Button.new()
 	menu_btn.text = "Menü"
 	menu_btn.position = Vector2(16, 8)
@@ -236,7 +255,7 @@ func _open_menu() -> void:
 	t.add_theme_font_size_override("font_size", 44)
 	box.add_child(t)
 	var note := Label.new()
-	note.text = "A mentés az aktuális utazó érkezésétől folytatódik.\nA már feltett kérdések és próbák nem maradnak meg."
+	note.text = "A mentés az aktuális utazó érkezésétől folytatódik.\nA már feltett kérdések és próbák nem maradnak meg.\nSzolgálati szám: %d" % GameState.seed_value
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.add_theme_font_size_override("font_size", 20)
 	note.add_theme_color_override("font_color", Color(0.7, 0.68, 0.6))
@@ -458,9 +477,7 @@ func next_visitor() -> void:
 	if gs.inspection_at == gs.visitor_index:
 		gs.start_inspection()
 		var ann: Array = gs.radio.inspection.announce
-		await play_chatter(ann[randi() % ann.size()])
-	elif gs.visitor_index > 0 and randf() < 0.15:
-		await play_chatter(gs.next_chatter())
+		await play_chatter(ann[GameState.rng.randi() % ann.size()])
 	tells_now = gs.tells(ch)
 	_twin_step = 0
 	_twin_keys = []
@@ -538,8 +555,8 @@ static func repeat_answer(c: Dictionary, ans: String, n: int) -> String:
 	if h:
 		return "…\n\n" + ans
 	if n == 2:
-		return String(REPEAT_2[randi() % REPEAT_2.size()]) + " " + ans
-	return String(REPEAT_3[randi() % REPEAT_3.size()])
+		return String(REPEAT_2[GameState.rng.randi() % REPEAT_2.size()]) + " " + ans
+	return String(REPEAT_3[GameState.rng.randi() % REPEAT_3.size()])
 
 
 ## A visszairányítás okát meg kell jelölni (A–E).
@@ -633,7 +650,7 @@ func _decide(key: String, reason := "E") -> void:
 		await _wait_read()
 	await _inspection_reaction()
 	# Éjjel a kályha kialudhat (3. éjszakától): a lehelet-próba ekkor nem működik
-	if gs.night >= 3 and randf() < 0.3:
+	if gs.night >= 3 and GameState.rng.randf() < 0.3:
 		env.heater_lit = false
 	ch = {}
 	await get_tree().create_timer(1.0).timeout
@@ -739,16 +756,32 @@ func play_chatter(lines: Array) -> void:
 	GameState.log_radio_chatter(lines)
 	env.radio_pulse()
 	_chatter_skip = false
+	_last_chatter_ms = Time.get_ticks_msec()
+	# a rádió saját sávjába ír: a fő feliratot (köszönés, válasz) soha nem írja felül
 	for line in lines:
 		if _chatter_skip:
 			break
-		_say("Rádió – forgalmazás", String(line), false, 0.5)
-		var left := (_read_until - Time.get_ticks_msec()) / 1000.0
+		radio_say(String(line))
+		var left := _read_seconds(String(line), 0.5)
 		while left > 0.0 and not _chatter_skip:
 			await get_tree().process_frame
 			left -= get_process_delta_time()
 	_radio_busy = false
 	_chatter_skip = false
+	_radio_text = ""
+
+
+## A rádió-sáv: kis felirat a rádió fölött, saját gépeléssel és elhalványulással.
+func radio_say(text: String) -> void:
+	_radio_text = text
+	_radio_shown = 0.0
+
+
+## Üresjárat: a játékos 8 mp óta nem nyúlt semmihez, nincs nyitva semmi, a felirat elhalványult.
+func is_idle() -> bool:
+	return Time.get_ticks_msec() - _last_input_ms > 8000 and not overlay.visible and not doc_view.visible \
+		and not questions_panel.visible and menu_panel == null and subtitle.modulate.a < 0.01 \
+		and not breath_testing and not busy and not _radio_busy and _lamp_panel == null
 
 
 func end_night() -> void:
@@ -816,9 +849,9 @@ func _open_radio() -> void:
 	if gs.radio_has_new():
 		show_radio_log()
 		return
-	if gs.radio_log.is_empty() and gs.night == 1 and randf() < 0.5:
+	if gs.radio_log.is_empty() and gs.night == 1 and GameState.rng.randf() < 0.5:
 		var fl: Array = gs.radio.flavor
-		_say("Rádió", String(fl[randi() % fl.size()]))
+		radio_say(String(fl[GameState.rng.randi() % fl.size()]))
 		return
 	play_chatter(gs.next_chatter())
 
@@ -871,11 +904,11 @@ func _behind_door() -> void:
 			ids.append(id)
 	if ids.is_empty():
 		_say("", ["Bekopogsz. Csend. Aztán valaki visszakopog, pontosan ugyanúgy.", "A kilincs magától lenyomódik, aztán visszaugrik.",
-			"Az ajtó mögül a távközlő eszköz halk kattogása hallatszik."][randi() % 3])
+			"Az ajtó mögül a távközlő eszköz halk kattogása hallatszik."][GameState.rng.randi() % 3])
 		return
-	var id: String = ids[-1] if randf() < 0.5 else ids[randi() % ids.size()]
+	var id: String = ids[-1] if GameState.rng.randf() < 0.5 else ids[GameState.rng.randi() % ids.size()]
 	var lines: Array = gs.characters[id].behind_door
-	var line := String(lines[randi() % lines.size()])
+	var line := String(lines[GameState.rng.randi() % lines.size()])
 	if line == _last_door_line and lines.size() > 1:
 		line = String(lines[(lines.find(line) + 1) % lines.size()])
 	_last_door_line = line
@@ -1106,7 +1139,22 @@ func _say(who: String, text: String, sticky := false, pace := 1.0) -> void:
 	subtitle.size.y = 86.0 + grow
 
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch or event is InputEventMouseButton or event is InputEventKey:
+		_last_input_ms = Time.get_ticks_msec()
+
+
 func _process(delta: float) -> void:
+	# rádió-sáv: gépelés, aztán elhalványul
+	_radio_shown = minf(_radio_shown + delta * 110.0, _radio_text.length())
+	radio_sub.text = ("» " if _radio_text != "" else "") + _radio_text.substr(0, int(_radio_shown))
+	radio_sub.modulate.a = 1.0 if _radio_text != "" else maxf(radio_sub.modulate.a - delta * 2.0, 0.0)
+	# forgalmazás magától csak üresjáratban: másodpercenként egy dobás, 40 mp szünettel
+	_idle_tick += delta
+	if _idle_tick >= 1.0:
+		_idle_tick = 0.0
+		if is_idle() and Time.get_ticks_msec() - _last_chatter_ms > 40000 and GameState.rng.randf() < 0.35:
+			play_chatter(GameState.next_chatter())
 	_sub_shown = minf(_sub_shown + delta * _sub_speed, _sub_full.length())
 	subtitle.text = _sub_full.substr(0, int(_sub_shown))
 	# olvasási idő után a felirat 0,6 mp alatt elhalványul (a köszönés kivétel)

@@ -45,6 +45,9 @@ var pending_telex: Array = []  ## reggel az Ügyelet telexén         ## char_id
 var pending_news: Array = []  ## a következő éjszaka elején felolvasandó hírek
 var tutorial_seen := {}
 var seed_value := 0          ## a játék sorsolásainak alapja (körülmények, UV, ellenőrzés)
+## Játék közbeni véletlen (forgalmazás, reakciók, kályha): a seedből, az állapota mentődik,
+## így egy hiba a „szolgálati számmal” visszajátszható.
+var rng := RandomNumberGenerator.new()
 var complications := {}      ## char_id -> {type, detail}
 var seeded_hasonmas := {}    ## char_id -> bool: játékonként sorsolt kilét (pl. Vida)
 var uv_override := {}        ## char_id -> "runs" | "dry" | "smear"
@@ -125,6 +128,7 @@ func reset() -> void:
 ## A játék véletlen elemei egy seedből: ugyanaz a seed ugyanazt adja (mentés, tesztek).
 func roll(s: int) -> void:
 	seed_value = s
+	rng.seed = s * 31 + 7
 	complications = {}
 	uv_override = {}
 	stained = {}
@@ -763,8 +767,7 @@ func log_letter(title: String, text: String, genuine: bool) -> void:
 ## Rutin-forgalmazás a generátorból: hívó, hívott, üzenet.
 func routine_chatter(rng: RandomNumberGenerator = null) -> Array:
 	if rng == null:
-		rng = RandomNumberGenerator.new()
-		rng.randomize()
+		rng = self.rng
 	var signs: Array = radio.callsigns
 	var a: String = signs[rng.randi() % signs.size()]
 	var b: String = a
@@ -785,8 +788,8 @@ func next_chatter() -> Array:
 	if radio_silent():
 		return []
 	var avail: Array = radio.specials.filter(func(sp): return int(sp.min_night) <= night and not heard_specials.has(sp.id))
-	if not avail.is_empty() and randf() < 0.3 + 0.08 * night:
-		var sp: Dictionary = avail[randi() % avail.size()]
+	if not avail.is_empty() and rng.randf() < 0.3 + 0.08 * night:
+		var sp: Dictionary = avail[rng.randi() % avail.size()]
 		heard_specials.append(sp.id)
 		return sp.lines
 	return routine_chatter()
@@ -1018,7 +1021,7 @@ func save(slot := "auto") -> void:
 		"violations": violations, "comfort": comfort, "decisions": decisions,
 		"pending_news": pending_news, "tutorial_seen": tutorial_seen,
 		"reasons": reasons, "pending_telex": pending_telex,
-		"seed": seed_value, "radio_log": radio_log, "letters_log": letters_log,
+		"seed": seed_value, "rng_state": rng.state, "radio_log": radio_log, "letters_log": letters_log,
 		"heard_specials": heard_specials, "inspection_at": inspection_at,
 		"inspection_left": inspection_left, "inspection_ok": inspection_ok,
 		"night_started": night_started, "cat_fed": cat_fed, "flags": flags,
@@ -1088,6 +1091,8 @@ func load_save(slot := "") -> bool:
 	reasons = d.get("reasons", {})
 	pending_telex = d.get("pending_telex", [])
 	roll(int(d.get("seed", randi())))
+	if d.has("rng_state"):
+		rng.state = int(d.rng_state)
 	radio_log = d.get("radio_log", [])
 	letters_log = d.get("letters_log", [])
 	heard_specials = d.get("heard_specials", [])

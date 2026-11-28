@@ -340,6 +340,12 @@ func _run() -> void:
 	check(not gs.nights[2].tools.has("kartotek") and gs.nights[3].tools.has("kartotek"), "a kartoték a 4. éjtől")
 	check(gs.nights[0].tools.has("uv") and gs.nights[0].tools.has("cat"), "UV és Dagi az 1. éjtől")
 
+	# --- Determinizmus ---
+	gs.roll(4242)
+	var seq1 := [gs.rng.randi(), gs.rng.randi()]
+	gs.roll(4242)
+	check(seq1 == [gs.rng.randi(), gs.rng.randi()], "a játék közbeni véletlen a seedből jön")
+
 	# --- Gyorsabb forgalmazás ---
 	var tot := 0.0
 	for l in ["Szeged2511, itt Liget. Keresem a Besávot!", "…", "Liget, itt Besáv, hallak. Mondjad.", "Nálunk csend, köd. Vége."]:
@@ -566,14 +572,20 @@ func _run() -> void:
 			check(gs.comfort == 1, "Dagi megsimogatva")
 		if id == "kardos_ilona":
 			check(booth._sub_sticky, "a köszönés kint marad")
+			var greet_txt: String = booth._sub_full
+			booth.play_chatter(["Szeged2511, itt Liget. Teszt."])
+			await _frames(2)
+			check(booth._sub_full == greet_txt and booth._radio_text.contains("Teszt") and booth.radio_sub.text.begins_with("»"), "a forgalmazás a rádió-sávba megy, a köszönést nem írja felül")
+			booth._chatter_skip = true
+			await _frames(3)
 			var qb: Button = booth.questions_panel.get_child(0)
 			qb.pressed.emit()
 			qb.pressed.emit()
 			check(booth.asked.get(0) == 2 and not qb.disabled, "a kérdés újra feltehető")
 			check(booth._sub_full.begins_with("Másodszor mondom"), "ismételt kérdésre Kardos reagál")
-			booth._on_prop("radio")
+			booth._on_prop("heater")
 			await _frames(1)
-			check(booth.subtitle.modulate.a > 0.9, "a rádió szövege látszik")
+			check(booth.subtitle.modulate.a > 0.9, "a kályha szövege látszik")
 			booth._read_until = Time.get_ticks_msec() - 1000
 			await _frames(2)
 			check(booth.subtitle.modulate.a < 0.01, "olvasási idő után a felirat eltűnik")
