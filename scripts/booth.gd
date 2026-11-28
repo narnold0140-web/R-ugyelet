@@ -820,7 +820,7 @@ func _open_diary() -> void:
 	var gs = GameState
 	var pages := []
 	for e in gs.diary_entries():
-		pages.append({"style": Overlay.Style.LETTER, "title": "Vida naplója – " + String(e.date), "text": e.text, "genuine": false})
+		pages.append({"style": Overlay.Style.LETTER, "title": "Vida naplója – " + String(e.date), "text": e.text, "genuine": false, "hand": "vida"})
 	# az első olvasatlan oldalon nyílik; ha nincs új, a legutolsón
 	var start := mini(int(gs.tutorial_seen.get("diary", 0)), pages.size() - 1)
 	gs.mark_diary_read()
@@ -873,8 +873,10 @@ func _tool_breath() -> void:
 	else:
 		_say(String(ch.name), "(Közel hajol, és az üvegre lehel.)")
 		if b is String:  # ikrek: csak az egyikük lehel
-			env.breath_puff(mouth + Vector2(-70, 10), true)
-			env.breath_puff(mouth + Vector2(70, 10), false)
+			# ikrek: két külön üvegmezőbe (bal alsó / jobb alsó), hogy látszódjon, ki lehel
+			var mid := env.window_rect.position + env.sash.position + env.opening.size * 0.5
+			env.breath_puff(Vector2(mid.x - 140, mid.y + 80), b == "edit")
+			env.breath_puff(Vector2(mid.x + 140, mid.y + 80), b != "edit")
 		else:
 			env.breath_puff(mouth, bool(b))
 	await _wait_read()

@@ -175,13 +175,36 @@ func _build_window() -> void:
 	window_view.add_child(light_cone)
 
 
+## A csúszó tábla lécei (a tábla saját koordinátáiban): keret + egy függőleges és egy vízszintes keresztléc.
+func _sash_bars() -> Array:
+	var s := opening.size
+	return [Rect2(0, 0, s.x, 16), Rect2(0, s.y - 22, s.x, 22), Rect2(0, 0, 16, s.y), Rect2(s.x - 16, 0, 16, s.y),
+		Rect2(s.x * 0.5 - 7, 0, 14, s.y), Rect2(0, s.y * 0.5 - 6, s.x, 12)]
+
+
+const PUFF_R := 45.0
+
+## A pára helye az üvegen: a szájhoz legközelebbi tiszta üvegmező, a lécektől PUFF_R+10 távolságra.
+func _glass_spot(p: Vector2) -> Vector2:
+	var s := opening.size
+	var m := PUFF_R + 10.0
+	var cx := s.x * 0.5
+	var cy := s.y * 0.5
+	var left := p.x < cx
+	var x_lo := (16.0 + m) if left else (cx + 7.0 + m)
+	var x_hi := (cx - 7.0 - m) if left else (s.x - 16.0 - m)
+	var top := p.y < cy
+	var y_lo := (16.0 + m) if top else (cy + 6.0 + m)
+	var y_hi := (cy - 6.0 - m) if top else (s.y - 22.0 - m)
+	return Vector2(clampf(p.x, x_lo, maxf(x_lo, x_hi)), clampf(p.y, y_lo, maxf(y_lo, y_hi)))
+
+
 func _draw_sash_frame(n: Node2D) -> void:
 	## A festett keretekhez illő sötét, vastag, kicsit egyenetlen léc.
 	var s := opening.size
 	var dark := Color(0.06, 0.08, 0.06)
 	var edge := Color(0.2, 0.24, 0.18)
-	var bars := [Rect2(0, 0, s.x, 16), Rect2(0, s.y - 22, s.x, 22), Rect2(0, 0, 16, s.y), Rect2(s.x - 16, 0, 16, s.y),
-		Rect2(s.x * 0.5 - 7, 0, 14, s.y), Rect2(0, s.y * 0.5 - 6, s.x, 12)]
+	var bars := _sash_bars()
 	for b in bars:
 		n.draw_rect(b, dark)
 		n.draw_line(b.position + Vector2(2, 2), b.position + Vector2(b.size.x - 2, 2), edge, 1.5)
@@ -334,10 +357,13 @@ func breath_puff(global_pos: Vector2, visible_breath: bool, on_glass := true) ->
 	var puff := Node2D.new()
 	var layer := breath_layer if on_glass else air_layer
 	puff.position = global_pos - (window_rect.position + sash.position if on_glass else window_rect.position)
+	if on_glass:  # ne a keresztléc alá kerüljön
+		puff.position = _glass_spot(puff.position)
 	puff.modulate.a = 0.0
 	puff.draw.connect(func():
-		for i in 7:
-			puff.draw_circle(Vector2(randf_range(-6, 6), randf_range(-4, 4)), 30.0 - i * 3.0, Color(0.92, 0.95, 0.95, 0.12)))
+		for i in 8:
+			puff.draw_circle(Vector2(randf_range(-6, 6), randf_range(-4, 4)), PUFF_R - i * 4.0, Color(0.92, 0.95, 0.95, 0.18))
+		puff.draw_line(Vector2(8, 10), Vector2(9, 40), Color(0.9, 0.94, 0.95, 0.35), 3.0))  # lecsorgó csepp
 	layer.add_child(puff)
 	var tw := puff.create_tween()
 	tw.tween_property(puff, "modulate:a", 1.0, 0.5)

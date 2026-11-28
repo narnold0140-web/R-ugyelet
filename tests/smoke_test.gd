@@ -237,6 +237,20 @@ func _run() -> void:
 			check(c.get("behind_door", []).size() >= 2, "ajtó mögötti sorok: " + c.id) if c.get("behind_door", []).size() < 2 else null
 	check(gs.characters.values().all(func(c): return not c.get("visit", true) or c.id == "novak_ikrek" or c.get("behind_door", []).size() >= 2), "minden utazónak legalább 2 ajtó mögötti sora")
 
+	for hn in ["anya", "hamis", "vida"]:
+		var hf: Font = Overlay.hand_font(hn)
+		check(hf != ThemeDB.fallback_font and hf.has_char("ő".unicode_at(0)) and hf.has_char("ű".unicode_at(0)), "kézírás-betű: " + hn)
+
+	var envn: BoothEnv = BoothEnv.new()
+	add_child(envn)
+	await _frames(1)
+	var sp2: Vector2 = envn._glass_spot(envn.opening.size * 0.5)
+	var hit := false
+	for bar in envn._sash_bars():
+		hit = hit or bar.grow(envn.PUFF_R).has_point(sp2)
+	check(not hit, "a pára nem kerül a keresztléc alá (%s)" % str(sp2))
+	envn.queue_free()
+
 	# --- Gyorsabb forgalmazás ---
 	var tot := 0.0
 	for l in ["Szeged2511, itt Liget. Keresem a Besávot!", "…", "Liget, itt Besáv, hallak. Mondjad.", "Nálunk csend, köd. Vége."]:

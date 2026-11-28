@@ -34,6 +34,9 @@ var _dragged := false
 var _bold: FontVariation
 var _italic: FontVariation
 var _subtitle := ""
+var _hand := "anya"          ## kézírás: anya | hamis | vida
+const HANDS := {"anya": "caveat", "hamis": "kalam", "vida": "patrick-hand"}
+static var _hand_fonts := {}
 var _portrait: Texture2D
 var _outside: Texture2D = load("res://art/env/outside.jpg") if ResourceLoader.exists("res://art/env/outside.jpg") else null
 
@@ -151,6 +154,7 @@ func _show(p: Dictionary) -> void:
 			parts.append(String(it[0]) + "\n" + String(it[1]))
 		_text = "\n\n".join(parts)
 	_genuine = p.get("genuine", true)
+	_hand = String(p.get("hand", "anya" if _genuine else "hamis"))
 	_image = load(p.image) if p.has("image") and ResourceLoader.exists(p.image) else null
 	_t = 0.0
 	_shown = 0.0
@@ -257,7 +261,7 @@ func _area() -> Rect2:
 func _font_size() -> int:
 	match _style:
 		Style.TELEX: return 32
-		Style.LETTER: return 30 if _genuine else 29
+		Style.LETTER: return {"anya": 38, "hamis": 31, "vida": 32}.get(_hand, 34)
 		Style.NEWS: return 31
 		Style.ENDING: return 33
 		Style.MEMORY: return 31
@@ -271,7 +275,26 @@ func _text_width() -> float:
 
 
 func _font_for_style() -> Font:
+	if _style == Style.LETTER:
+		return hand_font(_hand)
 	return _italic if _style in [Style.MEMORY, Style.EVENT] else ThemeDB.fallback_font
+
+
+## Kézírás-betűtípus (OFL, fonts/): a latin alap mellé a latin-ext a magyar ékezetekhez (ő, ű).
+static func hand_font(hand: String) -> Font:
+	if _hand_fonts.has(hand):
+		return _hand_fonts[hand]
+	var n: String = HANDS.get(hand, "caveat")
+	var base_path := "res://fonts/%s-latin-400-normal.woff2" % n
+	if not ResourceLoader.exists(base_path):
+		return ThemeDB.fallback_font
+	var base: FontFile = load(base_path)
+	var ext: FontFile = load("res://fonts/%s-latin-ext-400-normal.woff2" % n)
+	var f := FontVariation.new()
+	f.base_font = base
+	f.fallbacks = [ext, ThemeDB.fallback_font]
+	_hand_fonts[hand] = f
+	return f
 
 
 func _text_height(t: String) -> float:
@@ -328,16 +351,17 @@ func _draw_body() -> void:
 				_body.draw_multiline_string(f, Vector2(0, fs + 4 - _scroll), txt, HORIZONTAL_ALIGNMENT_LEFT, _text_width(), fs, -1,
 					Color(0.1, 0.1, 0.12))
 			Style.LETTER:
-				var lh := f.get_height(fs)
+				var hf := _font_for_style()
+				var lh := hf.get_height(fs)
 				var n := int((_content_height() + _body.size.y) / lh) + 2
 				for i in n:
 					var ly := 28.0 + lh * (i + 1) - lh * 0.75 - _scroll
-					_body.draw_line(Vector2(10, ly), Vector2(730, ly), Color(0.55, 0.65, 0.8, 0.35), 1.0)
-				# Kézírás: anyád írása balra dől és kék; a hamis írás jobbra dől, sötétebb, merevebb.
-				var skew := -0.22 if _genuine else 0.2
-				var ink := Color(0.12, 0.2, 0.5) if _genuine else Color(0.08, 0.08, 0.15)
+					_body.draw_line(Vector2(10, ly), Vector2(730, ly), Color(0.55, 0.65, 0.8, 0.3), 1.0)
+				# Kézírás: anyád kerek, kék, enyhén balra hajló; a hamis szögletes, fekete, jobbra; Vida szürke, nyomtatott.
+				var skew: float = {"anya": -0.06, "hamis": 0.06, "vida": 0.0}.get(_hand, 0.0)
+				var ink: Color = {"anya": Color(0.12, 0.2, 0.55), "hamis": Color(0.06, 0.06, 0.1), "vida": Color(0.25, 0.25, 0.28)}.get(_hand, Color.BLACK)
 				_body.draw_set_transform_matrix(Transform2D(Vector2(1, 0), Vector2(skew, 1), Vector2(70, 28 - _scroll)))
-				_body.draw_multiline_string(f, Vector2.ZERO, txt, HORIZONTAL_ALIGNMENT_LEFT, 640, fs, -1, ink)
+				_body.draw_multiline_string(hf, Vector2.ZERO, txt, HORIZONTAL_ALIGNMENT_LEFT, 640, fs, -1, ink)
 				_body.draw_set_transform_matrix(Transform2D.IDENTITY)
 			Style.NEWS:
 				_body.draw_multiline_string(f, Vector2(0, fs + 4 - _scroll), txt, HORIZONTAL_ALIGNMENT_LEFT, _text_width(), fs, -1,
