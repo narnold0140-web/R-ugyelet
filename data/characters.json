@@ -1878,12 +1878,6 @@
           "a": "Én írtam? ...Nem emlékszem. De igaz. Most se nézzen a szemembe, fiam."
         }
       ],
-      "tells": {
-        "breath": true,
-        "shadow": "late",
-        "uv": "dry",
-        "cat": "purr"
-      },
       "hint": "Minden jel ellentmondásos. Dagi ismeri. Az árnyéka késik. A lehelete látszik.",
       "outcomes": {
         "let_in": "Vida a párkányról felvette a sapkáját, rád nézett, és elsétált a falu felé. Reggel a napló utolsó oldalán egy új bejegyzés volt, a te kézírásoddal, amit nem te írtál.",
@@ -1891,9 +1885,10 @@
         "isolate": "Nem kellett kísérni. Ő maga nyitotta ki a hátsó ajtót, kulccsal. – ÁTIRAT: VISSZAVÉVE"
       },
       "special": {
-        "button": "Kézírás-összevetés",
+        "button": "Aláírás-összevetés",
         "effect": "glitch",
-        "text": "A fiókból előveszed Vida levelét, és megkéred, írja le a nevét. Az „F” ugyanúgy hurkol, a „V” ugyanúgy dől. De a levélben a „Ferenc” után mindig pont volt. Most nincs. Vagy csak elfelejtette?"
+        "text": "Előveszed a fiókból Vida átadási jegyzőkönyvét, és megkéred, írja alá a szolgálati naplót. Az „F” ugyanúgy hurkol, a „V” ugyanúgy dől. A jegyzőkönyvön a „Ferenc” után pont áll. Most is tesz egyet, határozottan, ahogy mindig.",
+        "text_hasonmas": "Előveszed a fiókból Vida átadási jegyzőkönyvét, és megkéred, írja alá a szolgálati naplót. Az „F” ugyanúgy hurkol, a „V” ugyanúgy dől. A jegyzőkönyvön a „Ferenc” után pont áll. Most nincs a végén pont. Vida a papírra néz, és nem érti, mit keresel rajta."
       },
       "photo": [
         0.5,
@@ -1926,7 +1921,20 @@
             "határrendész őrmester"
           ]
         ]
-      }
+      },
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "late",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "smear",
+        "cat": "purr"
+      },
+      "human_seeded": true
     },
     {
       "id": "vak_gyuri",

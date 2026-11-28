@@ -299,6 +299,24 @@
             "Leveszi Vida sapkáját a párkányról, megforgatja a kezében, aztán visszateszi. Megsimogatja Dagit. Te felveszed a táskádat, és nem mondasz neki semmit.",
             "Amikor kilépsz, visszanézel az ablakra. Az új fiú közel hajol az üveghez, és ráteszi a tenyerét.\nAz üveg bepárásodik. Ezt látod, vagy ezt akarod látni."
           ]
+        },
+        {
+          "if": [
+            {
+              "char": "vida_ferenc",
+              "decision": "let_in"
+            },
+            {
+              "hasonmas": "vida_ferenc",
+              "is": false
+            }
+          ],
+          "pages": [
+            "A hetedik éjszaka után a Köd nem húzódik vissza a folyóra, csak elvékonyodik, mint a füst egy kialudt kályha fölött. A távközlő eszköz fél hatkor kattan utoljára: VÁLTÁS ÚTON.",
+            "Hatkor egy alak jön a falu felől a gáton, egyenruhában. Lassan jár, mint aki nem siet sehová. Ilyen járása annak van, aki huszonkét évig állt ebben a fülkében.",
+            "Vida belép, felveszi a sapkát a párkányról, megforgatja a kezében, aztán visszateszi. »Jól csinálta« mondja. Megsimogatja Dagit, leül veled szemben, és sokáig egyikőtök sem szól.",
+            "Amikor kilépsz, visszanézel az ablakra. Vida közel hajol az üveghez, és ráteszi a tenyerét.\nAz üveg bepárásodik a lehelete alatt. Vida elmosolyodik, és letörli a kabátujjával."
+          ]
         }
       ]
     },

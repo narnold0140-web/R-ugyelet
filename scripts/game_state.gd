@@ -45,6 +45,7 @@ var pending_news: Array = []  ## a következő éjszaka elején felolvasandó h�
 var tutorial_seen := {}
 var seed_value := 0          ## a játék sorsolásainak alapja (körülmények, UV, ellenőrzés)
 var complications := {}      ## char_id -> {type, detail}
+var seeded_hasonmas := {}    ## char_id -> bool: játékonként sorsolt kilét (pl. Vida)
 var uv_override := {}        ## char_id -> "runs" | "dry" | "smear"
 var stained := {}            ## char_id -> true: vízfoltos irat
 var note_override := {}      ## char_id -> új irat-megjegyzés ("" = nincs)
@@ -128,6 +129,10 @@ func roll(s: int) -> void:
 	note_override = {}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = s
+	seeded_hasonmas = {}
+	for id in characters:
+		if characters[id].get("human_seeded", false):
+			seeded_hasonmas[id] = absi(hash(str(s) + id)) % 2 == 0
 	# 0/b: éjszakánként 1–2 körülmény a sorsolható utazókra
 	var kinds: Array = complication_types.keys()
 	kinds.sort()
@@ -245,6 +250,8 @@ func intro_pages() -> Array:
 
 
 func is_hasonmas(ch: Dictionary):
+	if seeded_hasonmas.has(ch.get("id", "")):
+		return seeded_hasonmas[ch.id]
 	var h = ch.get("human")
 	if h is String and h.begins_with("depends:"):
 		var dep: String = h.substr(8)
@@ -881,6 +888,8 @@ func _cond_ok(c: Dictionary) -> bool:
 	if c.has("char"):
 		var ds: Array = c.decision if c.decision is Array else [c.decision]
 		return decisions.get(c.char, "") in ds
+	if c.has("hasonmas"):
+		return (is_hasonmas(characters.get(c.hasonmas, {})) == true) == bool(c["is"])
 	if c.has("stat"):
 		var v: int = {"guilt": guilt, "replaced": replaced, "isolated": isolated, "violations": violations,
 			"comfort": comfort}.get(c.stat, 0)
@@ -896,7 +905,8 @@ func _cond_ok(c: Dictionary) -> bool:
 ## A befejezés oldalai: ha egy változat feltétele teljesül (pl. Vidát visszaküldted), az kerül a helyére.
 func ending_pages(end_id: String) -> Array:
 	for v in endings[end_id].get("variants", []):
-		if _cond_ok(v["if"]):
+		var conds: Array = v["if"] if v["if"] is Array else [v["if"]]
+		if conds.all(func(c): return _cond_ok(c)):
 			return v.pages.duplicate()
 	return endings[end_id].pages.duplicate()
 

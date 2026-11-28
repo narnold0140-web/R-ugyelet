@@ -268,6 +268,17 @@ func _run() -> void:
 			lamp_e += 1 if gs.lamp_line_for(gs.characters.kardos_ilona, qi) != "" else 0
 	check(lamp_h > 5 and lamp_e == 0, "a Lámpás embert a Hasonmások emlegetik, az emberek nem (%d / %d)" % [lamp_h, lamp_e])
 
+	var vida_k := {}
+	for sd in 16:
+		gs.roll(sd)
+		vida_k[gs.is_hasonmas(gs.characters.vida_ferenc)] = true
+	check(vida_k.has(true) and vida_k.has(false), "Vida kiléte játékonként sorsolt")
+	gs.roll(3)
+	var vh = gs.is_hasonmas(gs.characters.vida_ferenc)
+	check(String(gs.tells(gs.characters.vida_ferenc).uv) == ("smear" if vh else "dry") or gs.uv_override.has("vida_ferenc"), "Vida jelei a kilétéhez igazodnak")
+	gs.decisions = {"vida_ferenc": "let_in"}
+	check(" ".join(gs.ending_pages("hajnal")).contains("bepárásodik") == (vh == false), "Hajnal: a beengedett Vida párája a kilététől függ")
+
 	# --- Tanácsi kartoték ---
 	gs.reset()
 	_no_random(gs)
