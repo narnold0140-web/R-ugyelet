@@ -30,6 +30,7 @@ var cat: Cat
 var guilt_level := 0
 var isolated_level := 0
 var heater_lit := true
+var heater_tex: TextureRect
 var lamp_flicker := 1.0
 var flashlight_pos: Variant = null
 var sash_open := false
@@ -53,8 +54,8 @@ var prop_rects := {
 	"door": Rect2(56, 88, 140, 586),
 	"radio": Rect2(696, 440, 102, 76),
 	"envelope": Rect2(872, 512, 84, 42),
-	"heater": Rect2(1030, 588, 70, 120),
-	"cat": Rect2(1104, 556, 150, 100),
+	"heater": Rect2(1032, 514, 104, 96),
+	"cat": Rect2(1124, 514, 150, 96),
 }
 
 
@@ -78,11 +79,13 @@ func _ready() -> void:
 	envelope_tex = _add_tex("res://art/props/envelope.png", prop_rects.envelope, Color(0.82, 0.8, 0.72))
 	envelope_tex.rotation = -0.06
 	envelope_tex.visible = false
+	# a kályha: az asztal jobb vége mellett, a gombsor és a felirat fölött (a festett kályhát takarja)
+	heater_tex = _add_tex("res://art/props/heater.png", prop_rects.heater, Color.WHITE)
 	props = Node2D.new()
 	props.draw.connect(_draw_props)
 	add_child(props)
 	cat = Cat.new()
-	cat.position = Vector2(1180, 644)
+	cat.position = Vector2(1198, 600)
 	add_child(cat)
 
 
@@ -332,11 +335,7 @@ func _draw_props() -> void:
 			props.draw_circle(rc, 30.0 + i * 16.0, Color(1.0, 0.8, 0.4, 0.07 * rg))
 	# Kályha: pislákoló narancs fény a padlón
 	var glow := (0.7 + 0.3 * sin(_t * 7.0) * sin(_t * 3.3)) if heater_lit else 0.0
-	if not heater_lit:  # kialudt: a festett kályha besötétül
-		props.draw_rect(prop_rects.heater, Color(0.02, 0.03, 0.03, 0.55))
-	else:  # a kályha üvegének pislákoló fénye
-		var hr: Rect2 = prop_rects.heater
-		props.draw_rect(Rect2(hr.position + Vector2(18, 44), Vector2(hr.size.x - 36, 40)), Color(1.0, 0.65, 0.25, 0.18 + 0.2 * glow))
+	heater_tex.modulate = Color(0.6 + 0.4 * glow, 0.55 + 0.3 * glow, 0.5 + 0.1 * glow) if heater_lit else Color(0.4, 0.42, 0.42)
 	if heater_lit:
 		var hc: Vector2 = prop_rects.heater.get_center()
 		for i in 4:
