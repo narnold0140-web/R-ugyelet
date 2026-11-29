@@ -100,6 +100,13 @@ for cid, c in chars.items():
         for k in sp.get("texts", {}):
             if k not in DEC:
                 err(w + ".special.texts", f"ismeretlen döntés: {k}")
+    sl = c.get("member_slots")
+    if sl is not None and sorted(sl) != list(range(len(c.get("twins", [])))):
+        err(w, "member_slots: a tagok helyeinek permutációja kell")
+    ms = c.get("member_slices")
+    if ms is not None:
+        if len(ms) != len(c.get("twins", [])) + 1 or ms[0] != 0 or ms[-1] != 1 or any(b <= a for a, b in zip(ms, ms[1:])):
+            err(w, "member_slices: növekvő, 0-tól 1-ig, tagok száma + 1 elem")
     for t in sp.get("by_hasonmas", {}):
         if t not in c.get("twins", []):
             err(w + ".special.by_hasonmas", f"nem csoporttag: {t}")

@@ -26,12 +26,25 @@ var _speaking := 0.0
 var _twitch_cd := 2.0
 var _shadow_target := Vector2(18, 6)
 var _light_on := false
+var members := 1                 ## csoportnál a tagok száma (a közös portré függőleges sávjai)
+var slices_x := []               ## a sávok határai a kép szélességének arányában (0 … 1)
+var slots := []                  ## twins-index -> a tag helye a képen balról (member_slots)
+var _slices := []                ## szeletelés után: [{node, mat, gone}]
 
 
 func setup(ch: Dictionary, t: Dictionary) -> void:
 	data = ch
 	anim = String(ch.get("anim", "still"))
 	late_shadow = t.get("shadow", "normal") == "late"
+	members = maxi(ch.get("twins", []).size(), 1)
+	slots = ch.get("member_slots", [])
+	if slots.size() != members:
+		slots = range(members)
+	slices_x = ch.get("member_slices", [])
+	if slices_x.size() != members + 1:
+		slices_x = []
+		for i in members + 1:
+			slices_x.append(float(i) / members)
 
 
 func _ready() -> void:
@@ -175,20 +188,95 @@ func set_glitch(v: float) -> void:
 	mat.set_shader_parameter("glitch", v)
 
 
-func leave(kind: String) -> void:
-	_light_on = false
+## A három távozás: beléptetve jobbra (a falu felé), visszairányítva egyenesen a ködbe,
+## elkülönítve balra (az ajtó, az elkülönítés helye felé).
+func _leave_tween(node: Node2D, m: ShaderMaterial, kind: String) -> Tween:
 	var tw := create_tween().set_parallel()
 	match kind:
 		"let_in":
-			tw.tween_property(self, "position:x", position.x + 520.0, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-			tw.tween_method(func(v): mat.set_shader_parameter("fade_in", v), 1.0, 0.0, 2.2)
+			tw.tween_property(node, "position:x", node.position.x + 520.0, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+			tw.tween_method(func(v): m.set_shader_parameter("fade_in", v), 1.0, 0.0, 2.2)
 		"return":
-			tw.tween_property(self, "scale", Vector2(0.7, 0.7), 2.8)
-			tw.tween_property(self, "modulate", Color(0.6, 0.65, 0.65), 2.8)
-			tw.tween_method(func(v): mat.set_shader_parameter("fade_in", v), 1.0, 0.0, 2.8)
+			tw.tween_property(node, "scale", node.scale * 0.7, 2.8)
+			tw.tween_property(node, "position:y", node.position.y - 24.0, 2.8)
+			tw.tween_property(node, "modulate", Color(0.6, 0.65, 0.65), 2.8)
+			tw.tween_method(func(v): m.set_shader_parameter("fade_in", v), 1.0, 0.0, 2.8)
 		_:
-			tw.tween_property(self, "position:x", position.x - 380.0, 1.8)
-			tw.tween_method(func(v): mat.set_shader_parameter("fade_in", v), 1.0, 0.0, 1.6)
+			tw.tween_property(node, "position:x", node.position.x - 380.0, 1.8)
+			tw.tween_method(func(v): m.set_shader_parameter("fade_in", v), 1.0, 0.0, 1.6)
+	return tw
+
+
+func leave(kind: String) -> void:
+	_light_on = false
+	if not _slices.is_empty():  # csoport: a még ott állók mind így mennek el
+		for i in _slices.size():
+			if not _slices[i].gone:
+				leave_member(slots.find(i), kind)
+		return
+	var tw := _leave_tween(self, mat, kind)
 	tw.chain().tween_callback(func():
 		left.emit()
 		queue_free())
+
+
+## Csoport: a twins-lista i-edik tagja a saját döntése szerint megy el (a képen a member_slots
+## szerinti helyén áll). Ha mind elment, jön a left jel.
+func leave_member(ti: int, kind: String) -> void:
+	_light_on = false
+	if _slices.is_empty():
+		_make_slices()
+	var i: int = int(slots[ti]) if ti >= 0 and ti < slots.size() else ti
+	if i < 0 or i >= _slices.size() or _slices[i].gone:
+		return
+	_slices[i].gone = true
+	var tw := _leave_tween(_slices[i].node, _slices[i].mat, kind)
+	tw.chain().tween_callback(func():
+		_slices[i].node.visible = false
+		if _slices.all(func(sl): return sl.gone and not sl.node.visible):
+			left.emit()
+			queue_free())
+
+
+func slices_ready() -> bool:
+	return not _slices.is_empty()
+
+
+## A közös portré szétvágása tagonként (függőleges sávok), a mostani helyzettel és mérettel.
+func _make_slices() -> void:
+	var tex: Texture2D = sprite.texture
+	var w := float(tex.get_width())
+	var h := float(tex.get_height())
+	# ha van tagonkénti, alakot követő maszkolt kép (tools/split_group.py), az a szelet
+	var masked := true
+	for i in members:
+		masked = masked and ResourceLoader.exists("res://art/characters/%s_m%d.png" % [String(data.id), i])
+	if masked:
+		for i in members:
+			var sp := Sprite2D.new()
+			sp.texture = load("res://art/characters/%s_m%d.png" % [String(data.id), i])
+			sp.scale = sprite.scale
+			sp.offset = sprite.offset
+			var m: ShaderMaterial = mat.duplicate()
+			sp.material = m
+			add_child(sp)
+			_slices.append({"node": sp, "mat": m, "gone": false})
+		sprite.visible = false
+		shadow.visible = false
+		return
+	for i in members:
+		var x0: float = slices_x[i] * w
+		var x1: float = slices_x[i + 1] * w
+		var sp := Sprite2D.new()
+		sp.texture = tex
+		sp.region_enabled = true
+		sp.region_rect = Rect2(x0, 0, x1 - x0, h)
+		sp.scale = sprite.scale
+		sp.offset = sprite.offset
+		sp.position = Vector2(((x0 + x1) / 2.0 - w / 2.0) * sprite.scale.x, 0)
+		var m: ShaderMaterial = mat.duplicate()
+		sp.material = m
+		add_child(sp)
+		_slices.append({"node": sp, "mat": m, "gone": false})
+	sprite.visible = false
+	shadow.visible = false

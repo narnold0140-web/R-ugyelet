@@ -7,6 +7,7 @@ func _ready() -> void:
 	var night := int(args[1]) if args.size() > 1 else 1
 	var vi := int(args[2]) if args.size() > 2 else 0
 	var mode := args[3] if args.size() > 3 else ""
+	var arg_key := args[4] if args.size() > 4 else "let_in"
 	var main = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
 	await get_tree().create_timer(0.3).timeout
@@ -145,6 +146,11 @@ func _ready() -> void:
 			break
 		await get_tree().create_timer(0.25).timeout
 	await get_tree().create_timer(0.5).timeout
+	if mode == "groupleave":  # csoport: az első tag döntése után ő elindul, a többi marad
+		var keys := String(arg_key).split(",")
+		for k in keys:  # több döntés egymás után (vesszővel): pl. isolate,let_in
+			booth._decide(k)
+			await get_tree().create_timer(1.6).timeout
 	if mode == "reason":
 		booth._ask_reason()
 		await get_tree().create_timer(0.3).timeout

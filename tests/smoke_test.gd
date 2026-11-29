@@ -669,8 +669,18 @@ func _run() -> void:
 			break
 		if booth.ch.id == "menyasszony":
 			check(gs.decisions.get("kerekes_jani") == "let_in", "a Menyasszony csak a vőlegény után jön")
+		var was_twins: bool = booth.ch.get("id", "") == "novak_ikrek" and booth._twin_step == 0
+		var vi_before: int = gs.visitor_index
 		booth._decide("let_in")
 		await _frames(5)
+		if was_twins:
+			for i in 200:
+				if gs.decisions.has("novak_edit"):
+					break
+				await _frames(1)
+			check(booth.visitor != null and booth.visitor.slices_ready() and booth.visitor._slices[0].gone and not booth.visitor._slices[1].gone,
+				"ikrek: az első döntés után csak Edit indul el, Erzsi marad")
+			check(gs.visitor_index == vi_before, "ikrek: a sorszám az első döntés után még nem lép")
 	for i in 300:
 		if result.ending != "" or not is_instance_valid(booth):
 			break

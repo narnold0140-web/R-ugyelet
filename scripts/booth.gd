@@ -590,9 +590,13 @@ func _decide(key: String, reason := "E") -> void:
 	Input.vibrate_handheld(80)
 	await get_tree().create_timer(0.9).timeout
 	if not twins.is_empty() and _twin_step < twins.size() - 1:
-		# csoport (ikrek, Kórus): egyenként döntesz; a portré csak az utolsó döntés után megy el
+		# csoport (ikrek, Kórus): egyenként döntesz; minden tag a róla hozott döntés szerint megy el
 		var cur: Dictionary = gs.visitor_view(gs.characters[twins[_twin_step]])
 		gs.decide(cur, GS_DECISION[key], reason, false)
+		if visitor:
+			visitor.leave_member(_twin_step, key)
+		if key == "isolate":
+			env.door_flash()
 		_twin_keys.append(key)
 		_twin_step += 1
 		# a következő tag nevét most rögzítjük: a reakció alatt már újabb döntés is jöhet
@@ -602,6 +606,7 @@ func _decide(key: String, reason := "E") -> void:
 		await _inspection_reaction()
 		_say("", "%s döntése megvan. Most %s következik." % [cur.name, next_name])
 		return
+	var last_key := key  ## a csoport utolsó tagjáról hozott döntés: ő erre megy el
 	var people := [decided] if twins.is_empty() else [gs.visitor_view(gs.characters[twins[-1]])]
 	var was_human: bool = gs.is_hasonmas(people[0]) == false
 	gs.decide(people[0], GS_DECISION[key], reason)
@@ -614,7 +619,7 @@ func _decide(key: String, reason := "E") -> void:
 				was_human = true
 			parts.append("%s %s." % [String(gs.characters[twins[i]].name).split(" (")[0], TWIN_VERB[_twin_keys[i]]])
 		_say("", " ".join(parts))
-		if "isolate" in _twin_keys:
+		if last_key == "isolate":
 			env.door_flash()
 		var same: bool = _twin_keys.all(func(k2): return k2 == _twin_keys[0])
 		key = _twin_keys[0] if same else ("return" if "return" in _twin_keys else _twin_keys[-1])
@@ -642,7 +647,10 @@ func _decide(key: String, reason := "E") -> void:
 					env.door_dark = true
 					_say("", "Bakó Imre belép, és leül. Az ajtó alatti fény egy pillanat alatt kialszik.")
 	if visitor:
-		visitor.leave(key)
+		if twins.is_empty():
+			visitor.leave(key)
+		else:
+			visitor.leave_member(twins.size() - 1, last_key)
 		await visitor.left
 		visitor = null
 	env.close_sash()
