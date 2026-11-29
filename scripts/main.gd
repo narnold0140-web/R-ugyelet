@@ -25,6 +25,17 @@ func _ready() -> void:
 	_show_menu()
 
 
+## Weben (Android Chrome) az első érintésre teljes képernyő: eltűnik a címsor és a navigációs sáv.
+## Telepítve (PWA, display: fullscreen) eleve teljes képernyő; a böngésző csak felhasználói
+## műveletre engedi, ezért az első koppintásig várunk.
+func _input(event: InputEvent) -> void:
+	if not OS.has_feature("web"):
+		return
+	if (event is InputEventScreenTouch or event is InputEventMouseButton) and event.pressed:
+		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+
 ## Álló tájolásban kérjük az elfordítást (Safariban a tájolás nem zárolható).
 func _build_rotate_notice() -> void:
 	var layer := CanvasLayer.new()
