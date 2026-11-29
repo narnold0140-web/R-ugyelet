@@ -36,7 +36,7 @@ func _input(event: InputEvent) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 
-## Álló tájolásban kérjük az elfordítást (Safariban a tájolás nem zárolható).
+## Álló tájolásban Vida cetlije kéri az elfordítást (Safariban a tájolás nem zárolható).
 func _build_rotate_notice() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 100
@@ -46,17 +46,44 @@ func _build_rotate_notice() -> void:
 	notice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	notice.mouse_filter = Control.MOUSE_FILTER_STOP
 	layer.add_child(notice)
+	var note := Control.new()  # papírcetli, kicsit ferdén
+	note.position = Vector2(340, 200)
+	note.size = Vector2(600, 320)
+	note.pivot_offset = note.size / 2.0
+	note.rotation = deg_to_rad(-3.0)
+	note.draw.connect(func():
+		note.draw_rect(Rect2(Vector2(8, 10), note.size), Color(0, 0, 0, 0.4))
+		note.draw_rect(Rect2(Vector2.ZERO, note.size), Color(0.9, 0.87, 0.76))
+		note.draw_circle(Vector2(note.size.x / 2.0, 18), 8, Color(0.7, 0.55, 0.25)))
+	notice.add_child(note)
 	var lbl := Label.new()
-	lbl.text = "Fordítsd el a telefont\n(fekvő helyzet)"
-	lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lbl.text = "Fordítsd el, fiam,\nígy nem látod az ablakot.\n– V. F."
+	lbl.position = Vector2(30, 40)
+	lbl.size = Vector2(540, 260)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 64)
-	notice.add_child(lbl)
+	lbl.add_theme_font_override("font", Overlay.hand_font("vida"))
+	lbl.add_theme_font_size_override("font_size", 46)
+	lbl.add_theme_color_override("font_color", Color(0.15, 0.17, 0.3))
+	note.add_child(lbl)
+	notice.visible = false
+	var fade: Array = [null]
 	var update := func():
 		# a valódi ablak számít: a játék belső mérete (keep) mindig 16:9
 		var ws := DisplayServer.window_get_size()
-		notice.visible = ws.y > ws.x
+		var want := ws.y > ws.x
+		if want == (notice.visible and notice.modulate.a > 0.5):
+			return
+		if fade[0] and (fade[0] as Tween).is_valid():
+			(fade[0] as Tween).kill()
+		if want:
+			notice.visible = true
+		var tw := notice.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tw.tween_property(notice, "modulate:a", 1.0 if want else 0.0, 0.2)
+		if not want:
+			tw.tween_callback(func(): notice.visible = false)
+		fade[0] = tw
+	notice.modulate.a = 0.0
 	get_viewport().size_changed.connect(update)
 	update.call()
 

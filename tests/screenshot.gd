@@ -116,7 +116,7 @@ func _ready() -> void:
 		get_viewport().get_texture().get_image().save_png(out.replace(".png", "_radio.png"))
 		booth.overlay.skip()
 		booth._open_menu()
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(2.5).timeout
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(out.replace(".png", "_menu.png"))
 		get_tree().paused = false

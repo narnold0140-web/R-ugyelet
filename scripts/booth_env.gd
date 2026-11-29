@@ -47,6 +47,9 @@ var envelope_visible := false:  ## anyád levelei a borítékban
 var envelope_tex: TextureRect
 var _radio_pulse := 0.0
 var dark_overlay: ColorRect
+var blackout: ColorRect          ## folytatáskor: a fülke sötétből „gyullad fel” (light_up)
+var heater_k := 1.0              ## a kályha fényének szorzója (0 = még nem ég)
+var door_k := 1.0                ## az ajtó alatti fény szorzója
 var door_dark := false   ## a Lámpás ember hazament: az ajtó alatti fény kialszik
 
 ## Érinthető tárgyak (a festett kép valódi tárgyain)
@@ -84,6 +87,12 @@ func _ready() -> void:
 	props = Node2D.new()
 	props.draw.connect(_draw_props)
 	add_child(props)
+	blackout = ColorRect.new()
+	blackout.size = Vector2(W, H)
+	blackout.color = Color(0.01, 0.012, 0.01, 1.0)
+	blackout.modulate.a = 0.0
+	blackout.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(blackout)
 	cat = Cat.new()
 	cat.position = Vector2(1198, 600)
 	add_child(cat)
@@ -334,8 +343,9 @@ func _draw_props() -> void:
 		for i in 4:
 			props.draw_circle(rc, 30.0 + i * 16.0, Color(1.0, 0.8, 0.4, 0.07 * rg))
 	# Kályha: pislákoló narancs fény a padlón
-	var glow := (0.7 + 0.3 * sin(_t * 7.0) * sin(_t * 3.3)) if heater_lit else 0.0
-	heater_tex.modulate = Color(0.6 + 0.4 * glow, 0.55 + 0.3 * glow, 0.5 + 0.1 * glow) if heater_lit else Color(0.4, 0.42, 0.42)
+	var glow := ((0.7 + 0.3 * sin(_t * 7.0) * sin(_t * 3.3)) if heater_lit else 0.0) * heater_k
+	var cold := Color(0.4, 0.42, 0.42)
+	heater_tex.modulate = cold.lerp(Color(0.6 + 0.4 * glow, 0.55 + 0.3 * glow, 0.5 + 0.1 * glow), heater_k) if heater_lit else cold
 	if heater_lit:
 		var hc: Vector2 = prop_rects.heater.get_center()
 		for i in 4:
@@ -413,7 +423,7 @@ func _draw_door_light() -> void:
 		var cyc := fmod(_t, 15.0)
 		if cyc < 0.9:
 			shadow = 0.25 + 0.75 * absf(cyc - 0.45) / 0.45
-	var k := pulse * shadow + _door_flash * 2.5
+	var k := (pulse * shadow + _door_flash * 2.5) * door_k
 	var col := Color(1.0, 0.85, 0.55)
 	var base := clampf(0.35 + lv * 0.08, 0.35, 1.0) * k
 	var w := 1.5 + minf(lv, 9) * 0.9
@@ -466,3 +476,23 @@ func _draw_door_light() -> void:
 ## Átadáskor: az ajtó felvillan, aztán visszahalványul az új fokozatra.
 func door_flash() -> void:
 	_door_flash = 1.0
+
+
+## Folytatáskor a fülke sötétből indul (a fények kialudtak, amíg nem voltál itt).
+func lights_off() -> void:
+	move_child(blackout, -1)  # mindent takar (a macskát is)
+	blackout.modulate.a = 0.86
+	heater_k = 0.0
+	door_k = 0.0
+
+
+## A fények egyenként felgyulladnak: rádió → lámpa → kályha → az ajtó alatti fény.
+## A rádió zúgását a Booth írja a rádió-sávba; itt csak a fények.
+func light_up() -> void:
+	radio_pulse()
+	var tw := create_tween()
+	tw.tween_interval(0.6)
+	tw.tween_property(blackout, "modulate:a", 0.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)  # a lámpa
+	tw.tween_property(self, "heater_k", 1.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)  # a kályha
+	tw.tween_property(self, "door_k", 1.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)  # az ajtó
+	await tw.finished

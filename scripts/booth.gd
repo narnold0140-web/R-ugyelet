@@ -223,83 +223,283 @@ func _build_ui() -> void:
 	radio_sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(radio_sub)
 	var menu_btn := Button.new()
-	menu_btn.text = "Menü"
+	menu_btn.text = "Cigi szünet"
 	menu_btn.position = Vector2(16, 8)
 	menu_btn.custom_minimum_size = Vector2(120, 56)
-	menu_btn.add_theme_font_size_override("font_size", 22)
+	menu_btn.add_theme_font_size_override("font_size", 20)
 	menu_btn.pressed.connect(_open_menu)
 	add_child(menu_btn)
 	_set_inspect_enabled(false)
 
 
-# --- Menü: mentés három helyre, kilépés ----------------------------------------
+# --- Cigi szünet: a szolgálati napló (mentés három helyre, kilépés) -------------
 
+const BOOK := Rect2(300, 34, 680, 652)   ## a napló a képernyőn
+var _menu_tween: Tween
+var _menu_closing := false
+var _menu_book: Control
+var _menu_dim: ColorRect
+
+
+## Nyitás: a fülke elsötétül (lehajtod a fejed az asztal fölé), a napló lentről felcsúszik,
+## a lap sorai lépcsőzve jelennek meg. Bezárás közben újranyitva onnan fordul vissza, ahol tart.
 func _open_menu() -> void:
-	if menu_panel:
-		menu_panel.queue_free()
 	get_tree().paused = true
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	menu_panel = ColorRect.new()
-	menu_panel.color = Color(0, 0, 0, 0.86)
+	if menu_panel and _menu_closing:
+		_menu_closing = false
+		_menu_animate(true)
+		return
+	if menu_panel:
+		return
+	_menu_closing = false
+	menu_panel = Control.new()
 	menu_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	menu_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(menu_panel)
+	_menu_dim = ColorRect.new()
+	_menu_dim.color = Color(0, 0, 0, 0.55)
+	_menu_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_menu_dim.modulate.a = 0.0
+	menu_panel.add_child(_menu_dim)
+	_menu_book = Control.new()
+	_menu_book.position = BOOK.position + Vector2(0, 12)
+	_menu_book.size = BOOK.size
+	_menu_book.modulate.a = 0.0
+	_menu_book.draw.connect(_draw_book)
+	menu_panel.add_child(_menu_book)
+	_add_cigarette(_menu_book)
 	var box := VBoxContainer.new()
-	box.position = Vector2(340, 70)
-	box.custom_minimum_size = Vector2(600, 0)
-	box.add_theme_constant_override("separation", 10)
-	menu_panel.add_child(box)
+	box.position = Vector2(66, 34)
+	box.custom_minimum_size = Vector2(BOOK.size.x - 110, 0)
+	box.add_theme_constant_override("separation", 8)
+	_menu_book.add_child(box)
+	var ink := Color(0.14, 0.13, 0.12)
 	var t := Label.new()
-	t.text = "SZÜNET"
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.add_theme_font_size_override("font_size", 44)
+	t.text = "SZOLGÁLATI NAPLÓ – CIGI SZÜNET"
+	t.add_theme_font_size_override("font_size", 30)
+	t.add_theme_color_override("font_color", ink)
 	box.add_child(t)
-	var note := Label.new()
-	note.text = "A mentés az aktuális utazó érkezésétől folytatódik.\nA már feltett kérdések és próbák nem maradnak meg.\nSzolgálati szám: %d" % GameState.seed_value
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	note.add_theme_font_size_override("font_size", 20)
-	note.add_theme_color_override("font_color", Color(0.7, 0.68, 0.6))
-	box.add_child(note)
+	var seed_lbl := Label.new()  # gépelve, mozdulatlanul
+	seed_lbl.text = "Szolgálati szám: %d\nA mentés az aktuális utazó érkezésétől folytatódik." % GameState.seed_value
+	seed_lbl.add_theme_font_size_override("font_size", 19)
+	seed_lbl.add_theme_color_override("font_color", Color(0.3, 0.28, 0.25))
+	box.add_child(seed_lbl)
 	for sl in ["1", "2", "3"]:
-		var b := Button.new()
-		b.text = "Mentés – %s. hely  (%s)" % [sl, GameState.slot_info(sl)]
-		b.custom_minimum_size = Vector2(600, 76)
-		b.add_theme_font_size_override("font_size", 24)
-		b.pressed.connect(_save_slot.bind(sl, b))
-		box.add_child(b)
-	var cont := Button.new()
-	cont.text = "Folytatás"
-	cont.custom_minimum_size = Vector2(600, 76)
-	cont.add_theme_font_size_override("font_size", 26)
+		box.add_child(_save_row(sl))
+	var cont := _book_button("Folytatás – vissza a fülkébe")
 	cont.pressed.connect(_close_menu)
 	box.add_child(cont)
-	var quit := Button.new()
-	quit.text = "Kilépés a menübe"
-	quit.custom_minimum_size = Vector2(600, 76)
-	quit.add_theme_font_size_override("font_size", 26)
+	var quit := _book_button("Kilépés a menübe")
 	quit.pressed.connect(func():
 		GameState.save("auto")
 		_close_menu()
 		quit_to_menu.emit())
 	box.add_child(quit)
+	# a lap sorai lépcsőzve, 80 ms-onként
+	var i := 0
+	for c in box.get_children():
+		c.modulate.a = 0.0
+		var tw := c.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tw.tween_interval(0.12 + i * 0.08)
+		tw.tween_property(c, "modulate:a", 1.0, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		i += 1
+	_menu_animate(true)
 
 
-func _save_slot(sl: String, b: Button) -> void:
-	if GameState.has_save(sl) and not b.has_meta("confirm"):
-		b.set_meta("confirm", true)
-		b.text = "Felülírod a(z) %s. helyet? Koppints újra." % sl
+func _menu_animate(open: bool) -> void:
+	if _menu_tween and _menu_tween.is_valid():
+		_menu_tween.kill()
+	_menu_tween = menu_panel.create_tween().set_parallel().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	var d := 0.3 if open else 0.15
+	var ease := Tween.EASE_OUT if open else Tween.EASE_IN
+	_menu_tween.tween_property(_menu_dim, "modulate:a", 1.0 if open else 0.0, 0.2 if open else 0.15)
+	_menu_tween.tween_property(_menu_book, "modulate:a", 1.0 if open else 0.0, d).set_trans(Tween.TRANS_CUBIC).set_ease(ease)
+	_menu_tween.tween_property(_menu_book, "position:y", BOOK.position.y + (0.0 if open else 12.0), d).set_trans(Tween.TRANS_CUBIC).set_ease(ease)
+	if not open:
+		_menu_tween.chain().tween_callback(func():
+			if _menu_closing and menu_panel:
+				menu_panel.queue_free()
+				menu_panel = null
+				_menu_closing = false
+				get_tree().paused = false)
+
+
+func _book_button(text: String) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.custom_minimum_size = Vector2(0, 62)
+	b.add_theme_font_size_override("font_size", 24)
+	var n := StyleBoxFlat.new()
+	n.bg_color = Color(0, 0, 0, 0)
+	n.border_color = Color(0.4, 0.5, 0.65, 0.55)
+	n.border_width_bottom = 2
+	n.content_margin_left = 8
+	var h: StyleBoxFlat = n.duplicate()
+	h.bg_color = Color(0.3, 0.25, 0.15, 0.08)
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", h)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(c, Color(0.14, 0.13, 0.12))
+	return b
+
+
+## Egy mentési sor: a gomb, mellette az „IKTATVA” bélyegző (ha van mentés), alatta Vida megjegyzése.
+func _save_row(sl: String) -> Control:
+	var row := Control.new()
+	row.custom_minimum_size = Vector2(0, 84)
+	var b := _book_button("Mentés – %s. hely" % sl)
+	b.size = Vector2(BOOK.size.x - 110, 62)
+	row.add_child(b)
+	var info := Label.new()
+	info.position = Vector2(10, 40)
+	info.text = GameState.slot_info(sl)
+	info.add_theme_font_size_override("font_size", 16)
+	info.add_theme_color_override("font_color", Color(0.35, 0.32, 0.28))
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(info)
+	var note := Label.new()  # felülírás előtti megerősítés: Vida kézírása
+	note.position = Vector2(250, 44)
+	note.add_theme_font_override("font", Overlay.hand_font("vida"))
+	note.add_theme_font_size_override("font_size", 20)
+	note.add_theme_color_override("font_color", Color(0.15, 0.2, 0.45))
+	note.visible = false
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(note)
+	row.set_meta("info", info)
+	row.set_meta("note", note)
+	b.pressed.connect(_save_slot.bind(sl, row))
+	if GameState.has_save(sl):
+		_stamp_row(row, sl, false)
+	return row
+
+
+## „IKTATVA” bélyegző a sor jobb szélén. animate: 1,15-ről leül, áttűnve, túllendülés nélkül.
+func _stamp_row(row: Control, sl: String, animate: bool) -> void:
+	if row.has_meta("stamp"):
+		(row.get_meta("stamp") as Node).queue_free()
+	var st := Label.new()
+	var parts := GameState.slot_info(sl).split(" · ")
+	st.text = "IKTATVA\n" + (" · ".join(parts.slice(0, 2)) if parts.size() >= 2 else GameState.slot_info(sl))
+	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	st.add_theme_font_size_override("font_size", 15)
+	st.add_theme_color_override("font_color", Color(0.7, 0.12, 0.1, 0.85))
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0, 0, 0, 0)
+	sb.border_color = Color(0.7, 0.12, 0.1, 0.8)
+	sb.set_border_width_all(3)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	st.add_theme_stylebox_override("normal", sb)
+	st.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	st.position = Vector2(BOOK.size.x - 360, 6)
+	st.size = Vector2(240, 58)
+	st.pivot_offset = st.size / 2.0
+	st.rotation = deg_to_rad(-6.0 + float(int(sl)) * 2.5)  # helyenként állandó szög
+	row.add_child(st)
+	row.set_meta("stamp", st)
+	if animate:
+		st.scale = Vector2(1.15, 1.15)
+		st.modulate.a = 0.0
+		var tw := st.create_tween().set_parallel().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tw.tween_property(st, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(st, "modulate:a", 1.0, 0.12)
+		Input.vibrate_handheld(40)
+
+
+func _save_slot(sl: String, row: Control) -> void:
+	var note: Label = row.get_meta("note")
+	if GameState.has_save(sl) and not row.has_meta("confirm"):
+		row.set_meta("confirm", true)
+		note.text = "Már van itt valami. Koppints újra, ha felülírod."
+		note.visible = true
 		return
 	GameState.save(sl)
-	if b.has_meta("confirm"):
-		b.remove_meta("confirm")
-	b.text = "Mentve – %s. hely  (%s)" % [sl, GameState.slot_info(sl)]
+	if row.has_meta("confirm"):
+		row.remove_meta("confirm")
+	note.visible = false
+	(row.get_meta("info") as Label).text = GameState.slot_info(sl)
+	_stamp_row(row, sl, true)
+
+
+## A napló lapja: kemény, sötétzöld fedél, krémszínű vonalas lap, piros margóvonal.
+func _draw_book() -> void:
+	var r := Rect2(Vector2.ZERO, BOOK.size)
+	_menu_book.draw_rect(Rect2(r.position + Vector2(8, 10), r.size), Color(0, 0, 0, 0.45))
+	_menu_book.draw_rect(r, Color(0.13, 0.2, 0.15))
+	var page := r.grow(-14)
+	_menu_book.draw_rect(page, Color(0.9, 0.87, 0.77))
+	for y in range(int(page.position.y) + 40, int(page.end.y) - 6, 31):
+		_menu_book.draw_line(Vector2(page.position.x + 6, y), Vector2(page.end.x - 6, y), Color(0.45, 0.55, 0.7, 0.35), 1.0)
+	_menu_book.draw_line(Vector2(page.position.x + 40, page.position.y), Vector2(page.position.x + 40, page.end.y), Color(0.75, 0.25, 0.2, 0.55), 2.0)
+
+
+## Parázsló cigaretta a hamutartóban, a lap jobb alsó sarkában: lassan felszálló füst, pislákoló parázs.
+func _add_cigarette(book: Control) -> void:
+	var tray := Node2D.new()
+	tray.position = Vector2(BOOK.size.x - 92, BOOK.size.y - 70)
+	tray.process_mode = Node.PROCESS_MODE_ALWAYS
+	book.add_child(tray)
+	var tt := [0.0]
+	tray.draw.connect(func():
+		tray.draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.45))
+		tray.draw_circle(Vector2(0, 30), 46, Color(0.32, 0.3, 0.28))
+		tray.draw_circle(Vector2(0, 30), 36, Color(0.18, 0.17, 0.16))
+		tray.draw_set_transform(Vector2.ZERO)
+		tray.draw_line(Vector2(-30, 12), Vector2(26, 4), Color(0.93, 0.9, 0.84), 7.0)  # cigaretta
+		tray.draw_line(Vector2(-30, 12), Vector2(-14, 10), Color(0.8, 0.6, 0.35), 7.0)  # füstszűrő
+		var ember := 0.75 + 0.25 * sin(tt[0] * 2.3) * sin(tt[0] * 0.9)
+		tray.draw_circle(Vector2(28, 4), 4.5, Color(1.0, 0.35 + 0.25 * ember, 0.1, 0.6 + 0.4 * ember)))
+	tray.set_process(true)
+	var smoke := CPUParticles2D.new()
+	smoke.process_mode = Node.PROCESS_MODE_ALWAYS
+	smoke.position = Vector2(30, 0)
+	smoke.amount = 26
+	smoke.lifetime = 4.0
+	smoke.direction = Vector2(0.15, -1)
+	smoke.spread = 8.0
+	smoke.gravity = Vector2(4, -6)
+	smoke.initial_velocity_min = 14.0
+	smoke.initial_velocity_max = 22.0
+	smoke.scale_amount_min = 5.0
+	smoke.scale_amount_max = 11.0
+	var grad := Gradient.new()
+	grad.set_color(0, Color(0.38, 0.38, 0.36, 0.55))
+	grad.set_color(1, Color(0.5, 0.5, 0.48, 0.0))
+	smoke.color_ramp = grad
+	var puff := GradientTexture2D.new()  # puha, kerek füstfolt (nem négyzet)
+	puff.width = 32
+	puff.height = 32
+	puff.fill = GradientTexture2D.FILL_RADIAL
+	puff.fill_from = Vector2(0.5, 0.5)
+	puff.fill_to = Vector2(1.0, 0.5)
+	var pg := Gradient.new()
+	pg.set_color(0, Color(1, 1, 1, 1))
+	pg.set_color(1, Color(1, 1, 1, 0))
+	puff.gradient = pg
+	smoke.texture = puff
+	smoke.scale_amount_min = 0.35
+	smoke.scale_amount_max = 0.8
+	tray.add_child(smoke)
+	var ticker := Timer.new()  # a parázs pislákolása (szünetben is)
+	ticker.wait_time = 0.05
+	ticker.process_mode = Node.PROCESS_MODE_ALWAYS
+	ticker.autostart = true
+	ticker.timeout.connect(func():
+		tt[0] += 0.05
+		tray.queue_redraw())
+	tray.add_child(ticker)
 
 
 func _close_menu() -> void:
-	get_tree().paused = false
-	if menu_panel:
-		menu_panel.queue_free()
-		menu_panel = null
+	if not menu_panel:
+		get_tree().paused = false
+		return
+	_menu_closing = true
+	_menu_animate(false)
 
 
 func _btn(parent: Control, t: String, cb: Callable, toggle := false) -> Button:
@@ -401,9 +601,13 @@ func start_night(resume := false) -> void:
 	_say("", "")
 	_refresh_ui()
 	if resume and gs.night_started:
+		# folytatás: a fülke sötétből indul, a fények egyenként gyulladnak fel
+		env.lights_off()
 		overlay.show_pages([{"style": Overlay.Style.TITLE, "title": "%d. ÉJSZAKA" % gs.night, "text": gs.date_string()}])
 		await overlay.finished
 		Music.play("night_%d" % gs.night)
+		radio_say("…zúgás… recsegés…")
+		await env.light_up()
 		next_visitor()
 		return
 	if gs.night == 4 and gs.isolated >= 5:  # az Ügyelet érdeklődik: a zöld kabátos már most jön

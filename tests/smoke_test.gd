@@ -643,6 +643,37 @@ func _run() -> void:
 	await _frames(1)
 	check(booth.speaker.text == "A hátsó ajtó mögül" and gs.characters.tucsok.behind_door.has(booth._sub_full), "ajtóra koppintva: az átadott Tücsök a kémlelőnyíláson át")
 	check(booth._peep != null and booth._peep.visible, "a kémlelőnyílás-kép látszik")
+	# Cigi szünet: a szolgálati napló
+	var cigi := booth.get_children().filter(func(n): return n is Button and n.text == "Cigi szünet")
+	check(cigi.size() == 1, "a felső gomb: Cigi szünet")
+	booth._open_menu()
+	await get_tree().create_timer(0.6).timeout
+	check(booth.menu_panel != null and booth._menu_book.modulate.a > 0.95 and booth._menu_book.position.y == booth.BOOK.position.y, "a napló felcsúszva kinyílt")
+	var nbox: VBoxContainer = booth._menu_book.get_children().filter(func(n): return n is VBoxContainer)[0]
+	check(String((nbox.get_child(1) as Label).text).contains("Szolgálati szám: %d" % gs.seed_value), "a napló fejlécében a szolgálati szám")
+	booth._save_slot("2", nbox.get_child(3))
+	check(nbox.get_child(3).has_meta("stamp"), "mentéskor IKTATVA bélyegző a sor mellett")
+	booth._close_menu()
+	booth._open_menu()  # bezárás közben újra: visszafordul, nem lesz két napló
+	await get_tree().create_timer(0.6).timeout
+	check(booth.get_children().filter(func(n): return n == booth.menu_panel).size() == 1 and not booth._menu_closing and booth._menu_book.modulate.a > 0.95, "gyors zárás-nyitás: egy napló, újra nyitva")
+	booth._close_menu()
+	await get_tree().create_timer(0.6).timeout
+	check(booth.menu_panel == null and not get_tree().paused, "a napló bezárult, a játék megy tovább")
+	booth._open_menu()
+	await get_tree().create_timer(0.6).timeout
+	nbox = booth._menu_book.get_children().filter(func(n): return n is VBoxContainer)[0]
+	check(nbox.get_child(3).has_meta("stamp"), "újranyitáskor az IKTATVA bélyegző ott marad")
+	booth._close_menu()
+	await get_tree().create_timer(0.6).timeout
+	for pth in [gs._slot_path("2"), gs._slot_path("2") + ".bak"]:
+		if FileAccess.file_exists(pth):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(pth))
+	# folytatáskor a fények egyenként gyulladnak fel
+	booth.env.lights_off()
+	check(booth.env.heater_k == 0.0 and booth.env.door_k == 0.0 and booth.env.blackout.modulate.a > 0.8, "folytatás: a fülke sötétből indul")
+	await booth.env.light_up()
+	check(booth.env.heater_k == 1.0 and booth.env.door_k == 1.0 and booth.env.blackout.modulate.a < 0.01, "a fények felgyulladtak (lámpa, kályha, ajtó)")
 	var long_text := "\n\n".join(PackedStringArray(range(40).map(func(i): return "Hosszú sor %d, ami nem fér ki egy képernyőre." % i)))
 	booth.overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "TESZT", "text": long_text}, {"style": Overlay.Style.TITLE, "title": "VÉGE"}])
 	await _frames(2)
