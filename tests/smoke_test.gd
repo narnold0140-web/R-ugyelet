@@ -637,6 +637,22 @@ func _run() -> void:
 	booth._on_prop("envelope")
 	await _frames(2)
 	check(booth.overlay.visible and booth.overlay._style == Overlay.Style.LETTER and booth.overlay._history.size() == 1, "a boríték a legutolsó levélen nyílik, az előző visszalapozható")
+	check(Music.current == "letter", "a borítékra koppintva a levél-zene szól")
+	booth.overlay._queue.clear()
+	booth.overlay._next()
+	check(Music.current == "night_2", "a levelek bezárása után vissza az éjszaka zenéje")
+	# a reggeli oldalsorban csak a levéllapnál szól a levél-zene
+	booth.overlay.show_pages([{"style": Overlay.Style.TITLE, "title": "TESZT"},
+		{"style": Overlay.Style.LETTER, "title": "Levél", "text": "Fiam!", "genuine": true},
+		{"style": Overlay.Style.TELEX, "title": "ÁTIRAT", "text": "X"}])
+	var on_title: String = Music.current
+	booth.overlay._next()
+	var on_letter: String = Music.current
+	booth.overlay._next()
+	check(on_title == "night_2" and on_letter == "letter" and Music.current == "night_2", "levél-zene csak a levéllapnál (cím: %s, levél: %s, telex: %s)" % [on_title, on_letter, Music.current])
+	booth.overlay._next()
+	booth._open_diary()
+	check(Music.current == "night_2", "Vida naplójánál nincs levél-zene")
 	booth.overlay._queue.clear()
 	booth.overlay._next()
 	booth._on_prop("door")

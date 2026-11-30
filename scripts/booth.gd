@@ -74,6 +74,8 @@ func _ready() -> void:
 	add_child(doc_view)
 	overlay = Overlay.new()
 	add_child(overlay)
+	overlay.page_shown.connect(_on_page_music)
+	overlay.finished.connect(func(): _on_page_music({}))
 	GameState.changed.connect(_refresh_ui)
 
 
@@ -427,7 +429,7 @@ func start_night(resume := false) -> void:
 	if not tx.is_empty():
 		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – NYILVÁNTARTÁS", "text": "\n\n".join(tx)})
 	var letter: Dictionary = gs.letter_for_night()
-	Music.play("letter" if not letter.is_empty() else "night_%d" % gs.night)
+	Music.play("night_%d" % gs.night)  # a levél-zene a levéllapnál magától bejön (_on_page_music)
 	if not letter.is_empty():
 		var lt := "Levél anyádtól – " + gs.date_string()
 		gs.log_letter(lt, letter.text, letter.genuine)
@@ -903,6 +905,17 @@ func show_radio_log() -> void:
 
 
 ## A boríték: anyád eddigi levelei, a legutolsón nyílik.
+## Anyád levelénél (a reggeli oldalsorban és a borítékból újraolvasva) a levél-zene szól,
+## utána vissza az éjszakáé. A Vida-napló kézírásos oldalai és a befejezések zenéje nem vált.
+func _on_page_music(page: Dictionary) -> void:
+	var night_id := "night_%d" % GameState.night
+	if Music.current != night_id and Music.current != "letter":
+		return  # befejezés vagy menü: annak a saját zenéje marad
+	var is_letter: bool = not page.is_empty() and overlay.visible and int(page.get("style", -1)) == Overlay.Style.LETTER \
+		and String(page.get("hand", "")) != "vida"
+	Music.play("letter" if is_letter else night_id)
+
+
 func _open_letters() -> void:
 	var gs = GameState
 	if gs.letters_log.is_empty():
