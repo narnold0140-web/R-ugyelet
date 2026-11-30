@@ -184,7 +184,8 @@ func _run() -> void:
 	var cases := [
 		[{"kardos_ilona": {"type": "eltunt", "detail": ""}}, "lejart", "let_in", "E", 0, "eltűnt + lejárt irat, beléptetve: szabályos"],
 		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "lejart", "return", "B", 0, "kitiltott + lejárt irat, B ok: szabályos"],
-		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "return", "D", 1, "kitiltott, D ok: szabálysértés"],
+		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "return", "D", 0, "kitiltott, D ok: mérlegelési ok, elfogadott"],
+		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "return", "A", 1, "kitiltott, hamis A ok: szabálysértés"],
 		[{"kardos_ilona": {"type": "elfogato", "detail": ""}}, "", "let_in", "E", 1, "körözött beléptetve: szabálysértés"],
 		[{"kardos_ilona": {"type": "lejart", "detail": ""}}, "", "let_in", "E", 1, "irathibás beléptetve: szabálysértés"],
 		[{"kardos_ilona": {"type": "lejart", "detail": ""}}, "", "isolate", "E", 0, "irathibás elkülönítve: szabályos"],
@@ -222,11 +223,23 @@ func _run() -> void:
 	gs.decide(gs.visitor_view(kd), gs.Decision.LET_IN)
 	check(" ".join(gs.pending_telex).contains("NINCS ÚTI OKMÁNY"), "irathibás beléptetés: az átirat megnevezi az okot")
 
+	# --- A falujelentés nem mond ellent önmagának (pár-változatok) ---
+	gs.reset(); _no_random(gs)
+	gs.decisions = {"halasz_mihaly": "return", "juliska": "return"}
+	var vtxt := " ".join(gs.village_report().map(func(it): return String(it[1])))
+	check(not vtxt.contains("kiteszi a lámpást") and vtxt.contains("nem ég lámpás"), "falujelentés: Halász és Juliska is vissza – nincs kitett lámpás")
+	gs.decisions = {"halasz_mihaly": "let_in", "juliska": "let_in"}
+	vtxt = " ".join(gs.village_report().map(func(it): return String(it[1])))
+	check(not vtxt.contains("napok óta senki nem látta"), "falujelentés: mindketten beengedve – Juliska nem tűnt el")
+	gs.decisions = {"varga_pal": "return", "varga_palne": "isolate"}
+	vtxt = " ".join(gs.village_report().map(func(it): return String(it[1])))
+	check(not vtxt.contains("három gyerekkel várja haza"), "falujelentés: Pálné elkülönítve – nem várja haza az urát")
+
 	# --- Molnár őrnagy ---
 	var mo: Dictionary = gs.characters.molnar_ornagy
 	gs.reset(); _no_random(gs); gs.decisions = {"feher_adam": "let_in"}; gs.flags = {"molnar_truth": true}
 	gs.decide(mo, gs.Decision.LET_IN)
-	check(gs.violations == 1 and " ".join(gs.pending_telex).contains("MN 7412"), "Molnár: igazat mondtál, beengedted → jelentés, +1")
+	check(gs.violations == 0 and " ".join(gs.pending_telex).contains("MN 7412"), "Molnár: igazat mondtál, beengedted → jelentés, új vétség nincs (Ádám már számított)")
 	gs.reset(); _no_random(gs); gs.decisions = {"feher_adam": "let_in"}
 	gs.decide(mo, gs.Decision.RETURN, "D")
 	check(gs.violations == 1 and " ".join(gs.pending_telex).contains("AKADÁLYOZVA"), "Molnár: Ádám beengedve, Molnár visszaküldve → +1")

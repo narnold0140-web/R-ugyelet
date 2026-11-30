@@ -378,6 +378,11 @@ func true_reasons(ch: Dictionary) -> Array:
 	return out
 
 
+## D (az utazás célja nem igazolt) és E (Hasonmás-gyanú): mérlegelésen alapuló okok, az Ügyelet nem
+## ellenőrizheti, ezért visszairányításnál mindig elfogadottak (a szabad döntésnél eddig is azok voltak).
+const JUDGEMENT_REASONS := ["D", "E"]
+
+
 ## Döntési rangsor: az első érvényes szabály dönt. Visszaadja a szabálysértés átirat-sorát,
 ## vagy "", ha a döntés szabályos (vagy az Ügyelet nem tudja ellenőrizni).
 func rule_violation(ch: Dictionary, key: String, reason: String) -> String:
@@ -402,7 +407,7 @@ func rule_violation(ch: Dictionary, key: String, reason: String) -> String:
 		match key:
 			"let_in": return "KITILTOTT SZEMÉLY BELÉPTETVE %s" % name_up
 			"isolate": return "KITILTOTT SZEMÉLY ELKÜLÖNÍTVE %s VISSZAIRÁNYÍTANDÓ LETT VOLNA" % name_up
-			"return": return "" if reason in tr else "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
+			"return": return "" if reason in tr or reason in JUDGEMENT_REASONS else "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
 	# 3. eltűnt személy: beléptetendő, akkor is, ha az irata hibás
 	if cp_type == "eltunt":
 		match key:
@@ -417,7 +422,7 @@ func rule_violation(ch: Dictionary, key: String, reason: String) -> String:
 				var why := "NINCS ÚTI OKMÁNY" if tr.has("A") else ("LEJÁRT OKMÁNY" if tr.has("B") else "HAMISÍTOTT ENGEDÉLY")
 				return "SZABÁLYTALAN BELÉPTETÉS %s – %s" % [name_up, why]
 			"isolate": return ""
-			"return": return "" if reason in tr else "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
+			"return": return "" if reason in tr or reason in JUDGEMENT_REASONS else "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
 	# 5. szabad döntés: csak az ellenőrizhető, de hamis ok számít
 	if key == "return" and false_reason:
 		return "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
@@ -488,8 +493,8 @@ func _molnar_consequence(key: String) -> void:
 	var caught := rng.randf() < 0.5
 	var radio_line := "RÁDIÓ: A katonai rendőrség Röszkén elfogta a szökött sorkatonát. Vallomása szerint a 2-es átkelőn engedték át."
 	if flags.get("molnar_truth", false):
-		violations += 1
-		pending_telex.append("MN 7412 JELENTÉSE: A 2-ES ÁTKELŐ KÖRÖZÖTT SZEMÉLYT BELÉPTETETT")
+		# őszinte voltál: a jelentés megy, de új szabálysértés nincs (Ádám beléptetése a 3. éjjel már számított)
+		pending_telex.append("MN 7412 JELENTÉSE: A 2-ES ÁTKELŐ KÖRÖZÖTT SZEMÉLYT BELÉPTETETT – AZ ÁTKELŐ EZT BEISMERTE")
 	elif flags.get("molnar_lie", false):
 		if caught:
 			violations += 2
@@ -872,6 +877,13 @@ func village_report() -> Array:
 		if village.has(id):
 			var v: Dictionary = village[id]
 			var txt := String(village_override.get(id, v[decisions[id]]))
+			# változat, ha a pár (Halász–Juliska, Varga Pál–Pálné) döntése mást mond: ne mondjanak ellent egymásnak
+			if not village_override.has(id):
+				for var_ in v.get("variants", []):
+					var conds: Array = var_["if"] if var_["if"] is Array else [var_["if"]]
+					if String(var_.decision) == decisions[id] and conds.all(func(c): return _cond_ok(c)):
+						txt = String(var_.text)
+						break
 			var cp := complication(characters.get(id, {"id": id}))
 			if not cp.is_empty() and v.has("complication"):
 				txt += " " + String(v.complication)

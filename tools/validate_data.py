@@ -116,9 +116,14 @@ for cid, c in chars.items():
 for pid, p in village.items():
     if pid not in chars:
         err(f"village.{pid}", "ismeretlen szereplő")
+    for vi, var_ in enumerate(p.get("variants", [])):
+        if var_.get("decision") not in DEC:
+            err(f"village.{pid}.variants[{vi}]", "ismeretlen döntés")
+        for cd in conds(var_["if"]):
+            check_cond(f"village.{pid}.variants[{vi}]", cd)
     for k in p:
         base = k[8:] if k.startswith("morning_") else k
-        if base not in DEC | {"place", "complication"}:
+        if base not in DEC | {"place", "complication", "variants"}:
             err(f"village.{pid}", f"ismeretlen kulcs: {k}")
 
 ending_ids = set(nights["endings"])

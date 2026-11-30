@@ -19,8 +19,8 @@
         "UV-lámpa: a Hasonmás iratán a pecsét tintája rendszerint futni kezd. Nedves irat tintája is futhat.",
         "A szolgálati macska a fülkében tartózkodik.",
         "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, D – az utazás célja nem igazolt, E – Hasonmás-gyanú, F – körözött vagy kitiltott személy.",
-        "Elkülönített Ellenőrzés: körözött személy esetén kötelező. Kétes esetben, ha az iratok rendben vannak, de a próbák ellentmondanak, javasolt. Eltűnt vagy kitiltott személynél tilos. Éjszakai keret: 2 fő.",
-        "Ha több ok áll fenn egyszerre: körözött személy – Elkülönített Ellenőrzés; kitiltott személy – visszairányítás; eltűnt személy – beléptethető; irathiba – visszairányítás vagy Elkülönített Ellenőrzés."
+        "Elkülönített Ellenőrzés: körözött személy esetén kötelező. Kétes esetben, ha az iratok rendben vannak, de a próbák ellentmondanak, javasolt. Az átiratban eltűntnek vagy kitiltottnak közölt személynél tilos. Az éjszakai keretet a fülke felső sora mutatja (Elkülönítés: N).",
+        "Ha több ok áll fenn egyszerre: körözött személy – Elkülönített Ellenőrzés; kitiltott személy – visszairányítás (bármely igaz okkal, a D és az E is elfogadott); az átiratban eltűntnek közölt személy – beléptethető; irathiba – visszairányítás vagy Elkülönített Ellenőrzés."
       ],
       "letter": {
         "genuine": true,
@@ -132,7 +132,8 @@
       "telex": "ÜGYELET – 2-ES ÁTKELŐ\nA HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST\nVIDA FERENC ŐRMESTER NEM TÉR VISSZA\nHA MÉGIS VISSZATÉR LÁSD KÖRÖZÖTT SZEMÉLYEK\nÚJ ELJÁRÁS TANÁCSI KARTOTÉK\nAZ IRATOT VESSE ÖSSZE A NYILVÁNTARTÁSSAL\nA NYILVÁNTARTÁS HIÁNYOS LEHET",
       "rules": [
         "A határrendész személyes kapcsolatai nem befolyásolhatják a döntést.",
-        "Kartoték: röszkei lakosnál az iratot össze kell vetni a tanácsi nyilvántartással. Eltérés esetén kétes eset."
+        "Kartoték: röszkei lakosnál az iratot össze kell vetni a tanácsi nyilvántartással. Eltérés esetén kétes eset.",
+        "Katonai szerv eljáró tisztjét feltartóztatni, visszairányítani vagy elkülöníteni tilos."
       ],
       "letter": {
         "genuine": true,
@@ -159,7 +160,10 @@
         "cigarettes": 11,
         "tea": "empty",
         "rule_sheets": 4,
-        "fog_light_distance": 0.55
+        "fog_light_distance": 0.55,
+        "wanted": [
+          "vida_ferenc"
+        ]
       }
     },
     {
