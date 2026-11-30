@@ -43,7 +43,7 @@ func _ready() -> void:
 			detail.viol += gs.violations
 		print("%-22s %s   (átlag: elkapott %.1f, kicserélt %.1f, bűntudat %.1f, vétség %.1f, átadva %.1f)" % [st, str(count), detail.caught / 60.0, detail.replaced / 60.0, detail.guilt / 60.0, detail.viol / 60.0, detail.iso / 60.0])
 	gs.delete_all_saves()
-	var missing := gs.endings.keys().filter(func(k): return not reached.has(k))
+	var missing: Array = gs.endings.keys().filter(func(k): return not reached.has(k))
 	print("\n", "MIND AZ 5 BEFEJEZÉS ELÉRHETŐ" if missing.is_empty() else "ELÉRHETETLEN BEFEJEZÉS: %s" % str(missing))
 	get_tree().quit(0 if missing.is_empty() else 1)
 
