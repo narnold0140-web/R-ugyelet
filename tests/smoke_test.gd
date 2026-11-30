@@ -643,6 +643,20 @@ func _run() -> void:
 	await _frames(1)
 	check(booth.speaker.text == "A hátsó ajtó mögül" and gs.characters.tucsok.behind_door.has(booth._sub_full), "ajtóra koppintva: az átadott Tücsök a kémlelőnyíláson át")
 	check(booth._peep != null and booth._peep.visible, "a kémlelőnyílás-kép látszik")
+	# a rádióforgalmazás olvasható tempóban: egy 60 karakteres sor a régi (fél) olvasási idő után is látszik
+	var line60 := "Szeged2511, itt Liget. A kettes átkelőn minden rendben, vétel."
+	booth.play_chatter([line60, "Vettem, Liget. Vége."])
+	await get_tree().create_timer(Booth._read_seconds(line60, 0.5) + 0.2).timeout
+	check(booth._radio_text == line60, "a rádió: az első sor a régi (túl rövid) idő után is olvasható")
+	var gap_seen := false
+	var second_seen := false
+	for i in 400:
+		await get_tree().process_frame
+		gap_seen = gap_seen or (booth._radio_busy and booth._radio_text == "" and not second_seen)
+		second_seen = second_seen or booth._radio_text == "Vettem, Liget. Vége."
+		if not booth._radio_busy:
+			break
+	check(gap_seen and second_seen, "a rádió: a sorok között rövid csend van")
 	var long_text := "\n\n".join(PackedStringArray(range(40).map(func(i): return "Hosszú sor %d, ami nem fér ki egy képernyőre." % i)))
 	booth.overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "TESZT", "text": long_text}, {"style": Overlay.Style.TITLE, "title": "VÉGE"}])
 	await _frames(2)

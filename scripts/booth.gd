@@ -759,6 +759,12 @@ func _inspection_reaction() -> void:
 
 
 ## Forgalmazás a rádióban: soronként, olvasásnyi ideig; bekerül a rádió naplójába.
+## A rádió tempója: a fő felirat olvasási idejének 85%-a, közel azonos gépelés, rövid csend a sorok között.
+const RADIO_PACE := 0.85
+const RADIO_TYPE := 60.0
+const RADIO_GAP := 0.5
+
+
 func play_chatter(lines: Array) -> void:
 	if lines.is_empty():
 		return
@@ -772,10 +778,12 @@ func play_chatter(lines: Array) -> void:
 		if _chatter_skip:
 			break
 		radio_say(String(line))
-		var left := _read_seconds(String(line), 0.5)
+		var left := _read_seconds(String(line), RADIO_PACE) + RADIO_GAP
 		while left > 0.0 and not _chatter_skip:
 			await get_tree().process_frame
 			left -= get_process_delta_time()
+			if left <= RADIO_GAP and _radio_text != "":
+				_radio_text = ""  # a sorok közti csend: a sáv halványan üres
 	_radio_busy = false
 	_chatter_skip = false
 	_radio_text = ""
@@ -1156,7 +1164,7 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	# rádió-sáv: gépelés, aztán elhalványul
-	_radio_shown = minf(_radio_shown + delta * 110.0, _radio_text.length())
+	_radio_shown = minf(_radio_shown + delta * RADIO_TYPE, _radio_text.length())
 	radio_sub.text = ("» " if _radio_text != "" else "") + _radio_text.substr(0, int(_radio_shown))
 	radio_sub.modulate.a = 1.0 if _radio_text != "" else maxf(radio_sub.modulate.a - delta * 2.0, 0.0)
 	# forgalmazás magától csak üresjáratban: másodpercenként egy dobás, 40 mp szünettel
