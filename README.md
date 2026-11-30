@@ -35,6 +35,6 @@ Végigjátssza a 7 éjszakát, és ellenőrzi az adatokat, a képeket, az eszkö
 - A korábbi 3D souls-like prototípus az `archiv/souls-like-3d` ágon van.
 
 ## Zene
-- `audio/music/menu.ogg`, `night_1`–`night_7.ogg`, `letter.ogg`, `end_hajnal.ogg`: Suno (ingyenes csomag), a felhasználó generálta a megadott promptokkal; 150 mp-re vágva, -18 LUFS-re normalizálva, ki-/beúsztatva.
-- A többi szám (a többi `end_*`): MusicGen (`tools/music_gen.py`).
+- `audio/music/menu.ogg`, `night_1`–`night_7.ogg`, `letter.ogg`, `end_hajnal.ogg`, `end_anya.ogg`: Suno (ingyenes csomag), a felhasználó generálta a megadott promptokkal; 150 mp-re vágva, -18 LUFS-re normalizálva, ki-/beúsztatva.
+- `end_kod`, `end_kicserelt_falu`, `end_uj_ellenor`: MusicGen (`tools/music_gen.py`).
 - Mindkét forrás csak nem kereskedelmi felhasználásra szól: fizetős kiadás előtt a zenéket cserélni kell.
