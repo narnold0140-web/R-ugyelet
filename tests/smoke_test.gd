@@ -477,7 +477,10 @@ func _run() -> void:
 	var fb: Array = gs.ending_fragments("hajnal")
 	check(fa.size() >= 2 and fa != fb, "ugyanaz a befejezés más döntésekkel más oldalt ad")
 	gs.decisions = {}
-	gs.guilt = 2
+	for id in gs.characters:  # 8 elkapott Hasonmás: jó szolgálat → Hajnal; mellette bűntudat → a Köd a második
+		if gs.decisions.size() < 8 and gs.characters[id].get("visit", true) and gs.is_hasonmas(gs.characters[id]) == true and id != "anya":
+			gs.decisions[id] = "return"
+	gs.guilt = 3
 	check(gs.compute_ending() == "hajnal" and gs.echo_ending() == "kod", "a második helyezett befejezés nyoma (%s / %s)" % [gs.compute_ending(), gs.echo_ending()])
 	check(gs.echo_text("hajnal") != "", "a Köd nyoma a Hajnal végén")
 	gs.decisions = {"halasz_mihaly": "return", "tucsok": "let_in"}

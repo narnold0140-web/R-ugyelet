@@ -918,16 +918,35 @@ func record_ending(id: String) -> void:
 
 
 ## A befejezések pontszáma: a legmagasabb a fő befejezés, a második árnyalja.
+## Hány Hasonmást nem engedtél be (visszaküldve vagy elkülönítve).
+func caught_count() -> int:
+	var n := 0
+	for id in decisions:
+		if characters.has(id) and decisions[id] != "let_in" and is_hasonmas(characters[id]) == true:
+			n += 1
+	return n
+
+
+## A befejezések pontjai. Az anya döntése fontos, de nem dönt el egyedül mindent (kb. 4,5 pont):
+## a hét éjszaka összes döntése számít. Hajnal: a jó szolgálat (elkapott Hasonmások, kevés vétség,
+## Dagi vigasza); Anya: az emberi anya hazaengedése, jó, de nem hibátlan szolgálat mellett.
+const END_W := {"mom": 4.5, "caught_hajnal": 0.5, "caught_anya": 0.25, "violation": 0.5, "comfort": 0.3,
+	"replaced": 1.0, "guilt": 1.0, "isolated": 0.6}
+
+
 func ending_scores() -> Dictionary:
 	var mom_choice: String = decisions.get("anya", "")
 	var mom_hasonmas: bool = is_hasonmas(characters.get("anya", {})) == true
+	var mom_right: bool = (mom_choice == "let_in" and not mom_hasonmas) or (mom_choice != "let_in" and mom_choice != "" and mom_hasonmas)
+	var caught := caught_count()
 	return {
-		"hajnal": 3.0 + comfort * 0.3,
-		"kicserelt_falu": replaced * 1.5 + (9.0 if mom_choice == "let_in" and mom_hasonmas else 0.0),
-		"kod": effective_guilt() * 1.5 + (9.0 if mom_choice == "return" and not mom_hasonmas else 0.0),
-		"uj_ellenor": isolated * 0.5 + (10.0 if mom_choice == "isolate" else 0.0)
-			+ (4.0 if decisions.get("zold_kabatos", "") == "isolate" else 0.0) + (4.0 if flags.get("megbizott", false) else 0.0),
-		"anya": 9.5 if mom_choice == "let_in" and not mom_hasonmas else 0.0,
+		"hajnal": 1.0 + caught * END_W.caught_hajnal + comfort * END_W.comfort - violations * END_W.violation
+			+ (1.5 if mom_right else 0.0),
+		"kicserelt_falu": replaced * END_W.replaced + (END_W.mom if mom_choice == "let_in" and mom_hasonmas else 0.0),
+		"kod": effective_guilt() * END_W.guilt + (END_W.mom if mom_choice == "return" and not mom_hasonmas else 0.0),
+		"uj_ellenor": isolated * END_W.isolated + (END_W.mom + 0.5 if mom_choice == "isolate" else 0.0)
+			+ (3.0 if decisions.get("zold_kabatos", "") == "isolate" else 0.0) + (3.0 if flags.get("megbizott", false) else 0.0),
+		"anya": (END_W.mom + caught * END_W.caught_anya) if mom_choice == "let_in" and not mom_hasonmas else 0.0,
 	}
 
 

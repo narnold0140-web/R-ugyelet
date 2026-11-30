@@ -52,6 +52,9 @@ jobs:
       - name: Füstteszt
         run: ~/godot/godot --headless --path . res://tests/smoke_test.tscn
 
+      - name: Befejezés-szimuláció (mind az 5 elérhető)
+        run: ~/godot/godot --headless --path . res://tests/ending_sim.tscn
+
       - name: Webes export
         run: |
           mkdir -p build/web
