@@ -656,6 +656,28 @@ func _run() -> void:
 	booth.overlay._queue.clear()
 	booth.overlay._next()
 	check(Music.current == "night_2", "a napló bezárása után vissza az éjszaka zenéje")
+	# a zene nem tűnik el: gyors váltássor, menü többszöri nyitása, szünet
+	for tid in ["letter", "night_2", "diary", "night_2", "letter", "night_2"]:
+		Music.play(tid)
+	await get_tree().create_timer(Music.FADE + 0.4).timeout
+	var act: AudioStreamPlayer = Music._players[Music._active]
+	var other: AudioStreamPlayer = Music._players[1 - Music._active]
+	check(Music.current == "night_2" and act.playing and absf(act.volume_db - Music.VOLUME_DB) < 0.5 and other.volume_db < -70.0,
+		"gyors zenei váltások után az éjszaka zenéje szól (%.1f dB)" % act.volume_db)
+	for i in 5:
+		booth._open_menu()
+		await _frames(2)
+		booth._close_menu()
+		await _frames(2)
+	booth._open_menu()
+	await get_tree().create_timer(Music.FADE + 0.4).timeout
+	act = Music._players[Music._active]
+	check(get_tree().paused and act.playing and absf(act.volume_db - (Music.VOLUME_DB + Music.DUCK_DB)) < 0.5, "a menüben is szól a zene, halkabban (%.1f dB)" % act.volume_db)
+	booth._close_menu()
+	await get_tree().create_timer(Music.FADE + 0.4).timeout
+	act = Music._players[Music._active]
+	check(not get_tree().paused and Music.current == "night_2" and act.playing and absf(act.volume_db - Music.VOLUME_DB) < 0.5,
+		"a menü ötszöri nyitása után is szól a zene (%.1f dB)" % act.volume_db)
 	booth._on_prop("door")
 	await _frames(1)
 	check(booth.speaker.text == "A hátsó ajtó mögül" and gs.characters.tucsok.behind_door.has(booth._sub_full), "ajtóra koppintva: az átadott Tücsök a kémlelőnyíláson át")

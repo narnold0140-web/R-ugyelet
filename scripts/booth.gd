@@ -241,6 +241,7 @@ func _open_menu() -> void:
 		menu_panel.queue_free()
 	get_tree().paused = true
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	Music.duck(true)
 	menu_panel = ColorRect.new()
 	menu_panel.color = Color(0, 0, 0, 0.86)
 	menu_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -299,6 +300,7 @@ func _save_slot(sl: String, b: Button) -> void:
 
 func _close_menu() -> void:
 	get_tree().paused = false
+	Music.duck(false)
 	if menu_panel:
 		menu_panel.queue_free()
 		menu_panel = null
