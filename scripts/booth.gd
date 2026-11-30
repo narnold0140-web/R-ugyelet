@@ -1071,9 +1071,8 @@ func _tool_breath() -> void:
 		if ch.has("twins"):  # csoport: tagonként külön üvegmezőbe, csak az emberek párája látszik
 			var mid := env.window_rect.position + env.sash.position + env.opening.size * 0.5
 			var n: int = ch.twins.size()
-			for i in n:
-				var dx := (i - (n - 1) / 2.0) * (280.0 / maxf(n - 1, 1))
-				env.breath_puff(Vector2(mid.x + dx, mid.y + 80), GameState.is_hasonmas(GameState.characters[ch.twins[i]]) != true)
+			for i in n:  # minden tag párája a saját alakja elé kerül (a képen elfoglalt helye szerint)
+				env.breath_puff(Vector2(visitor.member_global_x(i), mid.y + 80), GameState.is_hasonmas(GameState.characters[ch.twins[i]]) != true)
 		else:
 			env.breath_puff(mouth, bool(b))
 	await _wait_read()

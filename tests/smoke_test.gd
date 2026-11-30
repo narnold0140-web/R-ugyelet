@@ -722,6 +722,10 @@ func _run() -> void:
 			break
 		if booth.ch.id == "menyasszony":
 			check(gs.decisions.get("kerekes_jani") == "let_in", "a Menyasszony csak a vőlegény után jön")
+		if booth.ch.get("id", "") == "korus" and booth._twin_step == 0 and booth.visitor:
+			# a pára a gyerek saját alakja elé kerül: a képen Ági, Csilla, Bence balról jobbra (twins: Ági, Bence, Csilla)
+			var xs := [booth.visitor.member_global_x(0), booth.visitor.member_global_x(1), booth.visitor.member_global_x(2)]
+			check(xs[0] < xs[2] and xs[2] < xs[1], "Kórus: a lehelet-pára helye a gyerek alakja szerint (Ági %d, Csilla %d, Bence %d)" % [xs[0], xs[2], xs[1]])
 		var was_twins: bool = booth.ch.get("id", "") == "novak_ikrek" and booth._twin_step == 0
 		var vi_before: int = gs.visitor_index
 		booth._decide("let_in")

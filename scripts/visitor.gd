@@ -238,6 +238,31 @@ func leave_member(ti: int, kind: String) -> void:
 			queue_free())
 
 
+## A twins-lista ti-edik tagjának vízszintes helye a képernyőn (globális x): a tag képének súlypontja
+## (a tagonkénti maszkolt képből), ennek híján a sávja közepe. A lehelet-pára ide kerül.
+func member_global_x(ti: int) -> float:
+	var slot: int = int(slots[ti]) if ti >= 0 and ti < slots.size() else ti
+	var tex: Texture2D = sprite.texture
+	var w := float(tex.get_width())
+	var frac := (float(slices_x[slot]) + float(slices_x[slot + 1])) / 2.0 if slot + 1 < slices_x.size() else 0.5
+	var mp := "res://art/characters/%s_m%d.png" % [String(data.id), slot]
+	if ResourceLoader.exists(mp):
+		var img: Image = (load(mp) as Texture2D).get_image()
+		if img:
+			if img.is_compressed():
+				img.decompress()
+			var sum := 0.0
+			var cnt := 0.0
+			for y in range(0, img.get_height(), 8):
+				for x in range(0, img.get_width(), 4):
+					if img.get_pixel(x, y).a > 0.5:
+						sum += x
+						cnt += 1.0
+			if cnt > 0.0:
+				frac = sum / cnt / float(img.get_width())
+	return global_position.x + (frac - 0.5) * w * sprite.scale.x * scale.x
+
+
 func slices_ready() -> bool:
 	return not _slices.is_empty()
 
