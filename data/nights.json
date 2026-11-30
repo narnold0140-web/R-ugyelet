@@ -20,7 +20,7 @@
         "A szolgálati macska a fülkében tartózkodik.",
         "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, D – az utazás célja nem igazolt, E – Hasonmás-gyanú, F – körözött vagy kitiltott személy.",
         "Elkülönített Ellenőrzés: körözött személy esetén kötelező. Kétes esetben, ha az iratok rendben vannak, de a próbák ellentmondanak, javasolt. Eltűnt vagy kitiltott személynél tilos. Éjszakai keret: 2 fő.",
-        "Több ok esetén: körözött → Elkülönített Ellenőrzés; kitiltott → visszairányítás; eltűnt személy → beléptethető; irathiba → visszairányítás vagy Elkülönített Ellenőrzés."
+        "Ha több ok áll fenn egyszerre: körözött személy – Elkülönített Ellenőrzés; kitiltott személy – visszairányítás; eltűnt személy – beléptethető; irathiba – visszairányítás vagy Elkülönített Ellenőrzés."
       ],
       "letter": {
         "genuine": true,

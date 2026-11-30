@@ -157,6 +157,32 @@ for sign in radio["callsigns"]:
     if sign not in radio.get("forms", {}):
         err("radio.forms", f"hiányzik a ragozás: {sign}")
 
+# Csak a játék betűkészletében biztosan meglévő karakterek: egy nyíl, pipa, csillag vagy emoji
+# a képernyőn üres négyzetként jelenne meg.
+import glob, re
+SAFE = set("aábcdeéfghiíjklmnoóöőpqrstuúüűvwxyzAÁBCDEÉFGHIÍJKLMNOÓÖŐPQRSTUÚÜŰVWXYZ"
+           "0123456789 .,;:!?\"'()[]-–—…„”“’‘/«»·•+%*=<>#&_\n\t")
+
+
+def scan_text(where, v):
+    if isinstance(v, str):
+        shown = re.sub(r"\{[^{}]*\}", "", v)  # {név} helyőrzők: a játék kicseréli, nem jelennek meg
+        bad = sorted({ch for ch in shown if ch not in SAFE})
+        if bad:
+            err(where, "a betűkészletben nem szereplő jel: " + " ".join(f"{ch!r} (U+{ord(ch):04X})" for ch in bad))
+    elif isinstance(v, list):
+        for i, x in enumerate(v):
+            scan_text(f"{where}[{i}]", x)
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            if not str(k).startswith("_"):  # _schema, _comment: fejlesztői megjegyzés, nem jelenik meg
+                scan_text(f"{where}.{k}", x)
+
+
+for path in sorted(glob.glob(os.path.join(ROOT, "data", "*.json"))):
+    with open(path, encoding="utf-8") as f:
+        scan_text(os.path.basename(path), json.load(f))
+
 if errors:
     print("ADATHIBA (%d):" % len(errors))
     for e in errors:
