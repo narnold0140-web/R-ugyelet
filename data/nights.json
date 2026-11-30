@@ -892,6 +892,51 @@
       },
       "prio": 9,
       "text": "A túlparton jövőre is ott lesz a fény. Egy kicsit közelebb."
+    },
+    {
+      "prio": 4,
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "if": {
+        "char": "pinter_margit",
+        "decision": "let_in"
+      },
+      "text": "A kocsma sarokasztalánál Pintér Margit két poharat kér. Ha Vida nincs ott, a másik pohár akkor is tele marad."
+    },
+    {
+      "prio": 4,
+      "if": {
+        "char": "pinter_margit",
+        "decision": "return"
+      },
+      "text": "A gáton, ahol Pintér Margit a ködbe ment, minden novemberben ott egy szál krizantém. Nem tudod, ki teszi oda."
+    },
+    {
+      "prio": 4,
+      "if": {
+        "char": "pinter_margit",
+        "decision": "isolate"
+      },
+      "text": "A hátsó szobából néha egy nő nevetése hallatszik. Vida hangja felel rá."
+    },
+    {
+      "prio": 5,
+      "if": {
+        "char": "lukacs_andras",
+        "decision": "return"
+      },
+      "text": "Néha, ha a ködbe nézel, valaki visszaint onnan. A te mozdulatoddal, egy pillanattal később."
+    },
+    {
+      "prio": 5,
+      "if": {
+        "char": "lukacs_andras",
+        "decision": "isolate"
+      },
+      "text": "A hátsó szobából néha a saját hangodat hallod. Ugyanazt mondja, amit te mondanál: „Átvéve.”"
     }
   ],
   "reviews": {

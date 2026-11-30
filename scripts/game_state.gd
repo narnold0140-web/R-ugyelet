@@ -299,6 +299,8 @@ func is_hasonmas(ch: Dictionary):
 	if h is String and h.begins_with("depends:"):
 		var dep: String = h.substr(8)
 		return decisions.get(dep, "") == "let_in"
+	if h is String and h.begins_with("same_as:"):  # ugyanaz a kilét, mint a másiké (Pintér Margit = Vida)
+		return is_hasonmas(characters.get(h.substr(8), {}))
 	if h == null:
 		if ch.has("twin_hasonmas"):
 			return true  # az ikrek egyike Hasonmás

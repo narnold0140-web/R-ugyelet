@@ -68,7 +68,7 @@ for cid, c in chars.items():
             err(w, f"hiányzó kimenet: {k}")
     h = c.get("human")
     if isinstance(h, str):
-        if not h.startswith("depends:") or h[8:] not in chars:
+        if not (h.startswith("depends:") or h.startswith("same_as:")) or h[8:] not in chars:
             err(w, f"hibás human: {h}")
     if c.get("visit", True) and "tells" not in c and not ("tells_if_human" in c and "tells_if_hasonmas" in c):
         err(w, "nincs tells (vagy tells_if_human + tells_if_hasonmas)")

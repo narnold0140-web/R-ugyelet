@@ -260,6 +260,12 @@
       "let_in": "Két gyertya ég az ablakban, de csak az egyik mellett mozog árnyék.",
       "return": "Erzsi ágya bevetve. Senki nem fekszik bele.",
       "isolate": "Erzsi kabátja a fogason lóg. Senki nem kérdezi, hová lett."
+    },
+    "lukacs_andras": {
+      "place": "Révész utca 5., anyádnál",
+      "let_in": "Anyád kapuja este nyitva marad. A konyhaasztalon két csésze áll.",
+      "return": "Anyád ablakában késő estig ég a lámpa. Valakit vár, aki nem jön.",
+      "isolate": "Anyádhoz reggel az Ügyelet embere jött. Egy papírt íratott alá vele, és elvitte a fia régi kabátját."
     }
   }
 }

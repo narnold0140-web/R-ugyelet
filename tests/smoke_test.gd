@@ -235,6 +235,20 @@ func _run() -> void:
 	vtxt = " ".join(gs.village_report().map(func(it): return String(it[1])))
 	check(not vtxt.contains("három gyerekkel várja haza"), "falujelentés: Pálné elkülönítve – nem várja haza az urát")
 
+	# --- Pintér Margit kiléte Vidáéval egyezik; Lukács András döntésének következménye van ---
+	gs.reset(); _no_random(gs)
+	gs.seeded_hasonmas["vida_ferenc"] = false
+	gs.decide(gs.characters.pinter_margit, gs.Decision.RETURN, "E")
+	check(gs.guilt == 1, "Pintér Margit: ha Vida ember, ő is – visszaküldve bűntudat")
+	gs.reset(); _no_random(gs)
+	gs.seeded_hasonmas["vida_ferenc"] = true
+	gs.decide(gs.characters.pinter_margit, gs.Decision.LET_IN, "E")
+	check(gs.replaced == 1, "Pintér Margit: ha Vida Hasonmás, ő is – beengedve kicserélt")
+	gs.decisions = {"lukacs_andras": "return"}
+	check(" ".join(gs.ending_fragments("kod")).contains("visszaint") and " ".join(gs.village_report().map(func(it): return String(it[1]))).contains("Valakit vár"), "Lukács visszaküldve: töredék és falusor")
+	gs.decisions = {"lukacs_andras": "isolate"}
+	check(" ".join(gs.ending_fragments("uj_ellenor")).contains("saját hangodat"), "Lukács elkülönítve: töredék")
+
 	# --- Molnár őrnagy ---
 	var mo: Dictionary = gs.characters.molnar_ornagy
 	gs.reset(); _no_random(gs); gs.decisions = {"feher_adam": "let_in"}; gs.flags = {"molnar_truth": true}
