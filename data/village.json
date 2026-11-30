@@ -136,13 +136,23 @@
       "return": "Vida sapkája még mindig a párkányon van.",
       "isolate": "A hátsó ajtó mögül néha két ember hangja hallatszik.",
       "morning_return": "Az átkelőn senki nem kérdezi, hová lett Vida.",
-      "morning_isolate": "Éjjel a hátsó ajtó mögül két ember hangja hallatszott."
+      "morning_isolate": "Éjjel a hátsó ajtó mögül két ember hangja hallatszott.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "hasonmas": "vida_ferenc",
+            "is": false
+          },
+          "text": "Vida a faluban él. A kocsmában ül, egy fröccs előtt, és túl hangosan nevet."
+        }
+      ]
     },
     "vak_gyuri": {
       "place": "Kocsma köz, a kocsma",
       "let_in": "Esténként harmonikaszó van, és táncolnak is.",
       "return": "A kocsma csendes. A harmonika a pulton áll.",
-      "isolate": "A kocsma csendes. A harmonika a pulton áll.",
+      "isolate": "A kocsma csendes. A harmonika is elment vele: a pult üres, csak a nyoma maradt a porban.",
       "complication": "Reggel a rendőrség is kérdezősködött utána.",
       "morning_let_in": "Este harmonikaszó volt a kocsmában, és táncoltak is."
     },

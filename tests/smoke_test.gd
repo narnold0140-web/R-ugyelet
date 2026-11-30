@@ -494,9 +494,21 @@ func _run() -> void:
 	var keep_seed: int = gs.seed_value
 	for sd in range(1, 30):
 		gs.seed_value = sd
-		seen_minor = seen_minor or " ".join(gs.ending_fragments("kod")).contains("helyettesítő tanít")
+		seen_minor = seen_minor or " ".join(gs.ending_fragments("hajnal")).contains("helyettesítő tanít")
 	gs.seed_value = keep_seed
 	check(seen_minor, "töredékek: a kisebb döntések (Kardos) is bekerülnek valamelyik játékban")
+	check(not " ".join(gs.ending_fragments("kod")).contains("helyettesítő tanít"), "töredék: falubeli kép (Kardos) nem jelenik meg a Köd-befejezésben")
+	# 6. éji levél: elkülönített postás után új kézbesítő; Jolán sora a Kórushoz igazodik
+	var keep_night: int = gs.night
+	gs.night = 6
+	gs.decisions = {"postas_kalman": "isolate", "toth_jolan": "let_in", "korus": "return"}
+	var l6: String = gs.letter_for_night().text
+	check(l6.contains("Kálmánt elvitték") and not l6.contains("testvérei énekeltek"), "6. éji levél: elkülönített postás, a Kórus nem jött haza")
+	gs.night = 2
+	gs.decisions = {"halasz_mihaly": "isolate"}
+	check(not gs.letter_for_night().text.contains("kopogott Juliska"), "2. éji levél: elkülönített halász után nem kopog senki Juliskánál")
+	gs.night = keep_night
+	check(GameState.group_decision(["let_in", "return", "isolate"]) == "return" and GameState.group_decision(["let_in", "let_in", "let_in"]) == "let_in", "Kórus: vegyes döntés nem „beengedve”")
 	gs.decisions = {"lampas_ember": "isolate"}
 	check(not " ".join(gs.ending_fragments("uj_ellenor")).contains("nem ülsz le"), "töredék: az Új Ellenőrben nem mond ellent a „Leülsz.” oldalnak")
 	gs.decisions = {"vida_ferenc": "return"}

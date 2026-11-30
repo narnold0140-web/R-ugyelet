@@ -146,9 +146,11 @@ for n, nd in enumerate(nights["nights"], 1):
         if isinstance(l.get("genuine"), str) and l["genuine"][8:] not in chars:
             err(f"nights[{n}].letter", "hibás genuine")
         if "if" in l:
-            check_cond(f"nights[{n}].letter.if", l["if"])
+            for cd in conds(l["if"]):
+                check_cond(f"nights[{n}].letter.if", cd)
         for ap in l.get("append_if", []):
-            check_cond(f"nights[{n}].letter.append_if", ap)
+            for cd in (conds(ap["if"]) if "if" in ap else [ap]):
+                check_cond(f"nights[{n}].letter.append_if", cd)
 for sc in nights.get("scenes", []):
     for cd in sc.get("requires", []):
         check_cond(f"scenes.{sc['id']}", cd)

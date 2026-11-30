@@ -165,7 +165,8 @@ func roll(s: int) -> void:
 			if int(c.night) == n and not c.get("no_complication", false) and c.get("visit", true) and not c.get("documents", []).is_empty():
 				pool.append(id)
 		pool.sort()
-		var count := mini(pool.size(), 1 + (1 if rng.randf() < 0.35 else 0))
+		# egyetlen jelöltnél csak minden második játékban (különben mindig ő kapná, pl. Pap Lőrinc)
+		var count := mini(pool.size(), 1 + (1 if rng.randf() < 0.35 else 0)) if pool.size() > 1 else mini(pool.size(), 1 if rng.randf() < 0.5 else 0)
 		for i in count:
 			var id: String = pool.pop_at(rng.randi() % pool.size())
 			var kind: String = kinds[rng.randi() % kinds.size()]
@@ -495,11 +496,13 @@ func _molnar_consequence(key: String) -> void:
 	if flags.get("molnar_truth", false):
 		# őszinte voltál: a jelentés megy, de új szabálysértés nincs (Ádám beléptetése a 3. éjjel már számított)
 		pending_telex.append("MN 7412 JELENTÉSE: A 2-ES ÁTKELŐ KÖRÖZÖTT SZEMÉLYT BELÉPTETETT – AZ ÁTKELŐ EZT BEISMERTE")
+		flags["adam_caught"] = true
 	elif flags.get("molnar_lie", false):
 		if caught:
 			violations += 2
 			pending_telex.append("HAMIS TÁJÉKOZTATÁS KATONAI SZERV RÉSZÉRE")
 			pending_news.append({"id": "", "name": "", "text": radio_line})
+			flags["adam_caught"] = true
 		else:
 			village_override["molnar_ornagy"] = "Molnár őrnagy a kocsmában ül, és a térképet nézi. A szökevényt nem találták."
 	else:
@@ -507,6 +510,7 @@ func _molnar_consequence(key: String) -> void:
 			violations += 1
 			pending_telex.append("KÖRÖZÖTT SZEMÉLY ÁTENGEDÉSE UTÓLAG MEGÁLLAPÍTVA")
 			pending_news.append({"id": "", "name": "", "text": radio_line})
+			flags["adam_caught"] = true
 		else:
 			village_override["molnar_ornagy"] = "Molnár őrnagy a kocsmában ül, és a térképet nézi. A szökevényt nem találták."
 
@@ -808,15 +812,22 @@ func letter_for_night() -> Dictionary:
 	var out := {"genuine": true, "text": String(l.text)}
 	var genuine = l.genuine
 	if genuine is String and genuine.begins_with("depends:"):
-		if decisions.get(genuine.substr(8), "") == "let_in":
+		var dep: String = decisions.get(genuine.substr(8), "")
+		if dep == "let_in":
 			return {"genuine": false, "text": l.text_if_replaced}
+		if dep == "isolate" and l.has("text_if_isolated"):  # a postást elvitték: új kézbesítő
+			out.text = String(l.text_if_isolated)
 	else:
 		out.genuine = bool(genuine)
-		if l.has("if") and decisions.get(l["if"].char, "") == l["if"].decision:
-			out.text = String(l["if"].text)
+		if l.has("if"):  # egy vagy több változat: az első teljesülő
+			for alt in (l["if"] if l["if"] is Array else [l["if"]]):
+				if decisions.get(alt.char, "") == alt.decision:
+					out.text = String(alt.text)
+					break
 	# "append_if": egy korábbi döntéstől függő sor, az aláírás elé
 	for ap in l.get("append_if", []):
-		if decisions.get(ap.char, "") == ap.decision:
+		var conds: Array = (ap["if"] if ap["if"] is Array else [ap["if"]]) if ap.has("if") else [{"char": ap.char, "decision": ap.decision}]
+		if conds.all(func(c): return _cond_ok(c)):
 			var lines := String(out.text).split("\n")
 			lines.insert(lines.size() - 1, String(ap.text))
 			out.text = "\n".join(lines)
@@ -918,6 +929,15 @@ func record_ending(id: String) -> void:
 
 
 ## A befejezések pontszáma: a legmagasabb a fő befejezés, a második árnyalja.
+## Csoport (Kórus) összesített döntése a tagok döntéseiből.
+static func group_decision(keys: Array) -> String:
+	if keys.all(func(k): return k == "let_in"):
+		return "let_in"
+	var r := keys.count("return")
+	var i := keys.count("isolate")
+	return "isolate" if i > r else "return"
+
+
 ## Hány Hasonmást nem engedtél be (visszaküldve vagy elkülönítve).
 func caught_count() -> int:
 	var n := 0

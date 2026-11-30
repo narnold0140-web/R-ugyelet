@@ -428,6 +428,10 @@ func start_night(resume := false) -> void:
 		tx.append(["A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ",
 			"A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nUTOLSÓ FIGYELMEZTETÉS\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE CSÖKKENTVE",
 			"A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nFEGYELMI ELJÁRÁS MEGINDULT\nA 2-ES ÁTKELŐ FOKOZOTT FELÜGYELET ALATT"][tier] % gs.violations)
+	if gs.night == 7 and gs.quota_left <= 0:
+		tx.append("A 2-ES ÁTKELŐ ELKÜLÖNÍTETT ELLENŐRZÉSI KERETE MA ÉJJEL: 0 FŐ\nA HÁTSÓ AJTÓ NEM NYÍLIK")
+	elif gs.night == 7 and gs.quota_left == 1:
+		tx.append("A 2-ES ÁTKELŐ ELKÜLÖNÍTETT ELLENŐRZÉSI KERETE MA ÉJJEL: 1 FŐ\nGONDOLJA MEG, KIRE HASZNÁLJA")
 	if not tx.is_empty():
 		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – NYILVÁNTARTÁS", "text": "\n\n".join(tx)})
 	var letter: Dictionary = gs.letter_for_night()
@@ -629,14 +633,10 @@ func _decide(key: String, reason := "E") -> void:
 		key = _twin_keys[0] if same else ("return" if "return" in _twin_keys else _twin_keys[-1])
 		# a csoport összesített döntése (a Kórusra hivatkozó szövegek miatt): a leggyakoribb
 		if ch.get("seed_group", false):
-			var counts := {}
-			for k2 in _twin_keys:
-				counts[k2] = int(counts.get(k2, 0)) + 1
-			var best: String = _twin_keys[0]
-			for k2 in counts:
-				if counts[k2] > counts[best]:
-					best = k2
-			gs.decisions[ch.id] = best
+			# a csoport összesített döntése: „beengedve” csak ha mindenki hazament; különben a nem
+			# beengedettek közül a gyakoribb (döntetlennél vissza). Részleges hazatérés: külön jelző.
+			gs.decisions[ch.id] = GameState.group_decision(_twin_keys)
+			gs.flags[String(ch.id) + "_reszben"] = "let_in" in _twin_keys and _twin_keys.any(func(k2): return k2 != "let_in")
 		_twin_step = twins.size()
 	else:
 		match key:
@@ -683,6 +683,9 @@ func play_scene(sc: Dictionary) -> void:
 	if sc.has("by"):
 		var dec := String(gs.decisions.get(sc.by.char, ""))
 		lines = sc.by.lines.get(dec, sc.by.lines.get("", []))
+		for fl in sc.by.get("flag_lines", {}):  # pl. Ádámot elfogták: az anyja már tudja
+			if gs.flags.get(fl, false):
+				lines = sc.by.flag_lines[fl]
 	visitor = Visitor.new()
 	visitor.setup({"id": String(sc.portrait), "anim": "still"}, {})
 	env.visitor_root.add_child(visitor)
