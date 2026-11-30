@@ -1013,7 +1013,15 @@ func ending_fragments(end_id: String) -> Array:
 		var conds: Array = f["if"] if f["if"] is Array else [f["if"]]
 		return (not f.has("endings") or end_id in f.endings) and conds.all(func(c): return _cond_ok(c)))
 	pool.sort_custom(func(a, b): return int(a.get("prio", 0)) > int(b.get("prio", 0)))
-	return pool.slice(0, 4).map(func(f): return String(f.text))
+	# az első két hely a legfontosabbaké (Lámpás, Vida…); a másik kettő a többiek közül, játékonként
+	# más-más (a seedből): így a kisebb döntések (Kórus, Kardos, Rozi, Novák…) is visszaköszönnek
+	var out: Array = pool.slice(0, 2)
+	var rest: Array = pool.slice(2)
+	var r := RandomNumberGenerator.new()
+	r.seed = seed_value * 977 + end_id.hash()
+	while out.size() < 4 and not rest.is_empty():
+		out.append(rest.pop_at(r.randi() % rest.size()))
+	return out.map(func(f): return String(f.text))
 
 
 ## Az Ügyelet szolgálati értékelése (független a befejezéstől).

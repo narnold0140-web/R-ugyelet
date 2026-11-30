@@ -483,8 +483,22 @@ func _run() -> void:
 	gs.guilt = 3
 	check(gs.compute_ending() == "hajnal" and gs.echo_ending() == "kod", "a második helyezett befejezés nyoma (%s / %s)" % [gs.compute_ending(), gs.echo_ending()])
 	check(gs.echo_text("hajnal") != "", "a Köd nyoma a Hajnal végén")
-	gs.decisions = {"halasz_mihaly": "return", "tucsok": "let_in"}
+	gs.decisions = {"halasz_mihaly": "return", "juliska": "let_in", "tucsok": "let_in"}
 	check(not " ".join(gs.ending_fragments("kod")).contains("postát") and " ".join(gs.ending_fragments("hajnal")).contains("postát"), "a falubeli töredék csak hazatérő befejezésben")
+	gs.decisions = {"halasz_mihaly": "return", "juliska": "return", "tucsok": "let_in"}
+	check(not " ".join(gs.ending_fragments("hajnal")).contains("kiteszi a lámpást"), "töredék: a visszaküldött Juliska nem teszi ki a lámpást")
+	# a kisebb döntések töredékei is bekerülnek (játékonként más): sok seed alatt a Kardos-töredék legalább egyszer
+	gs.decisions = {"lampas_ember": "return", "vida_ferenc": "return", "tucsok": "return", "halasz_mihaly": "let_in", "juliska": "return",
+		"kardos_ilona": "return", "rozi_neni": "return", "korus": "let_in"}
+	var seen_minor := false
+	var keep_seed: int = gs.seed_value
+	for sd in range(1, 30):
+		gs.seed_value = sd
+		seen_minor = seen_minor or " ".join(gs.ending_fragments("kod")).contains("helyettesítő tanít")
+	gs.seed_value = keep_seed
+	check(seen_minor, "töredékek: a kisebb döntések (Kardos) is bekerülnek valamelyik játékban")
+	gs.decisions = {"lampas_ember": "isolate"}
+	check(not " ".join(gs.ending_fragments("uj_ellenor")).contains("nem ülsz le"), "töredék: az Új Ellenőrben nem mond ellent a „Leülsz.” oldalnak")
 	gs.decisions = {"vida_ferenc": "return"}
 	check(not " ".join(gs.ending_pages("hajnal")).contains("Vida belép"), "Hajnal: visszaküldött Vida nem jön vissza a váltással")
 	gs.decisions = {"vida_ferenc": "let_in"}

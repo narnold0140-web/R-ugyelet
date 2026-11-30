@@ -337,12 +337,32 @@
       "echo_in": [
         "hajnal",
         "anya"
+      ],
+      "variants": [
+        {
+          "if": [
+            {
+              "char": "anya",
+              "decision": "let_in"
+            },
+            {
+              "hasonmas": "anya",
+              "is": false
+            }
+          ],
+          "pages": [
+            "Hajnalban leváltanak. Egy fiatal fiú jön, a nevét sem mondja meg. Kezet fog veled. A keze hideg és száraz, mint a papír.",
+            "Röszkén minden ablakban ég a villany, pedig már reggel van. A szomszédok a kapuban állnak, és integetnek. Mindenki mosolyog, azok is, akiket nem ismersz.",
+            "Anyád megterített. A konyha meleg, a kalács túl édes, pont olyan, mint régen. Anyád nézi, ahogy eszel, és pislog, és sír. A szomszédok az ablakon át néznek be. Ők nem pislognak.",
+            "Kinézel a konyhaablakon. Odakint fagy van, az üveg tiszta. Közel hajolsz, és ráleheled.\nNem párásodik.\nAnyád megszólal mögötted: »Ugye, hogy jó itthon, fiam?«"
+          ]
+        }
       ]
     },
     "kod": {
       "title": "A Köd",
       "pages": [
-        "A hetedik éjszakán nem jön senki. Csak a kopogás: először az üvegen, aztán az ajtón, aztán valahol a padló alatt.",
+        "A hetedik éjszaka után már nem jön senki. Csak a kopogás: először az üvegen, aztán az ajtón, aztán valahol a padló alatt.",
         "Ismered a hangokat. {visszakuldottek}. Mind a nevedet mondják, türelmesen, mintha csak késnél valahonnan.",
         "Felállsz. Dagi a lábad elé ül, és nem enged. Kikerülöd. A sorompó nehezebb, mint gondoltad, de felemelkedik.",
         "Odaát valaki számol, valaki harmonikázik, valaki egy nevet kiabál. A Köd hideg, mint a Tisza novemberben.\nReggel a váltás üresen találja a fülkét. A kályha még meleg."
@@ -440,10 +460,16 @@
       "text": "A hátsó ajtó mögül néha két ember hangja jön. Az egyik Vidáé."
     },
     {
-      "if": {
-        "char": "halasz_mihaly",
-        "decision": "return"
-      },
+      "if": [
+        {
+          "char": "halasz_mihaly",
+          "decision": "return"
+        },
+        {
+          "char": "juliska",
+          "decision": "let_in"
+        }
+      ],
       "prio": 4,
       "text": "Juliska néni minden este kiteszi a lámpást. Egyszer átviszed neki a postát, és megkínál rétessel. Elfogadod.",
       "endings": [
@@ -453,10 +479,19 @@
       ]
     },
     {
-      "if": {
-        "char": "halasz_mihaly",
-        "decision": "let_in"
-      },
+      "if": [
+        {
+          "char": "halasz_mihaly",
+          "decision": "let_in"
+        },
+        {
+          "char": "juliska",
+          "decision": [
+            "return",
+            "isolate"
+          ]
+        }
+      ],
       "prio": 4,
       "text": "A Révész utcában Mihály bácsi a kapuban ül, és mindenkinek köszön. Juliska nénit napok óta nem látta senki."
     },
@@ -723,7 +758,11 @@
         }
       ],
       "prio": 10,
-      "text": "A túlparton állsz, a lámpával a kezedben. A fülkében egy fiatal határőr ül, és nem néz feléd. Leengeded a lámpát. Nem engeded le."
+      "text": "A túlparton állsz, a lámpával a kezedben. A fülkében egy fiatal határőr ül, és nem néz feléd. Leengeded a lámpát. Nem engeded le.",
+      "endings": [
+        "kod",
+        "uj_ellenor"
+      ]
     },
     {
       "if": {
@@ -747,7 +786,7 @@
         "uj_ellenor"
       ],
       "prio": 9,
-      "text": "A szék üres, a lámpa a padlón. Te nem ülsz le. Az Ellenőr visszaült a helyére, és neked nem jut szék."
+      "text": "A lámpa a padlón ég. Az Ellenőr visszaült a helyére, te a másik székre. Ketten ültök a hátsó szobában, és egyikőtök sem szól."
     },
     {
       "if": {
