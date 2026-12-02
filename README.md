@@ -34,6 +34,14 @@ Végigjátssza a 7 éjszakát, és ellenőrzi az adatokat, a képeket, az eszkö
 - Képek: `tools/sd_gen.py` (SDXL-Turbo, CPU), `tools/make_interior.py` (az ablak kivágása).
 - A korábbi 3D souls-like prototípus az `archiv/souls-like-3d` ágon van.
 
+## Ők is kérdeznek / Fordított éjszaka
+- **Ők is kérdeznek:** néhány utazó a második kérdésed után visszakérdez valamit rólad. Ezek az emlékek a `data/memories.json`-ban vannak: a pogácsa, a heg, a kalács, az anyajegy és a név.
+  - Ha elmondod, és az utazó Hasonmás, megtanulja. A hamis anya és a hasonmásod ezt már tudni fogja.
+  - Ha ember, hálás érte.
+- **Fordított éjszaka:** ha a 6. éjjel beengeded a saját hasonmásodat, a 7. éjjel te állsz a ködben, és ő kérdez téged. Kérdez minden emlékről, egy döntésedről, és Dagi is számít.
+  - A kiszivárgott emlékeket ő mondja el, ezek nem bizonyítanak.
+  - 4 bizonyíték kell. Ha megvan, a vége „Visszatérés”, ha nincs, a Köd.
+
 ## Nyelvek
 Magyar és angol. Első induláskor nyelvválasztó jelenik meg, később a főmenü „Nyelv / Language” gombjával lehet váltani. A választás a `user://settings.json` fájlba mentődik.
 - **Adatok:** `data/*.json` (magyar) és `data/en/*.json` (angol), azonos szerkezettel. Csak a szövegek térnek el.

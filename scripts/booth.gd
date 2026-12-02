@@ -739,6 +739,9 @@ func start_night(resume := false) -> void:
 	ch = {}
 	_say("", "")
 	_refresh_ui()
+	if gs.night == gs.nights.size() and gs.reversed_active():
+		await play_reversed_night()  # a saját hasonmásodat beengedted: ma te állsz a ködben
+		return
 	if resume and gs.night_started:
 		# folytatás: a fülke sötétből indul, a fények egyenként gyulladnak fel
 		env.lights_off()
@@ -850,6 +853,11 @@ func next_visitor() -> void:
 	var greet := String(ch.greeting)
 	if ch.has("greeting_hasonmas") and GameState.is_hasonmas(ch) == true:
 		greet = String(ch.greeting_hasonmas)
+	for gv in ch.get("greeting_variants", []):  # pl. a hamis anya már tudja, hogy hív az anyád
+		var gc: Array = gv["if"] if gv["if"] is Array else [gv["if"]]
+		if gc.all(func(c): return GameState._cond_ok(c)):
+			greet = String(gv.text)
+			break
 	_say(String(ch.name) + " – " + String(ch.title), greet, true)
 	visitor.speak(2.5)
 	_set_inspect_enabled(true)
@@ -891,7 +899,9 @@ func _build_questions() -> void:
 			if lamp != "":
 				ans += " " + lamp
 			_say(String(ch.name), repeat_answer(ch, ans, asked[i]))
-			visitor.speak(3.0))
+			visitor.speak(3.0)
+			if asked.size() >= 2 and GameState.can_ask_back(ch):
+				_ask_back(ch))
 		questions_panel.add_child(b)
 	questions_panel.position.y = 228.0 - maxf(shown - 3, 0) * 86.0
 
@@ -1019,6 +1029,140 @@ func _decide(key: String, reason := "E") -> void:
 
 
 var _lamp_panel: VBoxContainer
+signal choice_made(idx: int)
+
+
+## Fordított éjszaka: te állsz a ködben, a fülkében a hasonmásod ül, és ő kérdez. Amit egy
+## Hasonmásnak elárultál magadról, azt ő is tudja – az nem bizonyít. Elég bizonyíték: visszaenged.
+func play_reversed_night() -> void:
+	var gs = GameState
+	var rt: Dictionary = gs.reversed_text
+	_set_inspect_enabled(false)
+	var pages := [{"style": Overlay.Style.TITLE, "title": String(rt.title), "text": gs.date_string()}]
+	for p in rt.intro:
+		pages.append({"style": Overlay.Style.MEMORY, "title": "", "text": String(p)})
+	overlay.show_pages(pages)
+	await overlay.finished
+	gs.night_started = true
+	gs.save("auto")
+	Music.play("night_%d" % gs.night)
+	# a nézet: a köd felől a fülke világító ablaka, benne a hasonmásod
+	var view := Control.new()
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(view)
+	move_child(view, overlay.get_index())
+	var bg := TextureRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	if ResourceLoader.exists("res://art/env/outside.jpg"):
+		bg.texture = load("res://art/env/outside.jpg")
+	bg.modulate = Color(0.32, 0.36, 0.36)
+	view.add_child(bg)
+	var win := Panel.new()  # a fülke ablaka kívülről: meleg fény, keret
+	var wsb := StyleBoxFlat.new()
+	wsb.bg_color = Color(0.55, 0.45, 0.25, 0.9)
+	wsb.border_color = Color(0.12, 0.1, 0.08)
+	wsb.set_border_width_all(14)
+	win.add_theme_stylebox_override("panel", wsb)
+	win.position = Vector2(170, 50)  # balra a fülke ablaka, jobbra a válaszok
+	win.size = Vector2(400, 380)
+	view.add_child(win)
+	var face := TextureRect.new()
+	face.texture = Visitor.load_portrait("lukacs_andras")
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	face.position = Vector2(14, 14)
+	face.size = win.size - Vector2(28, 28)
+	face.modulate = Color(1.0, 0.92, 0.8)
+	win.add_child(face)
+	var cat := Label.new()  # Dagi a párkányon: csak ha felismer
+	cat.position = Vector2(200, 440)
+	cat.size = Vector2(340, 40)
+	cat.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	view.add_child(cat)
+	sub_bg.move_to_front()
+	speaker.move_to_front()
+	subtitle.move_to_front()
+	var who := String(rt.speaker)
+	var ack: Array = rt.ack
+	_say(who, String(rt.open), true)
+	await _wait_read()
+	var proofs := 0
+	var steps: Array = gs.reversed_steps()
+	for i in steps.size():
+		var st: Dictionary = steps[i]
+		if st.kind == "known":  # ezt már elárultad egy Hasonmásnak: ő mondja el, nem te
+			_say(who, String(st.text))
+			await _wait_read()
+			continue
+		_say(who, String(st.text), true)
+		var idx := await _ask_choice(st.options, Vector2(640, 130), 470.0)
+		_say(tr("Te"), "„%s”" % st.options[idx])
+		await _wait_read()
+		if st.options[idx] == st.right:
+			proofs += 1
+		_say(who, String(ack[i % ack.size()]))
+		await _wait_read()
+	if gs.dagi_recognizes():
+		proofs += 1
+		cat.text = "Dagi"
+		_say("", String(rt.dagi_yes))
+	else:
+		_say("", String(rt.dagi_no))
+	await _wait_read()
+	var ok: bool = gs.reversed_resolve(proofs)
+	for line in (rt.ok if ok else rt.fail):
+		_say(who, String(line))
+		await _wait_read()
+	view.queue_free()
+	gs.visitor_index = 99
+	end_night()
+
+
+## Általános választópanel (a lámpás jelenet mintájára): gombok, a választott index jön vissza.
+func _ask_choice(labels: Array, pos := Vector2(470, 300), width := 340.0) -> int:
+	if _lamp_panel:
+		_lamp_panel.queue_free()
+	_lamp_panel = VBoxContainer.new()
+	_lamp_panel.position = pos
+	_lamp_panel.add_theme_constant_override("separation", 8)
+	add_child(_lamp_panel)
+	for i in labels.size():
+		var b := Button.new()
+		b.text = String(labels[i])
+		b.custom_minimum_size = Vector2(width, 70)
+		b.add_theme_font_size_override("font_size", 26)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.pressed.connect(func(): choice_made.emit(i))
+		_lamp_panel.add_child(b)
+	var idx: int = await choice_made
+	_lamp_panel.queue_free()
+	_lamp_panel = null
+	return idx
+
+
+## Ők is kérdeznek: az utazó a második kérdésed után visszakérdez valamit rólad. Ha elmondod, és ő
+## Hasonmás, megtanulja (a 6–7. éjjel visszaköszön); ember hálás érte. Azonnali visszajelzés nincs.
+func _ask_back(who: Dictionary) -> void:
+	await _wait_read()
+	if ch != who or visitor == null or busy:
+		return
+	var a: Dictionary = who.asks
+	questions_panel.visible = false
+	_set_inspect_enabled(false)
+	_say(String(who.name), String(a.line), true)
+	visitor.speak(2.5)
+	var idx := await _ask_choice([tr("Elmondom"), tr("Nem tartozik magára")])
+	if ch != who:
+		return
+	var tell := idx == 0
+	if tell:
+		_say(tr("Te"), String(GameState.memories[String(a.memory)].tell))
+		await _wait_read()
+	_say(String(who.name), GameState.ask_back(who, tell))
+	visitor.speak(2.0)
+	_set_inspect_enabled(true)
 signal scene_choice_made(idx: int)
 
 ## Rövid jelenet pecsét nélkül: valaki az ablakhoz jön, mond valamit, és (ha van) választasz.
@@ -1166,7 +1310,7 @@ func end_night() -> void:
 		var e: Dictionary = gs.endings[end_id]
 		gs.delete_save()
 		gs.record_ending(end_id)
-		Music.play("end_" + end_id)
+		Music.play("end_" + end_id if ResourceLoader.exists("res://audio/music/end_%s.ogg" % end_id) else "end_hajnal")
 		var returned := gs.returned_humans()
 		var pages := []
 		var body: Array = gs.ending_pages(end_id)
@@ -1388,6 +1532,11 @@ func _tool_special() -> void:
 	if sp.has("text_hasonmas") and gs.is_hasonmas(ch) == true:
 		text = String(sp.text_hasonmas)
 		effect = String(sp.get("effect_hasonmas", effect))
+	for sv in sp.get("variants", []):  # pl. a kiszivárgott emlék: a Hasonmás már tudja a választ
+		var sc: Array = sv["if"] if sv["if"] is Array else [sv["if"]]
+		if sc.all(func(c): return gs._cond_ok(c)):
+			text = String(sv.text)
+			break
 	match effect:
 		"glitch":  # a Hasonmás egy pillanatra „elcsúszik”
 			visitor.set_glitch(1.0)

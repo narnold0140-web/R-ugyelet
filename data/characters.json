@@ -573,7 +573,13 @@
         "»Jó estét kívánok!« – mondja valaki odabent. Senkinek.",
         "Képkereteket raknak egymásra, halkan, gondosan. Egyet. Még egyet."
       ],
-      "lamp_line": "A lámpás úr ajánlotta magát. Jó estét kívánok!"
+      "lamp_line": "A lámpás úr ajánlotta magát. Jó estét kívánok!",
+      "asks": {
+        "memory": "anyajegy",
+        "line": "Egy pillanat, határőr úr. Képkeretekkel járok, arcokat gyűjtök. Van az arcán valami, amiről megismerik?",
+        "thanks": "Köszönöm. Megjegyeztem.",
+        "refused": "Kár. Egy keret üresen marad."
+      }
     },
     {
       "id": "novak_ikrek",
@@ -1044,7 +1050,13 @@
       "behind_door": [
         "Gyufa sercen, egyszer, kétszer, háromszor. Cigarettafüst nem jön ki az ajtó alatt.",
         "Köhögés, hosszan. Aztán valaki azt mondja: »Na látod, kölyök.«"
-      ]
+      ],
+      "asks": {
+        "memory": "heg",
+        "line": "Mutassa a kezét, kölyök. Honnan van ez a heg?",
+        "thanks": "Kapa, mi? Az enyém is a kapától van. Mind a kapától van.",
+        "refused": "Na jó. Titkolózzon csak."
+      }
     },
     {
       "id": "kerekes_jani",
@@ -1184,7 +1196,13 @@
         "Pohárcsengés, egy pohár. Koccintás, akivel nem koccint senki."
       ],
       "deceased": "ELHUNYT 1977. 11. 12.",
-      "lamp_line": "A lámpás azt mondta, Kati itt vár."
+      "lamp_line": "A lámpás azt mondta, Kati itt vár.",
+      "asks": {
+        "memory": "kalacs",
+        "line": "Kati azt mondja, az anyja kalácsot süt a lakodalomra. Az ön anyjáé milyen?",
+        "thanks": "Túl édes. Megjegyzem. Katinak is megmondom.",
+        "refused": "Majd megkóstolom magam."
+      }
     },
     {
       "id": "feher_adam",
@@ -1656,7 +1674,13 @@
           },
           "text": "Juliska néni hazaért a Révész utcába. Este a szomszédok két árnyékot láttak a konyhaablakban."
         }
-      ]
+      ],
+      "asks": {
+        "memory": "kalacs",
+        "line": "Magának is süt az édesanyja? Milyen a kalácsa?",
+        "thanks": "Túl édes… Mihálynak is mindig túl édes.",
+        "refused": "Értem. Nem tartozik rám."
+      }
     },
     {
       "id": "doktor_szentes",
@@ -1947,6 +1971,12 @@
       "human_seeded": true,
       "outcomes_if_human": {
         "let_in": "Vida a párkányról felvette a sapkáját, rád nézett, és elsétált a falu felé. Reggel a napló utolsó oldalán egy új bejegyzés volt, az ő kézírásával: »Jól csinálja.«"
+      },
+      "asks": {
+        "memory": "pogacsa",
+        "line": "Mondja… az anyja tesz valamit a kabátja belső zsebébe? Az enyém mindig tett.",
+        "thanks": "Két pogácsa. Jó anya.",
+        "refused": "Jól teszi, hogy nem mondja. Én is ezt tanácsoltam volna."
       }
     },
     {
@@ -3206,7 +3236,13 @@
       "behind_door": [
         "Gépel. A papíron a te neved áll.",
         "A kémlelőnyíláson át egy arc nélküli alakot látsz az asztalnál. Ugyanazt az átiratot írja, amit reggel kapsz."
-      ]
+      ],
+      "asks": {
+        "memory": "pogacsa",
+        "line": "Az ügyeleti nyilvántartáshoz: mit tett az édesanyja a kabátja belső zsebébe, amikor szolgálatba lépett?",
+        "thanks": "Két pogácsa. Rögzítve.",
+        "refused": "Megtagadta. Az is rögzítve."
+      }
     },
     {
       "id": "lukacs_andras",
@@ -3295,7 +3331,16 @@
       "special": {
         "button": "Összevetés a saját iratoddal",
         "effect": "glitch",
-        "text": "Egymás mellé teszed a két igazolványt. Ugyanaz a szám, név, születési idő, ugyanaz a fénykép. Egyetlen különbség: a te iratodban a különös ismertetőjel „bal arcán anyajegy”. Az övében üres. Felnézel. Az ő arcán nincs anyajegy. Megtapogatod a sajátodat."
+        "text": "Egymás mellé teszed a két igazolványt. Ugyanaz a szám, név, születési idő, ugyanaz a fénykép. Egyetlen különbség: a te iratodban a különös ismertetőjel „bal arcán anyajegy”. Az övében üres. Felnézel. Az ő arcán nincs anyajegy. Megtapogatod a sajátodat.",
+        "variants": [
+          {
+            "if": {
+              "flag": "leak_anyajegy",
+              "is": true
+            },
+            "text": "Egymás mellé teszed a két igazolványt. Ugyanaz a szám, név, születési idő, ugyanaz a fénykép. A te iratodban a különös ismertetőjel: „bal arcán anyajegy”. Az övében is. Felnézel. Az ő bal arcán is ott van, pontosan ott, ahol a tiéden. Megtapogatod a sajátodat."
+          }
+        ]
       },
       "photo": [
         0.5,
@@ -3491,7 +3536,13 @@
           ],
           "text": "RÁDIÓ: Egy szegedi asszony tegnap este a röszkei kocsmában ült egy egyenruhás férfival szemben. A férfi fröccsöt ivott, és túl hangosan nevetett."
         }
-      ]
+      ],
+      "asks": {
+        "memory": "nev",
+        "line": "Vida mindig a keresztnevén szólított. Magát az anyja hogy hívja?",
+        "thanks": "Andriskám. Szép.",
+        "refused": "Bocsánat. Nem akartam tolakodni."
+      }
     },
     {
       "id": "bodo_andras",
@@ -3587,7 +3638,13 @@
           },
           "text": "RÁDIÓ: Egy mezítlábas férfit láttak a gát felé menni. Reggelre csak a lábnyomai maradtak a dérben."
         }
-      ]
+      ],
+      "asks": {
+        "memory": "heg",
+        "line": "A fiamnak heg volt a kezén. Magának is van. Honnan?",
+        "thanks": "A kapától. A kapától. Megjegyzem.",
+        "refused": "Ferike is mindig hallgatott."
+      }
     },
     {
       "id": "uj_kezbesito",
@@ -3751,6 +3808,12 @@
       "lamp_line": "A táskát egy lámpás ember adta át a gáton.",
       "outcomes_if_human": {
         "let_in": "RÁDIÓ: Röszkén újra van kézbesítés. Az új kézbesítő késve jár, és morog, ha esik."
+      },
+      "asks": {
+        "memory": "nev",
+        "line": "A borítékon csak annyi áll: András. Az édesanyja hogy szólítja? Hogy jó kézbe adjam.",
+        "thanks": "Andriskám. Így adom át.",
+        "refused": "Akkor a borítékra írom, ami rajta van."
       }
     },
     {
@@ -3947,6 +4010,36 @@
           "a": "A kerti kapától, hétéves voltál. Sírtál, és utána kalácsot kaptál.",
           "if": [
             {
+              "all": [
+                {
+                  "char": "postas_kalman",
+                  "decision": "let_in"
+                },
+                {
+                  "flag": "leak_heg",
+                  "is": true
+                },
+                {
+                  "flag": "leak_nev",
+                  "is": true
+                }
+              ],
+              "a": "A kerti kapától, hétéves voltál. Sírtál, és utána kalácsot kaptál, Andriskám."
+            },
+            {
+              "all": [
+                {
+                  "char": "postas_kalman",
+                  "decision": "let_in"
+                },
+                {
+                  "flag": "leak_heg",
+                  "is": true
+                }
+              ],
+              "a": "A kerti kapától, hétéves voltál. Sírtál, fiam."
+            },
+            {
               "char": "postas_kalman",
               "decision": "let_in",
               "a": "Milyen heg? …Nincs is a kezeden heg, fiam."
@@ -3955,7 +4048,22 @@
         },
         {
           "q": "Milyen a kalácsod?",
-          "a": "Túl édes. Mindig túl édes. Te mondtad, amikor hétéves voltál, és megsértődtem."
+          "a": "Túl édes. Mindig túl édes. Te mondtad, amikor hétéves voltál, és megsértődtem.",
+          "if": [
+            {
+              "all": [
+                {
+                  "char": "postas_kalman",
+                  "decision": "let_in"
+                },
+                {
+                  "flag": "leak_kalacs",
+                  "is": false
+                }
+              ],
+              "a": "Puha és édes. Ahogy szereted, fiam."
+            }
+          ]
         }
       ],
       "tells_if_human": {
@@ -3980,7 +4088,39 @@
         "button": "Amit csak ő tudhat",
         "effect": "none",
         "text": "„Mit tettél a kabátom belső zsebébe?” Anyád elmosolyodik. „Két pogácsát. Megetted egyáltalán?” A levélben is ez állt.",
-        "text_hasonmas": "„Mit tettél a kabátom belső zsebébe?” Anyád mosolyog. „Kalácsot. Mindig kalácsot, fiam.” A levélben pogácsa állt. És anyád soha nem mondta, hogy „fiam”."
+        "text_hasonmas": "„Mit tettél a kabátom belső zsebébe?” Anyád mosolyog. „Kalácsot. Mindig kalácsot, fiam.” A levélben pogácsa állt. És anyád soha nem mondta, hogy „fiam”.",
+        "variants": [
+          {
+            "if": [
+              {
+                "hasonmas": "anya",
+                "is": true
+              },
+              {
+                "flag": "leak_pogacsa",
+                "is": true
+              },
+              {
+                "flag": "leak_nev",
+                "is": true
+              }
+            ],
+            "text": "„Mit tettél a kabátom belső zsebébe?” Anyád elmosolyodik. „Két pogácsát. Megetted egyáltalán?” A levélben is ez állt."
+          },
+          {
+            "if": [
+              {
+                "hasonmas": "anya",
+                "is": true
+              },
+              {
+                "flag": "leak_pogacsa",
+                "is": true
+              }
+            ],
+            "text": "„Mit tettél a kabátom belső zsebébe?” Anyád mosolyog. „Két pogácsát. Megetted egyáltalán, fiam?” A levélben is ez állt. Csak a „fiam” nem."
+          }
+        ]
       },
       "photo": [
         0.55,
@@ -3992,7 +4132,22 @@
         "Kalácsillat. Aztán valaki azt mondja: »Túl édes.« És nevet.",
         "Valaki a nevedet mondja, kétféleképpen. Andriskám. Fiam."
       ],
-      "lamp_line": "A gáton egy lámpás ember kísért. Azt mondta, hazavisz."
+      "lamp_line": "A gáton egy lámpás ember kísért. Azt mondta, hazavisz.",
+      "greeting_variants": [
+        {
+          "if": [
+            {
+              "hasonmas": "anya",
+              "is": true
+            },
+            {
+              "flag": "leak_nev",
+              "is": true
+            }
+          ],
+          "text": "Andriskám. Gyere haza. Hoztam kalácsot. Nem kell itt maradnod, nem kell döntened többé."
+        }
+      ]
     }
   ]
 }

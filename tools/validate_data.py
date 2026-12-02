@@ -112,6 +112,19 @@ for cid, c in chars.items():
         for k in c.get(alt, {}):
             if k not in DEC:
                 err(f"{w}.{alt}", f"ismeretlen döntés: {k}")
+    mem_ids = set(json.load(open(os.path.join(ROOT, "data", "memories.json"), encoding="utf-8"))["memories"])
+    if "asks" in c:
+        for k in ("memory", "line", "thanks", "refused"):
+            if k not in c["asks"]:
+                err(w + ".asks", f"hiányzó mező: {k}")
+        if c["asks"].get("memory") not in mem_ids:
+            err(w + ".asks", f"ismeretlen emlék: {c['asks'].get('memory')}")
+    for fld, lst in (("greeting_variants", c.get("greeting_variants", [])), ("special.variants", c.get("special", {}).get("variants", []))):
+        for i, gv in enumerate(lst):
+            if "text" not in gv:
+                err(f"{w}.{fld}[{i}]", "hiányzó text")
+            for cd in conds(gv["if"]):
+                check_cond(f"{w}.{fld}[{i}]", cd)
     sl = c.get("member_slots")
     if sl is not None and sorted(sl) != list(range(len(c.get("twins", [])))):
         err(w, "member_slots: a tagok helyeinek permutációja kell")

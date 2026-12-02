@@ -1,0 +1,82 @@
+{
+  "_schema": "Your memories (They Ask Too) and the reversed night texts. memories.<id>: q (your double's question), right, wrong[2], tell (what you say), known (what the double already knows). reversed: night 7 on the Fog side.",
+  "memories": {
+    "pogacsa": {
+      "q": "What did your mother put in the inside pocket of your coat when you left?",
+      "right": "Two scones.",
+      "wrong": [
+        "A slice of milk loaf.",
+        "A photograph of herself."
+      ],
+      "tell": "“Two scones. She always puts two.”",
+      "known": "I know this one too: she put two scones in my pocket. Always two."
+    },
+    "heg": {
+      "q": "Where is the scar on your hand from?",
+      "right": "The garden hoe, when I was seven.",
+      "wrong": [
+        "Barbed wire, in training.",
+        "A fish hook, on the Tisza."
+      ],
+      "tell": "“The garden hoe. I was seven.”",
+      "known": "I know this one too: the garden hoe. I was seven. I cried."
+    },
+    "kalacs": {
+      "q": "What is your mother's milk loaf like?",
+      "right": "Too sweet. I told her when I was seven, and she took offence.",
+      "wrong": [
+        "A little dry, but I like it.",
+        "Poppy seed, like my grandmother's."
+      ],
+      "tell": "“Too sweet. I told her once, and she took offence.”",
+      "known": "I know this one too: too sweet. She took offence when I told her."
+    },
+    "anyajegy": {
+      "q": "What is your distinguishing mark?",
+      "right": "A mole on my left cheek.",
+      "wrong": [
+        "A scar on my eyebrow.",
+        "Nothing."
+      ],
+      "tell": "“A mole, here, on my left cheek.”",
+      "known": "I know this one too: a mole on the left cheek. Look. – He touches his own cheek. It is there."
+    },
+    "nev": {
+      "q": "What does your mother call you?",
+      "right": "My Andris.",
+      "wrong": [
+        "Son.",
+        "Dear András."
+      ],
+      "tell": "“My Andris. She never says son.”",
+      "known": "I know this one too: my Andris. Never son."
+    }
+  },
+  "reversed": {
+    "title": "NIGHT 7 – THE FOG SIDE",
+    "intro": [
+      "You stand before the barrier. The Fog presses against your back, cold as the Tisza in November.",
+      "The lamp is lit in the booth window. Someone sits inside in your uniform, in your chair. Dagi is on the desk. The window opens."
+    ],
+    "open": "Good evening. Lukács András? …No. I am Lukács András. Who are you?",
+    "speaker": "Lukács András – border guard",
+    "you": "You",
+    "ack": [
+      "Hm.",
+      "I see.",
+      "Go on."
+    ],
+    "game_q": "Who was the first person you turned back into the Fog?",
+    "game_none": "No one.",
+    "dagi_yes": "Dagi jumps onto the sill and rubs against the glass, purring, on your side. The one in the booth does not touch him.",
+    "dagi_no": "Dagi sits on the desk and does not look at you.",
+    "ok": [
+      "He looks at you for a long time. Then he stands and raises the barrier.",
+      "“You’re doing it right,” he says, in your voice. He steps out into the Fog. He does not look back."
+    ],
+    "fail": [
+      "He looks at you for a long time. Then he stamps a sheet of paper.",
+      "“Turned back. Reason: suspected Double.” The window closes."
+    ]
+  }
+}

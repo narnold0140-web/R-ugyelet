@@ -573,7 +573,13 @@
         "»A very good evening to you!« someone says inside. To no one.",
         "Picture frames being stacked, quietly, carefully. One. Then another."
       ],
-      "lamp_line": "The gentleman with the lamp sends his regards. A very good evening to you!"
+      "lamp_line": "The gentleman with the lamp sends his regards. A very good evening to you!",
+      "asks": {
+        "memory": "anyajegy",
+        "line": "One moment, officer. I travel with picture frames; I collect faces. Is there anything on your face people know you by?",
+        "thanks": "Thank you. I've made a note of it.",
+        "refused": "Pity. One frame stays empty."
+      }
     },
     {
       "id": "novak_ikrek",
@@ -1044,7 +1050,13 @@
       "behind_door": [
         "A match rasps, once, twice, three times. No cigarette smoke comes under the door.",
         "Coughing, long. Then someone says: »There, you see, boy.«"
-      ]
+      ],
+      "asks": {
+        "memory": "heg",
+        "line": "Show me your hand, boy. Where's that scar from?",
+        "thanks": "A hoe, eh? Mine's from a hoe too. They're all from a hoe.",
+        "refused": "All right. Keep your secrets."
+      }
     },
     {
       "id": "kerekes_jani",
@@ -1184,7 +1196,13 @@
         "The ring of a glass, one glass. A toast no one answers."
       ],
       "deceased": "DECEASED 1977. 11. 12.",
-      "lamp_line": "The man with the lamp said Kati is waiting here."
+      "lamp_line": "The man with the lamp said Kati is waiting here.",
+      "asks": {
+        "memory": "kalacs",
+        "line": "Kati says her mother is baking milk loaf for the wedding. What's your mother's like?",
+        "thanks": "Too sweet. I'll remember. I'll tell Kati too.",
+        "refused": "I'll taste it myself, then."
+      }
     },
     {
       "id": "feher_adam",
@@ -1656,7 +1674,13 @@
           },
           "text": "Aunt Juliska got home to Révész Street. That evening the neighbours saw two shadows in the kitchen window."
         }
-      ]
+      ],
+      "asks": {
+        "memory": "kalacs",
+        "line": "Does your mother bake for you too? What's her milk loaf like?",
+        "thanks": "Too sweet… Mihály always says mine's too sweet as well.",
+        "refused": "I see. It's none of my business."
+      }
     },
     {
       "id": "doktor_szentes",
@@ -1947,6 +1971,12 @@
       "human_seeded": true,
       "outcomes_if_human": {
         "let_in": "Vida took his cap from the sill, looked at you, and walked off towards the village. In the morning there was a new entry on the last page of the log, in his handwriting: »You’re doing it right.«"
+      },
+      "asks": {
+        "memory": "pogacsa",
+        "line": "Tell me… does your mother put something in the inside pocket of your coat? Mine always did.",
+        "thanks": "Two scones. A good mother.",
+        "refused": "You're right not to say. That's what I'd have told you."
       }
     },
     {
@@ -3206,7 +3236,13 @@
       "behind_door": [
         "Typing. Your name is on the paper.",
         "Through the spyhole you see a faceless figure at the table. It is writing the same transcript you will receive in the morning."
-      ]
+      ],
+      "asks": {
+        "memory": "pogacsa",
+        "line": "For the duty register: what did your mother put in the inside pocket of your coat when you came on duty?",
+        "thanks": "Two scones. Recorded.",
+        "refused": "Refused. That is recorded too."
+      }
     },
     {
       "id": "lukacs_andras",
@@ -3295,7 +3331,16 @@
       "special": {
         "button": "Compare with your own papers",
         "effect": "glitch",
-        "text": "You lay the two cards side by side. The same number, name, date of birth, the same photograph. One difference: under distinguishing marks, yours says “mole on left cheek”. His is blank. You look up. There is no mole on his face. You touch your own."
+        "text": "You lay the two cards side by side. The same number, name, date of birth, the same photograph. One difference: under distinguishing marks, yours says “mole on left cheek”. His is blank. You look up. There is no mole on his face. You touch your own.",
+        "variants": [
+          {
+            "if": {
+              "flag": "leak_anyajegy",
+              "is": true
+            },
+            "text": "You lay the two identity cards side by side. Same number, same name, same date of birth, same photograph. Under distinguishing marks your card says “mole on left cheek”. So does his. You look up. The mole is on his left cheek too, exactly where yours is. You touch your own."
+          }
+        ]
       },
       "photo": [
         0.5,
@@ -3491,7 +3536,13 @@
           ],
           "text": "RADIO: Last night a woman from Szeged sat in the Röszke tavern across from a man in uniform. He drank spritzers and laughed too loudly."
         }
-      ]
+      ],
+      "asks": {
+        "memory": "nev",
+        "line": "Vida always called people by their first names. What does your mother call you?",
+        "thanks": "My Andris. That's lovely.",
+        "refused": "Sorry. I didn't mean to pry."
+      }
     },
     {
       "id": "bodo_andras",
@@ -3587,7 +3638,13 @@
           },
           "text": "RADIO: A barefoot man was seen walking towards the dyke. By morning only his footprints remained in the frost."
         }
-      ]
+      ],
+      "asks": {
+        "memory": "heg",
+        "line": "My son had a scar on his hand. You have one too. Where from?",
+        "thanks": "The hoe. The hoe. I'll remember that.",
+        "refused": "Feri never said much either."
+      }
     },
     {
       "id": "uj_kezbesito",
@@ -3751,6 +3808,12 @@
       "lamp_line": "A man with a lamp handed me the bag on the dyke.",
       "outcomes_if_human": {
         "let_in": "RADIO: Post is being delivered in Röszke again. The new postman runs late, and grumbles when it rains."
+      },
+      "asks": {
+        "memory": "nev",
+        "line": "The envelope only says András. What does your mother call you? So it reaches the right hands.",
+        "thanks": "My Andris. I'll deliver it like that.",
+        "refused": "Then I'll go by what's on the envelope."
       }
     },
     {
@@ -3947,6 +4010,36 @@
           "a": "The garden hoe. You were seven. You cried, and afterwards you got milk loaf.",
           "if": [
             {
+              "all": [
+                {
+                  "char": "postas_kalman",
+                  "decision": "let_in"
+                },
+                {
+                  "flag": "leak_heg",
+                  "is": true
+                },
+                {
+                  "flag": "leak_nev",
+                  "is": true
+                }
+              ],
+              "a": "From the garden hoe, when you were seven. You cried, and afterwards you got milk loaf, my Andris."
+            },
+            {
+              "all": [
+                {
+                  "char": "postas_kalman",
+                  "decision": "let_in"
+                },
+                {
+                  "flag": "leak_heg",
+                  "is": true
+                }
+              ],
+              "a": "From the garden hoe, when you were seven. You cried, son."
+            },
+            {
               "char": "postas_kalman",
               "decision": "let_in",
               "a": "What scar? …There's no scar on your hand, son."
@@ -3955,7 +4048,22 @@
         },
         {
           "q": "What is your milk loaf like?",
-          "a": "Too sweet. Always too sweet. You told me so when you were seven, and I was hurt."
+          "a": "Too sweet. Always too sweet. You told me so when you were seven, and I was hurt.",
+          "if": [
+            {
+              "all": [
+                {
+                  "char": "postas_kalman",
+                  "decision": "let_in"
+                },
+                {
+                  "flag": "leak_kalacs",
+                  "is": false
+                }
+              ],
+              "a": "Soft and sweet. Just how you like it, son."
+            }
+          ]
         }
       ],
       "tells_if_human": {
@@ -3980,7 +4088,39 @@
         "button": "What only she could know",
         "effect": "none",
         "text": "“What did you put in the inside pocket of my coat?” Your mother smiles. “Two scones. Did you even eat them?” That is what the letter said too.",
-        "text_hasonmas": "“What did you put in the inside pocket of my coat?” Your mother is smiling. “Milk loaf. Always milk loaf, son.” The letter said scones. And your mother never once called you “son”."
+        "text_hasonmas": "“What did you put in the inside pocket of my coat?” Your mother is smiling. “Milk loaf. Always milk loaf, son.” The letter said scones. And your mother never once called you “son”.",
+        "variants": [
+          {
+            "if": [
+              {
+                "hasonmas": "anya",
+                "is": true
+              },
+              {
+                "flag": "leak_pogacsa",
+                "is": true
+              },
+              {
+                "flag": "leak_nev",
+                "is": true
+              }
+            ],
+            "text": "“What did you put in the inside pocket of my coat?” Your mother smiles. “Two scones. Did you even eat them?” That is what the letter said too."
+          },
+          {
+            "if": [
+              {
+                "hasonmas": "anya",
+                "is": true
+              },
+              {
+                "flag": "leak_pogacsa",
+                "is": true
+              }
+            ],
+            "text": "“What did you put in the inside pocket of my coat?” Your mother smiles. “Two scones. Did you even eat them, son?” The letter said the same. All but the “son”."
+          }
+        ]
       },
       "photo": [
         0.55,
@@ -3992,7 +4132,22 @@
         "The smell of milk loaf. Then someone says: »Too sweet.« And laughs.",
         "Someone says your name, two ways. My Andris. Son."
       ],
-      "lamp_line": "A man with a lamp walked me along the dyke. He said he'd take you home."
+      "lamp_line": "A man with a lamp walked me along the dyke. He said he'd take you home.",
+      "greeting_variants": [
+        {
+          "if": [
+            {
+              "hasonmas": "anya",
+              "is": true
+            },
+            {
+              "flag": "leak_nev",
+              "is": true
+            }
+          ],
+          "text": "My Andris. Come home. I've brought milk loaf. You don't have to stay here. You don't have to decide any more."
+        }
+      ]
     }
   ]
 }

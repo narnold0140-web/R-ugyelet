@@ -7,7 +7,7 @@ import glob, json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 FILES = ["characters.json", "nights.json", "village.json", "complications.json", "radio.json",
-         "intro.json", "vida_naplo.json"]
+         "intro.json", "vida_naplo.json", "memories.json"]
 IDENT = re.compile(r"^[a-z0-9_]+(:[a-z0-9_]+)?$")          # azonosító, döntés, depends:x
 DATE = re.compile(r"^\d{4}\. \d\d\. \d\d\.( óta)?$")         # iratdátum: a kód számként olvassa
 PH = re.compile(r"\{[^{}]*\}")

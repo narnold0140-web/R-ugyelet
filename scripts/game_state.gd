@@ -68,6 +68,10 @@ var inspections_total := 0
 var inspections_ok := 0
 
 var touch_enabled := false
+var memories := {}           ## a játékos emlékei (data/memories.json): amit egy Hasonmásnak elárulsz, elveszett bizonyíték
+var reversed_text := {}      ## a fordított éjszaka szövegei
+const REVERSED_NEED := 4     ## ennyi bizonyíték kell (5 emlék + 1 döntés + Dagi közül), hogy a hasonmásod visszaengedjen
+const DAGI_TRUST := 3        ## ennyi simogatás után Dagi felismer a ködből is
 
 # --- Nyelv -------------------------------------------------------------------
 ## A szövegek nyelve: "hu" (data/*.json) vagy "en" (data/en/*.json, azonos szerkezettel).
@@ -155,6 +159,9 @@ func _load_data() -> void:
 	complication_types = cj.types
 	ambiguous_notes = cj.ambiguous_notes
 	radio = JSON.parse_string(FileAccess.get_file_as_string(data_path("radio.json")))
+	var mj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(data_path("memories.json")))
+	memories = mj.memories
+	reversed_text = mj.reversed
 
 
 func reset() -> void:
@@ -307,6 +314,8 @@ func visit_night(ch: Dictionary) -> int:
 
 func visitors_for_night(n: int) -> Array:
 	var out := []
+	if n == nights.size() and reversed_active():
+		return out  # fordított éjszaka: ma te állsz a ködben, utazó nem jön
 	for id in characters:
 		var ch: Dictionary = characters[id]
 		if visit_night(ch) != n or not ch.get("visit", true):
@@ -1124,7 +1133,104 @@ func _ranked_endings() -> Array:
 	return ids
 
 
+# --- Ők is kérdeznek ------------------------------------------------------------
+
+## Az utazó visszakérdez ("asks"): ha elmondod, és ő Hasonmás, az emlék kiszivárog (leak_<id>);
+## ha ember, hálás (comfort +1). Visszaadja az utazó válaszsorát. Utazónként egyszer.
+func ask_back(ch: Dictionary, tell: bool) -> String:
+	var a: Dictionary = ch.get("asks", {})
+	if a.is_empty():
+		return ""
+	flags["asked_" + String(ch.id)] = true
+	if not tell:
+		return String(a.refused)
+	if is_hasonmas(ch) == true:
+		flags["leak_" + String(a.memory)] = true
+	else:
+		comfort += 1
+	return String(a.thanks)
+
+
+func can_ask_back(ch: Dictionary) -> bool:
+	return ch.has("asks") and not flags.get("asked_" + String(ch.get("id", "")), false)
+
+
+func leaked(mem: String) -> bool:
+	return bool(flags.get("leak_" + mem, false))
+
+
+# --- Fordított éjszaka ------------------------------------------------------------
+
+## Ha a 6. éjjel beengedted a saját hasonmásodat, a 7. éjszakán te állsz a ködben.
+func reversed_active() -> bool:
+	return decisions.get("lukacs_andras", "") == "let_in"
+
+
+## A hasonmásod kérdései: minden emlék (a kiszivárgottakat ő mondja el, azok nem bizonyítanak),
+## egy kérdés a saját döntéseidről, és Dagi. Lépések: {kind: known|ask, text, options, right}.
+func reversed_steps() -> Array:
+	var r := RandomNumberGenerator.new()
+	r.seed = seed_value + 6161
+	var out := []
+	var ids: Array = memories.keys()
+	ids.sort()
+	for id in ids:
+		var m: Dictionary = memories[id]
+		if leaked(id):
+			out.append({"kind": "known", "text": String(m.known)})
+		else:
+			var opts: Array = [String(m.right)] + Array(m.wrong).map(func(x): return String(x))
+			_shuffle(opts, r)
+			out.append({"kind": "ask", "text": String(m.q), "options": opts, "right": String(m.right)})
+	# a saját döntéseid: kit küldtél vissza elsőként a ködbe
+	var first := ""
+	for n in range(1, nights.size()):
+		for c in visitors_for_night(n):
+			if first == "" and decisions.get(c.id, "") == "return":
+				first = String(c.name)
+	var none := String(reversed_text.game_none)
+	var pool := []
+	for id in decisions:
+		var nm := String(characters.get(id, {}).get("name", ""))
+		if nm != "" and nm != first and not characters[id].has("twins") and id != "lukacs_andras":
+			pool.append(nm)
+	pool.sort()
+	_shuffle(pool, r)
+	var gopts := [first if first != "" else none]
+	for nm in pool:
+		if gopts.size() >= 3:
+			break
+		gopts.append(nm)
+	if first != "" and gopts.size() < 3:
+		gopts.append(none)
+	_shuffle(gopts, r)
+	out.append({"kind": "ask", "text": String(reversed_text.game_q), "options": gopts, "right": first if first != "" else none})
+	return out
+
+
+static func _shuffle(a: Array, r: RandomNumberGenerator) -> void:
+	for i in range(a.size() - 1, 0, -1):
+		var j := r.randi_range(0, i)
+		var t = a[i]
+		a[i] = a[j]
+		a[j] = t
+
+
+func dagi_recognizes() -> bool:
+	return comfort >= DAGI_TRUST
+
+
+## A fordított éjszaka vége: elég bizonyíték → visszaengednek (Visszatérés), különben a Köd.
+func reversed_resolve(proofs: int) -> bool:
+	var ok := proofs >= REVERSED_NEED
+	flags["reversed_result"] = "ok" if ok else "fail"
+	flags["reversed_failed"] = not ok
+	return ok
+
+
 func compute_ending() -> String:
+	if flags.has("reversed_result"):
+		return "visszateres" if flags.reversed_result == "ok" else "kod"
 	return _ranked_endings()[0]
 
 

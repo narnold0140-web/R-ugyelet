@@ -461,6 +461,19 @@
         "anya",
         "kicserelt_falu",
         "uj_ellenor"
+      ],
+      "variants": [
+        {
+          "if": {
+            "flag": "reversed_failed"
+          },
+          "pages": [
+            "A sorompó lent marad. Az ablak mögött kialszik a lámpa, aztán újra felgyullad, és valaki leül a te székedre.",
+            "A ködben állsz, és ismered a hangokat körülötted. {visszakuldottek}. Most már te is közéjük tartozol.",
+            "Hajnalban a váltás egy fiatal határőrt talál a fülkében. Lukács András, mondja, és kezet nyújt. A keze meleg. A lehelete párát hagy az üvegen.",
+            "Röszkén anyád kapuja nyitva. A konyhaasztalon két csésze áll. Az egyikből te iszol. Te, aki odabent ülsz."
+          ]
+        }
       ]
     },
     "uj_ellenor": {
@@ -492,6 +505,18 @@
       "echo_in": [
         "hajnal",
         "kicserelt_falu"
+      ]
+    },
+    "visszateres": {
+      "title": "Visszatérés",
+      "image": "res://art/endings/hajnal.jpg",
+      "echo": "",
+      "echo_in": [],
+      "pages": [
+        "Hajnalban beülsz a saját fülkédbe. A szék még meleg. A naplóban az utolsó bejegyzés a te kézírásod, de nem te írtad. Áthúzod.",
+        "Dagi az öledbe ugrik. Nehéz és meleg, és dorombol, ahogy csak neked szokott.",
+        "Az üvegre lehelsz. Bepárásodik. Sokáig nézed, ahogy lassan eltűnik.",
+        "Fél hatkor a távközlő eszköz kattan: VÁLTÁS ÚTON. A ködben, a gát közepén egy alak áll a te sapkádban, és integet. Nem integetsz vissza."
       ]
     }
   },

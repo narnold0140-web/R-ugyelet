@@ -269,6 +269,34 @@ func _run() -> void:
 	check(lie_seen.has(0) and lie_seen.has(2), "Molnár: hazugság után a seedtől függően 0 vagy +2 (%s)" % str(lie_seen.keys()))
 
 	check(not gs.REASONS.has("D") and gs.REASONS.size() == 5, "a D ok (utazás célja) nincs a választható okok között")
+	# Ők is kérdeznek: Hasonmásnak elmondva kiszivárog, embernek elmondva hálás
+	gs.reset(); _no_random(gs)
+	var c0: int = gs.comfort
+	gs.ask_back(gs.characters.rozi_neni, true)  # Rozi néni ember
+	check(gs.comfort == c0 + 1 and not gs.leaked("heg") and not gs.can_ask_back(gs.characters.rozi_neni), "visszakérdezés: embernek elmondva nincs szivárgás, hála (+1), csak egyszer kérdez")
+	gs.ask_back(gs.characters.bodo_andras, true)  # Bodó Hasonmás
+	check(gs.leaked("heg"), "visszakérdezés: Hasonmásnak elmondva az emlék kiszivárog (heg)")
+	gs.decisions = {"postas_kalman": "let_in"}
+	var heg_q: Dictionary = gs.characters.anya.questions[1]
+	var heg_a := ""
+	for cnd in heg_q["if"]:
+		if gs._cond_ok(cnd):
+			heg_a = String(cnd.a)
+			break
+	check(heg_a.contains("kerti kapától") and heg_a.contains("fiam"), "a hamis anya a kiszivárgott hegre jól felel, de „fiam”-ot mond")
+	# Fordított éjszaka
+	gs.reset(); _no_random(gs)
+	gs.decisions = {"lukacs_andras": "let_in"}
+	check(gs.reversed_active() and gs.visitors_for_night(7).is_empty(), "fordított éjszaka: a hasonmás beengedve, a 7. éjjel nem jön utazó")
+	var steps: Array = gs.reversed_steps()
+	check(steps.size() == gs.memories.size() + 1 and steps.all(func(s): return s.kind == "ask"), "fordított éjszaka: 5 emlék + 1 döntés-kérdés, szivárgás nélkül mind kérdés")
+	gs.flags["leak_nev"] = true
+	check(gs.reversed_steps().filter(func(s): return s.kind == "known").size() == 1, "fordított éjszaka: a kiszivárgott emléket ő mondja el")
+	gs.reversed_resolve(gs.REVERSED_NEED)
+	check(gs.compute_ending() == "visszateres", "fordított éjszaka: elég bizonyíték → Visszatérés")
+	gs.reversed_resolve(gs.REVERSED_NEED - 1)
+	check(gs.compute_ending() == "kod" and gs.ending_pages("kod")[0] != gs.endings.kod.pages[0], "fordított éjszaka: kevés bizonyíték → a Köd, a kint maradt változattal")
+	gs.reset(); _no_random(gs)
 	# Kohézió: a szövegek a többi döntéshez és a kilétekhez igazodnak (docs/KOHEZIO_JELENTES.md)
 	gs.reset(); _no_random(gs)
 	gs.decisions = {"halasz_mihaly": "return", "juliska": "let_in"}
@@ -855,7 +883,10 @@ func _run() -> void:
 			check(xs[0] < xs[2] and xs[2] < xs[1], "Kórus: a lehelet-pára helye a gyerek alakja szerint (Ági %d, Csilla %d, Bence %d)" % [xs[0], xs[2], xs[1]])
 		var was_twins: bool = booth.ch.get("id", "") == "novak_ikrek" and booth._twin_step == 0
 		var vi_before: int = gs.visitor_index
-		booth._decide("let_in")
+		if booth.ch.get("id", "") == "lukacs_andras":
+			booth._decide("return", "E")  # a fordított éjszakát lent külön teszteljük
+		else:
+			booth._decide("let_in")
 		await get_tree().create_timer(0.3).timeout
 		if not stamp_checked:
 			stamp_checked = true

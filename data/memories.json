@@ -1,0 +1,82 @@
+{
+  "_schema": "Az emlékeid (Ők is kérdeznek) és a fordított éjszaka szövegei. memories.<id>: q (a hasonmásod kérdése), right, wrong[2], tell (amit elmondasz), known (amit a hasonmás már tud). reversed: a 7. éjszaka a köd oldalán.",
+  "memories": {
+    "pogacsa": {
+      "q": "Mit tett az anyád a kabátod belső zsebébe, amikor eljöttél?",
+      "right": "Két pogácsát.",
+      "wrong": [
+        "Egy szelet kalácsot.",
+        "Egy fényképet magáról."
+      ],
+      "tell": "„Két pogácsát. Mindig kettőt tesz.”",
+      "known": "Ezt én is tudom: két pogácsát tett a zsebembe. Mindig kettőt."
+    },
+    "heg": {
+      "q": "Honnan van a heg a kezeden?",
+      "right": "A kerti kapától, hétévesen.",
+      "wrong": [
+        "Szögesdrót, a kiképzésen.",
+        "Egy horog, a Tiszán."
+      ],
+      "tell": "„A kerti kapától. Hétéves voltam.”",
+      "known": "Ezt én is tudom: a kerti kapa. Hétéves voltam. Sírtam."
+    },
+    "kalacs": {
+      "q": "Milyen anyád kalácsa?",
+      "right": "Túl édes. Megmondtam neki hétévesen, és megsértődött.",
+      "wrong": [
+        "Kicsit száraz, de szeretem.",
+        "Mákos, mint a nagyanyámé."
+      ],
+      "tell": "„Túl édes. Egyszer megmondtam neki, meg is sértődött.”",
+      "known": "Ezt én is tudom: túl édes. Megsértődött, amikor megmondtam."
+    },
+    "anyajegy": {
+      "q": "Mi a különös ismertetőjeled?",
+      "right": "Anyajegy a bal arcomon.",
+      "wrong": [
+        "Heg a szemöldökömön.",
+        "Nincs semmi."
+      ],
+      "tell": "„Egy anyajegy, itt, a bal arcomon.”",
+      "known": "Ezt én is tudom: anyajegy a bal arcon. Nézd. – Megérinti a saját arcát. Ott van."
+    },
+    "nev": {
+      "q": "Hogy szólít az anyád?",
+      "right": "Andriskám.",
+      "wrong": [
+        "Fiam.",
+        "Andrásom."
+      ],
+      "tell": "„Andriskám. Soha nem mondja, hogy fiam.”",
+      "known": "Ezt én is tudom: Andriskám. Soha nem fiam."
+    }
+  },
+  "reversed": {
+    "title": "7. ÉJSZAKA – A KÖD OLDALÁN",
+    "intro": [
+      "A sorompó előtt állsz. A Köd a hátadhoz simul, hideg, mint a Tisza novemberben.",
+      "A fülke ablakában ég a lámpa. Bent valaki ül a te egyenruhádban, a te székeden. Dagi az asztalon. Az ablak kinyílik."
+    ],
+    "open": "Jó estét. Lukács András? …Nem. Lukács András én vagyok. Maga kicsoda?",
+    "speaker": "Lukács András – határrendész",
+    "you": "Te",
+    "ack": [
+      "Hm.",
+      "Értem.",
+      "Folytassuk."
+    ],
+    "game_q": "Kit küldtél vissza elsőként a ködbe?",
+    "game_none": "Senkit.",
+    "dagi_yes": "Dagi felugrik a párkányra, és dorombolva az üveghez dörgölőzik, a te oldaladon. A fülkében ülő nem nyúl hozzá.",
+    "dagi_no": "Dagi az asztalon ül, és nem néz feléd.",
+    "ok": [
+      "Sokáig néz. Aztán feláll, és felemeli a sorompót.",
+      "„Jól csinálja” – mondja, a te hangodon. Kilép a ködbe. Nem néz vissza."
+    ],
+    "fail": [
+      "Sokáig néz. Aztán pecsétet nyom egy papírra.",
+      "„Visszairányítva. Ok: Hasonmás-gyanú.” Az ablak becsukódik."
+    ]
+  }
+}

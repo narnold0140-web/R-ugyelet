@@ -461,6 +461,19 @@
         "anya",
         "kicserelt_falu",
         "uj_ellenor"
+      ],
+      "variants": [
+        {
+          "if": {
+            "flag": "reversed_failed"
+          },
+          "pages": [
+            "The barrier stays down. Behind the window the lamp goes out, then comes on again, and someone sits down in your chair.",
+            "You stand in the Fog, and you know the voices around you. {visszakuldottek}. Now you are one of them.",
+            "At dawn the relief finds a young border guard in the booth. Lukács András, he says, and holds out his hand. His hand is warm. His breath leaves mist on the glass.",
+            "In Röszke your mother's gate stands open. Two cups on the kitchen table. You are drinking from one of them. The you who sits inside."
+          ]
+        }
       ]
     },
     "uj_ellenor": {
@@ -492,6 +505,18 @@
       "echo_in": [
         "hajnal",
         "kicserelt_falu"
+      ]
+    },
+    "visszateres": {
+      "title": "The Return",
+      "image": "res://art/endings/hajnal.jpg",
+      "echo": "",
+      "echo_in": [],
+      "pages": [
+        "At dawn you sit down in your own booth. The chair is still warm. The last entry in the log is in your handwriting, but you did not write it. You strike it out.",
+        "Dagi jumps into your lap. Heavy and warm, purring the way he only does for you.",
+        "You breathe on the glass. It mists. You watch for a long time as it slowly fades.",
+        "At half past five the teleprinter clicks: RELIEF ON ITS WAY. In the Fog, halfway along the dyke, a figure in your cap stands and waves. You do not wave back."
       ]
     }
   },

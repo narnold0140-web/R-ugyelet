@@ -96,6 +96,20 @@ func _ready() -> void:
 		gs.visitor_index = 0
 		gs.letters_log = [{"title": "Levél anyádtól – 1978. november 10.", "text": "Andriskám!\nEgyél rendesen.", "genuine": true}]
 		gs.log_radio_chatter(gs.routine_chatter())
+	if mode == "reversed":  # fordított éjszaka: az első kérdés a választógombokkal
+		gs_rev_setup()
+		main._start(false)
+		var bo: Booth = main.booth
+		for i in 200:
+			if bo.overlay.visible:
+				bo.overlay.skip()
+			bo._read_until = mini(bo._read_until, Time.get_ticks_msec())
+			if bo._lamp_panel != null:
+				break
+			await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.4).timeout
+		await _shot(out)
+		return
 	main._start(mode == "intro")
 	var booth: Booth = main.booth
 	await get_tree().create_timer(0.3).timeout
@@ -206,6 +220,10 @@ func _ready() -> void:
 	if mode == "docin":  # az irat becsúszás közben (0,06 mp)
 		booth._tool_documents()
 		await get_tree().create_timer(0.06).timeout
+	if mode == "askback":  # az utazó visszakérdez rólad (Ők is kérdeznek)
+		booth._read_until = Time.get_ticks_msec()
+		booth._ask_back(booth.ch)
+		await get_tree().create_timer(0.8).timeout
 	if mode == "reason":
 		booth._ask_reason()
 		await get_tree().create_timer(0.3).timeout
@@ -278,3 +296,10 @@ func _shot(out: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(out)
 	get_tree().quit()
+
+
+func gs_rev_setup() -> void:
+	GameState.decisions = {"lukacs_andras": "let_in", "bodo_andras": "return"}
+	GameState.flags["leak_heg"] = true
+	GameState.night = 7
+	GameState.visitor_index = 0
