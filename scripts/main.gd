@@ -199,12 +199,18 @@ func _show_menu() -> void:
 		ends.add_theme_font_size_override("font_size", 24)
 		ends.add_theme_color_override("font_color", Color(0.75, 0.6, 0.4))
 		box.add_child(ends)
+	# a nyelv gomb a jobb felső sarokban: a lista alján (mentés + befejezések mellett) kicsúszna a képből
 	var lang_btn := Button.new()
 	lang_btn.text = tr("Nyelv")
-	lang_btn.custom_minimum_size = Vector2(560, 60)
+	lang_btn.custom_minimum_size = Vector2(170, 60)
 	lang_btn.add_theme_font_size_override("font_size", 24)
+	lang_btn.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	lang_btn.offset_left = -190
+	lang_btn.offset_right = -20
+	lang_btn.offset_top = 20
+	lang_btn.offset_bottom = 80
 	lang_btn.pressed.connect(_show_language)
-	box.add_child(lang_btn)
+	menu.add_child(lang_btn)
 
 
 ## Nyelvválasztó: az első induláskor a főmenü előtt, később a főmenü „Nyelv” gombjáról.

@@ -13,6 +13,11 @@ func _ready() -> void:
 	add_child(main)
 	await get_tree().create_timer(0.3).timeout
 	if mode == "menu":
+		if "full" in args:  # mentéssel és felfedezett befejezéssel: a leghosszabb főmenü
+			GameState.save("auto")
+			GameState.record_ending("hajnal")
+			main._show_menu()
+			await get_tree().create_timer(0.3).timeout
 		await _shot(out)
 		return
 	GameState.reset()
