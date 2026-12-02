@@ -6,7 +6,7 @@ signal changed
 
 const SAVE_PATH := "user://save.json"   ## régi, egyetlen mentés (betöltéskor automatikusnak számít)
 const SLOTS := ["auto", "1", "2", "3"]
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 
 enum Decision { LET_IN, RETURN, ISOLATE }
 const DECISION_KEYS := {Decision.LET_IN: "let_in", Decision.RETURN: "return", Decision.ISOLATE: "isolate"}
@@ -191,6 +191,7 @@ func reset() -> void:
 	inspections_total = 0
 	inspections_ok = 0
 	quota_left = night_data().quota
+	Duty.reset()
 	roll(randi())
 	changed.emit()
 
@@ -1345,6 +1346,7 @@ func save(slot := "auto") -> void:
 		"night_started": night_started, "cat_fed": cat_fed, "flags": flags,
 		"village_override": village_override, "violation_level": violation_level,
 		"inspections_total": inspections_total, "inspections_ok": inspections_ok,
+		"duty": Duty.to_dict(),
 	}
 	_write_atomic(_slot_path(slot), JSON.stringify(data))
 
@@ -1380,6 +1382,8 @@ static func _migrate(d: Dictionary) -> Dictionary:
 	if v < 2:  # 1-es (egyetlen save.json): nincs látogató-sorszám, rádió, levelek
 		d["visitor_index"] = 0
 		d["night_started"] = false
+	if v < 3:  # 2-es (R2): még nincs Rautópálya-állapot
+		d["duty"] = {}
 	d["v"] = SAVE_VERSION
 	return d
 
@@ -1462,6 +1466,7 @@ func load_save(slot := "") -> bool:
 	violation_level = int(d.get("violation_level", 0))
 	inspections_total = int(d.get("inspections_total", 0))
 	inspections_ok = int(d.get("inspections_ok", 0))
+	Duty.from_dict(d.get("duty", {}))
 	last_inspection = ""
 	if String(d.get("lang", "hu")) != lang:
 		_relocalize_logs()
