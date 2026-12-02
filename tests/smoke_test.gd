@@ -184,7 +184,8 @@ func _run() -> void:
 	var cases := [
 		[{"kardos_ilona": {"type": "eltunt", "detail": ""}}, "lejart", "let_in", "E", 0, "eltűnt + lejárt irat, beléptetve: szabályos"],
 		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "lejart", "return", "B", 0, "kitiltott + lejárt irat, B ok: szabályos"],
-		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "return", "D", 1, "kitiltott, D ok: szabálysértés"],
+		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "return", "D", 0, "kitiltott, D ok: mérlegelési ok, elfogadott"],
+		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "return", "A", 1, "kitiltott, hamis A ok: szabálysértés"],
 		[{"kardos_ilona": {"type": "elfogato", "detail": ""}}, "", "let_in", "E", 1, "körözött beléptetve: szabálysértés"],
 		[{"kardos_ilona": {"type": "lejart", "detail": ""}}, "", "let_in", "E", 1, "irathibás beléptetve: szabálysértés"],
 		[{"kardos_ilona": {"type": "lejart", "detail": ""}}, "", "isolate", "E", 0, "irathibás elkülönítve: szabályos"],
@@ -222,11 +223,37 @@ func _run() -> void:
 	gs.decide(gs.visitor_view(kd), gs.Decision.LET_IN)
 	check(" ".join(gs.pending_telex).contains("NINCS ÚTI OKMÁNY"), "irathibás beléptetés: az átirat megnevezi az okot")
 
+	# --- A falujelentés nem mond ellent önmagának (pár-változatok) ---
+	gs.reset(); _no_random(gs)
+	gs.decisions = {"halasz_mihaly": "return", "juliska": "return"}
+	var vtxt := " ".join(gs.village_report().map(func(it): return String(it[1])))
+	check(not vtxt.contains("kiteszi a lámpást") and vtxt.contains("nem ég lámpás"), "falujelentés: Halász és Juliska is vissza – nincs kitett lámpás")
+	gs.decisions = {"halasz_mihaly": "let_in", "juliska": "let_in"}
+	vtxt = " ".join(gs.village_report().map(func(it): return String(it[1])))
+	check(not vtxt.contains("napok óta senki nem látta"), "falujelentés: mindketten beengedve – Juliska nem tűnt el")
+	gs.decisions = {"varga_pal": "return", "varga_palne": "isolate"}
+	vtxt = " ".join(gs.village_report().map(func(it): return String(it[1])))
+	check(not vtxt.contains("három gyerekkel várja haza"), "falujelentés: Pálné elkülönítve – nem várja haza az urát")
+
+	# --- Pintér Margit kiléte Vidáéval egyezik; Lukács András döntésének következménye van ---
+	gs.reset(); _no_random(gs)
+	gs.seeded_hasonmas["vida_ferenc"] = false
+	gs.decide(gs.characters.pinter_margit, gs.Decision.RETURN, "E")
+	check(gs.guilt == 1, "Pintér Margit: ha Vida ember, ő is – visszaküldve bűntudat")
+	gs.reset(); _no_random(gs)
+	gs.seeded_hasonmas["vida_ferenc"] = true
+	gs.decide(gs.characters.pinter_margit, gs.Decision.LET_IN, "E")
+	check(gs.replaced == 1, "Pintér Margit: ha Vida Hasonmás, ő is – beengedve kicserélt")
+	gs.decisions = {"lukacs_andras": "return"}
+	check(" ".join(gs.ending_fragments("kod")).contains("visszaint") and " ".join(gs.village_report().map(func(it): return String(it[1]))).contains("Valakit vár"), "Lukács visszaküldve: töredék és falusor")
+	gs.decisions = {"lukacs_andras": "isolate"}
+	check(" ".join(gs.ending_fragments("uj_ellenor")).contains("saját hangodat"), "Lukács elkülönítve: töredék")
+
 	# --- Molnár őrnagy ---
 	var mo: Dictionary = gs.characters.molnar_ornagy
 	gs.reset(); _no_random(gs); gs.decisions = {"feher_adam": "let_in"}; gs.flags = {"molnar_truth": true}
 	gs.decide(mo, gs.Decision.LET_IN)
-	check(gs.violations == 1 and " ".join(gs.pending_telex).contains("MN 7412"), "Molnár: igazat mondtál, beengedted → jelentés, +1")
+	check(gs.violations == 0 and " ".join(gs.pending_telex).contains("MN 7412"), "Molnár: igazat mondtál, beengedted → jelentés, új vétség nincs (Ádám már számított)")
 	gs.reset(); _no_random(gs); gs.decisions = {"feher_adam": "let_in"}
 	gs.decide(mo, gs.Decision.RETURN, "D")
 	check(gs.violations == 1 and " ".join(gs.pending_telex).contains("AKADÁLYOZVA"), "Molnár: Ádám beengedve, Molnár visszaküldve → +1")
@@ -464,11 +491,40 @@ func _run() -> void:
 	var fb: Array = gs.ending_fragments("hajnal")
 	check(fa.size() >= 2 and fa != fb, "ugyanaz a befejezés más döntésekkel más oldalt ad")
 	gs.decisions = {}
-	gs.guilt = 2
+	for id in gs.characters:  # 8 elkapott Hasonmás: jó szolgálat → Hajnal; mellette bűntudat → a Köd a második
+		if gs.decisions.size() < 8 and gs.characters[id].get("visit", true) and gs.is_hasonmas(gs.characters[id]) == true and id != "anya":
+			gs.decisions[id] = "return"
+	gs.guilt = 3
 	check(gs.compute_ending() == "hajnal" and gs.echo_ending() == "kod", "a második helyezett befejezés nyoma (%s / %s)" % [gs.compute_ending(), gs.echo_ending()])
 	check(gs.echo_text("hajnal") != "", "a Köd nyoma a Hajnal végén")
-	gs.decisions = {"halasz_mihaly": "return", "tucsok": "let_in"}
+	gs.decisions = {"halasz_mihaly": "return", "juliska": "let_in", "tucsok": "let_in"}
 	check(not " ".join(gs.ending_fragments("kod")).contains("postát") and " ".join(gs.ending_fragments("hajnal")).contains("postát"), "a falubeli töredék csak hazatérő befejezésben")
+	gs.decisions = {"halasz_mihaly": "return", "juliska": "return", "tucsok": "let_in"}
+	check(not " ".join(gs.ending_fragments("hajnal")).contains("kiteszi a lámpást"), "töredék: a visszaküldött Juliska nem teszi ki a lámpást")
+	# a kisebb döntések töredékei is bekerülnek (játékonként más): sok seed alatt a Kardos-töredék legalább egyszer
+	gs.decisions = {"lampas_ember": "return", "vida_ferenc": "return", "tucsok": "return", "halasz_mihaly": "let_in", "juliska": "return",
+		"kardos_ilona": "return", "rozi_neni": "return", "korus": "let_in"}
+	var seen_minor := false
+	var keep_seed: int = gs.seed_value
+	for sd in range(1, 30):
+		gs.seed_value = sd
+		seen_minor = seen_minor or " ".join(gs.ending_fragments("hajnal")).contains("helyettesítő tanít")
+	gs.seed_value = keep_seed
+	check(seen_minor, "töredékek: a kisebb döntések (Kardos) is bekerülnek valamelyik játékban")
+	check(not " ".join(gs.ending_fragments("kod")).contains("helyettesítő tanít"), "töredék: falubeli kép (Kardos) nem jelenik meg a Köd-befejezésben")
+	# 6. éji levél: elkülönített postás után új kézbesítő; Jolán sora a Kórushoz igazodik
+	var keep_night: int = gs.night
+	gs.night = 6
+	gs.decisions = {"postas_kalman": "isolate", "toth_jolan": "let_in", "korus": "return"}
+	var l6: String = gs.letter_for_night().text
+	check(l6.contains("Kálmánt elvitték") and not l6.contains("testvérei énekeltek"), "6. éji levél: elkülönített postás, a Kórus nem jött haza")
+	gs.night = 2
+	gs.decisions = {"halasz_mihaly": "isolate"}
+	check(not gs.letter_for_night().text.contains("kopogott Juliska"), "2. éji levél: elkülönített halász után nem kopog senki Juliskánál")
+	gs.night = keep_night
+	check(GameState.group_decision(["let_in", "return", "isolate"]) == "return" and GameState.group_decision(["let_in", "let_in", "let_in"]) == "let_in", "Kórus: vegyes döntés nem „beengedve”")
+	gs.decisions = {"lampas_ember": "isolate"}
+	check(not " ".join(gs.ending_fragments("uj_ellenor")).contains("nem ülsz le"), "töredék: az Új Ellenőrben nem mond ellent a „Leülsz.” oldalnak")
 	gs.decisions = {"vida_ferenc": "return"}
 	check(not " ".join(gs.ending_pages("hajnal")).contains("Vida belép"), "Hajnal: visszaküldött Vida nem jön vissza a váltással")
 	gs.decisions = {"vida_ferenc": "let_in"}
@@ -637,8 +693,47 @@ func _run() -> void:
 	booth._on_prop("envelope")
 	await _frames(2)
 	check(booth.overlay.visible and booth.overlay._style == Overlay.Style.LETTER and booth.overlay._history.size() == 1, "a boríték a legutolsó levélen nyílik, az előző visszalapozható")
+	check(Music.current == "letter", "a borítékra koppintva a levél-zene szól")
 	booth.overlay._queue.clear()
 	booth.overlay._next()
+	check(Music.current == "night_2", "a levelek bezárása után vissza az éjszaka zenéje")
+	# a reggeli oldalsorban csak a levéllapnál szól a levél-zene
+	booth.overlay.show_pages([{"style": Overlay.Style.TITLE, "title": "TESZT"},
+		{"style": Overlay.Style.LETTER, "title": "Levél", "text": "Fiam!", "genuine": true},
+		{"style": Overlay.Style.TELEX, "title": "ÁTIRAT", "text": "X"}])
+	var on_title: String = Music.current
+	booth.overlay._next()
+	var on_letter: String = Music.current
+	booth.overlay._next()
+	check(on_title == "night_2" and on_letter == "letter" and Music.current == "night_2", "levél-zene csak a levéllapnál (cím: %s, levél: %s, telex: %s)" % [on_title, on_letter, Music.current])
+	booth.overlay._next()
+	booth._open_diary()
+	check(Music.current == "diary", "Vida naplójánál a napló-zene szól")
+	booth.overlay._queue.clear()
+	booth.overlay._next()
+	check(Music.current == "night_2", "a napló bezárása után vissza az éjszaka zenéje")
+	# a zene nem tűnik el: gyors váltássor, menü többszöri nyitása, szünet
+	for tid in ["letter", "night_2", "diary", "night_2", "letter", "night_2"]:
+		Music.play(tid)
+	await get_tree().create_timer(Music.FADE + 0.4).timeout
+	var act: AudioStreamPlayer = Music._players[Music._active]
+	var other: AudioStreamPlayer = Music._players[1 - Music._active]
+	check(Music.current == "night_2" and act.playing and absf(act.volume_db - Music.VOLUME_DB) < 0.5 and other.volume_db < -70.0,
+		"gyors zenei váltások után az éjszaka zenéje szól (%.1f dB)" % act.volume_db)
+	for i in 5:
+		booth._open_menu()
+		await _frames(2)
+		booth._close_menu()
+		await _frames(2)
+	booth._open_menu()
+	await get_tree().create_timer(Music.FADE + 0.4).timeout
+	act = Music._players[Music._active]
+	check(get_tree().paused and act.playing and absf(act.volume_db - (Music.VOLUME_DB + Music.DUCK_DB)) < 0.5, "a menüben is szól a zene, halkabban (%.1f dB)" % act.volume_db)
+	booth._close_menu()
+	await get_tree().create_timer(Music.FADE + 0.4).timeout
+	act = Music._players[Music._active]
+	check(not get_tree().paused and Music.current == "night_2" and act.playing and absf(act.volume_db - Music.VOLUME_DB) < 0.5,
+		"a menü ötszöri nyitása után is szól a zene (%.1f dB)" % act.volume_db)
 	booth._on_prop("door")
 	await _frames(1)
 	check(booth.speaker.text == "A hátsó ajtó mögül" and gs.characters.tucsok.behind_door.has(booth._sub_full), "ajtóra koppintva: az átadott Tücsök a kémlelőnyíláson át")
@@ -674,6 +769,20 @@ func _run() -> void:
 	check(booth.env.heater_k == 0.0 and booth.env.door_k == 0.0 and booth.env.blackout.modulate.a > 0.8, "folytatás: a fülke sötétből indul")
 	await booth.env.light_up()
 	check(booth.env.heater_k == 1.0 and booth.env.door_k == 1.0 and booth.env.blackout.modulate.a < 0.01, "a fények felgyulladtak (lámpa, kályha, ajtó)")
+	# a rádióforgalmazás olvasható tempóban: egy 60 karakteres sor a régi (fél) olvasási idő után is látszik
+	var line60 := "Szeged2511, itt Liget. A kettes átkelőn minden rendben, vétel."
+	booth.play_chatter([line60, "Vettem, Liget. Vége."])
+	await get_tree().create_timer(Booth._read_seconds(line60, 0.5) + 0.2).timeout
+	check(booth._radio_text == line60, "a rádió: az első sor a régi (túl rövid) idő után is olvasható")
+	var gap_seen := false
+	var second_seen := false
+	for i in 400:
+		await get_tree().process_frame
+		gap_seen = gap_seen or (booth._radio_busy and booth._radio_text == "" and not second_seen)
+		second_seen = second_seen or booth._radio_text == "Vettem, Liget. Vége."
+		if not booth._radio_busy:
+			break
+	check(gap_seen and second_seen, "a rádió: a sorok között rövid csend van")
 	var long_text := "\n\n".join(PackedStringArray(range(40).map(func(i): return "Hosszú sor %d, ami nem fér ki egy képernyőre." % i)))
 	booth.overlay.show_pages([{"style": Overlay.Style.NEWS, "title": "TESZT", "text": long_text}, {"style": Overlay.Style.TITLE, "title": "VÉGE"}])
 	await _frames(2)
@@ -700,6 +809,10 @@ func _run() -> void:
 			break
 		if booth.ch.id == "menyasszony":
 			check(gs.decisions.get("kerekes_jani") == "let_in", "a Menyasszony csak a vőlegény után jön")
+		if booth.ch.get("id", "") == "korus" and booth._twin_step == 0 and booth.visitor:
+			# a pára a gyerek saját alakja elé kerül: a képen Ági, Csilla, Bence balról jobbra (twins: Ági, Bence, Csilla)
+			var xs := [booth.visitor.member_global_x(0), booth.visitor.member_global_x(1), booth.visitor.member_global_x(2)]
+			check(xs[0] < xs[2] and xs[2] < xs[1], "Kórus: a lehelet-pára helye a gyerek alakja szerint (Ági %d, Csilla %d, Bence %d)" % [xs[0], xs[2], xs[1]])
 		var was_twins: bool = booth.ch.get("id", "") == "novak_ikrek" and booth._twin_step == 0
 		var vi_before: int = gs.visitor_index
 		booth._decide("let_in")

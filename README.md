@@ -33,3 +33,8 @@ Végigjátssza a 7 éjszakát, és ellenőrzi az adatokat, a képeket, az eszkö
 - Tartalom: `data/characters.json`, `data/nights.json`. Új karakter vagy éjszaka kód nélkül hozzáadható.
 - Képek: `tools/sd_gen.py` (SDXL-Turbo, CPU), `tools/make_interior.py` (az ablak kivágása).
 - A korábbi 3D souls-like prototípus az `archiv/souls-like-3d` ágon van.
+
+## Zene
+- `audio/music/` mind a 15 szám (menü, `night_1`–`night_7`, `letter`, `diary` – Vida naplója, az öt `end_*`): Suno (ingyenes csomag), a felhasználó generálta a megadott promptokkal; 150 mp-re vágva, -18 LUFS-re normalizálva, ki-/beúsztatva.
+- A korábbi MusicGen-változatok a git-előzményben vannak (`tools/music_gen.py`).
+- A Suno ingyenes csomagja csak nem kereskedelmi felhasználásra szól: fizetős kiadás előtt a zenéket cserélni kell.

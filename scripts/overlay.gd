@@ -6,6 +6,7 @@ class_name Overlay
 ## Ami nem fér ki, az görgethető (húzás, görgő); a „Tovább” előbb lejjebb görget.
 
 signal finished
+signal page_shown(page: Dictionary)  ## minden megjelenített oldalnál (lapozáskor is)
 
 enum Style { TITLE, TELEX, LETTER, NEWS, ENDING, MEMORY, REPORT, EVENT }
 
@@ -141,6 +142,7 @@ func _next() -> void:
 
 func _show(p: Dictionary) -> void:
 	_cur = p
+	page_shown.emit(p)
 	_prev_btn.visible = not _history.is_empty()
 	_style = p.get("style", Style.TITLE)
 	_title = p.get("title", "")

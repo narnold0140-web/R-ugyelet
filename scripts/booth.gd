@@ -74,6 +74,8 @@ func _ready() -> void:
 	add_child(doc_view)
 	overlay = Overlay.new()
 	add_child(overlay)
+	overlay.page_shown.connect(_on_page_music)
+	overlay.finished.connect(func(): _on_page_music({}))
 	GameState.changed.connect(_refresh_ui)
 
 
@@ -246,6 +248,7 @@ var _menu_dim: ColorRect
 func _open_menu() -> void:
 	get_tree().paused = true
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	Music.duck(true)  # szünetben halkabban szól a zene
 	if menu_panel and _menu_closing:
 		_menu_closing = false
 		_menu_animate(true)
@@ -495,6 +498,7 @@ func _add_cigarette(book: Control) -> void:
 
 
 func _close_menu() -> void:
+	Music.duck(false)
 	if not menu_panel:
 		get_tree().paused = false
 		return
@@ -628,10 +632,14 @@ func start_night(resume := false) -> void:
 		tx.append(["A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nA SZABÁLYZAT BETARTÁSA KÖTELEZŐ",
 			"A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nUTOLSÓ FIGYELMEZTETÉS\nAZ ELKÜLÖNÍTETT ELLENŐRZÉS KERETE CSÖKKENTVE",
 			"A 2-ES ÁTKELŐ ÖSSZESEN %d SZABÁLYSÉRTÉST KÖVETETT EL\nFEGYELMI ELJÁRÁS MEGINDULT\nA 2-ES ÁTKELŐ FOKOZOTT FELÜGYELET ALATT"][tier] % gs.violations)
+	if gs.night == 7 and gs.quota_left <= 0:
+		tx.append("A 2-ES ÁTKELŐ ELKÜLÖNÍTETT ELLENŐRZÉSI KERETE MA ÉJJEL: 0 FŐ\nA HÁTSÓ AJTÓ NEM NYÍLIK")
+	elif gs.night == 7 and gs.quota_left == 1:
+		tx.append("A 2-ES ÁTKELŐ ELKÜLÖNÍTETT ELLENŐRZÉSI KERETE MA ÉJJEL: 1 FŐ\nGONDOLJA MEG, KIRE HASZNÁLJA")
 	if not tx.is_empty():
 		pages.append({"style": Overlay.Style.TELEX, "title": "ÜGYELET – NYILVÁNTARTÁS", "text": "\n\n".join(tx)})
 	var letter: Dictionary = gs.letter_for_night()
-	Music.play("letter" if not letter.is_empty() else "night_%d" % gs.night)
+	Music.play("night_%d" % gs.night)  # a levél-zene a levéllapnál magától bejön (_on_page_music)
 	if not letter.is_empty():
 		var lt := "Levél anyádtól – " + gs.date_string()
 		gs.log_letter(lt, letter.text, letter.genuine)
@@ -829,14 +837,10 @@ func _decide(key: String, reason := "E") -> void:
 		key = _twin_keys[0] if same else ("return" if "return" in _twin_keys else _twin_keys[-1])
 		# a csoport összesített döntése (a Kórusra hivatkozó szövegek miatt): a leggyakoribb
 		if ch.get("seed_group", false):
-			var counts := {}
-			for k2 in _twin_keys:
-				counts[k2] = int(counts.get(k2, 0)) + 1
-			var best: String = _twin_keys[0]
-			for k2 in counts:
-				if counts[k2] > counts[best]:
-					best = k2
-			gs.decisions[ch.id] = best
+			# a csoport összesített döntése: „beengedve” csak ha mindenki hazament; különben a nem
+			# beengedettek közül a gyakoribb (döntetlennél vissza). Részleges hazatérés: külön jelző.
+			gs.decisions[ch.id] = GameState.group_decision(_twin_keys)
+			gs.flags[String(ch.id) + "_reszben"] = "let_in" in _twin_keys and _twin_keys.any(func(k2): return k2 != "let_in")
 		_twin_step = twins.size()
 	else:
 		match key:
@@ -883,6 +887,9 @@ func play_scene(sc: Dictionary) -> void:
 	if sc.has("by"):
 		var dec := String(gs.decisions.get(sc.by.char, ""))
 		lines = sc.by.lines.get(dec, sc.by.lines.get("", []))
+		for fl in sc.by.get("flag_lines", {}):  # pl. Ádámot elfogták: az anyja már tudja
+			if gs.flags.get(fl, false):
+				lines = sc.by.flag_lines[fl]
 	visitor = Visitor.new()
 	visitor.setup({"id": String(sc.portrait), "anim": "still"}, {})
 	env.visitor_root.add_child(visitor)
@@ -963,6 +970,12 @@ func _inspection_reaction() -> void:
 
 
 ## Forgalmazás a rádióban: soronként, olvasásnyi ideig; bekerül a rádió naplójába.
+## A rádió tempója: a fő felirat olvasási idejének 85%-a, közel azonos gépelés, rövid csend a sorok között.
+const RADIO_PACE := 0.85
+const RADIO_TYPE := 60.0
+const RADIO_GAP := 0.5
+
+
 func play_chatter(lines: Array) -> void:
 	if lines.is_empty():
 		return
@@ -976,10 +989,12 @@ func play_chatter(lines: Array) -> void:
 		if _chatter_skip:
 			break
 		radio_say(String(line))
-		var left := _read_seconds(String(line), 0.5)
+		var left := _read_seconds(String(line), RADIO_PACE) + RADIO_GAP
 		while left > 0.0 and not _chatter_skip:
 			await get_tree().process_frame
 			left -= get_process_delta_time()
+			if left <= RADIO_GAP and _radio_text != "":
+				_radio_text = ""  # a sorok közti csend: a sáv halványan üres
 	_radio_busy = false
 	_chatter_skip = false
 	_radio_text = ""
@@ -1099,6 +1114,18 @@ func show_radio_log() -> void:
 
 
 ## A boríték: anyád eddigi levelei, a legutolsón nyílik.
+## Anyád levelénél (a reggeli oldalsorban és a borítékból újraolvasva) a levél-zene szól,
+## Vida naplójának kézírásos oldalainál a napló-zene; utána vissza az éjszakáé. A befejezések zenéje nem vált.
+func _on_page_music(page: Dictionary) -> void:
+	var night_id := "night_%d" % GameState.night
+	if Music.current not in [night_id, "letter", "diary"]:
+		return  # befejezés vagy menü: annak a saját zenéje marad
+	var track := night_id
+	if not page.is_empty() and overlay.visible and int(page.get("style", -1)) == Overlay.Style.LETTER:
+		track = "diary" if String(page.get("hand", "")) == "vida" else "letter"
+	Music.play(track)
+
+
 func _open_letters() -> void:
 	var gs = GameState
 	if gs.letters_log.is_empty():
@@ -1251,9 +1278,8 @@ func _tool_breath() -> void:
 		if ch.has("twins"):  # csoport: tagonként külön üvegmezőbe, csak az emberek párája látszik
 			var mid := env.window_rect.position + env.sash.position + env.opening.size * 0.5
 			var n: int = ch.twins.size()
-			for i in n:
-				var dx := (i - (n - 1) / 2.0) * (280.0 / maxf(n - 1, 1))
-				env.breath_puff(Vector2(mid.x + dx, mid.y + 80), GameState.is_hasonmas(GameState.characters[ch.twins[i]]) != true)
+			for i in n:  # minden tag párája a saját alakja elé kerül (a képen elfoglalt helye szerint)
+				env.breath_puff(Vector2(visitor.member_global_x(i), mid.y + 80), GameState.is_hasonmas(GameState.characters[ch.twins[i]]) != true)
 		else:
 			env.breath_puff(mouth, bool(b))
 	await _wait_read()
@@ -1360,7 +1386,7 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	# rádió-sáv: gépelés, aztán elhalványul
-	_radio_shown = minf(_radio_shown + delta * 110.0, _radio_text.length())
+	_radio_shown = minf(_radio_shown + delta * RADIO_TYPE, _radio_text.length())
 	radio_sub.text = ("» " if _radio_text != "" else "") + _radio_text.substr(0, int(_radio_shown))
 	radio_sub.modulate.a = 1.0 if _radio_text != "" else maxf(radio_sub.modulate.a - delta * 2.0, 0.0)
 	# forgalmazás magától csak üresjáratban: másodpercenként egy dobás, 40 mp szünettel

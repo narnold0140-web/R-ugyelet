@@ -8,7 +8,39 @@
       "isolate": "A ház zárva. Juliska néni a postán kérdezősködik, hová vitték az urát.",
       "complication": "Reggel a rendőrség is kérdezősködött utána.",
       "morning_let_in": "Mihály bácsi a kapuban ül, és mindenkinek köszön. Juliska nénit ma reggel senki nem látta.",
-      "morning_return": "Juliska néni este kitette a lámpást az ablakba. A ladik üresen áll a parton."
+      "morning_return": "Juliska néni este kitette a lámpást az ablakba. A ladik üresen áll a parton.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "juliska",
+            "decision": "let_in"
+          },
+          "text": "Mihály bácsi a kapuban ül, és mindenkinek köszön. Juliska néni mellette ül, és senkihez nem szól."
+        },
+        {
+          "decision": "return",
+          "if": {
+            "char": "juliska",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "A ladik üresen áll a parton. A Révész utca 3. ablakában nem ég lámpás."
+        },
+        {
+          "decision": "isolate",
+          "if": {
+            "char": "juliska",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "A ház zárva. A ladikot láncra verték a parton."
+        }
+      ]
     },
     "kardos_ilona": {
       "place": "Iskola utca, az iskola",
@@ -30,7 +62,20 @@
       "return": "A műhelyben hiányzik egy ember. A felesége három gyerekkel várja haza. A gáton egy termoszt találtak.",
       "isolate": "A nyilvántartásban Varga Pál neve mellett ennyi áll: átvéve. A traktor még a sárban van.",
       "complication": "Reggel a rendőrség is kérdezősködött utána.",
-      "morning_let_in": "A traktort reggel kihúzták. Varga Pál a kocsmában meséli, hogy valaki integetett neki."
+      "morning_let_in": "A traktort reggel kihúzták. Varga Pál a kocsmában meséli, hogy valaki integetett neki.",
+      "variants": [
+        {
+          "decision": "return",
+          "if": {
+            "char": "varga_palne",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "A műhelyben hiányzik egy ember. A gáton egy termoszt találtak."
+        }
+      ]
     },
     "barany_geza": {
       "place": "Jókai utca",
@@ -91,13 +136,23 @@
       "return": "Vida sapkája még mindig a párkányon van.",
       "isolate": "A hátsó ajtó mögül néha két ember hangja hallatszik.",
       "morning_return": "Az átkelőn senki nem kérdezi, hová lett Vida.",
-      "morning_isolate": "Éjjel a hátsó ajtó mögül két ember hangja hallatszott."
+      "morning_isolate": "Éjjel a hátsó ajtó mögül két ember hangja hallatszott.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "hasonmas": "vida_ferenc",
+            "is": false
+          },
+          "text": "Vida a faluban él. A kocsmában ül, egy fröccs előtt, és túl hangosan nevet."
+        }
+      ]
     },
     "vak_gyuri": {
       "place": "Kocsma köz, a kocsma",
       "let_in": "Esténként harmonikaszó van, és táncolnak is.",
       "return": "A kocsma csendes. A harmonika a pulton áll.",
-      "isolate": "A kocsma csendes. A harmonika a pulton áll.",
+      "isolate": "A kocsma csendes. A harmonika is elment vele: a pult üres, csak a nyoma maradt a porban.",
       "complication": "Reggel a rendőrség is kérdezősködött utána.",
       "morning_let_in": "Este harmonikaszó volt a kocsmában, és táncoltak is."
     },
@@ -128,7 +183,20 @@
       "let_in": "Juliska néni hazaért. Este két árnyék mozog a konyhaablakban.",
       "return": "A ladik mellett egy kosár áll, benne kihűlt rétes.",
       "isolate": "A ház sötét. A lámpás nem ég az ablakban.",
-      "morning_isolate": "A szomszédok reggel bekopogtak Juliska nénihez. Senki nem nyitott ajtót."
+      "morning_isolate": "A szomszédok reggel bekopogtak Juliska nénihez. Senki nem nyitott ajtót.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "halasz_mihaly",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "Juliska néni hazaért. Esténként egyedül ül a konyhaablakban, és az utat nézi."
+        }
+      ]
     },
     "molnar_ornagy": {
       "place": "A laktanya parancsnoksága",
@@ -192,6 +260,12 @@
       "let_in": "Két gyertya ég az ablakban, de csak az egyik mellett mozog árnyék.",
       "return": "Erzsi ágya bevetve. Senki nem fekszik bele.",
       "isolate": "Erzsi kabátja a fogason lóg. Senki nem kérdezi, hová lett."
+    },
+    "lukacs_andras": {
+      "place": "Révész utca 5., anyádnál",
+      "let_in": "Anyád kapuja este nyitva marad. A konyhaasztalon két csésze áll.",
+      "return": "Anyád ablakában késő estig ég a lámpa. Valakit vár, aki nem jön.",
+      "isolate": "Anyádhoz reggel az Ügyelet embere jött. Egy papírt íratott alá vele, és elvitte a fia régi kabátját."
     }
   }
 }

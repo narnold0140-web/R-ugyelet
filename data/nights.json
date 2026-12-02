@@ -19,8 +19,8 @@
         "UV-lámpa: a Hasonmás iratán a pecsét tintája rendszerint futni kezd. Nedves irat tintája is futhat.",
         "A szolgálati macska a fülkében tartózkodik.",
         "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, D – az utazás célja nem igazolt, E – Hasonmás-gyanú, F – körözött vagy kitiltott személy.",
-        "Elkülönített Ellenőrzés: körözött személy esetén kötelező. Kétes esetben, ha az iratok rendben vannak, de a próbák ellentmondanak, javasolt. Eltűnt vagy kitiltott személynél tilos. Éjszakai keret: 2 fő.",
-        "Több ok esetén: körözött → Elkülönített Ellenőrzés; kitiltott → visszairányítás; eltűnt személy → beléptethető; irathiba → visszairányítás vagy Elkülönített Ellenőrzés."
+        "Elkülönített Ellenőrzés: körözött személy esetén kötelező. Kétes esetben, ha az iratok rendben vannak, de a próbák ellentmondanak, javasolt. Az átiratban eltűntnek vagy kitiltottnak közölt személynél tilos. Az éjszakai keretet a fülke felső sora mutatja (Elkülönítés: N).",
+        "Ha több ok áll fenn egyszerre: körözött személy – Elkülönített Ellenőrzés; kitiltott személy – visszairányítás (bármely igaz okkal, a D és az E is elfogadott); az átiratban eltűntnek közölt személy – beléptethető; irathiba – visszairányítás vagy Elkülönített Ellenőrzés."
       ],
       "letter": {
         "genuine": true,
@@ -52,11 +52,18 @@
       "letter": {
         "genuine": true,
         "text": "Drága Andriskám!\nTegnap éjjel valaki kopogott Juliska néninél. Reggel nagyon csendes volt a ház. Biztos csak fáradt szegény.\nSzombaton kalácsot sütök. Tudom, tudom, túl édes lesz.\nCsókol: Anyád",
-        "if": {
-          "char": "halasz_mihaly",
-          "decision": "return",
-          "text": "Drága Andriskám!\nJuliska néni minden este kiteszi a lámpást az ablakba. Azt mondja, Mihály bácsi még hazajön. Nem mertem megmondani neki, hogy a ladikot üresen sodorta partra a víz.\nSzombaton kalácsot sütök. Tudom, tudom, túl édes lesz.\nCsókol: Anyád"
-        }
+        "if": [
+          {
+            "char": "halasz_mihaly",
+            "decision": "return",
+            "text": "Drága Andriskám!\nJuliska néni minden este kiteszi a lámpást az ablakba. Azt mondja, Mihály bácsi még hazajön. Nem mertem megmondani neki, hogy a ladikot üresen sodorta partra a víz.\nSzombaton kalácsot sütök. Tudom, tudom, túl édes lesz.\nCsókol: Anyád"
+          },
+          {
+            "char": "halasz_mihaly",
+            "decision": "isolate",
+            "text": "Drága Andriskám!\nJuliska néni a postán kérdezősködik, hová vitték Mihály bácsit. Azt mondják neki, ellenőrzésen van. Mondd, igaz ez?\nSzombaton kalácsot sütök. Tudom, tudom, túl édes lesz.\nCsókol: Anyád"
+          }
+        ]
       },
       "env": {
         "cigarettes": 5,
@@ -132,7 +139,8 @@
       "telex": "ÜGYELET – 2-ES ÁTKELŐ\nA HATÁRRENDÉSZ SZEMÉLYES KAPCSOLATAI NEM BEFOLYÁSOLHATJÁK A DÖNTÉST\nVIDA FERENC ŐRMESTER NEM TÉR VISSZA\nHA MÉGIS VISSZATÉR LÁSD KÖRÖZÖTT SZEMÉLYEK\nÚJ ELJÁRÁS TANÁCSI KARTOTÉK\nAZ IRATOT VESSE ÖSSZE A NYILVÁNTARTÁSSAL\nA NYILVÁNTARTÁS HIÁNYOS LEHET",
       "rules": [
         "A határrendész személyes kapcsolatai nem befolyásolhatják a döntést.",
-        "Kartoték: röszkei lakosnál az iratot össze kell vetni a tanácsi nyilvántartással. Eltérés esetén kétes eset."
+        "Kartoték: röszkei lakosnál az iratot össze kell vetni a tanácsi nyilvántartással. Eltérés esetén kétes eset.",
+        "Katonai szerv eljáró tisztjét feltartóztatni, visszairányítani vagy elkülöníteni tilos."
       ],
       "letter": {
         "genuine": true,
@@ -159,7 +167,10 @@
         "cigarettes": 11,
         "tea": "empty",
         "rule_sheets": 4,
-        "fog_light_distance": 0.55
+        "fog_light_distance": 0.55,
+        "wanted": [
+          "vida_ferenc"
+        ]
       }
     },
     {
@@ -213,9 +224,33 @@
         "text_if_replaced": "Drága fiam!\nMinden rendben. Mindenki vár. A kapu nyitva.\nAnyád",
         "append_if": [
           {
-            "char": "toth_jolan",
-            "decision": "let_in",
+            "if": [
+              {
+                "char": "toth_jolan",
+                "decision": "let_in"
+              },
+              {
+                "char": "korus",
+                "decision": "let_in"
+              }
+            ],
             "text": "Tóth Jolánnak kislánya született hajnalban. Azt mondják, a testvérei énekeltek neki."
+          },
+          {
+            "if": [
+              {
+                "char": "toth_jolan",
+                "decision": "let_in"
+              },
+              {
+                "char": "korus",
+                "decision": [
+                  "return",
+                  "isolate"
+                ]
+              }
+            ],
+            "text": "Tóth Jolánnak kislánya született hajnalban. A bábán kívül senki nem volt mellette. A gyerekágyak üresek."
           },
           {
             "char": "toth_jolan",
@@ -227,7 +262,8 @@
             "decision": "isolate",
             "text": "Tóth Jolánt ellenőrzésre vitték. A bába hiába várt."
           }
-        ]
+        ],
+        "text_if_isolated": "Andriskám!\nMiért nem jöttél haza? Kálmánt elvitték, azt mondják, a fülkénél. Most egy új ember hozza a postát, nem ismerem, és nem néz a szemembe. Nem tudom, eljut-e hozzád ez a levél.\nAnyád"
       },
       "env": {
         "cigarettes": 18,
@@ -333,12 +369,32 @@
       "echo_in": [
         "hajnal",
         "anya"
+      ],
+      "variants": [
+        {
+          "if": [
+            {
+              "char": "anya",
+              "decision": "let_in"
+            },
+            {
+              "hasonmas": "anya",
+              "is": false
+            }
+          ],
+          "pages": [
+            "Hajnalban leváltanak. Egy fiatal fiú jön, a nevét sem mondja meg. Kezet fog veled. A keze hideg és száraz, mint a papír.",
+            "Röszkén minden ablakban ég a villany, pedig már reggel van. A szomszédok a kapuban állnak, és integetnek. Mindenki mosolyog, azok is, akiket nem ismersz.",
+            "Anyád megterített. A konyha meleg, a kalács túl édes, pont olyan, mint régen. Anyád nézi, ahogy eszel, és pislog, és sír. A szomszédok az ablakon át néznek be. Ők nem pislognak.",
+            "Kinézel a konyhaablakon. Odakint fagy van, az üveg tiszta. Közel hajolsz, és ráleheled.\nNem párásodik.\nAnyád megszólal mögötted: »Ugye, hogy jó itthon, fiam?«"
+          ]
+        }
       ]
     },
     "kod": {
       "title": "A Köd",
       "pages": [
-        "A hetedik éjszakán nem jön senki. Csak a kopogás: először az üvegen, aztán az ajtón, aztán valahol a padló alatt.",
+        "A hetedik éjszaka után már nem jön senki. Csak a kopogás: először az üvegen, aztán az ajtón, aztán valahol a padló alatt.",
         "Ismered a hangokat. {visszakuldottek}. Mind a nevedet mondják, türelmesen, mintha csak késnél valahonnan.",
         "Felállsz. Dagi a lábad elé ül, és nem enged. Kikerülöd. A sorompó nehezebb, mint gondoltad, de felemelkedik.",
         "Odaát valaki számol, valaki harmonikázik, valaki egy nevet kiabál. A Köd hideg, mint a Tisza novemberben.\nReggel a váltás üresen találja a fülkét. A kályha még meleg."
@@ -415,12 +471,37 @@
       "text": "Vida sapkája a párkányon marad. Te sem viszed el."
     },
     {
-      "if": {
-        "char": "vida_ferenc",
-        "decision": "let_in"
-      },
+      "if": [
+        {
+          "char": "vida_ferenc",
+          "decision": "let_in"
+        },
+        {
+          "hasonmas": "vida_ferenc",
+          "is": true
+        }
+      ],
       "prio": 6,
       "text": "A kocsmában Vida egy pohár előtt ül, amihez nem nyúl. Biccent, amikor belépsz. Nem ülsz le mellé.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": [
+        {
+          "char": "vida_ferenc",
+          "decision": "let_in"
+        },
+        {
+          "hasonmas": "vida_ferenc",
+          "is": false
+        }
+      ],
+      "prio": 6,
+      "text": "A kocsmában Vida egy fröccs előtt ül, és túl hangosan nevet. Biccent, amikor belépsz. Leülsz mellé, és egyikőtök sem beszél az átkelőről.",
       "endings": [
         "hajnal",
         "anya",
@@ -436,10 +517,16 @@
       "text": "A hátsó ajtó mögül néha két ember hangja jön. Az egyik Vidáé."
     },
     {
-      "if": {
-        "char": "halasz_mihaly",
-        "decision": "return"
-      },
+      "if": [
+        {
+          "char": "halasz_mihaly",
+          "decision": "return"
+        },
+        {
+          "char": "juliska",
+          "decision": "let_in"
+        }
+      ],
       "prio": 4,
       "text": "Juliska néni minden este kiteszi a lámpást. Egyszer átviszed neki a postát, és megkínál rétessel. Elfogadod.",
       "endings": [
@@ -449,10 +536,19 @@
       ]
     },
     {
-      "if": {
-        "char": "halasz_mihaly",
-        "decision": "let_in"
-      },
+      "if": [
+        {
+          "char": "halasz_mihaly",
+          "decision": "let_in"
+        },
+        {
+          "char": "juliska",
+          "decision": [
+            "return",
+            "isolate"
+          ]
+        }
+      ],
       "prio": 4,
       "text": "A Révész utcában Mihály bácsi a kapuban ül, és mindenkinek köszön. Juliska nénit napok óta nem látta senki."
     },
@@ -462,7 +558,12 @@
         "decision": "let_in"
       },
       "prio": 3,
-      "text": "Vasárnap a gyerekek hamisan énekelnek a templomban. A plébános nem szól rájuk."
+      "text": "Vasárnap a gyerekek hamisan énekelnek a templomban. A plébános nem szól rájuk.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
     },
     {
       "if": {
@@ -483,7 +584,12 @@
         "decision": "return"
       },
       "prio": 2,
-      "text": "Az iskolában helyettesítő tanít. A tanári asztalon ott maradt egy piros sál, senki nem viszi el."
+      "text": "Az iskolában helyettesítő tanít. A tanári asztalon ott maradt egy piros sál, senki nem viszi el.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
     },
     {
       "if": {
@@ -504,7 +610,12 @@
         "decision": "return"
       },
       "prio": 2,
-      "text": "Bíróék kapuja nyitva. A padon egy elnyomott csikk."
+      "text": "Bíróék kapuja nyitva. A padon egy elnyomott csikk.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
     },
     {
       "if": {
@@ -537,7 +648,7 @@
         "decision": "let_in"
       },
       "prio": 3,
-      "text": "Egy asszony megállít a boltban, és megköszöni, hogy hazaengedted az urát. Nem emlékszel az arcára.",
+      "text": "Egy asszony megállít a boltban, és megköszöni, hogy hazaengedted. „Már eltűntnek hittük” mondja. Nem emlékszel az arcára.",
       "endings": [
         "hajnal",
         "anya",
@@ -550,7 +661,12 @@
         "decision": "let_in"
       },
       "prio": 3,
-      "text": "A rendőrség reggel egy röszkei házat kutat át. Tudod, kié. Te engedted be."
+      "text": "A rendőrség reggel egy röszkei házat kutat át. Tudod, kié. Te engedted be.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
     },
     {
       "if": {
@@ -566,7 +682,12 @@
         "decision": "let_in"
       },
       "prio": 3,
-      "text": "A Petőfi telepen két gyertya ég az ablakban, de csak az egyik mellett mozog árnyék."
+      "text": "A Petőfi telepen két gyertya ég az ablakban, de csak az egyik mellett mozog árnyék.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
     },
     {
       "if": {
@@ -574,7 +695,12 @@
         "decision": "return"
       },
       "prio": 3,
-      "text": "Novákéknál bevetett ágy vár valakit, aki nem jön."
+      "text": "Novákéknál bevetett ágy vár valakit, aki nem jön.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
     },
     {
       "if": {
@@ -611,7 +737,12 @@
         }
       ],
       "prio": 4,
-      "text": "Tóthéknál egy kislány sír, három gyerek hamisan énekel neki."
+      "text": "Tóthéknál egy kislány sír, három gyerek hamisan énekel neki.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
     },
     {
       "if": [
@@ -628,7 +759,12 @@
         }
       ],
       "prio": 4,
-      "text": "Jolán minden este kiáll a kapuba, a kislánnyal a karján, és a gát felé néz."
+      "text": "Jolán minden este kiáll a kapuba, a kislánnyal a karján, és a gát felé néz.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
     },
     {
       "if": [
@@ -719,7 +855,11 @@
         }
       ],
       "prio": 10,
-      "text": "A túlparton állsz, a lámpával a kezedben. A fülkében egy fiatal határőr ül, és nem néz feléd. Leengeded a lámpát. Nem engeded le."
+      "text": "A túlparton állsz, a lámpával a kezedben. A fülkében egy fiatal határőr ül, és nem néz feléd. Leengeded a lámpát. Nem engeded le.",
+      "endings": [
+        "kod",
+        "uj_ellenor"
+      ]
     },
     {
       "if": {
@@ -743,7 +883,7 @@
         "uj_ellenor"
       ],
       "prio": 9,
-      "text": "A szék üres, a lámpa a padlón. Te nem ülsz le. Az Ellenőr visszaült a helyére, és neked nem jut szék."
+      "text": "A lámpa a padlón ég. Az Ellenőr visszaült a helyére, te a másik székre. Ketten ültök a hátsó szobában, és egyikőtök sem szól."
     },
     {
       "if": {
@@ -752,6 +892,51 @@
       },
       "prio": 9,
       "text": "A túlparton jövőre is ott lesz a fény. Egy kicsit közelebb."
+    },
+    {
+      "prio": 4,
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "if": {
+        "char": "pinter_margit",
+        "decision": "let_in"
+      },
+      "text": "A kocsma sarokasztalánál Pintér Margit két poharat kér. Ha Vida nincs ott, a másik pohár akkor is tele marad."
+    },
+    {
+      "prio": 4,
+      "if": {
+        "char": "pinter_margit",
+        "decision": "return"
+      },
+      "text": "A gáton, ahol Pintér Margit a ködbe ment, minden novemberben ott egy szál krizantém. Nem tudod, ki teszi oda."
+    },
+    {
+      "prio": 4,
+      "if": {
+        "char": "pinter_margit",
+        "decision": "isolate"
+      },
+      "text": "A hátsó szobából néha egy nő nevetése hallatszik. Vida hangja felel rá."
+    },
+    {
+      "prio": 5,
+      "if": {
+        "char": "lukacs_andras",
+        "decision": "return"
+      },
+      "text": "Néha, ha a ködbe nézel, valaki visszaint onnan. A te mozdulatoddal, egy pillanattal később."
+    },
+    {
+      "prio": 5,
+      "if": {
+        "char": "lukacs_andras",
+        "decision": "isolate"
+      },
+      "text": "A hátsó szobából néha a saját hangodat hallod. Ugyanazt mondja, amit te mondanál: „Átvéve.”"
     }
   ],
   "reviews": {
@@ -822,6 +1007,12 @@
           ],
           "": [
             "Jó estét. Fehér Ádám anyja vagyok. A fiamat keresem."
+          ]
+        },
+        "flag_lines": {
+          "adam_caught": [
+            "Jó estét. Fehér Ádám anyja vagyok. A fiam hazaért, de reggel elvitték a katonák. Azt mondta, maga engedte át.",
+            "Nem haragszom. Legalább egy éjszakát otthon aludt. Hoztam magának egy kis pogácsát."
           ]
         }
       }

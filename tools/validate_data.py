@@ -68,7 +68,7 @@ for cid, c in chars.items():
             err(w, f"hiányzó kimenet: {k}")
     h = c.get("human")
     if isinstance(h, str):
-        if not h.startswith("depends:") or h[8:] not in chars:
+        if not (h.startswith("depends:") or h.startswith("same_as:")) or h[8:] not in chars:
             err(w, f"hibás human: {h}")
     if c.get("visit", True) and "tells" not in c and not ("tells_if_human" in c and "tells_if_hasonmas" in c):
         err(w, "nincs tells (vagy tells_if_human + tells_if_hasonmas)")
@@ -116,9 +116,14 @@ for cid, c in chars.items():
 for pid, p in village.items():
     if pid not in chars:
         err(f"village.{pid}", "ismeretlen szereplő")
+    for vi, var_ in enumerate(p.get("variants", [])):
+        if var_.get("decision") not in DEC:
+            err(f"village.{pid}.variants[{vi}]", "ismeretlen döntés")
+        for cd in conds(var_["if"]):
+            check_cond(f"village.{pid}.variants[{vi}]", cd)
     for k in p:
         base = k[8:] if k.startswith("morning_") else k
-        if base not in DEC | {"place", "complication"}:
+        if base not in DEC | {"place", "complication", "variants"}:
             err(f"village.{pid}", f"ismeretlen kulcs: {k}")
 
 ending_ids = set(nights["endings"])
@@ -141,9 +146,11 @@ for n, nd in enumerate(nights["nights"], 1):
         if isinstance(l.get("genuine"), str) and l["genuine"][8:] not in chars:
             err(f"nights[{n}].letter", "hibás genuine")
         if "if" in l:
-            check_cond(f"nights[{n}].letter.if", l["if"])
+            for cd in conds(l["if"]):
+                check_cond(f"nights[{n}].letter.if", cd)
         for ap in l.get("append_if", []):
-            check_cond(f"nights[{n}].letter.append_if", ap)
+            for cd in (conds(ap["if"]) if "if" in ap else [ap]):
+                check_cond(f"nights[{n}].letter.append_if", cd)
 for sc in nights.get("scenes", []):
     for cd in sc.get("requires", []):
         check_cond(f"scenes.{sc['id']}", cd)
@@ -156,6 +163,32 @@ if len(ids) != len(set(ids)):
 for sign in radio["callsigns"]:
     if sign not in radio.get("forms", {}):
         err("radio.forms", f"hiányzik a ragozás: {sign}")
+
+# Csak a játék betűkészletében biztosan meglévő karakterek: egy nyíl, pipa, csillag vagy emoji
+# a képernyőn üres négyzetként jelenne meg.
+import glob, re
+SAFE = set("aábcdeéfghiíjklmnoóöőpqrstuúüűvwxyzAÁBCDEÉFGHIÍJKLMNOÓÖŐPQRSTUÚÜŰVWXYZ"
+           "0123456789 .,;:!?\"'()[]-–—…„”“’‘/«»·•+%*=<>#&_\n\t")
+
+
+def scan_text(where, v):
+    if isinstance(v, str):
+        shown = re.sub(r"\{[^{}]*\}", "", v)  # {név} helyőrzők: a játék kicseréli, nem jelennek meg
+        bad = sorted({ch for ch in shown if ch not in SAFE})
+        if bad:
+            err(where, "a betűkészletben nem szereplő jel: " + " ".join(f"{ch!r} (U+{ord(ch):04X})" for ch in bad))
+    elif isinstance(v, list):
+        for i, x in enumerate(v):
+            scan_text(f"{where}[{i}]", x)
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            if not str(k).startswith("_"):  # _schema, _comment: fejlesztői megjegyzés, nem jelenik meg
+                scan_text(f"{where}.{k}", x)
+
+
+for path in sorted(glob.glob(os.path.join(ROOT, "data", "*.json"))):
+    with open(path, encoding="utf-8") as f:
+        scan_text(os.path.basename(path), json.load(f))
 
 if errors:
     print("ADATHIBA (%d):" % len(errors))

@@ -2415,7 +2415,11 @@
         "korus_csilla"
       ],
       "seed_group": true,
-      "member_slots": [0, 2, 1]
+      "member_slots": [
+        0,
+        2,
+        1
+      ]
     },
     {
       "id": "korus_agi",
@@ -3246,7 +3250,7 @@
       },
       "hint": "Te vagy az. Majdnem.",
       "outcomes": {
-        "let_in": "Elsétált a falu felé. Anyád ma reggel azt írta: „Örülök, hogy hazajöttél, fiam.”",
+        "let_in": "Elsétált a falu felé, a te utadon. Anyád kapuja nyitva maradt mögötte.",
         "return": "A ködben még sokáig láttad a saját arcodat. Aztán csak a lámpafényt.",
         "isolate": "ÁTIRAT: ÁTVÉVE. Az ajtó alatti fény ma este a te cipődig ért."
       },
@@ -3290,7 +3294,7 @@
       "night": 6,
       "name": "Pintér Margit",
       "title": "egy szegedi asszony",
-      "human": null,
+      "human": "same_as:vida_ferenc",
       "anim": "still",
       "greeting": "Jó estét. Pintér Margit vagyok, Szegedről. Vida Ferencet keresem. Tizennégy éve ő mutatta meg nekem az utat a faluba.",
       "documents": [
@@ -3388,7 +3392,7 @@
         "uv": "dry",
         "cat": "purr"
       },
-      "hint": "Senki nem tudja biztosan. Ahogy Vidánál sem.",
+      "hint": "Senki nem tudja biztosan. Ahogy Vidánál sem. Amit Vidáról gondolsz, az igaz rá is.",
       "outcomes": {
         "let_in": "RÁDIÓ: Egy szegedi asszony esténként a röszkei kocsmában ül egy egyenruhás férfival szemben. Egyikük sem iszik.",
         "return": "A ködben két alak állt a gáton, néhány lépésre egymástól. Reggelre eltűntek.",
@@ -3402,7 +3406,8 @@
       "behind_door": [
         "Nevetés, két emberé. Az egyik a tiéd.",
         "Valaki egy fényképet simít ki az asztalon, hosszan."
-      ]
+      ],
+      "no_complication": true
     },
     {
       "id": "bodo_andras",

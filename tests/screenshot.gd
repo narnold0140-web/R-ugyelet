@@ -151,6 +151,14 @@ func _ready() -> void:
 		for k in keys:  # több döntés egymás után (vesszővel): pl. isolate,let_in
 			booth._decide(k)
 			await get_tree().create_timer(1.6).timeout
+	if mode == "rules":  # az átirat második oldala: a szabályzat (teljesen kiírva)
+		booth._on_prop("telex")
+		booth.overlay._next()
+		booth.overlay._shown = 99999.0
+		await get_tree().create_timer(0.3).timeout
+		booth.overlay._scroll_target = booth.overlay.max_scroll()  # a lap alja: a több okra vonatkozó szabály
+		booth.overlay._scroll = booth.overlay._scroll_target
+		await get_tree().create_timer(0.3).timeout
 	if mode == "reason":
 		booth._ask_reason()
 		await get_tree().create_timer(0.3).timeout

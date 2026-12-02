@@ -165,7 +165,8 @@ func roll(s: int) -> void:
 			if int(c.night) == n and not c.get("no_complication", false) and c.get("visit", true) and not c.get("documents", []).is_empty():
 				pool.append(id)
 		pool.sort()
-		var count := mini(pool.size(), 1 + (1 if rng.randf() < 0.35 else 0))
+		# egyetlen jelöltnél csak minden második játékban (különben mindig ő kapná, pl. Pap Lőrinc)
+		var count := mini(pool.size(), 1 + (1 if rng.randf() < 0.35 else 0)) if pool.size() > 1 else mini(pool.size(), 1 if rng.randf() < 0.5 else 0)
 		for i in count:
 			var id: String = pool.pop_at(rng.randi() % pool.size())
 			var kind: String = kinds[rng.randi() % kinds.size()]
@@ -298,6 +299,8 @@ func is_hasonmas(ch: Dictionary):
 	if h is String and h.begins_with("depends:"):
 		var dep: String = h.substr(8)
 		return decisions.get(dep, "") == "let_in"
+	if h is String and h.begins_with("same_as:"):  # ugyanaz a kilét, mint a másiké (Pintér Margit = Vida)
+		return is_hasonmas(characters.get(h.substr(8), {}))
 	if h == null:
 		if ch.has("twin_hasonmas"):
 			return true  # az ikrek egyike Hasonmás
@@ -378,6 +381,11 @@ func true_reasons(ch: Dictionary) -> Array:
 	return out
 
 
+## D (az utazás célja nem igazolt) és E (Hasonmás-gyanú): mérlegelésen alapuló okok, az Ügyelet nem
+## ellenőrizheti, ezért visszairányításnál mindig elfogadottak (a szabad döntésnél eddig is azok voltak).
+const JUDGEMENT_REASONS := ["D", "E"]
+
+
 ## Döntési rangsor: az első érvényes szabály dönt. Visszaadja a szabálysértés átirat-sorát,
 ## vagy "", ha a döntés szabályos (vagy az Ügyelet nem tudja ellenőrizni).
 func rule_violation(ch: Dictionary, key: String, reason: String) -> String:
@@ -402,7 +410,7 @@ func rule_violation(ch: Dictionary, key: String, reason: String) -> String:
 		match key:
 			"let_in": return "KITILTOTT SZEMÉLY BELÉPTETVE %s" % name_up
 			"isolate": return "KITILTOTT SZEMÉLY ELKÜLÖNÍTVE %s VISSZAIRÁNYÍTANDÓ LETT VOLNA" % name_up
-			"return": return "" if reason in tr else "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
+			"return": return "" if reason in tr or reason in JUDGEMENT_REASONS else "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
 	# 3. eltűnt személy: beléptetendő, akkor is, ha az irata hibás
 	if cp_type == "eltunt":
 		match key:
@@ -417,7 +425,7 @@ func rule_violation(ch: Dictionary, key: String, reason: String) -> String:
 				var why := "NINCS ÚTI OKMÁNY" if tr.has("A") else ("LEJÁRT OKMÁNY" if tr.has("B") else "HAMISÍTOTT ENGEDÉLY")
 				return "SZABÁLYTALAN BELÉPTETÉS %s – %s" % [name_up, why]
 			"isolate": return ""
-			"return": return "" if reason in tr else "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
+			"return": return "" if reason in tr or reason in JUDGEMENT_REASONS else "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
 	# 5. szabad döntés: csak az ellenőrizhető, de hamis ok számít
 	if key == "return" and false_reason:
 		return "AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK"
@@ -488,13 +496,15 @@ func _molnar_consequence(key: String) -> void:
 	var caught := rng.randf() < 0.5
 	var radio_line := "RÁDIÓ: A katonai rendőrség Röszkén elfogta a szökött sorkatonát. Vallomása szerint a 2-es átkelőn engedték át."
 	if flags.get("molnar_truth", false):
-		violations += 1
-		pending_telex.append("MN 7412 JELENTÉSE: A 2-ES ÁTKELŐ KÖRÖZÖTT SZEMÉLYT BELÉPTETETT")
+		# őszinte voltál: a jelentés megy, de új szabálysértés nincs (Ádám beléptetése a 3. éjjel már számított)
+		pending_telex.append("MN 7412 JELENTÉSE: A 2-ES ÁTKELŐ KÖRÖZÖTT SZEMÉLYT BELÉPTETETT – AZ ÁTKELŐ EZT BEISMERTE")
+		flags["adam_caught"] = true
 	elif flags.get("molnar_lie", false):
 		if caught:
 			violations += 2
 			pending_telex.append("HAMIS TÁJÉKOZTATÁS KATONAI SZERV RÉSZÉRE")
 			pending_news.append({"id": "", "name": "", "text": radio_line})
+			flags["adam_caught"] = true
 		else:
 			village_override["molnar_ornagy"] = "Molnár őrnagy a kocsmában ül, és a térképet nézi. A szökevényt nem találták."
 	else:
@@ -502,6 +512,7 @@ func _molnar_consequence(key: String) -> void:
 			violations += 1
 			pending_telex.append("KÖRÖZÖTT SZEMÉLY ÁTENGEDÉSE UTÓLAG MEGÁLLAPÍTVA")
 			pending_news.append({"id": "", "name": "", "text": radio_line})
+			flags["adam_caught"] = true
 		else:
 			village_override["molnar_ornagy"] = "Molnár őrnagy a kocsmában ül, és a térképet nézi. A szökevényt nem találták."
 
@@ -803,15 +814,22 @@ func letter_for_night() -> Dictionary:
 	var out := {"genuine": true, "text": String(l.text)}
 	var genuine = l.genuine
 	if genuine is String and genuine.begins_with("depends:"):
-		if decisions.get(genuine.substr(8), "") == "let_in":
+		var dep: String = decisions.get(genuine.substr(8), "")
+		if dep == "let_in":
 			return {"genuine": false, "text": l.text_if_replaced}
+		if dep == "isolate" and l.has("text_if_isolated"):  # a postást elvitték: új kézbesítő
+			out.text = String(l.text_if_isolated)
 	else:
 		out.genuine = bool(genuine)
-		if l.has("if") and decisions.get(l["if"].char, "") == l["if"].decision:
-			out.text = String(l["if"].text)
+		if l.has("if"):  # egy vagy több változat: az első teljesülő
+			for alt in (l["if"] if l["if"] is Array else [l["if"]]):
+				if decisions.get(alt.char, "") == alt.decision:
+					out.text = String(alt.text)
+					break
 	# "append_if": egy korábbi döntéstől függő sor, az aláírás elé
 	for ap in l.get("append_if", []):
-		if decisions.get(ap.char, "") == ap.decision:
+		var conds: Array = (ap["if"] if ap["if"] is Array else [ap["if"]]) if ap.has("if") else [{"char": ap.char, "decision": ap.decision}]
+		if conds.all(func(c): return _cond_ok(c)):
 			var lines := String(out.text).split("\n")
 			lines.insert(lines.size() - 1, String(ap.text))
 			out.text = "\n".join(lines)
@@ -872,6 +890,13 @@ func village_report() -> Array:
 		if village.has(id):
 			var v: Dictionary = village[id]
 			var txt := String(village_override.get(id, v[decisions[id]]))
+			# változat, ha a pár (Halász–Juliska, Varga Pál–Pálné) döntése mást mond: ne mondjanak ellent egymásnak
+			if not village_override.has(id):
+				for var_ in v.get("variants", []):
+					var conds: Array = var_["if"] if var_["if"] is Array else [var_["if"]]
+					if String(var_.decision) == decisions[id] and conds.all(func(c): return _cond_ok(c)):
+						txt = String(var_.text)
+						break
 			var cp := complication(characters.get(id, {"id": id}))
 			if not cp.is_empty() and v.has("complication"):
 				txt += " " + String(v.complication)
@@ -906,16 +931,44 @@ func record_ending(id: String) -> void:
 
 
 ## A befejezések pontszáma: a legmagasabb a fő befejezés, a második árnyalja.
+## Csoport (Kórus) összesített döntése a tagok döntéseiből.
+static func group_decision(keys: Array) -> String:
+	if keys.all(func(k): return k == "let_in"):
+		return "let_in"
+	var r := keys.count("return")
+	var i := keys.count("isolate")
+	return "isolate" if i > r else "return"
+
+
+## Hány Hasonmást nem engedtél be (visszaküldve vagy elkülönítve).
+func caught_count() -> int:
+	var n := 0
+	for id in decisions:
+		if characters.has(id) and decisions[id] != "let_in" and is_hasonmas(characters[id]) == true:
+			n += 1
+	return n
+
+
+## A befejezések pontjai. Az anya döntése fontos, de nem dönt el egyedül mindent (kb. 4,5 pont):
+## a hét éjszaka összes döntése számít. Hajnal: a jó szolgálat (elkapott Hasonmások, kevés vétség,
+## Dagi vigasza); Anya: az emberi anya hazaengedése, jó, de nem hibátlan szolgálat mellett.
+const END_W := {"mom": 4.5, "caught_hajnal": 0.5, "caught_anya": 0.25, "violation": 0.5, "comfort": 0.3,
+	"replaced": 1.0, "guilt": 1.0, "isolated": 0.6}
+
+
 func ending_scores() -> Dictionary:
 	var mom_choice: String = decisions.get("anya", "")
 	var mom_hasonmas: bool = is_hasonmas(characters.get("anya", {})) == true
+	var mom_right: bool = (mom_choice == "let_in" and not mom_hasonmas) or (mom_choice != "let_in" and mom_choice != "" and mom_hasonmas)
+	var caught := caught_count()
 	return {
-		"hajnal": 3.0 + comfort * 0.3,
-		"kicserelt_falu": replaced * 1.5 + (9.0 if mom_choice == "let_in" and mom_hasonmas else 0.0),
-		"kod": effective_guilt() * 1.5 + (9.0 if mom_choice == "return" and not mom_hasonmas else 0.0),
-		"uj_ellenor": isolated * 0.5 + (10.0 if mom_choice == "isolate" else 0.0)
-			+ (4.0 if decisions.get("zold_kabatos", "") == "isolate" else 0.0) + (4.0 if flags.get("megbizott", false) else 0.0),
-		"anya": 9.5 if mom_choice == "let_in" and not mom_hasonmas else 0.0,
+		"hajnal": 1.0 + caught * END_W.caught_hajnal + comfort * END_W.comfort - violations * END_W.violation
+			+ (1.5 if mom_right else 0.0),
+		"kicserelt_falu": replaced * END_W.replaced + (END_W.mom if mom_choice == "let_in" and mom_hasonmas else 0.0),
+		"kod": effective_guilt() * END_W.guilt + (END_W.mom if mom_choice == "return" and not mom_hasonmas else 0.0),
+		"uj_ellenor": isolated * END_W.isolated + (END_W.mom + 0.5 if mom_choice == "isolate" else 0.0)
+			+ (3.0 if decisions.get("zold_kabatos", "") == "isolate" else 0.0) + (3.0 if flags.get("megbizott", false) else 0.0),
+		"anya": (END_W.mom + caught * END_W.caught_anya) if mom_choice == "let_in" and not mom_hasonmas else 0.0,
 	}
 
 
@@ -982,7 +1035,15 @@ func ending_fragments(end_id: String) -> Array:
 		var conds: Array = f["if"] if f["if"] is Array else [f["if"]]
 		return (not f.has("endings") or end_id in f.endings) and conds.all(func(c): return _cond_ok(c)))
 	pool.sort_custom(func(a, b): return int(a.get("prio", 0)) > int(b.get("prio", 0)))
-	return pool.slice(0, 4).map(func(f): return String(f.text))
+	# az első két hely a legfontosabbaké (Lámpás, Vida…); a másik kettő a többiek közül, játékonként
+	# más-más (a seedből): így a kisebb döntések (Kórus, Kardos, Rozi, Novák…) is visszaköszönnek
+	var out: Array = pool.slice(0, 2)
+	var rest: Array = pool.slice(2)
+	var r := RandomNumberGenerator.new()
+	r.seed = seed_value * 977 + end_id.hash()
+	while out.size() < 4 and not rest.is_empty():
+		out.append(rest.pop_at(r.randi() % rest.size()))
+	return out.map(func(f): return String(f.text))
 
 
 ## Az Ügyelet szolgálati értékelése (független a befejezéstől).
