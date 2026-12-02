@@ -1,0 +1,3953 @@
+{
+  "_schema": "human: true = ember, false = Hasonmás, null = kétértelmű. tells: breath (látszik-e a lehelete), shadow (normal|late), uv (dry|runs), cat (purr|hiss|ignore). A tells hazudhat (téves jel) – ezért vannak külön.",
+  "characters": [
+    {
+      "id": "halasz_mihaly",
+      "night": 1,
+      "name": "Halász Mihály",
+      "title": "old fisherman",
+      "human": false,
+      "anim": "shiver",
+      "prompt": "waist-up portrait of an old fisherman, soaking wet heavy wool coat dripping water, grey stubble, pipe in mouth, trembling hands, pale bluish skin, waterweed on his collar, kind but empty eyes, plain dark background",
+      "greeting": "Good evening, son. Cold, isn't it? I only want to go home. I left the skiff on the bank.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Halász Mihály",
+          "born": "1911. 03. 02.",
+          "issued": "1961. 05. 14.",
+          "valid": "1981. 05. 14.",
+          "stamp": "Röszke Village Council",
+          "note": "The pages of the card are wet. The ink has run at the edges.",
+          "fields": [
+            [
+              "Mother's name",
+              "Fehér Rozália"
+            ],
+            [
+              "Place of birth",
+              "Röszke, the Tisza dyke"
+            ],
+            [
+              "Address",
+              "3 Révész Street, Röszke"
+            ],
+            [
+              "Occupation",
+              "fisherman, Tisza Fishing Cooperative"
+            ],
+            [
+              "Marital status",
+              "married (Mrs Halász Mihály, née Kocsis Julianna)"
+            ],
+            [
+              "Height",
+              "168 cm"
+            ],
+            [
+              "Eye colour",
+              "grey"
+            ],
+            [
+              "Distinguishing marks",
+              "anchor tattoo on the back of the left hand"
+            ],
+            [
+              "Document no.",
+              "AZ 118422"
+            ],
+            [
+              "Clerk",
+              "Mrs Szabó B."
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where are you coming from?",
+          "a": "From the far bank. I was checking the fish trap. Yesterday. Or today? Son, the water was so dark."
+        },
+        {
+          "q": "Why are you so wet?",
+          "a": "Wet? Oh. I hadn't noticed. The skiff tipped. But I climbed out. I did climb out, didn't I?"
+        },
+        {
+          "q": "Who is waiting for you at home?",
+          "a": "Juliska. My wife. Forty-one years now. On Saturdays she bakes poppy-seed strudel. Half the street can smell it."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "The card was stamped somewhere dry. Yet it is soaked through, from the inside.",
+      "outcomes": {
+        "let_in": "RADIO: Mrs Halász Mihály, Juliska, sixty-four, a resident of Röszke, baked strudel at dawn today. Neighbours say the whole street smells of it. No one has seen Juliska since. Uncle Mihály sits at the gate and greets everyone who passes.",
+        "return": "The Fog took him. At dawn the water carried the skiff ashore, empty. Every evening since, Juliska puts a lantern in the window.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "special": {
+        "button": "Dry the card",
+        "effect": "glitch",
+        "text": "You set the card beside the stove. It does not dry. The water only seeps through further, and beneath the run ink a handwritten date surfaces: 2 November 1977. The day Halász Mihály drowned in the Tisza."
+      },
+      "photo": [
+        0.56,
+        0.1,
+        0.12
+      ],
+      "behind_door": [
+        "Water drips inside, steadily, as if someone were wringing out a wet coat again and again.",
+        "Someone is mending a fish trap. After the rasp of the twine, a voice: »Juliska is waiting.«"
+      ],
+      "deceased": "DECEASED 1977. 11. 02.",
+      "lamp_line": "A man with a lamp showed me the way to the skiff."
+    },
+    {
+      "id": "kardos_ilona",
+      "night": 1,
+      "name": "Kardos Ilona",
+      "title": "schoolteacher",
+      "human": true,
+      "anim": "still",
+      "prompt": "waist-up portrait of a stern middle-aged village schoolteacher, hair in a tight bun, round glasses, long red knitted scarf, buttoned grey coat, unnaturally straight posture, holding a leather briefcase, plain dark background",
+      "greeting": "Good evening. I am Kardos Ilona, from the primary school in Röszke. Here are my papers. Please, let us be quick. I am setting a test tomorrow.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Kardos Ilona",
+          "born": "1934. 09. 11.",
+          "issued": "1974. 02. 20.",
+          "valid": "1984. 02. 20.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Fodor Ilona"
+            ],
+            [
+              "Place of birth",
+              "Szeged"
+            ],
+            [
+              "Address",
+              "1 Iskola Street, Röszke (teacher's flat)"
+            ],
+            [
+              "Occupation",
+              "primary school teacher, Hungarian and singing"
+            ],
+            [
+              "Marital status",
+              "hajadon"
+            ],
+            [
+              "Height",
+              "171 cm"
+            ],
+            [
+              "Eye colour",
+              "barna"
+            ],
+            [
+              "Distinguishing marks",
+              "wears glasses"
+            ],
+            [
+              "Document no.",
+              "BC 772015"
+            ],
+            [
+              "Clerk",
+              "Mrs Szabó B."
+            ]
+          ]
+        },
+        {
+          "type": "Travel Order",
+          "name": "Kardos Ilona",
+          "born": "",
+          "issued": "1978. 11. 10.",
+          "valid": "1978. 11. 12.",
+          "stamp": "District Education Department",
+          "note": "Purpose: collection of textbooks from the depot on the far bank.",
+          "fields": [
+            [
+              "Dispatched by",
+              "District Office, Education Department"
+            ],
+            [
+              "Purpose of travel",
+              "collection of textbooks (42 copies) from the depot on the far bank"
+            ],
+            [
+              "Destination",
+              "Horgos, Textbook Depot"
+            ],
+            [
+              "Cargo",
+              "on foot, with a handcart"
+            ],
+            [
+              "Return",
+              "1978. 11. 10. by midnight"
+            ],
+            [
+              "Signature",
+              "Dr Vass Imre, head of department"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "What were you doing on the far bank?",
+          "a": "Collecting textbooks. Forty-two copies. Thirty-eight intact, four water-stained. I wrote up a report."
+        },
+        {
+          "q": "When did you set out?",
+          "a": "At twelve minutes past four in the afternoon. The train was two minutes late. It is always late."
+        },
+        {
+          "q": "What is your favourite poem?",
+          "a": "Why do you ask that? ...“At the End of September”. Everyone says that one. So do I."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "ignore"
+      },
+      "hint": "Too precise, but schoolteachers are like that. Every other sign is clean.",
+      "outcomes": {
+        "let_in": "RADIO: The pupils of the Röszke school sat a test today. Miss Kardos marked strictly. No one was surprised.",
+        "return": "At dawn a red scarf was found in the reeds. Lessons at the Röszke school were cancelled today. At first the children were glad.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "special": {
+        "button": "Sign the log",
+        "effect": "none",
+        "text": "Without a word she signs the duty log. The signature matches the one on her card letter for letter, the slant too, even the little curl of the ‘I’. Too precise, but a schoolteacher has written like that for decades."
+      },
+      "photo": [
+        0.47,
+        0.2,
+        0.25
+      ],
+      "repeat": {
+        "2": "I am saying it a second time. Write it down. {a}",
+        "3": "If you asked this much in a test, I would fail you. Ask something else, or stamp."
+      },
+      "behind_door": [
+        "Someone is marking tests. You hear the scratch of a pen, then a voice counting: »Thirty-eight intact, four water-stained.«",
+        "The squeak of chalk. Someone is writing the same word on the wall, again and again."
+      ]
+    },
+    {
+      "id": "tucsok",
+      "night": 1,
+      "name": "“Cricket”",
+      "title": "small boy, alone",
+      "human": true,
+      "anim": "sway",
+      "prompt": "waist-up portrait of a small barefoot boy around eight years old, wearing a huge adult man's coat with sleeves rolled up, messy hair, dirty cheeks, big frightened eyes, clutching a tin toy, plain dark background",
+      "greeting": "Mister... I can't find Mum. She said to wait by the bridge. But there isn't a bridge.",
+      "documents": [],
+      "questions": [
+        {
+          "q": "What's your name?",
+          "a": "Cricket. Everyone calls me that. My real name is... Ferike. I'm Ferike. Aren't I?"
+        },
+        {
+          "q": "Where is your mum?",
+          "a": "She went into the fog to find Dad. Dad went first, at night, when the house was burning. Mum told me to count to a hundred. I counted to a thousand."
+        },
+        {
+          "q": "Whose coat is that?",
+          "a": "Dad's. He put it on me before he went in. He said to look after it. There's a tin soldier in the left inside pocket and three walnuts in the right outside one. I ate two."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "He has no papers. By the rules he should be turned back. By the rules.",
+      "outcomes": {
+        "let_in": "RADIO: A small boy has been placed in the Röszke children's home for the time being. He does not speak. He sits at the window all day, counting.",
+        "return": "For a long time you heard him counting in the fog. Somewhere around two hundred he fell silent.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "special": {
+        "button": "Temporary declaration",
+        "effect": "none",
+        "text": "You fill in the declaration with him. Name: Bodó Ferenc. Mother's name: Bodó Mária. Address: Farmstead 112, Röszke. The farmstead burned down last autumn. His parents have been “whereabouts unknown” ever since. The child is shaking. He keeps the pen in his fist and will not let go. He wears the same clothes the register says he wore on the night of the fire. There is ash on them. The ash fell a year ago."
+      },
+      "photo": [
+        0.6,
+        0.12,
+        0.14
+      ],
+      "repeat": {
+        "2": "(more quietly, as if he had done something wrong) {a}",
+        "3": "Sorry, mister… One, two, three, four, five…"
+      },
+      "no_complication": true,
+      "behind_door": [
+        "A child's voice is counting by the wall. It does not stop at a thousand.",
+        "Someone with small steps walks round and round the room, dragging a coat behind him."
+      ],
+      "kartotek": {
+        "name": "Bodó Ferenc",
+        "born": "1970. 05. 12.",
+        "fields": [
+          [
+            "Mother's name",
+            "Bodó Mária"
+          ],
+          [
+            "Address",
+            "Farmstead 112, Röszke"
+          ],
+          [
+            "Occupation",
+            "pupil"
+          ]
+        ],
+        "stamp": "DECLARED MISSING 1977. 10. 30."
+      },
+      "lamp_line": "There was a man with a lamp. But I didn't go to him. Mum said not to.",
+      "lamp_line_human": true
+    },
+    {
+      "id": "varga_pal",
+      "night": 1,
+      "name": "Varga Pál",
+      "title": "traktoros",
+      "human": true,
+      "anim": "sway",
+      "prompt": "waist-up portrait of a burly tired tractor driver in his forties, oil-stained blue work overalls, flat cap, thick moustache, red cheeks from cold, holding a thermos, plain dark background",
+      "greeting": "Well, a living soul at last. The tractor got stuck on the other side, I walked back. Don't ask what it was like.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Varga Pál",
+          "born": "1937. 07. 23.",
+          "issued": "1970. 06. 01.",
+          "valid": "1980. 06. 01.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Takács Erzsébet"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Address",
+              "47 Felszabadulás Street, Röszke"
+            ],
+            [
+              "Occupation",
+              "tractor driver, Red Star Collective Farm"
+            ],
+            [
+              "Marital status",
+              "married, three children"
+            ],
+            [
+              "Height",
+              "182 cm"
+            ],
+            [
+              "Eye colour",
+              "blue"
+            ],
+            [
+              "Distinguishing marks",
+              "right index finger missing (work accident, 1969)"
+            ],
+            [
+              "Document no.",
+              "AZ 905117"
+            ],
+            [
+              "Clerk",
+              "Kiss J."
+            ]
+          ]
+        },
+        {
+          "type": "Travel Order",
+          "name": "Varga Pál",
+          "born": "",
+          "issued": "1978. 11. 10.",
+          "valid": "1978. 11. 11.",
+          "stamp": "Red Star Collective Farm",
+          "note": "Machinery transport.",
+          "fields": [
+            [
+              "Dispatched by",
+              "Red Star Collective Farm – machine shop"
+            ],
+            [
+              "Purpose of travel",
+              "transfer of an MTZ-50 tractor to the field on the far bank"
+            ],
+            [
+              "Registration",
+              "YE-21-14 (slow vehicle)"
+            ],
+            [
+              "Escort",
+              "nincs"
+            ],
+            [
+              "Return",
+              "1978. 11. 11."
+            ],
+            [
+              "Signature",
+              "Tóth Gyula, workshop foreman"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "What happened to the tractor?",
+          "a": "Sank into the mud up to the axle. We'll pull it out tomorrow. Or the day after. Or never, if it's up to me."
+        },
+        {
+          "q": "Did you see anyone over there?",
+          "a": "...There was someone in the reeds. Waving. I didn't wave back. That was right, wasn't it?"
+        },
+        {
+          "q": "When were you born?",
+          "a": "Thirty-seven, in the summer. July. The twenty-something. My mother would know."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "He is unsure of his own birthday. That is human.",
+      "outcomes": {
+        "let_in": "RADIO: The Red Star collective farm's tractor has been pulled out of the mud. According to Varga Pál, “someone was waving on the other side”. He did not wave back.",
+        "return": "At dawn a thermos lay on the dyke. It was still warm.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "special": {
+        "button": "Tea from his thermos",
+        "effect": "steam",
+        "text": "He pours you a capful from his thermos. It steams, and in the cold his breath mists the glass as well. “Go on, drink. My mother's recipe. Thyme and a drop of brandy.”"
+      },
+      "photo": [
+        0.5,
+        0.22,
+        0.3
+      ],
+      "repeat": {
+        "2": "Like my mother-in-law. She asks everything twice as well. {a}",
+        "3": "Right. Either I go or you go, but one of us is leaving now."
+      },
+      "behind_door": [
+        "The sound of an engine, as if someone were trying to start a tractor. There is no tractor in there.",
+        "A thermos cap being screwed off and on, off and on."
+      ]
+    },
+    {
+      "id": "barany_geza",
+      "night": 2,
+      "name": "Bárány Géza",
+      "title": "travelling salesman",
+      "human": false,
+      "anim": "twitch",
+      "prompt": "waist-up portrait of a thin smiling travelling salesman, too wide fixed grin, slicked-back hair, checkered suit too large for him, holding an open suitcase full of empty picture frames, plain dark background",
+      "greeting": "A very good evening to you! Bárány Géza, picture frames, every size! You have someone you would like to frame too, don't you? Everyone does.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Bárány Géza",
+          "born": "1940. 01. 01.",
+          "issued": "1972. 01. 01.",
+          "valid": "1982. 01. 01.",
+          "stamp": "Cooperative Trade Office",
+          "note": "Every date is the first of January.",
+          "fields": [
+            [
+              "Mother's name",
+              "Mrs Bárány Géza"
+            ],
+            [
+              "Place of birth",
+              "–"
+            ],
+            [
+              "Address",
+              "19 Jókai Street, Röszke (Jókai Street ends at No. 17)"
+            ],
+            [
+              "Occupation",
+              "travelling salesman, picture frames"
+            ],
+            [
+              "Marital status",
+              "–"
+            ],
+            [
+              "Height",
+              "177 cm"
+            ],
+            [
+              "Eye colour",
+              "fekete"
+            ],
+            [
+              "Distinguishing marks",
+              "constant smile"
+            ],
+            [
+              "Document no.",
+              "AA 000001"
+            ],
+            [
+              "Clerk",
+              "– (unsigned)"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where are you coming from?",
+          "a": "A very good evening to you! From the other side, where everyone bought something. Everyone."
+        },
+        {
+          "q": "Why are the frames empty?",
+          "a": "A very good evening to you! Because we don't know yet who goes in them. Who do you think goes in them?"
+        },
+        {
+          "q": "When were you born?",
+          "a": "A very good evening to you! On the first of January. Always on the first of January."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "He begins every answer the same way.",
+      "outcomes": {
+        "let_in": "RADIO: In many houses in Röszke a new picture frame has gone up on the wall. Empty. The residents say “we don't know yet who goes in it”.",
+        "return": "He left his suitcase in front of the barrier. In the morning one of the frames held your portrait.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "special": {
+        "button": "Search the suitcase",
+        "effect": "glitch",
+        "text": "He opens the suitcase. Twelve empty picture frames. The thirteenth holds a photograph: it is you, in this booth, in this uniform. On the back of the photograph, today's date."
+      },
+      "photo": [
+        0.57,
+        0.15,
+        0.18
+      ],
+      "repeat": {
+        "2": "…\n\n…\n\nA very good evening to you! {a}",
+        "3": "…\n\nA very good evening to you! A very good evening to you! {a}"
+      },
+      "behind_door": [
+        "»A very good evening to you!« someone says inside. To no one.",
+        "Picture frames being stacked, quietly, carefully. One. Then another."
+      ],
+      "lamp_line": "The gentleman with the lamp sends his regards. A very good evening to you!"
+    },
+    {
+      "id": "novak_ikrek",
+      "night": 2,
+      "name": "Novák Edit and Novák Erzsi",
+      "title": "twin sisters",
+      "human": null,
+      "twin_hasonmas": "erzsi",
+      "anim": "mirror",
+      "prompt": "waist-up portrait of two identical middle-aged twin sisters standing side by side, matching dark green coats and headscarves, holding hands, same neutral expression, one slightly paler than the other, plain dark background",
+      "greeting": "Edit: Good evening. – Erzsi: Good evening. – Edit: We came together. – Erzsi: We go together.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Novák Edit",
+          "born": "1929. 04. 30.",
+          "issued": "1969. 08. 08.",
+          "valid": "1979. 08. 08.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Kertész Mária"
+            ],
+            [
+              "Place of birth",
+              "Röszke, Kistemplom farmstead"
+            ],
+            [
+              "Address",
+              "8 Petőfi Estate, Röszke"
+            ],
+            [
+              "Occupation",
+              "seamstress, home worker for the Szeged Clothing Factory"
+            ],
+            [
+              "Marital status",
+              "widowed"
+            ],
+            [
+              "Height",
+              "161 cm"
+            ],
+            [
+              "Eye colour",
+              "green"
+            ],
+            [
+              "Distinguishing marks",
+              "mole on the left earlobe"
+            ],
+            [
+              "Document no.",
+              "CD 330181"
+            ],
+            [
+              "Clerk",
+              "Mrs Szabó B."
+            ]
+          ]
+        },
+        {
+          "type": "Identity Card",
+          "name": "Novák Erzsébet",
+          "born": "1929. 04. 30.",
+          "issued": "1969. 08. 08.",
+          "valid": "1979. 08. 08.",
+          "stamp": "Röszke Village Council",
+          "note": "The ink of the stamp is glossier, as if it were fresh.",
+          "fields": [
+            [
+              "Mother's name",
+              "Kertész Mária"
+            ],
+            [
+              "Place of birth",
+              "Röszke, Kistemplom farmstead"
+            ],
+            [
+              "Address",
+              "8 Petőfi Estate, Röszke"
+            ],
+            [
+              "Occupation",
+              "seamstress, home worker for the Szeged Clothing Factory"
+            ],
+            [
+              "Marital status",
+              "hajadon"
+            ],
+            [
+              "Height",
+              "161 cm"
+            ],
+            [
+              "Eye colour",
+              "green"
+            ],
+            [
+              "Distinguishing marks",
+              "mole on the RIGHT earlobe"
+            ],
+            [
+              "Document no.",
+              "CD 330181"
+            ],
+            [
+              "Clerk",
+              "Mrs Szabó B."
+            ]
+          ],
+          "photo": [
+            0.75,
+            0.14,
+            0.14
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Which of you is the elder?",
+          "a": "Edit: I am, by ten minutes. – Erzsi: I am, by ten minutes. – Edit: ...Erzsi, that isn't true."
+        },
+        {
+          "q": "Where have you been?",
+          "a": "Edit: At our father's grave, in the cemetery on the far bank. – Erzsi: Our father is waiting for us."
+        },
+        {
+          "q": "What happened in March?",
+          "a": "Edit: Erzsi fell into the frozen Tisza. They pulled her out. They did pull you out, didn't they, Erzsi? – Erzsi: They pulled me out."
+        }
+      ],
+      "tells": {
+        "breath": "edit",
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "Only one of them mists the glass. You decide on each of them separately.",
+      "outcomes": {
+        "let_in": "",
+        "return": "",
+        "isolate": ""
+      },
+      "special": {
+        "button": "Question them separately",
+        "effect": "glitch",
+        "text": "You question them one at a time: when was their father buried? Edit: “Spring of seventy-one. It was raining.” Erzsi: “Spring of seventy-one. It was raining.” Erzsi was not there. She was in hospital. Edit turns and looks at her sister."
+      },
+      "photo": [
+        0.25,
+        0.14,
+        0.14
+      ],
+      "no_complication": true,
+      "twins": [
+        "novak_edit",
+        "novak_erzsi"
+      ]
+    },
+    {
+      "id": "novak_edit",
+      "night": 2,
+      "name": "Novák Edit",
+      "title": "Novák twin",
+      "human": true,
+      "visit": false,
+      "no_complication": true,
+      "greeting": "Edit: Good evening. – Erzsi: Good evening. – Edit: We came together. – Erzsi: We go together.",
+      "questions": [
+        {
+          "q": "Which of you is the elder?",
+          "a": "Edit: I am, by ten minutes. – Erzsi: I am, by ten minutes. – Edit: ...Erzsi, that isn't true."
+        },
+        {
+          "q": "Where have you been?",
+          "a": "Edit: At our father's grave, in the cemetery on the far bank. – Erzsi: Our father is waiting for us."
+        },
+        {
+          "q": "What happened in March?",
+          "a": "Edit: Erzsi fell into the frozen Tisza. They pulled her out. They did pull you out, didn't they, Erzsi? – Erzsi: They pulled me out."
+        }
+      ],
+      "special": {
+        "button": "Question them separately",
+        "effect": "glitch",
+        "text": "You question them one at a time: when was their father buried? Edit: “Spring of seventy-one. It was raining.” Erzsi: “Spring of seventy-one. It was raining.” Erzsi was not there. She was in hospital. Edit turns and looks at her sister."
+      },
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Novák Edit",
+          "born": "1929. 04. 30.",
+          "issued": "1969. 08. 08.",
+          "valid": "1979. 08. 08.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Kertész Mária"
+            ],
+            [
+              "Place of birth",
+              "Röszke, Kistemplom farmstead"
+            ],
+            [
+              "Address",
+              "8 Petőfi Estate, Röszke"
+            ],
+            [
+              "Occupation",
+              "seamstress, home worker for the Szeged Clothing Factory"
+            ],
+            [
+              "Marital status",
+              "widowed"
+            ],
+            [
+              "Height",
+              "161 cm"
+            ],
+            [
+              "Eye colour",
+              "green"
+            ],
+            [
+              "Distinguishing marks",
+              "mole on the left earlobe"
+            ],
+            [
+              "Document no.",
+              "CD 330181"
+            ],
+            [
+              "Clerk",
+              "Mrs Szabó B."
+            ]
+          ]
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "outcomes": {
+        "let_in": "RADIO: Novák Edit, seamstress, handed in her piecework at the Szeged Clothing Factory collection point this morning. She did not speak of her sister.",
+        "return": "Edit's voice came out of the fog, calling her sister's name. After a while she stopped.",
+        "isolate": "TRANSCRIPT: RECEIVED. At the back door Edit looked back at her sister once more."
+      },
+      "photo_of": "novak_ikrek",
+      "behind_door": [
+        "A sewing machine rattles, then stops, and someone asks: »Erzsi?«",
+        "One voice hums in two parts, as if there were two of them. One part falls silent."
+      ]
+    },
+    {
+      "id": "novak_erzsi",
+      "night": 2,
+      "name": "Novák Erzsébet",
+      "title": "Novák twin",
+      "human": false,
+      "visit": false,
+      "no_complication": true,
+      "greeting": "Edit: Good evening. – Erzsi: Good evening. – Edit: We came together. – Erzsi: We go together.",
+      "questions": [
+        {
+          "q": "Which of you is the elder?",
+          "a": "Edit: I am, by ten minutes. – Erzsi: I am, by ten minutes. – Edit: ...Erzsi, that isn't true."
+        },
+        {
+          "q": "Where have you been?",
+          "a": "Edit: At our father's grave, in the cemetery on the far bank. – Erzsi: Our father is waiting for us."
+        },
+        {
+          "q": "What happened in March?",
+          "a": "Edit: Erzsi fell into the frozen Tisza. They pulled her out. They did pull you out, didn't they, Erzsi? – Erzsi: They pulled me out."
+        }
+      ],
+      "special": {
+        "button": "Question them separately",
+        "effect": "glitch",
+        "text": "You question them one at a time: when was their father buried? Edit: “Spring of seventy-one. It was raining.” Erzsi: “Spring of seventy-one. It was raining.” Erzsi was not there. She was in hospital. Edit turns and looks at her sister."
+      },
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Novák Erzsébet",
+          "born": "1929. 04. 30.",
+          "issued": "1969. 08. 08.",
+          "valid": "1979. 08. 08.",
+          "stamp": "Röszke Village Council",
+          "note": "The ink of the stamp is glossier, as if it were fresh.",
+          "fields": [
+            [
+              "Mother's name",
+              "Kertész Mária"
+            ],
+            [
+              "Place of birth",
+              "Röszke, Kistemplom farmstead"
+            ],
+            [
+              "Address",
+              "8 Petőfi Estate, Röszke"
+            ],
+            [
+              "Occupation",
+              "seamstress, home worker for the Szeged Clothing Factory"
+            ],
+            [
+              "Marital status",
+              "hajadon"
+            ],
+            [
+              "Height",
+              "161 cm"
+            ],
+            [
+              "Eye colour",
+              "green"
+            ],
+            [
+              "Distinguishing marks",
+              "mole on the RIGHT earlobe"
+            ],
+            [
+              "Document no.",
+              "CD 330181"
+            ],
+            [
+              "Clerk",
+              "Mrs Szabó B."
+            ]
+          ],
+          "photo": [
+            0.75,
+            0.14,
+            0.14
+          ]
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "outcomes": {
+        "let_in": "RADIO: In the window of the Novák house, two candles burn in the evening. After a while a shadow moves beside only one of them.",
+        "return": "Erzsi turned without a word and walked into the fog. She did not look back.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "photo_of": "novak_ikrek",
+      "behind_door": [
+        "Someone is sewing inside. You hear only the machine. No breathing.",
+        "Wet cloth slaps onto the floor. Then sewing again."
+      ],
+      "deceased": "DECEASED 1978. 03. 03."
+    },
+    {
+      "id": "rozi_neni",
+      "night": 2,
+      "name": "Bíró Rozália",
+      "title": "“Aunt Rozi”, old woman who smokes",
+      "human": true,
+      "anim": "still",
+      "prompt": "waist-up portrait of a tiny wrinkled old woman with a long cigarette holder, black headscarf, sharp knowing eyes, shallow breathing, sitting hunched in a shawl, cigarette smoke curling, plain dark background",
+      "greeting": "Don't stare, boy. I've been coming through this crossing for fifty-three years. Your Vida always gave me a light.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Bíró Rozália",
+          "born": "1899. 12. 24.",
+          "issued": "1967. 03. 03.",
+          "valid": "1977. 03. 03.",
+          "stamp": "Röszke Village Council",
+          "note": "Expired.",
+          "fields": [
+            [
+              "Mother's name",
+              "Bíró Terézia"
+            ],
+            [
+              "Place of birth",
+              "Röszke (then still Szeged-Alsótanya)"
+            ],
+            [
+              "Address",
+              "2 Kossuth Street, Röszke"
+            ],
+            [
+              "Occupation",
+              "pensioner, formerly a tobacco sorter"
+            ],
+            [
+              "Marital status",
+              "three times widowed"
+            ],
+            [
+              "Height",
+              "149 cm"
+            ],
+            [
+              "Eye colour",
+              "barna"
+            ],
+            [
+              "Distinguishing marks",
+              "fingers yellow with nicotine"
+            ],
+            [
+              "Document no.",
+              "AZ 004410"
+            ],
+            [
+              "Clerk",
+              "Horváth (illegible)"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Your card has expired.",
+          "a": "My time has expired too, boy. Yet here I am."
+        },
+        {
+          "q": "Why aren't you breathing properly?",
+          "a": "Because I've smoked this muck for seventy years. My lungs are a smoked sausage. Give me a light."
+        },
+        {
+          "q": "What do you know about Vida?",
+          "a": "That he was a good man. That he looked into their eyes too often. Don't you."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "Her breath barely mists the glass, but she has smoked for seventy years. The other signs are clean. Her card, though, has expired.",
+      "outcomes": {
+        "let_in": "RADIO: Bíró Rozália turns seventy-nine this Christmas. Her message to Crossing No. 2: “Thanks for the light, boy.”",
+        "return": "For a long time coughing came out of the fog. Then a lighter clicked, once, twice.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "special": {
+        "button": "Give her a light",
+        "effect": "none",
+        "text": "You strike a match for her. The flame stands calm and straight. Aunt Rozi lights up and draws deep. “There, you see, boy. Your Vida did it the same way. He watched the flame.”"
+      },
+      "photo": [
+        0.45,
+        0.3,
+        0.38
+      ],
+      "repeat": {
+        "2": "Are you deaf, boy? {a}",
+        "3": "Even Vida didn't ask this much, and he was a fool. Give me a light or let me through."
+      },
+      "no_complication": true,
+      "behind_door": [
+        "A match rasps, once, twice, three times. No cigarette smoke comes under the door.",
+        "Coughing, long. Then someone says: »There, you see, boy.«"
+      ]
+    },
+    {
+      "id": "kerekes_jani",
+      "night": 2,
+      "name": "Kerekes János",
+      "title": "bridegroom",
+      "human": false,
+      "anim": "sway",
+      "prompt": "waist-up portrait of a young groom in a wet black wedding suit, wilted flower in buttonhole, hair plastered to forehead, hopeful smile, eyes slightly too far apart, plain dark background",
+      "greeting": "Good evening! My wedding is tomorrow. Kati is waiting. I'll just go through and I'll be gone.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Kerekes János",
+          "born": "1955. 06. 06.",
+          "issued": "1975. 06. 06.",
+          "valid": "1985. 06. 06.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Papp Ilona"
+            ],
+            [
+              "Place of birth",
+              "Szeged"
+            ],
+            [
+              "Address",
+              "12 Szőregi Road, Röszke"
+            ],
+            [
+              "Occupation",
+              "electrician, DÉMÁSZ"
+            ],
+            [
+              "Marital status",
+              "single (banns published)"
+            ],
+            [
+              "Height",
+              "180 cm"
+            ],
+            [
+              "Eye colour",
+              "barna"
+            ],
+            [
+              "Distinguishing marks",
+              "–"
+            ],
+            [
+              "Document no.",
+              "BC 541903"
+            ],
+            [
+              "Clerk",
+              "Kiss J."
+            ]
+          ]
+        },
+        {
+          "type": "Marriage Banns",
+          "name": "Kerekes János – Szűts Katalin",
+          "born": "",
+          "issued": "1977. 11. 01.",
+          "valid": "1977. 11. 12.",
+          "stamp": "Röszke Registry Office",
+          "note": "The date is a year old.",
+          "fields": [
+            [
+              "Groom",
+              "Kerekes János, electrician"
+            ],
+            [
+              "Bride",
+              "Szűts Katalin, postwoman"
+            ],
+            [
+              "Wedding date",
+              "1977. 11. 12., 11 a.m."
+            ],
+            [
+              "Venue",
+              "Röszke, wedding hall of the Village Hall"
+            ],
+            [
+              "Witnesses",
+              "Varga Pál, Kardos Ilona"
+            ],
+            [
+              "Registrar",
+              "Mrs Szabó Béla"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "When is the wedding?",
+          "a": "Tomorrow! The twelfth of November. Nineteen seventy-seven."
+        },
+        {
+          "q": "Where have you been until now?",
+          "a": "At my stag night, on the far bank. We had a bit to drink. The lads threw me in the water. It was funny."
+        },
+        {
+          "q": "What is Kati's favourite flower?",
+          "a": "The... white one. The white flower. All the white flowers."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "The banns are a year old. He does not know his bride's favourite flower.",
+      "outcomes": {
+        "let_in": "RADIO: Szűts Katalin has mourned her fiancé for a year. Last night someone knocked at her door. This morning she was seen on the riverbank in a wedding dress.",
+        "return": "Someone in the fog called out a name: Kati. All night long.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "special": {
+        "button": "Check against the calendar",
+        "effect": "glitch",
+        "text": "The wall calendar says it is November 1978. The banns say 12 November 1977. You show him. He looks, and smiles. “Tomorrow.” And again: “Tomorrow.”"
+      },
+      "photo": [
+        0.5,
+        0.22,
+        0.36
+      ],
+      "behind_door": [
+        "Someone is rehearsing a wedding speech. He always starts again at the same sentence.",
+        "The ring of a glass, one glass. A toast no one answers."
+      ],
+      "deceased": "DECEASED 1977. 11. 12.",
+      "lamp_line": "The man with the lamp said Kati is waiting here."
+    },
+    {
+      "id": "feher_adam",
+      "night": 3,
+      "name": "Fehér Ádám",
+      "title": "deserter, conscript",
+      "human": true,
+      "wanted": true,
+      "anim": "shiver",
+      "prompt": "waist-up portrait of a young deserter soldier, torn muddy military uniform, one eye covered with a bloody bandage, shaved head, terrified pleading expression, hands raised, plain dark background",
+      "greeting": "Don't... don't call them. Please. I've seen what's behind the barracks. I've seen what comes out of the fog at night. I have to go home.",
+      "documents": [
+        {
+          "type": "Military Record Book",
+          "name": "Fehér Ádám",
+          "born": "1959. 02. 14.",
+          "issued": "1977. 09. 01.",
+          "valid": "1979. 09. 01.",
+          "stamp": "Unit MN 7412",
+          "note": "Listed on the Duty Office's wanted list.",
+          "fields": [
+            [
+              "Mother's name",
+              "Mrs Fehér István"
+            ],
+            [
+              "Place of birth",
+              "Hódmezővásárhely"
+            ],
+            [
+              "Rank",
+              "private (conscript)"
+            ],
+            [
+              "Unit",
+              "MN 7412, Szeged – border security platoon"
+            ],
+            [
+              "Enlisted",
+              "1977. 09. 01."
+            ],
+            [
+              "Discharge",
+              "1979. 09. 01."
+            ],
+            [
+              "Blood group",
+              "A Rh+"
+            ],
+            [
+              "Distinguishing marks",
+              "scar on the left eyebrow"
+            ],
+            [
+              "Remarks",
+              "1978. 11. 09.: absent without leave – WANTED"
+            ],
+            [
+              "Commanding officer",
+              "Major Molnár"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "What happened to your eye?",
+          "a": "I looked at it. I looked at one of them, up close. They say don't look them in the eye. Now I know why."
+        },
+        {
+          "q": "Why did you desert?",
+          "a": "They sent us out into the fog to count them. Three of us went out and three came back, but the other two weren't my mates any more. I ran."
+        },
+        {
+          "q": "Who is waiting for you at home?",
+          "a": "My mother. Same as you. Everyone has someone waiting, haven't they?"
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "Human. The Duty Office has him on a wanted notice, and the rules say he must be handed over to the Inspector.",
+      "outcomes": {
+        "let_in": "RADIO: The military authorities are searching for a deserting conscript. Anyone who has seen him should report it. – TRANSCRIPT: CROSSING NO. 2 BREACH OF DUTY WARNING",
+        "return": "He did not beg any more. He turned and walked into the fog. He left his record book on the desk.",
+        "isolate": "TRANSCRIPT: RECEIVED. Through the spyhole you caught one last glimpse of his blindfolded eyes."
+      },
+      "special": {
+        "button": "Wanted notice",
+        "effect": "none",
+        "text": "You take out the Duty Office's wanted notice. The photograph matches, and so does the scar on the eyebrow. It is him. Human, a conscript, and a deserter. At the foot of the sheet: “TO BE HANDED OVER. IN CASE OF RESISTANCE…” The rest of the sentence has been torn off."
+      },
+      "photo": [
+        0.5,
+        0.27,
+        0.4
+      ],
+      "repeat": {
+        "2": "Do you want me to say something else? {a}",
+        "3": "They asked like that too. Over there. Once, twice, and then they didn't ask anything at all."
+      },
+      "no_complication": true,
+      "behind_door": [
+        "Through the spyhole you see him standing to attention, facing the wall. He does not move.",
+        "Someone counts quietly: one, two, three. At three he stops, and starts again."
+      ]
+    },
+    {
+      "id": "menyasszony",
+      "night": 3,
+      "name": "Szűts Katalin",
+      "title": "the bride",
+      "human": false,
+      "requires": "kerekes_jani",
+      "anim": "drip",
+      "prompt": "waist-up portrait of a young bride in a soaked white wedding dress, wet veil clinging to her face, holding a bouquet of rotting white flowers, serene too-wide smile, water dripping from her hair, plain dark background",
+      "greeting": "Have you seen my groom? He came through here yesterday. He said he would wait. Now I am going to him.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Szűts Katalin",
+          "born": "1957. 05. 01.",
+          "issued": "1975. 05. 01.",
+          "valid": "1985. 05. 01.",
+          "stamp": "Röszke Village Council",
+          "note": "The face in the photograph is smiling. Nobody smiles in an identity photograph.",
+          "fields": [
+            [
+              "Mother's name",
+              "Szűts Józsefné"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Address",
+              "5 Posta Street, Röszke"
+            ],
+            [
+              "Occupation",
+              "postal delivery worker"
+            ],
+            [
+              "Marital status",
+              "married (Kerekes Jánosné) – crossed out, by hand"
+            ],
+            [
+              "Height",
+              "165 cm"
+            ],
+            [
+              "Eye colour",
+              "blue"
+            ],
+            [
+              "Distinguishing marks",
+              "–"
+            ],
+            [
+              "Document no.",
+              "BC 541904"
+            ],
+            [
+              "Clerk",
+              "Kiss J."
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where have you been until now?",
+          "a": "On the riverbank. Waiting. Then in the river. I waited there too."
+        },
+        {
+          "q": "What is your favourite flower?",
+          "a": "White ones. All of them white. He said so too, didn’t he?"
+        },
+        {
+          "q": "When was the wedding?",
+          "a": "Tomorrow. Always tomorrow."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "She only comes if you let the groom in yesterday.",
+      "outcomes": {
+        "let_in": "RADIO: A wedding was held in Röszke. The guests say it was beautiful. None of them remembers how they got there.",
+        "return": "She did not cry. She only turned round and left her veil on the barrier. In the morning it was still dripping.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "special": {
+        "button": "Mirror to the window",
+        "effect": "glitch",
+        "text": "You hold Vida’s little shaving mirror up to the window. The bride is smiling. Her reflection is not: it only stands there in its wet veil, looking straight at you."
+      },
+      "photo": [
+        0.62,
+        0.15,
+        0.22
+      ],
+      "no_complication": true,
+      "behind_door": [
+        "A veil brushes the floor, round and round.",
+        "Dripping. A woman’s voice: »Tomorrow.« Then again: »Tomorrow.«"
+      ],
+      "lamp_line": "The man with the lamp said he came this way."
+    },
+    {
+      "id": "pap_lorinc",
+      "night": 3,
+      "name": "Pap Lőrinc",
+      "title": "parish priest",
+      "human": true,
+      "anim": "still",
+      "prompt": "waist-up portrait of an elderly village priest in a black cassock and wet wide-brimmed hat, holding a small lantern and a worn prayer book, deep tired eyes, gentle sad smile, plain dark background",
+      "greeting": "God bless you, son. I have been burying someone over there. Someone who had to be buried twice.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Pap Lőrinc",
+          "born": "1915. 08. 15.",
+          "issued": "1971. 10. 10.",
+          "valid": "1981. 10. 10.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Pap Anna"
+            ],
+            [
+              "Place of birth",
+              "Mórahalom"
+            ],
+            [
+              "Address",
+              "The Presbytery, 1 Church Square, Röszke"
+            ],
+            [
+              "Occupation",
+              "Roman Catholic parish priest"
+            ],
+            [
+              "Marital status",
+              "–"
+            ],
+            [
+              "Height",
+              "174 cm"
+            ],
+            [
+              "Eye colour",
+              "grey"
+            ],
+            [
+              "Distinguishing marks",
+              "tip of the ring finger missing on the left hand"
+            ],
+            [
+              "Document no.",
+              "AZ 218806"
+            ],
+            [
+              "Clerk",
+              "Horváth (illegible)"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Whom did you bury?",
+          "a": "A woman I had already buried last year. She came back. Her son brought her back. Now her son is in the cemetery as well."
+        },
+        {
+          "q": "What do you think of the Doubles?",
+          "a": "That they pray too. They just do not know to whom."
+        },
+        {
+          "q": "When were you ordained?",
+          "a": "In forty-two. Or forty-three? The war blurs the years together, son."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "Unsure of a date, which is human. Every sign is clean.",
+      "outcomes": {
+        "let_in": "RADIO: On Sunday a requiem mass will be held in the Röszke church. The priest asks that people also pray for those who have no one to pray to.",
+        "return": "His lantern moved to and fro in the Fog for a long time, as he searched for someone.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "special": {
+        "button": "A prayer",
+        "effect": "none",
+        "text": "You ask him to pray. He says the Lord’s Prayer quietly. At “…as we forgive those…” he falters, like a man who has not said it in a long time, then goes on. The lantern trembles in his hand."
+      },
+      "photo": [
+        0.42,
+        0.22,
+        0.2
+      ],
+      "behind_door": [
+        "Quiet Latin words. He is not praying, only saying names, in alphabetical order.",
+        "A lantern’s glass knocks against the wall. Someone is saying the Lord’s Prayer and always stops at the same place."
+      ]
+    },
+    {
+      "id": "juliska",
+      "night": 3,
+      "name": "Halász Mihályné",
+      "title": "Aunt Juliska, the fisherman’s wife",
+      "human": "depends:halasz_mihaly",
+      "anim": "shiver",
+      "greeting": "Good evening, son. I am looking for my husband, Halász Mihály. He went to check the fish traps and never came home.",
+      "greeting_hasonmas": "Good evening, son. I would like to cross to the far bank for a little while. Mihály is waiting. He is always waiting.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Halász Mihályné, née Kocsis Julianna",
+          "born": "1914. 06. 22.",
+          "issued": "1964. 06. 22.",
+          "valid": "1984. 06. 22.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Varga Rozália"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Address",
+              "3 Révész Street, Röszke"
+            ],
+            [
+              "Occupation",
+              "pensioner, formerly fish processor"
+            ],
+            [
+              "Marital status",
+              "married (Halász Mihály)"
+            ],
+            [
+              "Height",
+              "152 cm"
+            ],
+            [
+              "Eye colour",
+              "grey"
+            ],
+            [
+              "Distinguishing marks",
+              "burn scar on left arm (bread oven)"
+            ],
+            [
+              "Document no.",
+              "AZ 118423"
+            ],
+            [
+              "Clerk",
+              "Szabó B.-né"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "When did you last see your husband?",
+          "a": "A year ago, in November. Since then I put the lantern in the window every evening.",
+          "if": {
+            "char": "halasz_mihaly",
+            "decision": "let_in",
+            "a": "Last night. He was sitting at the gate, greeting everyone. Then I sat down beside him."
+          }
+        },
+        {
+          "q": "What is in the basket?",
+          "a": "Poppy-seed strudel. I baked it this afternoon, Mihály’s favourite. In case he is hungry.",
+          "if": {
+            "char": "halasz_mihaly",
+            "decision": "let_in",
+            "a": "Strudel. Mihály likes it. Everyone likes it."
+          }
+        },
+        {
+          "q": "Who is your neighbour?",
+          "a": "Lukács Erzsike, the postwoman. Your mother, isn’t she, son? You have the same eyes.",
+          "if": {
+            "char": "halasz_mihaly",
+            "decision": "let_in",
+            "a": "Erzsike. She is waiting for you too. Everyone is waiting."
+          }
+        },
+        {
+          "q": "Where are you coming from now?",
+          "a": "From the church. The bell did not ring today.",
+          "if": [
+            {
+              "char": "pap_lorinc",
+              "decision": "let_in",
+              "a": "The priest has just passed me on the dyke. He told me to hurry."
+            },
+            {
+              "char": "pap_lorinc",
+              "decision": "isolate",
+              "a": "There was no mass today. The church was locked, so I thought I would come out here."
+            }
+          ]
+        }
+      ],
+      "special": {
+        "button": "Her basket",
+        "effect": "steam",
+        "effect_hasonmas": "glitch",
+        "text": "You lift the cloth. Steam rises from the strudel, and the smell of poppy seed fills the booth. Aunt Juliska smiles, embarrassed: “It’s still warm. I baked it for Mihály.”",
+        "text_hasonmas": "You lift the cloth. The strudel is ice-cold and wet, as if it had been pulled out of the Tisza. Yet she said she baked it this afternoon."
+      },
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "If you let the fisherman in, Aunt Juliska is no longer Aunt Juliska.",
+      "outcomes": {
+        "let_in": "Aunt Juliska got home to Révész Street. The lamp in the kitchen window burned late that night.",
+        "return": "Aunt Juliska’s lantern swayed in the Fog for a long time, towards the Tisza. In the morning her basket was found beside the skiff.",
+        "isolate": "TRANSCRIPT: RECEIVED. That evening no lantern burned in the window of 3 Révész Street."
+      },
+      "photo": [
+        0.55,
+        0.2,
+        0.33
+      ],
+      "no_complication": true,
+      "behind_door": [
+        "The smell of strudel seeps out under the door. Cold.",
+        "A lantern is burning in there, carried back and forth, as if someone were being searched for."
+      ],
+      "lamp_line": "A man with a lamp lit the way for me on the dyke. He was kind.",
+      "outcome_variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "halasz_mihaly",
+            "decision": "let_in"
+          },
+          "text": "Aunt Juliska got home to Révész Street. That evening the neighbours saw two shadows in the kitchen window."
+        }
+      ]
+    },
+    {
+      "id": "doktor_szentes",
+      "night": 4,
+      "name": "Dr. Szentes Ottó",
+      "title": "district doctor",
+      "human": true,
+      "anim": "still",
+      "prompt": "waist-up portrait of a calm elegant country doctor in his sixties, grey three-piece suit under a long coat, round spectacles, neat white beard, holding a black leather medical bag, faint knowing smile, plain dark background",
+      "greeting": "Good evening, colleague. Szentes, district doctor. You have a long night ahead. Let me give you some advice, free of charge.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Dr. Szentes Ottó",
+          "born": "1917. 11. 29.",
+          "issued": "1975. 01. 15.",
+          "valid": "1985. 01. 15.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Weisz Margit"
+            ],
+            [
+              "Place of birth",
+              "Budapest"
+            ],
+            [
+              "Address",
+              "The Surgery, 2 Felszabadulás Street, Röszke"
+            ],
+            [
+              "Occupation",
+              "district doctor"
+            ],
+            [
+              "Marital status",
+              "widower"
+            ],
+            [
+              "Height",
+              "176 cm"
+            ],
+            [
+              "Eye colour",
+              "blue"
+            ],
+            [
+              "Distinguishing marks",
+              "spectacles, white beard"
+            ],
+            [
+              "Document no.",
+              "AZ 610032"
+            ],
+            [
+              "Clerk",
+              "Szabó B.-né"
+            ]
+          ]
+        },
+        {
+          "type": "Medical Licence",
+          "name": "Dr. Szentes Ottó",
+          "born": "",
+          "issued": "1945. 06. 30.",
+          "valid": "–",
+          "stamp": "Ministry of Health",
+          "note": "",
+          "fields": [
+            [
+              "Qualification",
+              "general practitioner, Szeged Medical University"
+            ],
+            [
+              "Diploma dated",
+              "1945. 06. 30."
+            ],
+            [
+              "Specialist exam",
+              "internal medicine, 1952"
+            ],
+            [
+              "Practice",
+              "Röszke, District No. 1"
+            ],
+            [
+              "Seal no.",
+              "04417"
+            ],
+            [
+              "Remarks",
+              "by hand: “performs post-mortems on the drowned at the request of the Duty Office”"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is your advice?",
+          "a": "Breath and shadow are reliable. The cat is not: animals are afraid of the sick as well. And do not look at the stamp: the UV lamp comes from the Duty Office, and the Duty Office… well. Trust your eyes."
+        },
+        {
+          "q": "Whom did you treat over there?",
+          "a": "A little boy who counted to a thousand. Or to two hundred? He had a fever, the numbers ran together.",
+          "if": [
+            {
+              "char": "tucsok",
+              "decision": "let_in",
+              "a": "A little boy at the children’s home. He is still counting, past two thousand now. Feverish, but not ill."
+            },
+            {
+              "char": "tucsok",
+              "decision": "isolate",
+              "a": "A little boy who counted to a thousand. I have not seen him since, and nobody can tell me where he is."
+            }
+          ]
+        },
+        {
+          "q": "Have you ever seen a Double up close?",
+          "a": "I opened one up. Inside there is water. Only water. And a heart that does not beat, but works."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "ignore"
+      },
+      "hint": "Human. But one piece of his advice is false: the UV test does work.",
+      "outcomes": {
+        "let_in": "RADIO: Doctor Szentes holds surgery tomorrow from eight in the morning. At night voices can be heard from the surgery, though the doctor lives alone.",
+        "return": "He left his medical bag at the barrier. Inside it, a notebook, with your name on the last page.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "special": {
+        "button": "Check his advice",
+        "effect": "none",
+        "text": "You compare his advice with the transcript. Breath and shadow agree. He told you not to trust the UV, but according to the Duty Office a Double’s stamp runs. One of them is lying. The doctor’s pocket watch is one minute slow."
+      },
+      "photo": [
+        0.55,
+        0.07,
+        0.11
+      ],
+      "repeat": {
+        "2": "Short-term memory disturbance. An interesting symptom, colleague. {a}",
+        "3": "Come to the surgery tomorrow and I will have a look. For now, though, decide."
+      },
+      "behind_door": [
+        "A pocket watch ticks behind the door. Every minute it skips a beat.",
+        "Metal clinks on metal, like a doctor arranging his instruments. Then someone takes notes."
+      ]
+    },
+    {
+      "id": "vida_ferenc",
+      "night": 4,
+      "name": "Vida Ferenc",
+      "title": "sergeant, your predecessor",
+      "human": null,
+      "anim": "still",
+      "prompt": "waist-up portrait of a weathered border guard sergeant in his fifties, faded olive military uniform without a cap, grey crew cut, deep-set tired eyes, cigarette behind ear, unreadable expression, plain dark background",
+      "greeting": "Lukács András, isn’t it? Good that it’s you here. I have come back on duty. Is my cap still on the sill?",
+      "documents": [
+        {
+          "type": "Service Card",
+          "name": "Vida Ferenc",
+          "born": "1924. 10. 06.",
+          "issued": "1956. 12. 01.",
+          "valid": "1980. 12. 01.",
+          "stamp": "Border Guard – Crossing No. 2",
+          "note": "The photograph is older than he is.",
+          "fields": [
+            [
+              "Mother's name",
+              "Vida Mihályné"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Rank",
+              "sergeant"
+            ],
+            [
+              "Post",
+              "Crossing No. 2, station commander"
+            ],
+            [
+              "On duty since",
+              "1956. 12. 01."
+            ],
+            [
+              "Weapon",
+              "PA-63 pistol, no. 418"
+            ],
+            [
+              "Height",
+              "179 cm"
+            ],
+            [
+              "Distinguishing marks",
+              "right earlobe missing"
+            ],
+            [
+              "Document no.",
+              "HŐR 0002"
+            ],
+            [
+              "Remarks",
+              "“off duty” – 1978. 11. 03."
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where have you been until now?",
+          "a": "Behind the door, inspecting. What happens there is worse than you think, and somehow better too."
+        },
+        {
+          "q": "How do you know my name?",
+          "a": "Your name came by transcript from the Duty Office, ten days before you were posted here."
+        },
+        {
+          "q": "What does the scratch on the window frame mean?",
+          "a": "Did I write it? …I don’t remember. But it is true. Don’t look me in the eye now either, son."
+        }
+      ],
+      "hint": "Every sign contradicts the next. Dagi knows him. His shadow is late. His breath shows.",
+      "outcomes": {
+        "let_in": "Vida took his cap from the sill, looked at you, and walked off towards the village. In the morning there was a new entry on the last page of the log, in your handwriting, which you did not write.",
+        "return": "He nodded, as if he had expected it. “You’re doing it right,” he said, and walked into the Fog. He left the cap on the sill.",
+        "isolate": "He needed no escort. He opened the back door himself, with a key. – TRANSCRIPT: TAKEN BACK"
+      },
+      "special": {
+        "button": "Compare signatures",
+        "effect": "glitch",
+        "text": "You take Vida’s handover report from the drawer and ask him to sign the duty log. The “F” loops the same way, the “V” leans the same way. On the report there is a full stop after “Ferenc”. He puts one now as well, firmly, as he always did.",
+        "text_hasonmas": "You take Vida’s handover report from the drawer and ask him to sign the duty log. The “F” loops the same way, the “V” leans the same way. On the report there is a full stop after “Ferenc”. Now there is no full stop at the end. Vida looks at the paper and does not understand what you are looking for."
+      },
+      "photo": [
+        0.5,
+        0.25,
+        0.32
+      ],
+      "repeat": {
+        "2": "You know this yourself, Lukács. {a}",
+        "3": "I asked that many times too. It didn’t make anything better."
+      },
+      "no_complication": true,
+      "behind_door": [
+        "Two voices are talking in there. Both are Vida’s.",
+        "Someone is writing in a log. After the scratch of the pen, a full stop, firmly."
+      ],
+      "kartotek": {
+        "name": "Vida Ferenc",
+        "born": "1924. 10. 06.",
+        "fields": [
+          [
+            "Mother's name",
+            "Kovács Ilona"
+          ],
+          [
+            "Address",
+            "Röszke, Crossing No. 2, service flat"
+          ],
+          [
+            "Occupation",
+            "border guard sergeant"
+          ]
+        ]
+      },
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "late",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "smear",
+        "cat": "purr"
+      },
+      "human_seeded": true,
+      "outcomes_if_human": {
+        "let_in": "Vida took his cap from the sill, looked at you, and walked off towards the village. In the morning there was a new entry on the last page of the log, in his handwriting: »You’re doing it right.«"
+      }
+    },
+    {
+      "id": "vak_gyuri",
+      "night": 4,
+      "name": "Somogyi György",
+      "title": "blind accordion player",
+      "human": true,
+      "anim": "sway",
+      "prompt": "waist-up portrait of a blind old accordion player with dark round glasses, worn felt hat, patched coat, accordion strapped to chest, tilted head listening, peaceful smile, plain dark background",
+      "greeting": "A very good evening. I am Gyuri, the accordion player. I can’t see what you look like. Don’t you look at what I look like either. Just listen.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Somogyi György",
+          "born": "1908. 02. 29.",
+          "issued": "1960. 07. 07.",
+          "valid": "1980. 07. 07.",
+          "stamp": "Röszke Village Council",
+          "note": "Born on a leap day.",
+          "fields": [
+            [
+              "Mother's name",
+              "Somogyi Erzsébet"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Address",
+              "4 Kocsma Lane, Röszke"
+            ],
+            [
+              "Occupation",
+              "musician (accordion), disability pensioner"
+            ],
+            [
+              "Marital status",
+              "single"
+            ],
+            [
+              "Height",
+              "170 cm"
+            ],
+            [
+              "Eye colour",
+              "– (blind)"
+            ],
+            [
+              "Distinguishing marks",
+              "dark glasses"
+            ],
+            [
+              "Document no.",
+              "AZ 001929"
+            ],
+            [
+              "Clerk",
+              "Horváth (illegible)"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "How did you find your way here?",
+          "a": "The barrier creaks when the wind blows. I followed that. I have been following it for fifty years."
+        },
+        {
+          "q": "Who did you play for?",
+          "a": "There was a wedding over there. It was lovely, only nobody danced. They sat and kept quiet. No applause either.",
+          "if": [
+            {
+              "char": "menyasszony",
+              "decision": "let_in",
+              "a": "There was a wedding in Röszke. The groom was thin as a string, the bride’s veil was dripping. It was lovely, only nobody danced. No applause either."
+            },
+            {
+              "char": "kerekes_jani",
+              "decision": "let_in",
+              "a": "In Röszke a groom waited all evening outside the tavern, with a white carnation. The bride never came. I played for him, but he did not dance."
+            }
+          ]
+        },
+        {
+          "q": "How old are you?",
+          "a": "Seventeen. I was born on a leap day, I only age every four years. That is my secret."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "Human. Strange, but human.",
+      "outcomes": {
+        "let_in": "RADIO: Last night there was accordion music in the Röszke tavern. There was dancing too.",
+        "return": "The accordion played in the Fog for a long time. A slow csárdás. Then one note caught, and stayed that way.",
+        "isolate": "TRANSCRIPT: RECEIVED. For a moment, accordion music could be heard from behind the door."
+      },
+      "special": {
+        "button": "“Play something”",
+        "effect": "none",
+        "text": "Gyuri strikes up a slow csárdás. At the third bar he hits a wrong note, laughs at himself, and starts again. It sounds out of tune, and warm. By the stove, Dagi lifts his head."
+      },
+      "photo": [
+        0.5,
+        0.22,
+        0.3
+      ],
+      "behind_door": [
+        "Accordion music, a slow csárdás. It catches on the same note, again and again.",
+        "Someone is clapping, alone, in time."
+      ]
+    },
+    {
+      "id": "molnar_ornagy",
+      "night": 4,
+      "name": "Molnár Gyula",
+      "title": "major, Fehér Ádám’s commanding officer",
+      "human": true,
+      "anim": "still",
+      "greeting": "Major Molnár, MN 7412. This afternoon I went out into the Fog after a deserter, a conscript. Fehér Ádám is his name. Two of us set out, I came back alone. He hasn’t come this way, has he?",
+      "documents": [
+        {
+          "type": "Military ID",
+          "name": "Molnár Gyula",
+          "born": "1925. 03. 11.",
+          "issued": "1970. 01. 05.",
+          "valid": "1980. 01. 05.",
+          "stamp": "Unit MN 7412",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Kiss Erzsébet"
+            ],
+            [
+              "Place of birth",
+              "Kecskemét"
+            ],
+            [
+              "Rank",
+              "major"
+            ],
+            [
+              "Post",
+              "MN 7412, commanding officer"
+            ],
+            [
+              "Duty station",
+              "Szeged, barracks"
+            ],
+            [
+              "Weapon",
+              "PA-63 pistol"
+            ],
+            [
+              "Height",
+              "181 cm"
+            ],
+            [
+              "Distinguishing marks",
+              "glove on left hand, reluctant to remove it"
+            ],
+            [
+              "Document no.",
+              "MN 0412"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "What did the soldier do?",
+          "a": "He abandoned his post. His two patrol comrades did not come back with him. The rest is none of your concern."
+        },
+        {
+          "q": "Fehér Ádám? He was here.",
+          "a": "“So you handed him over to the back door.” He nods. “Correct. We would have sent him there too.”",
+          "if": [
+            {
+              "char": "feher_adam",
+              "decision": "let_in",
+              "a": "The major looks at the transcript, then at you. “So you let him in. I shall have to report this, comrade.”"
+            },
+            {
+              "char": "feher_adam",
+              "decision": "return",
+              "a": "“You sent him back into the Fog? Then I need not look any further.” He takes off his left glove. The hand is grey and wrinkled, like something left soaking for a long time. “I left my comrade in the Fog. I brought this back instead.” He pulls the glove back on."
+            }
+          ],
+          "sets": "molnar_truth"
+        },
+        {
+          "q": "Fehér Ádám? He hasn’t been this way.",
+          "show_if": {
+            "char": "feher_adam",
+            "decision": "let_in"
+          },
+          "sets": "molnar_lie",
+          "a": "“I see.” He looks at you for a long time. “Then I shall keep looking.”",
+          "if_flag": {
+            "molnar_truth": "“A moment ago you said he was here.” He writes something in his notebook."
+          }
+        },
+        {
+          "q": "Why were men sent into the Fog?",
+          "a": "On orders. They had to be counted. The Duty Office wants to know how many there are. We only pass the numbers on."
+        }
+      ],
+      "special": {
+        "button": "Duty order",
+        "effect": "none",
+        "text": "You ask for the order under which he sent out the patrol. “1978. 11. 08. Three men. Task: establish numbers on the far bank. Return: not required.” Below it, Major Molnár’s signature and the stamp of the Duty Office."
+      },
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "ignore"
+      },
+      "hint": "Human. He knows what you decided about his soldier.",
+      "outcomes": {
+        "let_in": "RADIO: The army is holding exercises along the Tisza. Residents are asked not to go out on the dyke at night.",
+        "return": "The major turned without a word and walked into the Fog, like a man who knows the way. In the morning the barracks telephoned: they are looking for him.",
+        "isolate": "TRANSCRIPT: RECEIVED. At noon two army lorries stopped at the crossing. Nobody got out of them."
+      },
+      "photo": [
+        0.5,
+        0.2,
+        0.31
+      ],
+      "repeat": {
+        "2": "I ask the questions here, comrade. {a}",
+        "3": "I shall report this. I have already written down your name."
+      },
+      "no_complication": true,
+      "behind_door": [
+        "Someone is dictating the same number: seven, four, one, two. Nobody writes it down.",
+        "A glove is pulled off a hand and on again, the leather creaking."
+      ]
+    },
+    {
+      "id": "postas_kalman",
+      "night": 5,
+      "name": "Kálmán the Postman",
+      "title": "village postman",
+      "human": false,
+      "anim": "twitch",
+      "prompt": "waist-up portrait of a friendly middle-aged village postman with snow on his shoulders, blue postal uniform and cap, leather mail bag, holding out a letter, smile that does not reach his eyes, plain dark background",
+      "greeting": "A letter, Comrade Lukács! From your mother. I thought I’d bring it in person, in snow like this. One helps where one can.",
+      "documents": [
+        {
+          "type": "Service Card",
+          "name": "Kovács Kálmán",
+          "born": "1931. 09. 09.",
+          "issued": "1966. 04. 04.",
+          "valid": "1986. 04. 04.",
+          "stamp": "Hungarian Post – Röszke",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Kovács Kálmánné"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Post",
+              "postman, Röszke Post Office No. 1"
+            ],
+            [
+              "District",
+              "Röszke – Crossing – Outlying Farms"
+            ],
+            [
+              "On duty since",
+              "1966. 04. 04."
+            ],
+            [
+              "Height",
+              "172 cm"
+            ],
+            [
+              "Distinguishing marks",
+              "–"
+            ],
+            [
+              "Document no.",
+              "MP 6613"
+            ],
+            [
+              "Remarks",
+              "–"
+            ],
+            [
+              "Signature",
+              "postmaster (illegible)"
+            ]
+          ]
+        }
+      ],
+      "letter": "My dear son! I am well, don’t worry. Come home as soon as you can. The gate is open. Everyone is waiting. Mother.",
+      "questions": [
+        {
+          "q": "Why did you bring it here in person?",
+          "a": "Because the letter is important. Your mother said it was important. Everyone who writes says so."
+        },
+        {
+          "q": "When did my mother write it?",
+          "a": "Today. Yesterday. Mothers always write today."
+        },
+        {
+          "q": "How is my mother?",
+          "a": "Well. Smiling. Everyone in Röszke is smiling these days. Haven’t you noticed?"
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "Compare the handwriting of the letter with your mother’s earlier letters.",
+      "outcomes": {
+        "let_in": "In the morning a letter came from your mother. The handwriting is almost hers. In the evening the postman stood at your mother’s gate, waving.",
+        "return": "He did not take the letter back. It stayed on the table. The ink was still wet.",
+        "isolate": "TRANSCRIPT: RECEIVED. The mailbag was left outside the back door. All thirty letters were addressed to you."
+      },
+      "special": {
+        "button": "Compare the letters",
+        "effect": "page",
+        "title": "Your mother’s letters side by side",
+        "text": "10 November: “Andris, dear! …Love, Mother” – leaning left, blue ink, the “A” always round.\n\n13 November: “Andris, dear! I can’t sleep…” – the same hand.\n\nToday, from Kálmán: “My dear son! I am well, don’t worry. Come home…” – leaning right, black ink, the “A” pointed. And your mother never wrote “son”. Always: “Andris, dear”."
+      },
+      "photo": [
+        0.58,
+        0.1,
+        0.13
+      ],
+      "no_complication": true,
+      "behind_door": [
+        "Rustling paper, envelopes. Someone is reading your name aloud, thirty times.",
+        "A franking stamp knocks, in rhythm. There is nothing under it."
+      ],
+      "kartotek": {
+        "name": "Kovács Kálmán",
+        "born": "1931. 09. 09.",
+        "fields": [
+          [
+            "Mother's name",
+            "Szűcs Teréz"
+          ],
+          [
+            "Address",
+            "2 Posta Street, Röszke"
+          ],
+          [
+            "Occupation",
+            "postal delivery worker"
+          ]
+        ]
+      },
+      "lamp_line": "The man with the lamp gave me the letter. He said it was important."
+    },
+    {
+      "id": "korus",
+      "night": 5,
+      "name": "The Choir",
+      "title": "three children holding hands",
+      "human": true,
+      "anim": "mirror",
+      "prompt": "waist-up portrait of three small siblings standing very close holding hands, matching knitted hats and scarves dusted with snow, rosy cheeks, singing with open mouths, plain dark background",
+      "greeting": "– Good – evening – sir! – We’re – going – to Grandma’s!",
+      "documents": [
+        {
+          "type": "School Pass",
+          "name": "Tóth Ági, Tóth Bence, Tóth Csilla",
+          "born": "1968 / 1970 / 1971",
+          "issued": "1978. 09. 01.",
+          "valid": "1979. 06. 30.",
+          "stamp": "Röszke Primary School",
+          "note": "The headmaster’s signature: Kardos Ilona.",
+          "fields": [
+            [
+              "Pupil 1",
+              "Tóth Ágnes, Year 4, choir member"
+            ],
+            [
+              "Pupil 2",
+              "Tóth Bence, Year 2"
+            ],
+            [
+              "Pupil 3",
+              "Tóth Csilla, Year 1"
+            ],
+            [
+              "Their mother",
+              "Tóth Jolán"
+            ],
+            [
+              "Address",
+              "30 Bajcsy-Zsilinszky Street, Röszke"
+            ],
+            [
+              "Form teacher",
+              "Kardos Ilona"
+            ],
+            [
+              "Headmaster",
+              "Kardos Ilona (acting)"
+            ],
+            [
+              "Remarks",
+              "in Ági’s handwriting on the back: “Grandma is waiting”"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why do you all talk at once?",
+          "a": "– Because – that’s how – we learned it – in the choir! – Miss Kardos – says – it’s lovely!",
+          "if": {
+            "char": "kardos_ilona",
+            "decision": "return",
+            "a": "– Because – that’s how – we learned it – in the choir! – Miss Kardos – said – it was lovely. – Now – there’s no – Miss Kardos."
+          }
+        },
+        {
+          "q": "Where is your grandmother?",
+          "a": "– Over there! – No, over here! – Where – the Fog – isn’t."
+        },
+        {
+          "q": "Will you sing me something?",
+          "a": "(They sing an old children’s song. Out of tune, uneven, the way children sing. One of them laughs at the end.)"
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "hiss"
+      },
+      "hint": "Three children, three stamps. One of them is not who they seem.",
+      "outcomes": {
+        "let_in": "",
+        "return": "",
+        "isolate": ""
+      },
+      "special": {
+        "button": "“Sing for me”",
+        "effect": "none",
+        "text": "They start a children’s song. Bence falls a syllable behind, Csilla starts too high, Ági hushes them, and all three laugh. Out of tune, uneven, alive.",
+        "by_hasonmas": {
+          "korus_agi": "They start a children’s song. Bence falls a syllable behind, Csilla starts too high. Ági does not hush them. Ági’s voice is clear, without a single wrong note, and she does not laugh at the end.",
+          "korus_bence": "They start a children’s song. Csilla starts too high, Ági hushes them. Bence is not a syllable late. His voice is as clear as if it came from a record.",
+          "korus_csilla": "They start a children’s song. Bence falls a syllable behind, Ági hushes them, and the two of them laugh. Csilla does not start too high. Csilla starts exactly, and stops exactly."
+        }
+      },
+      "photo_rect": [
+        0.0,
+        0.02,
+        1.0,
+        0.55
+      ],
+      "repeat": {
+        "2": "– We – already – told you! – {a}",
+        "3": "(the third time they say it together, flawlessly, in one voice) {a}"
+      },
+      "no_complication": true,
+      "behind_door": [
+        "A children’s song, quiet, in a single rhythm. Not one wrong note in it.",
+        "Children laughing, then sudden silence."
+      ],
+      "twins": [
+        "korus_agi",
+        "korus_bence",
+        "korus_csilla"
+      ],
+      "seed_group": true,
+      "member_slots": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "korus_agi",
+      "night": 5,
+      "name": "Tóth Ágnes (Ági)",
+      "title": "the eldest, she holds the others’ hands",
+      "visit": false,
+      "no_complication": true,
+      "photo_of": "korus",
+      "human_seeded_group": "korus",
+      "greeting": "– Good – evening – sir! – We’re – going – to Grandma’s!",
+      "questions": [
+        {
+          "q": "Why do you all talk at once?",
+          "a": "– Because – that’s how – we learned it – in the choir! – Miss Kardos – says – it’s lovely!",
+          "if": {
+            "char": "kardos_ilona",
+            "decision": "return",
+            "a": "– Because – that’s how – we learned it – in the choir! – Miss Kardos – said – it was lovely. – Now – there’s no – Miss Kardos."
+          }
+        },
+        {
+          "q": "Where is your grandmother?",
+          "a": "– Over there! – No, over here! – Where – the Fog – isn’t."
+        },
+        {
+          "q": "Will you sing me something?",
+          "a": "(They sing an old children’s song. Out of tune, uneven, the way children sing. One of them laughs at the end.)"
+        }
+      ],
+      "special": {
+        "button": "“Sing for me”",
+        "effect": "none",
+        "text": "They start a children’s song. Bence falls a syllable behind, Csilla starts too high, Ági hushes them, and all three laugh. Out of tune, uneven, alive."
+      },
+      "documents": [
+        {
+          "type": "School Pass",
+          "name": "Tóth Ági, Tóth Bence, Tóth Csilla",
+          "born": "1968 / 1970 / 1971",
+          "issued": "1978. 09. 01.",
+          "valid": "1979. 06. 30.",
+          "stamp": "Röszke Primary School",
+          "note": "The headmaster’s signature: Kardos Ilona.",
+          "fields": [
+            [
+              "Pupil 1",
+              "Tóth Ágnes, Year 4, choir member"
+            ],
+            [
+              "Pupil 2",
+              "Tóth Bence, Year 2"
+            ],
+            [
+              "Pupil 3",
+              "Tóth Csilla, Year 1"
+            ],
+            [
+              "Their mother",
+              "Tóth Jolán"
+            ],
+            [
+              "Address",
+              "30 Bajcsy-Zsilinszky Street, Röszke"
+            ],
+            [
+              "Form teacher",
+              "Kardos Ilona"
+            ],
+            [
+              "Headmaster",
+              "Kardos Ilona (acting)"
+            ],
+            [
+              "Remarks",
+              "in Ági’s handwriting on the back: “Grandma is waiting”"
+            ]
+          ]
+        }
+      ],
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "outcomes": {
+        "let_in": "RADIO: Tóth Ágnes got home to Grandma’s. The neighbours say she sings out of tune, as always.",
+        "return": "Tóth Ágnes’s voice went on in the Fog for a long time. After a while it was no longer out of tune.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "behind_door": [
+        "A children’s song, quiet, in a single rhythm. Not one wrong note in it.",
+        "A child laughs, then stops at exactly the same moment as yesterday."
+      ],
+      "outcomes_if_hasonmas": {
+        "let_in": "RADIO: Tóth Ágnes got home to Grandma’s. The neighbours say she sings beautifully. Clearly, without a single wrong note."
+      }
+    },
+    {
+      "id": "korus_bence",
+      "night": 5,
+      "name": "Tóth Bence",
+      "title": "the middle one",
+      "visit": false,
+      "no_complication": true,
+      "photo_of": "korus",
+      "human_seeded_group": "korus",
+      "greeting": "– Good – evening – sir! – We’re – going – to Grandma’s!",
+      "questions": [
+        {
+          "q": "Why do you all talk at once?",
+          "a": "– Because – that’s how – we learned it – in the choir! – Miss Kardos – says – it’s lovely!",
+          "if": {
+            "char": "kardos_ilona",
+            "decision": "return",
+            "a": "– Because – that’s how – we learned it – in the choir! – Miss Kardos – said – it was lovely. – Now – there’s no – Miss Kardos."
+          }
+        },
+        {
+          "q": "Where is your grandmother?",
+          "a": "– Over there! – No, over here! – Where – the Fog – isn’t."
+        },
+        {
+          "q": "Will you sing me something?",
+          "a": "(They sing an old children’s song. Out of tune, uneven, the way children sing. One of them laughs at the end.)"
+        }
+      ],
+      "special": {
+        "button": "“Sing for me”",
+        "effect": "none",
+        "text": "They start a children’s song. Bence falls a syllable behind, Csilla starts too high, Ági hushes them, and all three laugh. Out of tune, uneven, alive."
+      },
+      "documents": [
+        {
+          "type": "School Pass",
+          "name": "Tóth Ági, Tóth Bence, Tóth Csilla",
+          "born": "1968 / 1970 / 1971",
+          "issued": "1978. 09. 01.",
+          "valid": "1979. 06. 30.",
+          "stamp": "Röszke Primary School",
+          "note": "The headmaster’s signature: Kardos Ilona.",
+          "fields": [
+            [
+              "Pupil 1",
+              "Tóth Ágnes, Year 4, choir member"
+            ],
+            [
+              "Pupil 2",
+              "Tóth Bence, Year 2"
+            ],
+            [
+              "Pupil 3",
+              "Tóth Csilla, Year 1"
+            ],
+            [
+              "Their mother",
+              "Tóth Jolán"
+            ],
+            [
+              "Address",
+              "30 Bajcsy-Zsilinszky Street, Röszke"
+            ],
+            [
+              "Form teacher",
+              "Kardos Ilona"
+            ],
+            [
+              "Headmaster",
+              "Kardos Ilona (acting)"
+            ],
+            [
+              "Remarks",
+              "in Ági’s handwriting on the back: “Grandma is waiting”"
+            ]
+          ]
+        }
+      ],
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "outcomes": {
+        "let_in": "RADIO: Tóth Bence got home to Grandma’s. The neighbours say he sings out of tune, as always.",
+        "return": "Tóth Bence’s voice went on in the Fog for a long time. After a while it was no longer out of tune.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "behind_door": [
+        "A children’s song, quiet, in a single rhythm. Not one wrong note in it.",
+        "A child laughs, then stops at exactly the same moment as yesterday."
+      ],
+      "outcomes_if_hasonmas": {
+        "let_in": "RADIO: Tóth Bence got home to Grandma’s. The neighbours say he sings beautifully. Clearly, without a single wrong note."
+      }
+    },
+    {
+      "id": "korus_csilla",
+      "night": 5,
+      "name": "Tóth Csilla",
+      "title": "the youngest",
+      "visit": false,
+      "no_complication": true,
+      "photo_of": "korus",
+      "human_seeded_group": "korus",
+      "greeting": "– Good – evening – mister! – We're – going – to Granny's!",
+      "questions": [
+        {
+          "q": "Why do you all talk at once?",
+          "a": "– Because – that's how – we learnt it – in choir! – Miss Kardos – says – it's lovely!",
+          "if": {
+            "char": "kardos_ilona",
+            "decision": "return",
+            "a": "– Because – that's how – we learnt it – in choir! – Miss Kardos – said – it was lovely. – There's no – Miss – any more."
+          }
+        },
+        {
+          "q": "Where is your granny?",
+          "a": "– Over there! – No, over here! – Where – the fog – isn't."
+        },
+        {
+          "q": "Will you sing me something?",
+          "a": "(They sing an old nursery song. Out of tune, uneven, the way children do. One of them laughs at the end.)"
+        }
+      ],
+      "special": {
+        "button": "“Sing”",
+        "effect": "none",
+        "text": "They strike up a nursery song. Bence falls a syllable behind, Csilla starts too high, Ági hushes them, and all three laugh. Off-key, uneven, alive."
+      },
+      "documents": [
+        {
+          "type": "School Pass",
+          "name": "Tóth Ági, Tóth Bence, Tóth Csilla",
+          "born": "1968 / 1970 / 1971",
+          "issued": "1978. 09. 01.",
+          "valid": "1979. 06. 30.",
+          "stamp": "Röszke Primary School",
+          "note": "The headmaster's signature: Kardos Ilona.",
+          "fields": [
+            [
+              "Pupil 1",
+              "Tóth Ágnes, Year 4, choir member"
+            ],
+            [
+              "Pupil 2",
+              "Tóth Bence, Year 2"
+            ],
+            [
+              "Pupil 3",
+              "Tóth Csilla, Year 1"
+            ],
+            [
+              "Their mother",
+              "Tóth Jolán"
+            ],
+            [
+              "Address",
+              "30 Bajcsy-Zsilinszky Street, Röszke"
+            ],
+            [
+              "Form teacher",
+              "Kardos Ilona"
+            ],
+            [
+              "Headmaster",
+              "Kardos Ilona (acting)"
+            ],
+            [
+              "Remarks",
+              "In Ági's handwriting on the back: “Granny is waiting”"
+            ]
+          ]
+        }
+      ],
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "outcomes": {
+        "let_in": "RADIO: Tóth Csilla has reached her granny's. The neighbours say she sings out of tune, as she always has.",
+        "return": "Tóth Csilla's voice carried through the fog for a long time. After a while it was no longer out of tune.",
+        "isolate": "TRANSCRIPT: RECEIVED"
+      },
+      "behind_door": [
+        "A nursery song, quiet, in perfect time. Not one wrong note.",
+        "A child laughs, then stops at exactly the same moment as yesterday."
+      ],
+      "outcomes_if_hasonmas": {
+        "let_in": "RADIO: Tóth Csilla has reached her granny's. The neighbours say she sings beautifully. Clear, without a single wrong note."
+      }
+    },
+    {
+      "id": "toth_jolan",
+      "night": 5,
+      "name": "Tóth Jolán",
+      "title": "an expectant mother",
+      "human": true,
+      "anim": "sway",
+      "prompt": "waist-up portrait of a heavily pregnant young woman in a worn winter coat, snow in her hair, one hand on her belly, exhausted desperate eyes, plain dark background",
+      "greeting": "Please... my children. Three children, holding hands. Did they come this way? They were going to their granny's, and they never arrived.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Tóth Jolán",
+          "born": "1946. 03. 21.",
+          "issued": "1976. 03. 21.",
+          "valid": "1986. 03. 21.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Nagy Erzsébet"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Address",
+              "30 Bajcsy-Zsilinszky Street, Röszke"
+            ],
+            [
+              "Occupation",
+              "housewife"
+            ],
+            [
+              "Marital status",
+              "married – husband “missing, 1977. 10.”"
+            ],
+            [
+              "Height",
+              "163 cm"
+            ],
+            [
+              "Eye colour",
+              "brown"
+            ],
+            [
+              "Distinguishing marks",
+              "–"
+            ],
+            [
+              "Document no.",
+              "CD 701443"
+            ],
+            [
+              "Clerk",
+              "Szabó B.-né"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "What are your children's names?",
+          "a": "Ági, Bence, Csilla. Ági is the eldest, she holds the others' hands. They always sing out of tune."
+        },
+        {
+          "q": "Why did you come after them alone?",
+          "a": "Because last year my husband went into the fog after someone too. And he didn't come back. Only something that was like him."
+        },
+        {
+          "q": "When is the baby due?",
+          "a": "Any time. Perhaps tonight. Not here, please, not here."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "Human. What will you tell her about her children?",
+      "outcomes": {
+        "let_in": "RADIO: A healthy baby girl was born in Röszke at dawn.",
+        "return": "Her footprints in the snow led as far as the fog. There they split in two.",
+        "isolate": "TRANSCRIPT: RECEIVED RECEIVED"
+      },
+      "special": {
+        "button": "“I saw your children”",
+        "effect": "none",
+        "depends": "korus",
+        "texts": {
+          "let_in": "“They came through. I let them in. They went to their granny's.” Jolán sinks to her knees, crying, laughing. “Were they singing out of tune? Then it was them.”",
+          "return": "You cannot say it to her face. Jolán looks at the fog, where her children went. “You sent them back… there?” She does not shout. She just starts towards the barrier.",
+          "isolate": "“They're here, in the back room… for inspection.” Jolán looks at the door. The strip of light beneath it is wider than yesterday.",
+          "reszben": "“Some of them came through, and I let them in. The rest… no.” Jolán sways. “Which one?” You cannot answer."
+        },
+        "text": "“I haven't seen them.” Jolán nods, as if she had expected this."
+      },
+      "photo": [
+        0.5,
+        0.28,
+        0.34
+      ],
+      "behind_door": [
+        "Someone hums a lullaby to an empty cradle.",
+        "A woman calls out names: Ági, Bence, Csilla. No one answers."
+      ]
+    },
+    {
+      "id": "szabo_belane",
+      "night": 5,
+      "name": "Szabó Béláné",
+      "title": "council clerk, registrar",
+      "human": true,
+      "anim": "still",
+      "greeting": "I'm Szabó Béláné, from the council. You're the new border guard? For the last twenty years I have signed most of the identity cards in Röszke. That is why I came.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Szabó Béláné, née Gál Irén",
+          "born": "1932. 01. 15.",
+          "issued": "1972. 01. 15.",
+          "valid": "1982. 01. 15.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Gál Istvánné"
+            ],
+            [
+              "Place of birth",
+              "Szeged"
+            ],
+            [
+              "Address",
+              "2 Tanácsház Street, Röszke"
+            ],
+            [
+              "Occupation",
+              "council officer, registrar"
+            ],
+            [
+              "Marital status",
+              "married"
+            ],
+            [
+              "Height",
+              "158 cm"
+            ],
+            [
+              "Eye colour",
+              "brown"
+            ],
+            [
+              "Distinguishing marks",
+              "reading glasses on a chain"
+            ],
+            [
+              "Document no.",
+              "BC 000100"
+            ],
+            [
+              "Clerk",
+              "Szabó B.-né (for herself)"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why have you come out at night?",
+          "a": "Because someone is issuing identity cards with my signature. Perhaps forging it, perhaps not. Look for it on the documents."
+        },
+        {
+          "q": "Is there anyone you did not register?",
+          "a": "Bárány Géza. There is no such man in Röszke. Yet his card carries my series: AA 000001. We never issued such a number.",
+          "if": [
+            {
+              "char": "barany_geza",
+              "decision": "let_in",
+              "a": "Bárány Géza. There is no such man in Röszke. Yet his card carries my series: AA 000001. We never issued such a number. And now he lives on Jókai Street all the same, at number 19, which does not exist."
+            }
+          ]
+        },
+        {
+          "q": "Do you know my mother?",
+          "a": "Erzsike? Of course. Every morning she asks the same thing at the post office: has a letter come from her boy."
+        },
+        {
+          "q": "How is the school?",
+          "a": "Things are in order at the school.",
+          "if": [
+            {
+              "char": "kardos_ilona",
+              "decision": "let_in",
+              "a": "Miss Kardos is still teaching. She is setting a test tomorrow, as always."
+            },
+            {
+              "char": "kardos_ilona",
+              "decision": "return",
+              "a": "Miss Kardos no longer teaches. A substitute comes out from Szeged."
+            },
+            {
+              "char": "kardos_ilona",
+              "decision": "isolate",
+              "a": "Miss Kardos is under inspection, they say. The school has been closed."
+            }
+          ]
+        }
+      ],
+      "special": {
+        "button": "The register",
+        "effect": "page",
+        "title": "Register of Deaths, Röszke, 1977–1978",
+        "text": "1977. 10. 14. Tóth István – missing, body not recovered.\n1977. 10. 30. Bodó András and wife – missing in the fire at Farmstead 112.\n1977. 11. 02. Halász Mihály – drowned.\n1977. 11. 12. Kerekes János – drowned.\n1978. 03. 03. Novák Erzsébet – pulled from the Tisza, died in hospital.\n\nSzabó Béláné closes the book. “I made out the death certificate for every one of them. And I have seen every one of them in the street since.”"
+      },
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "Human. Her register shows who has already died once.",
+      "outcomes": {
+        "let_in": "RADIO: Röszke Village Council announces that the exchange of identity cards is temporarily suspended.",
+        "return": "A sheet of paper drifted back out of the fog to the barrier: a page torn from the register. There were only names on it.",
+        "isolate": "TRANSCRIPT: RECEIVED. The next day a new clerk sat in the council house. She signed with the same signature."
+      },
+      "photo": [
+        0.52,
+        0.17,
+        0.3
+      ],
+      "behind_door": [
+        "The sound of stamping, steady, for hours. Then the scratch of a signature.",
+        "Someone is turning the pages of a register. A quiet voice says: »Not this one either.«"
+      ]
+    },
+    {
+      "id": "varga_palne",
+      "night": 5,
+      "name": "Varga Pálné",
+      "title": "the tractor driver's wife",
+      "human": true,
+      "anim": "sway",
+      "requires": {
+        "char": "varga_pal",
+        "decisions": [
+          "return",
+          "isolate"
+        ]
+      },
+      "greeting": "I'm Varga Pálné. My husband came through here, didn't he? About the tractor. He never got home.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Varga Pálné, née Horváth Mária",
+          "born": "1940. 08. 02.",
+          "issued": "1970. 08. 02.",
+          "valid": "1980. 08. 02.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Horváth Józsefné"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Address",
+              "47 Felszabadulás Street, Röszke"
+            ],
+            [
+              "Occupation",
+              "poultry keeper, Red Star collective farm"
+            ],
+            [
+              "Marital status",
+              "married, three children"
+            ],
+            [
+              "Height",
+              "164 cm"
+            ],
+            [
+              "Eye colour",
+              "blue"
+            ],
+            [
+              "Distinguishing marks",
+              "–"
+            ],
+            [
+              "Document no.",
+              "AZ 905118"
+            ],
+            [
+              "Clerk",
+              "Kiss J."
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "When did you last see him?",
+          "a": "Friday morning. He said he'd be home by evening, he only had to pull the tractor out."
+        },
+        {
+          "q": "What do you want from me?",
+          "a": "Just tell me which way he went. If it was into the fog, I'll go after him. There are three children at home, but I'll go after him."
+        },
+        {
+          "q": "How are the children?",
+          "a": "Every evening the youngest puts his father's slippers outside the door, so he can find his way home."
+        }
+      ],
+      "special": {
+        "button": "The flask",
+        "effect": "none",
+        "text": "The flask is half full, thyme and brandy, gone cold. Her husband's teeth marks are on the cap. “He always bit it when he was nervous,” the woman says, and does not cry.",
+        "depends": "varga_pal",
+        "texts": {
+          "return": "She shows you the flask. “I found it on the dyke.” It is half full, thyme and brandy, gone cold. Her husband's teeth marks are on the cap. “He always bit it when he was nervous,” she says, and does not cry.",
+          "isolate": "She shows you the flask. “They gave it to me at the crossing this morning, empty.” Her husband's teeth marks are on the cap. “He always bit it when he was nervous,” she says, and does not cry."
+        }
+      },
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "hint": "Human. She only comes if you did not let her husband home.",
+      "outcomes": {
+        "let_in": "Varga Pálné went home to her three children. The collective farm took her on in the workshop, in her husband's place.",
+        "return": "Varga Pálné went into the fog after her husband. The children stayed with their grandmother.",
+        "isolate": "TRANSCRIPT: RECEIVED. The Varga children were placed in the Röszke children's home."
+      },
+      "photo": [
+        0.47,
+        0.17,
+        0.31
+      ],
+      "behind_door": [
+        "Someone sets a pair of slippers outside the door. From the inside.",
+        "Someone shakes a flask, then pours a cup, and does not drink it."
+      ],
+      "outcome_variants": [
+        {
+          "decision": "return",
+          "if": {
+            "char": "varga_pal",
+            "decision": "isolate"
+          },
+          "text": "Varga Pálné set off into the fog to look for her husband. She does not know that Pál is sitting in the back room. The children stayed with their grandmother."
+        }
+      ]
+    },
+    {
+      "id": "zold_kabatos",
+      "night": 6,
+      "name": "The Man in the Green Coat",
+      "title": "the Duty Office's inspector",
+      "human": false,
+      "anim": "still",
+      "prompt": "waist-up portrait of a figure in a long dark green leather official's coat with turned up collar and a fedora, where the face should be there is only shadow and empty collar, holding a clipboard, standing perfectly still, plain dark background",
+      "greeting": "Duty Office inspection. Your papers, border guard.",
+      "documents": [
+        {
+          "type": "Duty Office Commission",
+          "name": "– not filled in –",
+          "born": "–",
+          "issued": "–",
+          "valid": "indefinite",
+          "stamp": "DUTY OFFICE",
+          "note": "The stamp is the Duty Office's. It is genuine.",
+          "fields": [
+            [
+              "Issued by",
+              "DUTY OFFICE – Inspection Department"
+            ],
+            [
+              "Appointee",
+              "– (left blank)"
+            ],
+            [
+              "Authority",
+              "unlimited"
+            ],
+            [
+              "Inspected unit",
+              "Crossing No. 2, Röszke"
+            ],
+            [
+              "Inspected person",
+              "Lukács András, border guard"
+            ],
+            [
+              "Valid until",
+              "indefinitely"
+            ],
+            [
+              "Signature",
+              "a single straight line"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Who are you?",
+          "a": "An inspector. I inspect the inspector. You inspect them. Who inspects you, Lukács?"
+        },
+        {
+          "q": "Where is your face?",
+          "a": "I left it on the other side. I don't need it. The Duty Office has no need of faces."
+        },
+        {
+          "q": "Why am I on the wanted list?",
+          "a": "Because you decide. Whoever decides is suspect. Hand me your papers."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "dry",
+        "cat": "hiss"
+      },
+      "hint": "His stamp is genuine. The Duty Office's. He has no face.",
+      "outcomes": {
+        "let_in": "He walked off towards the village. In the morning, the transcript: “CROSSING NO. 2 INSPECTION COMPLETED ASSESSMENT IN PROGRESS”",
+        "return": "He did not leave. He stood before the barrier all night. At dawn only the coat was standing there.",
+        "isolate": "You opened the back door. He went in. For a moment you saw two figures inside, sitting face to face. Then the door closed. – TRANSCRIPT: THANK YOU"
+      },
+      "special": {
+        "button": "Hand over your own papers",
+        "effect": "hand_papers",
+        "text": "You hand over your service card. He runs a gloved finger across it, and in the “Appointee” box of the commission he writes: Lukács András. The ink does not dry. Then he hands it back. “Thank you, Inspector.” The violations vanish from your record. In their place stands a single line: APPOINTEE."
+      },
+      "photo": [
+        0.42,
+        0.12,
+        0.18
+      ],
+      "no_complication": true,
+      "behind_door": [
+        "Typing. Your name is on the paper.",
+        "Through the spyhole you see a faceless figure at the table. It is writing the same transcript you will receive in the morning."
+      ]
+    },
+    {
+      "id": "lukacs_andras",
+      "night": 6,
+      "name": "Lukács András",
+      "title": "border guard",
+      "human": false,
+      "anim": "mirror",
+      "prompt": "waist-up portrait of a young pale border guard in his early twenties in an olive uniform, soaked, hollow tired eyes, looking exactly like the viewer would imagine themselves, neutral expression, fog behind him, plain dark background",
+      "greeting": "Good evening. I'm Lukács András. Border guard. I've come to relieve you.",
+      "documents": [
+        {
+          "type": "Service Card",
+          "name": "Lukács András",
+          "born": "1955. 04. 17.",
+          "issued": "1978. 10. 01.",
+          "valid": "1983. 10. 01.",
+          "stamp": "Border Guard – Crossing No. 2",
+          "note": "The same document as yours. The same number.",
+          "fields": [
+            [
+              "Mother's name",
+              "Bodor Erzsébet"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Rank",
+              "border guard (lance corporal)"
+            ],
+            [
+              "Post",
+              "Crossing No. 2, temporary"
+            ],
+            [
+              "On duty since",
+              "since 1978. 10. 01."
+            ],
+            [
+              "Height",
+              "178 cm"
+            ],
+            [
+              "Distinguishing marks",
+              "– (on yours: mole on left cheek)"
+            ],
+            [
+              "Document no.",
+              "HŐR 4417"
+            ],
+            [
+              "Remarks",
+              "the same number as your card"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Who are you?",
+          "a": "The one you would have been if you hadn't come here. Or the one you will be if you stay."
+        },
+        {
+          "q": "What is my mother's name?",
+          "a": "Lukács Erzsébet, maiden name Bodor. On Saturdays she bakes milk loaf, too sweet. This Saturday it came out too sweet as well."
+        },
+        {
+          "q": "Why are you wet?",
+          "a": "Because you will be too."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "It's you. Almost.",
+      "outcomes": {
+        "let_in": "He walked off towards the village, along your road. Your mother's gate was left open behind him.",
+        "return": "For a long time you saw your own face in the fog. Then only the lamplight.",
+        "isolate": "TRANSCRIPT: RECEIVED. Tonight the light under the door reached your boots."
+      },
+      "special": {
+        "button": "Compare with your own papers",
+        "effect": "glitch",
+        "text": "You lay the two cards side by side. The same number, name, date of birth, the same photograph. One difference: under distinguishing marks, yours says “mole on left cheek”. His is blank. You look up. There is no mole on his face. You touch your own."
+      },
+      "photo": [
+        0.5,
+        0.22,
+        0.3
+      ],
+      "no_complication": true,
+      "behind_door": [
+        "Someone says in your voice: »Good evening. I'm Lukács András.« Again and again.",
+        "A cap is set down on the table. Then another."
+      ],
+      "kartotek": {
+        "name": "Lukács András",
+        "born": "1955. 04. 17.",
+        "fields": [
+          [
+            "Mother's name",
+            "Bodor Erzsébet"
+          ],
+          [
+            "Address",
+            "5 Révész Street, Röszke"
+          ],
+          [
+            "Occupation",
+            "border guard"
+          ]
+        ]
+      },
+      "lamp_line": "A man with a lamp showed me the way. He'll show you too."
+    },
+    {
+      "id": "pinter_margit",
+      "night": 6,
+      "name": "Pintér Margit",
+      "title": "a woman from Szeged",
+      "human": "same_as:vida_ferenc",
+      "anim": "still",
+      "greeting": "Good evening. I'm Pintér Margit, from Szeged. I'm looking for Vida Ferenc. Fourteen years ago he showed me the way to the village.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Pintér Margit",
+          "born": "1922. 05. 09.",
+          "issued": "1972. 05. 09.",
+          "valid": "1982. 05. 09.",
+          "stamp": "Szeged City Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Szűcs Margit"
+            ],
+            [
+              "Place of birth",
+              "Szeged"
+            ],
+            [
+              "Address",
+              "21 Tisza Lajos Boulevard, Szeged"
+            ],
+            [
+              "Occupation",
+              "pensioner, former librarian"
+            ],
+            [
+              "Marital status",
+              "unmarried"
+            ],
+            [
+              "Height",
+              "166 cm"
+            ],
+            [
+              "Eye colour",
+              "grey"
+            ],
+            [
+              "Distinguishing marks",
+              "short-cropped grey hair"
+            ],
+            [
+              "Document no.",
+              "SZ 220519"
+            ],
+            [
+              "Clerk",
+              "Takács I."
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "How do you know Vida?",
+          "a": "In the summer of 1964 I lost my way. He walked me to the village and did not say a word the whole way. After that I came out to the bus stop every summer. He was always standing there on the dyke. He never came any closer."
+        },
+        {
+          "q": "Why have you come now?",
+          "a": "Because this summer he wasn't there. I came out every week. I thought perhaps I would find him at night."
+        },
+        {
+          "q": "Do you know what became of him?",
+          "a": "No. Nobody tells me anything.",
+          "if": [
+            {
+              "all": [
+                {
+                  "char": "vida_ferenc",
+                  "decision": "let_in"
+                },
+                {
+                  "hasonmas": "vida_ferenc",
+                  "is": true
+                }
+              ],
+              "a": "They say he's in the village, sitting in the tavern, and not drinking. That isn't him. He always had a glass."
+            },
+            {
+              "char": "vida_ferenc",
+              "decision": "let_in",
+              "a": "They say he's in the village, laughing too loudly in the tavern and drinking spritzers. Then it's him. I'll find him."
+            },
+            {
+              "char": "vida_ferenc",
+              "decision": "return",
+              "a": "Someone said he went into the fog. Then that's where I'll go."
+            },
+            {
+              "char": "vida_ferenc",
+              "decision": "isolate",
+              "a": "He's behind the back door, isn't he? I can hear him talking."
+            }
+          ]
+        }
+      ],
+      "special": {
+        "button": "The photograph",
+        "effect": "none",
+        "text": "She takes out a photograph from 1964. They are standing on the dyke, Vida in uniform, she beside him with short hair. In the picture Vida is smiling. He never wrote in the log that they had spoken. On the back, in Vida's hand: “For M. Don't wait.”"
+      },
+      "hint": "No one knows for certain. Just as with Vida. Whatever you believe about Vida is true of her as well.",
+      "outcomes": {
+        "let_in": "RADIO: In the evenings a woman from Szeged sits in the Röszke tavern, across from a man in uniform. Neither of them drinks.",
+        "return": "In the fog two figures stood on the dyke, a few paces apart. By morning they were gone.",
+        "isolate": "TRANSCRIPT: RECEIVED. That night there was laughter behind the back door. For the first time since you came."
+      },
+      "photo": [
+        0.5,
+        0.2,
+        0.33
+      ],
+      "behind_door": [
+        "Laughter, two people's. One of them is yours.",
+        "Someone smooths out a photograph on the table, for a long time."
+      ],
+      "no_complication": true,
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "late",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "dry",
+        "cat": "purr"
+      }
+    },
+    {
+      "id": "bodo_andras",
+      "night": 6,
+      "name": "Bodó András",
+      "title": "Cricket's father",
+      "human": false,
+      "anim": "shiver",
+      "greeting": "Good evening. I'm looking for my boy, Ferike. This tall. He's wearing my coat. I'm cold without it.",
+      "documents": [],
+      "questions": [
+        {
+          "q": "Where have you been?",
+          "a": "Over there. The farmstead burnt down, my wife went into the fog, and I went after her. Then I couldn't find my way back. It isn't cold in the fog. Only now I'm cold."
+        },
+        {
+          "q": "What is your coat like?",
+          "a": "There's a tin soldier in the left inside pocket, two walnuts in the right outside one. The collar is torn. Mária sewed it up, badly."
+        },
+        {
+          "q": "What do you know about your son?",
+          "a": "He's behind the back door? Then I'll wait. I always wait.",
+          "if": [
+            {
+              "char": "tucsok",
+              "decision": "let_in",
+              "a": "They say he's in the children's home, counting. I'll go and teach him where to stop."
+            },
+            {
+              "char": "tucsok",
+              "decision": "return",
+              "a": "I heard him counting in the fog. Up to two hundred. Then he stopped, and I found him. Now we're together. Only the coat is missing."
+            }
+          ]
+        }
+      ],
+      "special": {
+        "button": "The coat",
+        "effect": "glitch",
+        "text": "You take out Ferike's statement from the first night. The tin soldier matches. Ferike said there were three walnuts and he ate two of them. Bodó says two, and about who went into the fog first, his son said something else. You ask him the colour of his son's eyes. He does not know. Then not his own either."
+      },
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "He remembers his coat clearly. Not his son's face.",
+      "outcomes": {
+        "let_in": "RADIO: A barefoot man was seen at the fence of the children's home. By morning only his footprints remained in the frost.",
+        "return": "At dawn a man's voice was counting in the fog. Up to two hundred. Then silence.",
+        "isolate": "TRANSCRIPT: RECEIVED. No one asked about the coat."
+      },
+      "photo": [
+        0.58,
+        0.11,
+        0.15
+      ],
+      "no_complication": true,
+      "behind_door": [
+        "Someone counts to two hundred, then stops, and waits for someone to go on.",
+        "A walnut shell cracks. One, then another."
+      ],
+      "kartotek": {
+        "name": "Bodó András",
+        "born": "1941. 09. 03.",
+        "fields": [
+          [
+            "Mother's name",
+            "Szekeres Ilona"
+          ],
+          [
+            "Address",
+            "Farmstead 112, Röszke"
+          ],
+          [
+            "Occupation",
+            "smallholder"
+          ]
+        ],
+        "stamp": "DECLARED MISSING 1977. 10. 30."
+      },
+      "lamp_line": "A man with a lamp led me out of the fog. He said my boy was here."
+    },
+    {
+      "id": "uj_kezbesito",
+      "night": 6,
+      "name": "Bajzát Imre",
+      "title": "the new postman",
+      "human": "depends:postas_kalman",
+      "anim": "still",
+      "requires": {
+        "char": "postas_kalman",
+        "decisions": [
+          "let_in",
+          "isolate"
+        ]
+      },
+      "greeting": "Post. Lukács András? It's for you. All of it is for you.",
+      "greeting_hasonmas": "Post. My dear son… sorry. Lukács András? It's for you. All of it.",
+      "documents": [
+        {
+          "type": "Service Card",
+          "name": "Bajzát Imre",
+          "born": "1958. 02. 02.",
+          "issued": "1978. 11. 13.",
+          "valid": "1988. 11. 13.",
+          "stamp": "Hungarian Post – Röszke",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Bajzát Istvánné"
+            ],
+            [
+              "Place of birth",
+              "Szeged"
+            ],
+            [
+              "Post",
+              "postman, Röszke Post Office No. 1"
+            ],
+            [
+              "District",
+              "Röszke – Crossing – Outlying farms"
+            ],
+            [
+              "On duty since",
+              "since 1978. 11. 15."
+            ],
+            [
+              "Height",
+              "174 cm"
+            ],
+            [
+              "Distinguishing marks",
+              "–"
+            ],
+            [
+              "Document no.",
+              "MP 6614"
+            ],
+            [
+              "Remarks",
+              "predecessor: Kovács Kálmán"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where is Kálmán?",
+          "a": "There is no Kálmán. They sent me in his place, from the council.",
+          "if": {
+            "char": "postas_kalman",
+            "decision": "let_in",
+            "a": "Kálmán? He's retired. In the mornings he stands at his gate and waves."
+          }
+        },
+        {
+          "q": "Who are the letters from?",
+          "a": "From your mother. Three of them. The post office says they're urgent, so I brought them out at night.",
+          "if": {
+            "char": "postas_kalman",
+            "decision": "let_in",
+            "a": "From your mother. Fifty-two. She wrote them in one night."
+          }
+        },
+        {
+          "q": "How long have you been delivering?",
+          "a": "Since this morning. Before that I worked at the council, under Szabó Béláné.",
+          "if": [
+            {
+              "char": "szabo_belane",
+              "decision": "isolate",
+              "a": "Since this morning. There's no one at the council to sign anything anyway. They took Szabó Béláné for inspection."
+            },
+            {
+              "char": "menyasszony",
+              "decision": "isolate",
+              "a": "Since this morning. The post office is one postwoman short, so they took me on."
+            }
+          ]
+        }
+      ],
+      "special": {
+        "button": "The postbag",
+        "effect": "none",
+        "effect_hasonmas": "glitch",
+        "text": "Three letters in the bag, in your mother's hand, slanting left, in blue ink. Each one begins: “My Andris!”",
+        "text_hasonmas": "Fifty-two letters in the bag. All for you, all beginning: “My dear son!” Not one stamp is postmarked."
+      },
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "If you let Kálmán in, the post is theirs now.",
+      "outcomes": {
+        "let_in": "In the morning the post came again. Everyone got a letter. No one wrote back.",
+        "return": "The postbag was left at the barrier. In the morning it was empty.",
+        "isolate": "TRANSCRIPT: RECEIVED. There was no post delivered in Röszke for two days."
+      },
+      "photo": [
+        0.62,
+        0.17,
+        0.29
+      ],
+      "no_complication": true,
+      "behind_door": [
+        "Letters are being opened inside. The same hand wrote them all.",
+        "Someone says quietly, over and over: »It's for you. All of it is for you.«"
+      ],
+      "kartotek": {
+        "name": "Bajzát Imre",
+        "born": "1958. 02. 02.",
+        "fields": [
+          [
+            "Mother's name",
+            "Tóth Erzsébet"
+          ],
+          [
+            "Address",
+            "6 Tanácsház Street, Röszke"
+          ],
+          [
+            "Occupation",
+            "council assistant"
+          ]
+        ]
+      },
+      "lamp_line": "A man with a lamp handed me the bag on the dyke.",
+      "outcomes_if_human": {
+        "let_in": "RADIO: Post is being delivered in Röszke again. The new postman runs late, and grumbles when it rains."
+      }
+    },
+    {
+      "id": "lampas_ember",
+      "night": 7,
+      "name": "Bakó Imre",
+      "title": "the man with the lamp",
+      "human": false,
+      "anim": "still",
+      "greeting": "Good evening, border guard. Every night I came a little closer. Now I'm here.",
+      "documents": [
+        {
+          "type": "Service Card",
+          "name": "Bakó Imre",
+          "born": "1930. 08. 20.",
+          "issued": "1956. 11. 30.",
+          "valid": "1958. 11. 30.",
+          "stamp": "Border Guard – Crossing No. 2",
+          "note": "Where the photograph should be, the light of a lamp.",
+          "fields": [
+            [
+              "Mother's name",
+              "Bakó Jánosné"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Rank",
+              "lance corporal"
+            ],
+            [
+              "Post",
+              "Crossing No. 2, the first guard"
+            ],
+            [
+              "On duty since",
+              "since 1956. 11. 30."
+            ],
+            [
+              "Height",
+              "176 cm"
+            ],
+            [
+              "Distinguishing marks",
+              "his face cannot be seen in the lamplight"
+            ],
+            [
+              "Document no.",
+              "HŐR 0001"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Who are you?",
+          "a": "Bakó Imre, lance corporal. In 1956 I was the first to stand here. There wasn't even a barrier then, only a rope. I tied it."
+        },
+        {
+          "q": "What do you want?",
+          "a": "To relieve you. I would have relieved Vida too, but he wouldn't let me. For twenty-two years he wouldn't let me. Will you?"
+        },
+        {
+          "q": "What is behind the back door?",
+          "a": "My chair. A young man sits in it who was never there. Someone has to sit there, border guard. Either me or you."
+        }
+      ],
+      "special": {
+        "button": "The lamp",
+        "effect": "lamp_trade",
+        "text": "He raises his lamp and looks at yours. “Let's trade, border guard. You take mine, I'll take yours.”"
+      },
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "The light on the far bank that came closer every night.",
+      "outcomes": {
+        "let_in": "The lamplight set off towards Röszke. In the morning a paraffin lamp was burning in every window in the village.",
+        "return": "The light drew back to the far bank. It stayed there, watching.",
+        "isolate": "TRANSCRIPT: RECEIVED. That night the strip of light under the door went out."
+      },
+      "photo": [
+        0.55,
+        0.17,
+        0.31
+      ],
+      "no_complication": true,
+      "behind_door": [
+        "The light under the door sinks lower, as if someone were setting a lamp down on the floor.",
+        "A rope pulls taut inside, and creaks."
+      ],
+      "kartotek": {
+        "name": "Bakó Imre",
+        "born": "1930. 08. 20.",
+        "fields": [
+          [
+            "Mother's name",
+            "Bakó Julianna"
+          ],
+          [
+            "Address",
+            "Crossing No. 2, Röszke"
+          ],
+          [
+            "Occupation",
+            "border guard, lance corporal"
+          ]
+        ],
+        "stamp": "DECLARED MISSING 1956. 12. 21."
+      }
+    },
+    {
+      "id": "anya",
+      "night": 7,
+      "name": "Lukács Erzsébet",
+      "title": "your mother",
+      "human": "depends:postas_kalman",
+      "anim": "still",
+      "prompt": "waist-up portrait of a gentle tired village mother in her late forties, flowered headscarf, knitted cardigan under a dark coat, holding a wicker basket covered with a cloth, warm worried eyes, plain dark background",
+      "greeting_hasonmas": "Son. András. Come home. I've brought milk loaf. You don't have to stay here. You don't have to decide any more.",
+      "greeting": "My Andris. Come home. I've brought milk loaf. You don't have to stay here. You don't have to decide any more.",
+      "documents": [
+        {
+          "type": "Identity Card",
+          "name": "Lukács Józsefné, née Bodor Erzsébet",
+          "born": "1930. 11. 19.",
+          "issued": "1970. 11. 19.",
+          "valid": "1980. 11. 19.",
+          "stamp": "Röszke Village Council",
+          "note": "",
+          "fields": [
+            [
+              "Mother's name",
+              "Bodor Jánosné"
+            ],
+            [
+              "Place of birth",
+              "Röszke"
+            ],
+            [
+              "Address",
+              "5 Révész Street, Röszke"
+            ],
+            [
+              "Occupation",
+              "postwoman, Röszke Post Office No. 1"
+            ],
+            [
+              "Marital status",
+              "widowed"
+            ],
+            [
+              "Height",
+              "160 cm"
+            ],
+            [
+              "Eye colour",
+              "brown"
+            ],
+            [
+              "Distinguishing marks",
+              "burn mark on back of right hand (from baking)"
+            ],
+            [
+              "Document no.",
+              "BC 112930"
+            ],
+            [
+              "Clerk",
+              "Szabó B.-né"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why didn't any letters come?",
+          "a": "I wrote. I wrote every day. Someone else delivered them.",
+          "if": [
+            {
+              "char": "doktor_szentes",
+              "decision": "let_in",
+              "a": "I wrote. I wrote every day. Someone else delivered them. Doctor Szentes said it was just November, and not to worry."
+            }
+          ]
+        },
+        {
+          "q": "Where did the scar on my hand come from?",
+          "a": "The garden hoe. You were seven. You cried, and afterwards you got milk loaf.",
+          "if": [
+            {
+              "char": "postas_kalman",
+              "decision": "let_in",
+              "a": "What scar? …There's no scar on your hand, son."
+            }
+          ]
+        },
+        {
+          "q": "What is your milk loaf like?",
+          "a": "Too sweet. Always too sweet. You told me so when you were seven, and I was hurt."
+        }
+      ],
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss"
+      },
+      "hint": "If you let the postman in, your mother is no longer your mother.",
+      "outcomes": {
+        "let_in": "ENDING",
+        "return": "ENDING",
+        "isolate": "ENDING"
+      },
+      "special": {
+        "button": "What only she could know",
+        "effect": "none",
+        "text": "“What did you put in the inside pocket of my coat?” Your mother smiles. “Two scones. Did you even eat them?” That is what the letter said too.",
+        "text_hasonmas": "“What did you put in the inside pocket of my coat?” Your mother is smiling. “Milk loaf. Always milk loaf, son.” The letter said scones. And your mother never once called you “son”."
+      },
+      "photo": [
+        0.55,
+        0.25,
+        0.3
+      ],
+      "no_complication": true,
+      "behind_door": [
+        "The smell of milk loaf. Then someone says: »Too sweet.« And laughs.",
+        "Someone says your name, two ways. My Andris. Son."
+      ],
+      "lamp_line": "A man with a lamp walked me along the dyke. He said he'd take you home."
+    }
+  ]
+}

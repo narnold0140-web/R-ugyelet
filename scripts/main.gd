@@ -22,7 +22,10 @@ func _ready() -> void:
 	postfx.add_child(rect)
 	add_child(postfx)
 	_build_rotate_notice()
-	_show_menu()
+	if GameState.lang_chosen:
+		_show_menu()
+	else:
+		_show_language()  # első indulás: előbb a nyelv
 
 
 ## Weben (Android Chrome) az első érintésre teljes képernyő: eltűnik a címsor és a navigációs sáv.
@@ -57,7 +60,9 @@ func _build_rotate_notice() -> void:
 		note.draw_circle(Vector2(note.size.x / 2.0, 18), 8, Color(0.7, 0.55, 0.25)))
 	notice.add_child(note)
 	var lbl := Label.new()
-	lbl.text = "Fordítsd el, fiam,\nígy nem látod az ablakot.\n– V. F."
+	lbl.text = tr("Fordítsd el, fiam,
+így nem látod az ablakot.
+– V. F.")
 	lbl.position = Vector2(30, 40)
 	lbl.size = Vector2(540, 260)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -152,14 +157,14 @@ func _show_menu() -> void:
 	title.add_theme_color_override("font_color", Color(0.85, 0.15, 0.12))
 	box.add_child(title)
 	var sub := Label.new()
-	sub.text = "Hét éjszaka a 2-es átkelőn"
+	sub.text = tr("Hét éjszaka a 2-es átkelőn")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 36)
 	box.add_child(sub)
 	box.add_child(Control.new())
 	if GameState.has_save():
 		var cont := Button.new()
-		cont.text = "Folytatás"
+		cont.text = tr("Folytatás")
 		cont.custom_minimum_size = Vector2(560, 84)
 		cont.add_theme_font_size_override("font_size", 34)
 		cont.pressed.connect(func():
@@ -167,13 +172,13 @@ func _show_menu() -> void:
 			_start(false, true))
 		box.add_child(cont)
 		var load_btn := Button.new()
-		load_btn.text = "Betöltés"
+		load_btn.text = tr("Betöltés")
 		load_btn.custom_minimum_size = Vector2(560, 84)
 		load_btn.add_theme_font_size_override("font_size", 34)
 		load_btn.pressed.connect(_show_load.bind(box))
 		box.add_child(load_btn)
 	var newg := Button.new()
-	newg.text = "Új szolgálat"
+	newg.text = tr("Új szolgálat")
 	newg.custom_minimum_size = Vector2(560, 84)
 	newg.add_theme_font_size_override("font_size", 36)
 	newg.pressed.connect(func():
@@ -181,7 +186,7 @@ func _show_menu() -> void:
 		_start(true))
 	box.add_child(newg)
 	var warn := Label.new()
-	warn.text = "Ne nézz a szemükbe."
+	warn.text = tr("Ne nézz a szemükbe.")
 	warn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	warn.add_theme_color_override("font_color", Color(0.65, 0.65, 0.6))
 	warn.add_theme_font_size_override("font_size", 28)
@@ -189,11 +194,65 @@ func _show_menu() -> void:
 	var found: Array = GameState.endings_found()
 	if found.size() > 0:
 		var ends := Label.new()
-		ends.text = "Befejezések: %d / %d" % [found.size(), GameState.endings.size()]
+		ends.text = tr("Befejezések: %d / %d") % [found.size(), GameState.endings.size()]
 		ends.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ends.add_theme_font_size_override("font_size", 24)
 		ends.add_theme_color_override("font_color", Color(0.75, 0.6, 0.4))
 		box.add_child(ends)
+	var lang_btn := Button.new()
+	lang_btn.text = "Nyelv / Language"
+	lang_btn.custom_minimum_size = Vector2(560, 60)
+	lang_btn.add_theme_font_size_override("font_size", 24)
+	lang_btn.pressed.connect(_show_language)
+	box.add_child(lang_btn)
+
+
+## Nyelvválasztó: az első induláskor a főmenü előtt, később a főmenü „Nyelv / Language” gombjáról.
+## A rendszer nyelvének megfelelő gomb van kiemelve (és fókuszban).
+func _show_language() -> void:
+	if menu:
+		menu.queue_free()
+	menu = Control.new()
+	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(menu)
+	var bg := ColorRect.new()
+	bg.color = Color(0.02, 0.025, 0.025)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	menu.add_child(bg)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	menu.add_child(center)
+	var box := VBoxContainer.new()
+	box.custom_minimum_size = Vector2(520, 0)
+	box.add_theme_constant_override("separation", 18)
+	center.add_child(box)
+	var title := Label.new()
+	title.text = "R2"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 120)
+	title.add_theme_color_override("font_color", Color(0.85, 0.15, 0.12))
+	box.add_child(title)
+	var sub := Label.new()
+	sub.text = "Válassz nyelvet  ·  Choose your language"
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_font_size_override("font_size", 28)
+	box.add_child(sub)
+	box.add_child(Control.new())
+	var suggested := GameState.lang if GameState.lang_chosen else GameState.system_lang()
+	for l in [["hu", "Magyar"], ["en", "English"]]:
+		var b := Button.new()
+		b.text = l[1]
+		b.custom_minimum_size = Vector2(520, 90)
+		b.add_theme_font_size_override("font_size", 38)
+		if l[0] == suggested:
+			b.add_theme_color_override("font_color", Color(1.0, 0.85, 0.55))
+			b.call_deferred("grab_focus")
+		b.pressed.connect(func():
+			GameState.set_language(l[0])
+			menu.queue_free()
+			menu = null
+			_show_menu())
+		box.add_child(b)
 
 
 ## A négy mentési hely (automatikus + három kézi) a menü helyén.
@@ -201,7 +260,7 @@ func _show_load(box: VBoxContainer) -> void:
 	for c in box.get_children():
 		if c is Button:
 			c.queue_free()
-	var labels := {"auto": "Automatikus", "1": "1. hely", "2": "2. hely", "3": "3. hely"}
+	var labels := {"auto": tr("Automatikus"), "1": tr("%s. hely") % "1", "2": tr("%s. hely") % "2", "3": tr("%s. hely") % "3"}
 	for sl in GameState.SLOTS:
 		var b := Button.new()
 		b.text = "%s  ·  %s" % [labels[sl], GameState.slot_info(sl)]
@@ -213,7 +272,7 @@ func _show_load(box: VBoxContainer) -> void:
 			_start(false, true))
 		box.add_child(b)
 	var back := Button.new()
-	back.text = "Vissza"
+	back.text = tr("Vissza")
 	back.custom_minimum_size = Vector2(560, 64)
 	back.add_theme_font_size_override("font_size", 26)
 	back.pressed.connect(func():

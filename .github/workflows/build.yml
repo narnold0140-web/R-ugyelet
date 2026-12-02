@@ -46,6 +46,9 @@ jobs:
       - name: Adat-ellenőrzés
         run: python3 tools/validate_data.py
 
+      - name: Fordítás-ellenőrzés (angol szerkezet + felületi szövegek)
+        run: python3 tools/check_translation.py
+
       - name: Importálás
         run: ~/godot/godot --headless --path . --import
 
@@ -54,6 +57,9 @@ jobs:
 
       - name: Befejezés-szimuláció (mind az 5 elérhető)
         run: ~/godot/godot --headless --path . res://tests/ending_sim.tscn
+
+      - name: Befejezés-szimuláció angolul
+        run: ~/godot/godot --headless --path . res://tests/ending_sim.tscn -- en
 
       - name: Webes export
         run: |

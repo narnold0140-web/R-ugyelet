@@ -51,11 +51,11 @@ func _ready() -> void:
 	_page_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bar.add_child(_page_lbl)
 	bar.add_child(_btn("»", func(): _page(1)))
-	_uv_btn = _btn("UV-lámpa", func():
+	_uv_btn = _btn(tr("UV-lámpa"), func():
 		uv_on = not uv_on
-		_uv_btn.text = "UV ki" if uv_on else "UV-lámpa")
+		_uv_btn.text = tr("UV ki") if uv_on else tr("UV-lámpa"))
 	bar.add_child(_uv_btn)
-	bar.add_child(_btn("Vissza", close))
+	bar.add_child(_btn(tr("Vissza"), close))
 
 
 const PAPER_Y := 12.0
@@ -81,7 +81,7 @@ func open(ch: Dictionary, tells: Dictionary, has_uv: bool, today: String, is_wan
 	date_today = today
 	wanted = is_wanted
 	_uv_btn.visible = has_uv
-	_uv_btn.text = "UV-lámpa"
+	_uv_btn.text = tr("UV-lámpa")
 	visible = true
 	_page(0)
 	Sfx.play("paper_rustle", -4.0)
@@ -162,7 +162,7 @@ func _draw_paper() -> void:
 	var r := Rect2(Vector2.ZERO, _paper.size)
 	if docs.is_empty():
 		_paper.draw_rect(r, Color(0.12, 0.12, 0.11))
-		_paper.draw_string(f, Vector2(40, 200), "Nincsenek iratai.", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(0.8, 0.75, 0.7))
+		_paper.draw_string(f, Vector2(40, 200), tr("Nincsenek iratai."), HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(0.8, 0.75, 0.7))
 		return
 	var d: Dictionary = docs[index]
 	_paper.draw_rect(r, Color(0.86, 0.82, 0.7))
@@ -173,7 +173,7 @@ func _draw_paper() -> void:
 	_paper.draw_rect(r, Color(0.3, 0.25, 0.2), false, 3.0)
 	_paper.draw_rect(Rect2(0, 0, r.size.x, 52), Color(0.32, 0.38, 0.3))
 	_paper.draw_string(f, Vector2(20, 36), String(d.type).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(0.92, 0.9, 0.8))
-	_paper.draw_string(f, Vector2(r.size.x - 300, 36), "MAGYAR NÉPKÖZTÁRSASÁG", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.8, 0.78, 0.68))
+	_paper.draw_string(f, Vector2(r.size.x - 300, 36), tr("MAGYAR NÉPKÖZTÁRSASÁG"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.8, 0.78, 0.68))
 
 	# bal oszlop: igazolványkép (fakó, szépia), alatta pecsét és megjegyzés
 	var photo_r := Rect2(20, 68, 194, 244)
@@ -185,7 +185,7 @@ func _draw_paper() -> void:
 	var stamp_col := Color(0.55, 0.12, 0.15, 0.85)
 	_paper.draw_arc(sc, 46, 0, TAU, 40, stamp_col, 5.0)
 	_paper.draw_arc(sc, 35, 0, TAU, 40, stamp_col, 2.0)
-	_paper.draw_string(f, sc + Vector2(-32, 6), "PECSÉT", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, stamp_col)
+	_paper.draw_string(f, sc + Vector2(-32, 6), tr("PECSÉT"), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, stamp_col)
 	# megjegyzés a pecsét alatt, sortöréssel; ha nem fér ki, kisebb betűvel
 	var note := String(d.get("note", ""))
 	if note != "":
@@ -196,9 +196,9 @@ func _draw_paper() -> void:
 			Color(0.35, 0.22, 0.15))
 
 	# jobb oszlop: minden mező, sortöréssel; ha nem fér ki, egységesen kisebb betű
-	var rows := [["Név", d.name], ["Született", d.born]]
+	var rows := [[tr("Név"), d.name], [tr("Született"), d.born]]
 	rows.append_array(d.get("fields", []))
-	rows.append_array([["Kiállítva", d.issued], ["Érvényes", d.valid], ["Kiállító", d.stamp]])
+	rows.append_array([[tr("Kiállítva"), d.issued], [tr("Érvényes"), d.valid], [tr("Kiállító"), d.stamp]])
 	rows = rows.filter(func(p): return String(p[1]) != "")
 	# sok mező esetén két oszlop, hogy a betű telefonon is olvasható maradjon
 	var cols := 2 if rows.size() > 8 else 1
@@ -226,10 +226,10 @@ func _draw_paper() -> void:
 			_paper.draw_multiline_string(f, Vector2(x + LABEL_W + 6, y + fs), String(pair[1]), HORIZONTAL_ALIGNMENT_LEFT, val_w, fs, -1, ink)
 			y += lh
 			_paper.draw_line(Vector2(x + LABEL_W + 6, y - 2), Vector2(x + col_w - 12, y - 2), Color(0.5, 0.45, 0.38, 0.35), 1.0)
-	_paper.draw_string(f, Vector2(230, r.size.y - 12), "Mai dátum: " + date_today, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.4, 0.35, 0.3))
+	_paper.draw_string(f, Vector2(230, r.size.y - 12), tr("Mai dátum: ") + date_today, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.4, 0.35, 0.3))
 	if wanted:
 		_paper.draw_set_transform(Vector2(760, 330), -0.25)
-		_paper.draw_string(f, Vector2(-120, 0), "KÖRÖZÖTT", HORIZONTAL_ALIGNMENT_LEFT, -1, 56, Color(0.75, 0.1, 0.1, 0.75))
+		_paper.draw_string(f, Vector2(-120, 0), tr("KÖRÖZÖTT"), HORIZONTAL_ALIGNMENT_LEFT, -1, 56, Color(0.75, 0.1, 0.1, 0.75))
 		_paper.draw_set_transform(Vector2.ZERO)
 
 	# UV-fény: a Hasonmás pecsétjének tintája fut

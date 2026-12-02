@@ -1,0 +1,39 @@
+{
+  "_schema": "The intro pages, at the start of a new game. style: title | telex | letter | news | ending (with image).",
+  "pages": [
+    {
+      "style": "ending",
+      "title": "November 1978",
+      "image": "res://art/intro/busz.jpg",
+      "text": "The Szeged bus drops you at the Röszke turn-off. The driver does not ask where you are going. When he sees the uniform, he shuts the door and drives away.\n\nYou go on along the dyke on foot. To your right, the backwater. The fog already sits above it, though it is only four o’clock.\n\nIn your suitcase: two shirts, a razor, and your mother’s sweet bread, wrapped in newspaper."
+    },
+    {
+      "style": "telex",
+      "title": "TRANSCRIPT – 9 November 1978",
+      "text": "DUTY OFFICE – PERSONNEL\nLUKÁCS ANDRÁS BORDER GUARD\nPOSTING CROSSING NO. 2 RÖSZKE\nDURATION 7 NIGHTS\nPREDECESSOR SERGEANT VIDA FERENC OFF DUTY\nNO QUESTIONS WILL BE TAKEN"
+    },
+    {
+      "style": "ending",
+      "title": "Crossing No. 2",
+      "image": "res://art/intro/fulke.jpg",
+      "text": "A booth, a barrier and a lamp post at the end of a dirt road. Inside, the tea is still lukewarm. Vida’s cap is on the sill, as if he had only stepped out for a smoke.\n\nSomeone has scratched into the window frame: DO NOT LOOK IT IN THE EYE.\n\nBy the stove, a fat grey cat lifts its head, looks you over, then goes back to sleep. Its collar reads: DAGI."
+    },
+    {
+      "style": "ending",
+      "title": "The Fog",
+      "image": "res://art/intro/kod.jpg",
+      "text": "It comes at seven in the evening, all at once, like someone shutting a door. By then the far bank is gone. Only a lamp, somewhere far off.\n\nPeople come out of the Fog. People of Röszke who left, went missing or died, and now want to come home.\n\nSome of them really are who they are. Some only look it."
+    },
+    {
+      "style": "letter",
+      "title": "Letter from Mother",
+      "genuine": true,
+      "text": "My Andris,\n\nThe paper came to us too, saying they have put you on Crossing No. 2. Don’t be afraid, it is only a week.\n\nEat properly, and don’t stand about in the cold too much. Don’t eat the sweet bread all on the first evening. Make it last.\n\nLove,\nMother"
+    },
+    {
+      "style": "news",
+      "title": "THE DUTY",
+      "text": "You inspect every traveller: papers, questions, and for each one a test of their own (» button). From the first night, the UV lamp and Dagi. From the second, the breath test. From the third, the torch. From the fourth, the council register.\n\nYou have three stamps. You can let them through. You can turn them back, but you must mark the reason. You can hand them over to Separate Inspection, if the quota allows.\n\nThose you turn back stay in the Fog. Those you let in go home to Röszke.\n\nThere is no right answer. Only a decision."
+    }
+  ]
+}

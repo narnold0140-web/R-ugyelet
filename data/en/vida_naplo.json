@@ -1,0 +1,107 @@
+{
+  "_schema": "Sergeant Vida’s duty log. night: readable from this night on. flag: readable only if it has happened in the game (e.g. inspection_seen); goes to the end of the list.",
+  "entries": [
+    {
+      "night": 1,
+      "date": "3 November 1978 (handover report, in the drawer)",
+      "text": "HANDOVER REPORT\nInventory of Crossing No. 2: one table, one chair, one paraffin stove, one telex machine, one radio, one UV lamp, one cat (Dagi).\nKey to the back door: none.\nHanded over by: Vida Ferenc."
+    },
+    {
+      "night": 1,
+      "date": "9 January 1957",
+      "text": "My first winter here. The Fog comes at seven, more punctual than the Szeged train.\nToday an old man asked me to let him through, because his wife was waiting for him. I let him through. Tomorrow I will ask the postman whether there is a woman of that name in the village."
+    },
+    {
+      "night": 1,
+      "date": "11 January 1957",
+      "text": "There is. A widow these two years, her husband drowned in the Tisza.\nShe says he came home last night and now he sits at the gate. Their dog will not go near him since. It sleeps in the barn.\nI did not write a report. I would not know what to put in it."
+    },
+    {
+      "night": 1,
+      "date": "21 November 1969",
+      "text": "The Duty Office’s UV lamp arrived, no paperwork, only a slip of paper with it: TO BE USED.\nTheir stamps never dry. Under the violet light the ink runs, like rain on glass.\nDoctor Szentes says it is superstition. Doctor Szentes says a great many things, and his pocket watch is always a minute slow."
+    },
+    {
+      "night": 2,
+      "date": "2 February 1959",
+      "text": "Fifth day of this cold. The stove has to be fed twice a night, or it freezes inside too.\nI have noticed something. A proper person mists the glass with their breath when they lean close. The ones who leave no mist always have perfect papers. Always."
+    },
+    {
+      "night": 2,
+      "date": "3 August 1970",
+      "text": "Today a fisherman’s stamp ran under the UV. He was soaked through, he had come out of the Tisza.\nHe was a man, I swear it on my name. He cursed, and his hands shook with the cold.\nThe Duty Office’s lamp cannot tell water from the Fog, and I can only sometimes."
+    },
+    {
+      "night": 2,
+      "date": "14 March 1961",
+      "text": "Mrs Bíró came over for her tobacco again. She barely clouds the glass, she smokes like a factory chimney.\nStill, she is human, I would swear to it. She curses if I don’t give her a light, and the Doubles do not curse.\nI will not judge by a single sign again."
+    },
+    {
+      "night": 2,
+      "date": "18 April 1972",
+      "text": "The customs men gave me a kitten, because the mice were eating the forms in the store room. I named her Dagi, because she was round even then.\nShe hisses at the Doubles. She hissed at the Tóth children too, and they had only come home from the church fair soaked to the skin.\nThe cat is afraid, but she does not know everything. Nor do I."
+    },
+    {
+      "night": 3,
+      "date": "30 October 1963",
+      "text": "I looked at one of them with the torch. It moved, and its shadow only followed after, like when the sound slips at the cinema.\nSince then I ask the Duty Office for batteries every month. They send two. I make them last."
+    },
+    {
+      "night": 3,
+      "date": "22 July 1964",
+      "text": "This afternoon a woman got off the Szeged bus. Her hair was short, like a boy’s, like in the films. You could see her neck.\nShe had not come from the Fog, she had only lost her way. I showed her the road to the village, then watched her go for a long time.\nI have always liked women with short hair. My mother said that was not proper for a border guard. My mother said a great many things, and her hair came down to her waist."
+    },
+    {
+      "night": 3,
+      "date": "7 May 1966",
+      "text": "They brought a soldier back out of the fog, barely twenty. He was shaking, he could hardly say his own name.\nBy the rules I had to take him to the back door. I took him. He did not come out.\nI have not looked through the spyhole since, though sometimes the handle goes down by itself."
+    },
+    {
+      "night": 4,
+      "date": "2 December 1971",
+      "text": "Last night someone knocked with my name. The same coat, the cap slipped to one side just like mine.\nI turned him back. All night I kept wondering which of us went away, and which of us stayed here to write."
+    },
+    {
+      "night": 4,
+      "date": "3 February 1975",
+      "text": "Mrs Szabó Béla’s register is more accurate than the Duty Office. Everyone in Röszke has a card, even those who are no longer here.\nBut she is human too, and tired too. A slip of the pen does not make a Double."
+    },
+    {
+      "night": 5,
+      "date": "9 September 1974",
+      "text": "Every morning Erzsike from the post office tells me something about her son. My Andris is studying, my Andris is going to be a border guard, my Andris doesn’t eat properly.\nShe always calls him that: my Andris.\nIf she ever calls him anything else, it will not be her. I am writing this down because I am getting old, and because someone else may read it yet."
+    },
+    {
+      "night": 6,
+      "date": "30 January 1976",
+      "text": "The Duty Office’s transcripts keep getting shorter. There used to be a greeting at the start and a ‘good duty’ at the end. Now only numbers, names, quotas.\nOne day my name will be there too, among the wanted. I am not afraid of it. I would only like to know who writes it there."
+    },
+    {
+      "night": 6,
+      "date": "1 November 1978",
+      "text": "The paraffin has run out, the postman has not come for three days. At the post office they say Kálmán is ill.\nLast night I saw him at the barrier. He did not come in, only stood in the fog and waved. I did not wave back."
+    },
+    {
+      "night": 6,
+      "date": "2 November 1978",
+      "text": "I have not written this name down in twenty-two years. Bakó Imre. He tied the first rope to the dyke, in the winter of 1956, and he was the first to sit down behind the back door.\nEvery night since, the light has been there on the far bank. Every year a little closer.\nIf it reaches here, do not let him lower the lamp."
+    },
+    {
+      "night": 7,
+      "date": "3 November 1978",
+      "text": "If you are reading this, son, then they have sent you in my place.\nFeed the cat. Keep the stove going. Count the stubs in the ashtray, that is how you will know how many nights you have lasted.\nAnd if one day your own people stand at the window, do not look at the paper. Look whether their breath shows"
+    },
+    {
+      "night": 2,
+      "flag": "inspection_seen",
+      "date": "30 May 1977",
+      "text": "If the Duty Office calls all lanes of the crossing on the radio and asks for strict duty, then someone is watching.\nWhen that happens, make no mistakes with the next two travellers. After that you are alone again."
+    },
+    {
+      "night": 7,
+      "flag": "pinter_let_in",
+      "date": "23 July 1964 (torn-out page)",
+      "text": "I saw her again today. She was standing at the bus stop, waiting. I did not go over.\nShe said her name was Margit. I am writing it down so I won’t forget, then I will tear it out so no one else reads it.\nIf she ever comes back and I am not here: M., don’t wait."
+    }
+  ]
+}

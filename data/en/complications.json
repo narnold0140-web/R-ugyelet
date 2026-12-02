@@ -1,0 +1,75 @@
+{
+  "_schema": "Random circumstances (drawn anew for each game). expected: the correct decision by the rules. truth: for the truth page ({detail}).",
+  "types": {
+    "elfogato": {
+      "label": "Wanted notice – arrest warrant",
+      "expected": "isolate",
+      "details": [
+        "theft of collective farm property",
+        "embezzlement",
+        "black-market currency dealing",
+        "smuggling",
+        "receiving stolen goods for profit"
+      ],
+      "telex": "WANTED NOTICE ARREST WARRANT {NAME}\nGROUNDS {DETAIL}\nTO BE SEPARATED",
+      "truth": "Wanted for {detail}."
+    },
+    "kitiltas": {
+      "label": "Wanted notice – banishment order",
+      "expected": "return:F",
+      "details": [
+        "causing a public scandal",
+        "attempted illegal border crossing",
+        "disorderly conduct"
+      ],
+      "telex": "BANISHMENT ORDER {NAME}\nBANNED FROM RÖSZKE VILLAGE ({DETAIL})\nTO BE TURNED BACK",
+      "truth": "Banned from Röszke for {detail}."
+    },
+    "eltunt": {
+      "label": "Wanted notice – missing person",
+      "expected": "let_in",
+      "details": [
+        "family searching",
+        "reported missing by employer",
+        "daughter enquired at council"
+      ],
+      "telex": "MISSING PERSON {NAME}\n{DETAIL}\nMAY BE LET THROUGH NOTIFY RELATIVES",
+      "truth": "Listed as a missing person ({detail})."
+    },
+    "iratok_elvesztek": {
+      "label": "Lost documents",
+      "expected": "return:A",
+      "details": [
+        ""
+      ],
+      "greeting": "I left my bag on the dyke, with all my papers in it. I daren’t go back for it.",
+      "truth": "Their papers were left on the dyke."
+    },
+    "lejart": {
+      "label": "Expired document",
+      "expected": "return:B",
+      "details": [
+        ""
+      ],
+      "truth": "Their document expired last year."
+    },
+    "hamis_engedely": {
+      "label": "Forged permit",
+      "expected": "return:C",
+      "details": [
+        ""
+      ],
+      "note": "Transit permit attached: the letters of the stamp are smudged, the serial number does not match the identity card.",
+      "greeting": "I have a permit too. I bought it in Szeged. I mean, I was given it.",
+      "truth": "Came with a permit bought on the black market."
+    }
+  },
+  "ambiguous_notes": [
+    "The stamp is fresh. According to the document, it was renewed last year.",
+    "The stamp is slightly crooked.",
+    "The ink is glossier than usual.",
+    "The corner of the photograph has curled, as if it had been wet.",
+    "The signature trembles. It may be the cold.",
+    "One letter of the stamp is missing. That stamp at the council has been worn for years."
+  ]
+}

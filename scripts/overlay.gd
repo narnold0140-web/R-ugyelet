@@ -47,7 +47,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
 	_hint = Label.new()
-	_hint.text = "koppints a folytatáshoz"
+	_hint.text = tr("koppints a folytatáshoz")
 	_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_hint.offset_top = -60
 	_hint.offset_bottom = -20
@@ -58,7 +58,7 @@ func _ready() -> void:
 	add_child(_hint)
 	# Látható gomb is: iOS-en a Button biztosan megkapja az érintést.
 	var more := Button.new()
-	more.text = "Tovább »"
+	more.text = tr("Tovább »")
 	more.custom_minimum_size = Vector2(190, 84)
 	more.add_theme_font_size_override("font_size", 30)
 	more.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -69,7 +69,7 @@ func _ready() -> void:
 	more.pressed.connect(_advance)
 	add_child(more)
 	_prev_btn = Button.new()
-	_prev_btn.text = "« Előző"
+	_prev_btn.text = tr("« Előző")
 	_prev_btn.add_theme_font_size_override("font_size", 30)
 	_prev_btn.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_prev_btn.offset_left = 30
@@ -80,7 +80,7 @@ func _ready() -> void:
 	_prev_btn.pressed.connect(_prev)
 	add_child(_prev_btn)
 	_skip_btn = Button.new()
-	_skip_btn.text = "Kihagyás »»"
+	_skip_btn.text = tr("Kihagyás »»")
 	_skip_btn.add_theme_font_size_override("font_size", 28)
 	_skip_btn.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_skip_btn.offset_left = -240
@@ -236,7 +236,7 @@ func _process(delta: float) -> void:
 	_scroll = lerpf(_scroll, _scroll_target, minf(1.0, delta * 12.0))
 	var more := _scroll_target < max_scroll() - 1.0
 	_hint.visible = _shown >= _text.length()
-	_hint.text = "húzd fel, vagy koppints a folytatáshoz" if more else "koppints a folytatáshoz"
+	_hint.text = tr("húzd fel, vagy koppints a folytatáshoz") if more else tr("koppints a folytatáshoz")
 	queue_redraw()
 	_body.queue_redraw()
 

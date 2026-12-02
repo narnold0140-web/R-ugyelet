@@ -1,0 +1,229 @@
+{
+  "_schema": "The booth radio. callsigns: callsigns for routine traffic (R2 is the booth; it does not call). routine: line templates ({hívó}, {hívott}, {üzenet}). specials: hand-written traffic, from min_night, once per game. inspection: announcement of the covert inspection and the Duty Office replies. forms: accusative (acc) and dative (dat) forms of the callsigns: {hívottat}, {hívottnak} (in English both are simply the callsign).",
+  "callsigns": [
+    "Besáv",
+    "Liget",
+    "Szeged2511",
+    "Nádas"
+  ],
+  "routine": [
+    [
+      "{hívott}, this is {hívó}.",
+      "{üzenet}",
+      "Over."
+    ],
+    [
+      "Calling {hívottat}! {hívott}, come in!",
+      "…",
+      "{hívó}, this is {hívott}, I read you. Go ahead.",
+      "{üzenet} Out."
+    ],
+    [
+      "{hívó} calling {hívottat}.",
+      "{hívott} listening.",
+      "{üzenet}",
+      "Copy. Out."
+    ],
+    [
+      "{hívott}, this is {hívó}, how do you read?",
+      "Weak, but I read you. Go ahead.",
+      "{üzenet}",
+      "Understood."
+    ],
+    [
+      "{hívó} to {hívottnak}.",
+      "…",
+      "{hívott}, come in!",
+      "…",
+      "No answer. Will call again later."
+    ]
+  ],
+  "messages": [
+    "All quiet here. Fog.",
+    "Radio check: one, two, three. How do you read?",
+    "Power cut at the barracks. We are on the reserve.",
+    "A cart standing unlit on Szőreg Road. No horse in front of it.",
+    "Request a time check.",
+    "Twenty-two fourteen. Correct your clock.",
+    "The third lamp on the dyke is out again.",
+    "Request tea with the relief. And cigarettes.",
+    "Dog sighted at the barrier. Not ours.",
+    "One person in the reeds. Not moving. Will check in the morning.",
+    "Out of paraffin. Request some with the next delivery.",
+    "River level two hand-spans lower than yesterday.",
+    "No lights at the farmsteads. Power cut, or they are asleep.",
+    "Wind has turned. The Fog is coming our way.",
+    "Duty officer requests that the log be kept legibly.",
+    "The Szeged bus did not come out. It will not come tomorrow either.",
+    "Request torch batteries. They sent two.",
+    "Someone shouting on the far bank. Cannot make out what.",
+    "Disregard previous. It was an error.",
+    "Patrol is back. Both of them.",
+    "It is cold. Reporting: it is cold.",
+    "Radio is humming. Could be the aerial.",
+    "Boat sighted on the backwater. Empty.",
+    "The cock crowed at the next farmstead. At one in the morning.",
+    "Besáv requests no unnecessary calls.",
+    "Two men with fever at the barracks. Request a doctor by morning.",
+    "I repeat: nothing to report.",
+    "Footprints in the snow from the dyke to the barrier. None going back.",
+    "Frost expected tomorrow.",
+    "Relief is late. Unknown how long."
+  ],
+  "specials": [
+    {
+      "id": "besav_keres",
+      "min_night": 1,
+      "lines": [
+        "Szeged2511, this is Liget. Calling Besáv!",
+        "…",
+        "Besáv, come in!",
+        "…",
+        "Liget, this is Besáv, I read you. All quiet here. Fog. Out."
+      ]
+    },
+    {
+      "id": "nadas_fovel",
+      "min_night": 2,
+      "lines": [
+        "Nádas, this is Szeged2511. How many of you came back?",
+        "Szeged2511, this is Nádas. Went out with four, came back with four.",
+        "…",
+        "Nádas, three of you went out."
+      ]
+    },
+    {
+      "id": "r2_keres",
+      "min_night": 3,
+      "lines": [
+        "Calling R2! R2, come in!",
+        "…",
+        "Szeged2511, this is R2. I read you.",
+        "(You did not speak into the radio.)"
+      ]
+    },
+    {
+      "id": "integet",
+      "min_night": 4,
+      "lines": [
+        "Besáv, this is Liget. Your man is standing on the dyke, waving. Will you call him back?",
+        "Liget, this is Besáv. Everyone is inside. We counted.",
+        "Then who is it?",
+        "…",
+        "He has stopped waving."
+      ]
+    },
+    {
+      "id": "macska",
+      "min_night": 5,
+      "lines": [
+        "R2, this is Szeged2511. A grey cat is sitting at the barrier. Fat. Answers to its name.",
+        "…",
+        "R2, is it yours?"
+      ]
+    },
+    {
+      "id": "vida_hang",
+      "min_night": 6,
+      "lines": [
+        "R2.",
+        "Don’t answer. That is not Besáv.",
+        "…",
+        "R2, this is Besáv. What was that?"
+      ]
+    },
+    {
+      "id": "nem_valaszol",
+      "min_night": 7,
+      "lines": [
+        "All stations, this is Duty Office. Relief at dawn.",
+        "R2 is not answering.",
+        "I repeat: R2 is not answering."
+      ]
+    },
+    {
+      "id": "szamolas",
+      "min_night": 3,
+      "lines": [
+        "Nádas, this is Liget. Do you hear anything from the backwater?",
+        "Liget, this is Nádas. Someone is counting. Somewhere around a hundred and forty.",
+        "Does it sound like a child?",
+        "I will not answer that."
+      ]
+    },
+    {
+      "id": "lampa",
+      "min_night": 5,
+      "lines": [
+        "Szeged2511, this is Liget. The light on the far bank is closer than yesterday.",
+        "Liget, that is not your concern.",
+        "Understood. It is closer."
+      ]
+    },
+    {
+      "id": "kotel",
+      "min_night": 3,
+      "lines": [
+        "Liget, this is Nádas. Someone with a lamp is standing at the water’s edge on the far bank.",
+        "Not moving. Holding a rope.",
+        "Nádas, do not shine a light on him. Over."
+      ]
+    }
+  ],
+  "inspection": {
+    "announce": [
+      [
+        "Duty Office calling all lanes of the crossing!",
+        "Duty Office calling all lanes of the crossing!",
+        "Your attention is drawn to strict performance of duty.",
+        "Over."
+      ],
+      [
+        "Duty Office calling all lanes of the crossing!",
+        "Your attention is drawn to exact compliance with regulations.",
+        "Over."
+      ],
+      [
+        "Duty Office calling all lanes of the crossing! I repeat, all lanes!",
+        "All lanes are to perform their duty with heightened attention.",
+        "Over."
+      ]
+    ],
+    "violation": [
+      "R2, this is Duty Office. Noted.",
+      "Over."
+    ],
+    "ok": [
+      "R2, this is Duty Office. Performance of duty satisfactory.",
+      "Over."
+    ],
+    "tier": [
+      "R2, this is Duty Office. Your lane is under close observation.",
+      "Over."
+    ]
+  },
+  "flavor": [
+    "…crackle… folk music…",
+    "…an announcement from Röszke Village Council: residents are asked not to open their doors at night…",
+    "…whispering between the frequencies: …andrás… …andrás…",
+    "…silence. Someone is breathing in the speaker."
+  ],
+  "forms": {
+    "Besáv": {
+      "acc": "Besáv",
+      "dat": "Besáv"
+    },
+    "Liget": {
+      "acc": "Liget",
+      "dat": "Liget"
+    },
+    "Szeged2511": {
+      "acc": "Szeged2511",
+      "dat": "Szeged2511"
+    },
+    "Nádas": {
+      "acc": "Nádas",
+      "dat": "Nádas"
+    }
+  }
+}

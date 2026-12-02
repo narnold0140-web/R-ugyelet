@@ -16,6 +16,7 @@ func check(cond: bool, label: String) -> void:
 
 
 func _ready() -> void:
+	GameState.set_language("hu")  # a füstteszt a magyar szövegekre épül
 	Engine.time_scale = 12.0
 	_run.call_deferred()
 

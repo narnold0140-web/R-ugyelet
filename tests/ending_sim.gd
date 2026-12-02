@@ -7,6 +7,8 @@ const STRATS := ["mindenkit_be", "mindenkit_vissza", "szabalykoveto", "tokeletes
 
 func _ready() -> void:
 	var gs = GameState
+	# nyelv: -- en (az angol adattal is mind az 5 befejezés elérhető kell legyen)
+	gs.set_language("en" if "en" in OS.get_cmdline_user_args() else "hu")
 	var reached := {}
 	for st in STRATS:
 		var count := {}

@@ -1,0 +1,1143 @@
+{
+  "_schema": "tools: which inspection tools are available. quota: how many persons may be handed over to the Separate Inspector. weather: drizzle|rain|snow|still. rules: the rules posted on the wall (cumulative). letter: your mother's letter at the start of the night (genuine = her own handwriting). endings.*.variants: used instead of pages when the if holds. echo_in: which main endings the closing paragraph may be appended to. ending_fragments.endings: which endings it may appear in.",
+  "date_prefix": "November",
+  "nights": [
+    {
+      "n": 1,
+      "day": 10,
+      "weather": "drizzle",
+      "quota": 2,
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "cat"
+      ],
+      "telex": "DUTY OFFICE – CROSSING NO. 2\nWELCOME BORDER GUARD LUKÁCS ANDRÁS\nSERGEANT VIDA FERENC OFF DUTY NO QUESTIONS ACCEPTED\nFOG ARRIVES 19.00 HOURS\nREASON FOR EVERY TURN BACK MUST BE MARKED\nNEW PROCEDURE UV LAMP\nSTAMP OF DOUBLE DOES NOT DRY\nGOOD DUTY",
+      "rules": [
+        "Only persons holding a valid document may be let through.",
+        "UV lamp: the ink of the stamp on a Double's document usually begins to run. The ink on a wet document may also run.",
+        "The duty cat remains in the booth.",
+        "When turning back, the reason must be marked: A – no travel document, B – expired or invalid document, C – false or forged document, D – purpose of travel not confirmed, E – suspected Double, F – wanted or banished person.",
+        "Separate Inspection: compulsory for a wanted person. Advised in doubtful cases, where the documents are in order but the tests contradict them. Forbidden for a person reported missing or banished in the transcript. The night's quota is shown in the top line of the booth (Separate Inspection: N).",
+        "Where several reasons apply at once: wanted person – Separate Inspection; banished person – turn back (with any true reason; D and E are also accepted); person reported missing in the transcript – may be let through; document fault – turn back or Separate Inspection."
+      ],
+      "letter": {
+        "genuine": true,
+        "text": "My dear Andris,\nI hope you are eating enough. I put two scones in the inside pocket of your coat, don't forget them. Aunt Juliska next door asked whether you are the new border guard. I said yes, and I was proud.\nTake care of yourself at night.\nLove,\nMother"
+      },
+      "env": {
+        "cigarettes": 3,
+        "tea": "warm",
+        "rule_sheets": 1,
+        "fog_light_distance": 1.0
+      }
+    },
+    {
+      "n": 2,
+      "day": 11,
+      "weather": "drizzle",
+      "quota": 2,
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "cat",
+        "breath"
+      ],
+      "telex": "DUTY OFFICE – CROSSING NO. 2\nNEW PROCEDURE BREATH TEST\nPERSON TO BREATHE ON GLASS\nSTOVE TO BURN DURING TEST\nDOUBLE DOES NOT BREATHE",
+      "rules": [
+        "Breath test: ask the person to breathe on the glass. The stove must be burning."
+      ],
+      "letter": {
+        "genuine": true,
+        "text": "My dear Andris,\nLast night someone knocked at Aunt Juliska's. In the morning the house was very quiet. She must just be tired, poor thing.\nOn Saturday I am baking milk loaf. I know, I know, it will be too sweet.\nLove,\nMother",
+        "if": [
+          {
+            "char": "halasz_mihaly",
+            "decision": "return",
+            "text": "My dear Andris,\nEvery evening Aunt Juliska puts the lantern out in the window. She says Uncle Mihály will still come home. I did not dare tell her that the water washed the skiff up empty on the bank.\nOn Saturday I am baking milk loaf. I know, I know, it will be too sweet.\nLove,\nMother"
+          },
+          {
+            "char": "halasz_mihaly",
+            "decision": "isolate",
+            "text": "My dear Andris,\nAunt Juliska keeps asking at the post office where they have taken Uncle Mihály. They tell her he is under inspection. Tell me, is it true?\nOn Saturday I am baking milk loaf. I know, I know, it will be too sweet.\nLove,\nMother"
+          }
+        ]
+      },
+      "env": {
+        "cigarettes": 5,
+        "tea": "cold",
+        "rule_sheets": 2,
+        "fog_light_distance": 0.85
+      }
+    },
+    {
+      "n": 3,
+      "day": 12,
+      "weather": "rain",
+      "quota": 2,
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "cat",
+        "breath",
+        "flashlight"
+      ],
+      "telex": "DUTY OFFICE – CROSSING NO. 2\nTORCH ISSUED\nREQUISITION PENDING SINCE 1977\nUSE BATTERY SPARINGLY\nSHADOW OF DOUBLE LAGS\nWANTED PERSON FEHÉR ÁDÁM DESERTED CONSCRIPT\nWANTED PERSON TO BE SEPARATED",
+      "rules": [
+        "Torch: shine it on the person and watch their shadow.",
+        "A wanted person must in every case be handed over to Separate Inspection. If the quota is used up, turn back, reason F."
+      ],
+      "letter": {
+        "genuine": true,
+        "text": "Andris, dear,\nThe parish priest said I should pray for you. I told him you don't believe in such things. He said never mind, neither do they.\nI didn't understand. Pap Lőrinc says strange things these days.\nLove,\nMother",
+        "append_if": [
+          {
+            "char": "rozi_neni",
+            "decision": "let_in",
+            "text": "Aunt Rozi told me off again in the shop because I didn't say good day loudly enough. So everything is as it was."
+          },
+          {
+            "char": "rozi_neni",
+            "decision": "return",
+            "text": "In the morning there was a stubbed-out cigarette end on Aunt Rozi's bench. Nobody has seen her."
+          },
+          {
+            "char": "rozi_neni",
+            "decision": "isolate",
+            "text": "The neighbour takes in Aunt Rozi's tobacco now. They say she is under inspection."
+          }
+        ]
+      },
+      "env": {
+        "cigarettes": 8,
+        "tea": "empty",
+        "rule_sheets": 3,
+        "fog_light_distance": 0.7,
+        "wanted": [
+          "feher_adam"
+        ]
+      },
+      "thought": "Strange. The Duty Office gave me a UV lamp on the very first night. For a torch I had to wait until the third."
+    },
+    {
+      "n": 4,
+      "day": 13,
+      "weather": "rain",
+      "quota": 2,
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "cat",
+        "breath",
+        "flashlight",
+        "kartotek"
+      ],
+      "telex": "DUTY OFFICE – CROSSING NO. 2\nPERSONAL TIES OF BORDER GUARD MUST NOT INFLUENCE DECISION\nSERGEANT VIDA FERENC WILL NOT RETURN\nSHOULD HE RETURN SEE WANTED PERSONS\nNEW PROCEDURE COUNCIL REGISTER CARD\nCOMPARE DOCUMENT WITH REGISTRY\nREGISTRY MAY BE INCOMPLETE",
+      "rules": [
+        "The border guard's personal ties must not influence the decision.",
+        "Register card: for a resident of Röszke, the document must be compared with the council registry. Any discrepancy makes it a doubtful case.",
+        "It is forbidden to detain, turn back or separate an acting officer of a military body."
+      ],
+      "letter": {
+        "genuine": true,
+        "text": "Andris, dear,\nI cannot sleep. The whole village is so quiet. In the shop everyone smiles and nobody talks. Doctor Szentes said it is just November.\nCome home on Sunday. If you can.\nMother",
+        "append_if": [
+          {
+            "char": "juliska",
+            "decision": "let_in",
+            "text": "Aunt Juliska is home. She came over in the evening with a little strudel, but she would not sit down."
+          },
+          {
+            "char": "juliska",
+            "decision": "return",
+            "text": "Aunt Juliska has not come home. The neighbours light the lantern in her window now."
+          },
+          {
+            "char": "juliska",
+            "decision": "isolate",
+            "text": "They have taken Aunt Juliska away for some kind of inspection. Her house is dark."
+          }
+        ]
+      },
+      "env": {
+        "cigarettes": 11,
+        "tea": "empty",
+        "rule_sheets": 4,
+        "fog_light_distance": 0.55,
+        "wanted": [
+          "vida_ferenc"
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "day": 14,
+      "weather": "snow",
+      "quota": 3,
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "cat",
+        "breath",
+        "flashlight",
+        "kartotek"
+      ],
+      "telex": "DUTY OFFICE – CROSSING NO. 2\nSEPARATE INSPECTION QUOTA 3 PERSONS\nPOSTAL DELIVERY SUSPENDED",
+      "rules": [
+        "Postal delivery is suspended."
+      ],
+      "letter": null,
+      "env": {
+        "cigarettes": 14,
+        "tea": "empty",
+        "rule_sheets": 5,
+        "fog_light_distance": 0.4
+      }
+    },
+    {
+      "n": 6,
+      "day": 15,
+      "weather": "still",
+      "quota": 1,
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "cat",
+        "breath",
+        "flashlight",
+        "kartotek"
+      ],
+      "telex": "DUTY OFFICE – CROSSING NO. 2\nDUTY OFFICE INSPECTION ARRIVING\nWANTED PERSONS\nFEHÉR ÁDÁM\nVIDA FERENC\nLUKÁCS ANDRÁS\nSEPARATE INSPECTION QUOTA 1 PERSON",
+      "rules": [
+        "Wanted: Lukács András.",
+        "Separate Inspection quota: 1 person."
+      ],
+      "letter": {
+        "genuine": "depends:postas_kalman",
+        "text": "Andris, dear,\nWhy didn't you come home? Kálmán never came back from the booth. Nobody has brought the post since. I am writing this and I don't know how it will reach you.\nMother",
+        "text_if_replaced": "My dear son,\nAll is well. Everyone is waiting. The gate is open.\nYour Mother",
+        "append_if": [
+          {
+            "if": [
+              {
+                "char": "toth_jolan",
+                "decision": "let_in"
+              },
+              {
+                "char": "korus",
+                "decision": "let_in"
+              }
+            ],
+            "text": "Tóth Jolán had a baby girl at dawn. They say her brothers and sisters sang to her."
+          },
+          {
+            "if": [
+              {
+                "char": "toth_jolan",
+                "decision": "let_in"
+              },
+              {
+                "char": "korus",
+                "decision": [
+                  "return",
+                  "isolate"
+                ]
+              },
+              {
+                "flag": "korus_reszben",
+                "is": false
+              }
+            ],
+            "text": "Tóth Jolán had a baby girl at dawn. There was nobody with her but the midwife. The children's beds are empty."
+          },
+          {
+            "if": [
+              {
+                "char": "toth_jolan",
+                "decision": "let_in"
+              },
+              {
+                "char": "korus",
+                "decision": [
+                  "return",
+                  "isolate"
+                ]
+              },
+              {
+                "flag": "korus_reszben"
+              }
+            ],
+            "text": "Tóth Jolán had a baby girl at dawn. Not all of her children were there with her."
+          },
+          {
+            "char": "toth_jolan",
+            "decision": "return",
+            "text": "Tóth Jolán has not come home. In the house the children's beds and a cradle are waiting."
+          },
+          {
+            "char": "toth_jolan",
+            "decision": "isolate",
+            "text": "They took Tóth Jolán away for inspection. The midwife waited for nothing."
+          }
+        ],
+        "text_if_isolated": "Andris, dear,\nWhy didn't you come home? They have taken Kálmán away, at the booth, they say. Now a new man brings the post. I don't know him, and he does not look me in the eye. I don't know whether this letter will reach you.\nMother"
+      },
+      "env": {
+        "cigarettes": 18,
+        "tea": "empty",
+        "rule_sheets": 6,
+        "fog_light_distance": 0.2,
+        "wanted": [
+          "feher_adam",
+          "vida_ferenc",
+          "lukacs_andras"
+        ]
+      },
+      "telex_drop_if": {
+        "FEHÉR ÁDÁM": [
+          {
+            "char": "feher_adam",
+            "decision": "isolate"
+          },
+          {
+            "flag": "adam_caught"
+          }
+        ],
+        "VIDA FERENC": [
+          {
+            "char": "vida_ferenc",
+            "decision": "isolate"
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "day": 16,
+      "weather": "still",
+      "quota": 1,
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "cat",
+        "breath",
+        "flashlight",
+        "kartotek"
+      ],
+      "telex": "DUTY OFFICE – CROSSING NO. 2\nLAST NIGHT\nRELIEF ARRIVES AT DAWN\n\n\nDO NOT LOOK IT IN THE EYE",
+      "rules": [
+        "Last night."
+      ],
+      "letter": null,
+      "env": {
+        "cigarettes": 20,
+        "tea": "empty",
+        "rule_sheets": 7,
+        "fog_light_distance": 0.05,
+        "clock_stopped": true
+      }
+    }
+  ],
+  "endings": {
+    "hajnal": {
+      "title": "Dawn",
+      "pages": [
+        "After the seventh night the Fog does not draw back to the river. It only thins, like smoke over a stove gone out. At half past five the teleprinter clicks for the last time: RELIEF ON ITS WAY.",
+        "At six a figure comes along the dyke from the village, in uniform. He walks slowly, like a man in no hurry to be anywhere. That is the walk of a man who stood in this booth for twenty-two years.",
+        "Vida comes in, wearing the cap he took from the window ledge. He takes it off, turns it in his hands, then puts it back in its old place. »You did well,« he says. He strokes Dagi, sits down across from you, and for a long time neither of you speaks.",
+        "As you step out, you look back at the window. Vida leans close to the glass and lays his palm on it.\nThe glass does not mist.\nOr it is only the rising sun that keeps you from seeing it."
+      ],
+      "image": "res://art/endings/hajnal.jpg",
+      "echo": "At home you keep your coat on for a long time. In the evening you look out of the window once more, in case someone is standing outside.",
+      "echo_in": [
+        "anya",
+        "kicserelt_falu"
+      ],
+      "variants": [
+        {
+          "if": {
+            "char": "vida_ferenc",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "pages": [
+            "After the seventh night the Fog does not draw back to the river. It only thins, like smoke over a stove gone out. At half past five the teleprinter clicks for the last time: RELIEF ON ITS WAY.",
+            "At six a figure comes along the dyke from the village, in uniform. He is young, his cap is still new, and he does not give his name.",
+            "He takes Vida's cap from the window ledge, turns it in his hands, then puts it back. He strokes Dagi. You pick up your bag and say nothing to him.",
+            "As you step out, you look back at the window. The new boy leans close to the glass and lays his palm on it.\nThe glass mists over. That is what you see, or what you want to see."
+          ]
+        },
+        {
+          "if": [
+            {
+              "char": "vida_ferenc",
+              "decision": "let_in"
+            },
+            {
+              "hasonmas": "vida_ferenc",
+              "is": false
+            }
+          ],
+          "pages": [
+            "After the seventh night the Fog does not draw back to the river. It only thins, like smoke over a stove gone out. At half past five the teleprinter clicks for the last time: RELIEF ON ITS WAY.",
+            "At six a figure comes along the dyke from the village, in uniform. He walks slowly, like a man in no hurry to be anywhere. That is the walk of a man who stood in this booth for twenty-two years.",
+            "Vida comes in, wearing the cap he took from the window ledge. He takes it off, turns it in his hands, then puts it back in its old place. »You did well,« he says. He strokes Dagi, sits down across from you, and for a long time neither of you speaks.",
+            "As you step out, you look back at the window. Vida leans close to the glass and lays his palm on it.\nThe glass mists under his breath. Vida smiles and wipes it with his sleeve."
+          ]
+        }
+      ]
+    },
+    "kicserelt_falu": {
+      "title": "The Exchanged Village",
+      "pages": [
+        "At dawn you are relieved. A young boy comes; he does not even give his name. He shakes your hand. His hand is cold and dry, like paper.",
+        "In Röszke the light is on in every window, though it is already morning. The neighbours stand at their gates and wave. Everyone smiles, even the ones you do not know.",
+        "Mother has laid the table. The kitchen is warm, the milk loaf too sweet, just as it used to be. Mother watches you eat. She does not blink.",
+        "You look out of the kitchen window. There is frost outside, the glass is clean. You lean close and breathe on it.\nIt does not mist.\nBehind you, Mother speaks: »It is good to be home, isn't it, son?«"
+      ],
+      "image": "res://art/endings/kicserelt_falu.jpg",
+      "echo": "Since then, in Röszke, the light stays on all night in a few windows. In the shop someone greets you too politely.",
+      "echo_in": [
+        "hajnal",
+        "anya"
+      ],
+      "variants": [
+        {
+          "if": [
+            {
+              "char": "anya",
+              "decision": "let_in"
+            },
+            {
+              "hasonmas": "anya",
+              "is": false
+            }
+          ],
+          "pages": [
+            "At dawn you are relieved. A young boy comes; he does not even give his name. He shakes your hand. His hand is cold and dry, like paper.",
+            "In Röszke the light is on in every window, though it is already morning. The neighbours stand at their gates and wave. Everyone smiles, even the ones you do not know.",
+            "Mother has laid the table. The kitchen is warm, the milk loaf too sweet, just as it used to be. Mother watches you eat, and blinks, and cries. The neighbours look in through the window. They do not blink.",
+            "You look out of the kitchen window. There is frost outside, the glass is clean. You lean close and breathe on it.\nIt does not mist.\nBehind you, Mother speaks: »It is good to be home, isn't it, Andris, dear?«"
+          ]
+        },
+        {
+          "if": {
+            "char": "anya",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "pages": [
+            "At dawn you are relieved. A young boy comes; he does not even give his name. He shakes your hand. His hand is cold and dry, like paper.",
+            "In Röszke the light is on in every window, though it is already morning. The neighbours stand at their gates and wave. Everyone smiles, even the ones you do not know.",
+            "Mother's house is empty. On the table, two plates; the milk loaf too sweet, just as it used to be. Someone has laid the table for you. You do not know who.",
+            "You look out of the kitchen window. There is frost outside, the glass is clean. You lean close and breathe on it.\nIt does not mist.\nThe neighbour waves from the gate: »It is good to be home, isn't it, son?«"
+          ]
+        }
+      ]
+    },
+    "kod": {
+      "title": "The Fog",
+      "pages": [
+        "After the seventh night no one comes any more. Only the knocking: first on the glass, then on the door, then somewhere beneath the floor.",
+        "You know the voices. {visszakuldottek}. They all say your name, patiently, as if you were only running late from somewhere.",
+        "You stand up. Dagi sits down at your feet and will not let you pass. You step round her. The barrier is heavier than you thought, but it rises.",
+        "On the other side voices call, near and far. All of them familiar. The Fog is cold, like the Tisza in November.\nIn the morning the relief finds the booth empty. The stove is still warm."
+      ],
+      "image": "res://art/endings/kod.jpg",
+      "echo": "Sometimes, in the fog, someone says your name. You do not always remember whose voice it is.",
+      "echo_in": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu",
+        "uj_ellenor"
+      ]
+    },
+    "uj_ellenor": {
+      "title": "The New Inspector",
+      "pages": [
+        "On the last night the back door opens by itself, without a creak. Perhaps it was always open, and you had simply never looked.",
+        "Inside: a table, a chair, a teleprinter. On the wall a coat hook, and on it a green leather coat. On the transcript paper, your name, in capitals, without punctuation:\nLUKÁCS ANDRÁS SEPARATE INSPECTOR",
+        "You sit down. The chair is warm, as if someone had just got up from it. The door closes quietly behind you, and the strip of light beneath it now shines outwards.",
+        "Through the spyhole you can see the booth. Someone comes in, young, in uniform, and sets his cap on the window ledge. Dagi looks up at him.\nThe teleprinter starts. You write down the first name."
+      ],
+      "image": "res://art/endings/uj_ellenor.jpg",
+      "echo": "Light still seeps through the crack of the back door. When you pass that way, you do not look.",
+      "echo_in": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    "anya": {
+      "title": "Mother",
+      "pages": [
+        "You raise the barrier. The pole is heavy, your wrist aches, but you do not let go.",
+        "Mother takes your hand. Her hand is cold, as it always is in winter, and she grips it just as she did when you were small and she carried you over the dyke. »My Andris,« she says. She says nothing else.",
+        "You set off towards Röszke together, through the snow. Her breath drifts white before her, and so does yours. Once you look back: the lamp is lit in the booth, and Dagi jumps up onto the desk and sits on the stamps.",
+        "The teleprinter clatters all night. No one reads it.\nAt home the milk loaf is too sweet. You tell her so. She takes offence, and then you both laugh."
+      ],
+      "image": "res://art/endings/anya.jpg",
+      "echo": "Every evening Mother puts the lantern out in the window. You do not ask for whom.",
+      "echo_in": [
+        "hajnal",
+        "kicserelt_falu"
+      ]
+    }
+  },
+  "ending_fragments": [
+    {
+      "if": {
+        "char": "tucsok",
+        "decision": "let_in"
+      },
+      "prio": 5,
+      "text": "A little boy sits in the window of the children's home. When you walk past, he stops counting and waves.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "char": "tucsok",
+        "decision": "return"
+      },
+      "prio": 5,
+      "text": "Someone on the dyke is counting to two hundred. You tell yourself it is only the wind."
+    },
+    {
+      "if": {
+        "char": "vida_ferenc",
+        "decision": "return"
+      },
+      "prio": 6,
+      "text": "Vida's cap stays on the window ledge. You do not take it either."
+    },
+    {
+      "if": [
+        {
+          "char": "vida_ferenc",
+          "decision": "let_in"
+        },
+        {
+          "hasonmas": "vida_ferenc",
+          "is": true
+        }
+      ],
+      "prio": 6,
+      "text": "In the tavern Vida sits before a glass he does not touch. He nods when you come in. You do not sit down beside him.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": [
+        {
+          "char": "vida_ferenc",
+          "decision": "let_in"
+        },
+        {
+          "hasonmas": "vida_ferenc",
+          "is": false
+        }
+      ],
+      "prio": 6,
+      "text": "In the tavern Vida sits before a wine and soda and laughs too loudly. He nods when you come in. You sit down beside him, and neither of you mentions the crossing.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "char": "vida_ferenc",
+        "decision": "isolate"
+      },
+      "prio": 6,
+      "text": "Sometimes two voices come from behind the back door. One of them is Vida's."
+    },
+    {
+      "if": [
+        {
+          "char": "halasz_mihaly",
+          "decision": "return"
+        },
+        {
+          "char": "juliska",
+          "decision": "let_in"
+        }
+      ],
+      "prio": 4,
+      "text": "Every evening Aunt Juliska puts the lantern out. Once you take her post over to her, and she offers you strudel. You accept.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": [
+        {
+          "char": "halasz_mihaly",
+          "decision": "let_in"
+        },
+        {
+          "char": "juliska",
+          "decision": [
+            "return",
+            "isolate"
+          ]
+        }
+      ],
+      "prio": 4,
+      "text": "On Révész Street Uncle Mihály sits at his gate and greets everyone. Nobody has seen Aunt Juliska for days."
+    },
+    {
+      "if": {
+        "char": "korus",
+        "decision": "let_in"
+      },
+      "prio": 3,
+      "text": "On Sunday the children sing out of tune in church. Nobody tells them off.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": [
+        {
+          "char": "korus",
+          "decision": "return"
+        },
+        {
+          "flag": "korus_reszben",
+          "is": false
+        }
+      ],
+      "prio": 3,
+      "text": "At night a children's song comes from the dyke, clear, without a single mistake. You close the window.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "char": "kardos_ilona",
+        "decision": "return"
+      },
+      "prio": 2,
+      "text": "A substitute teaches at the school. A red scarf has been left on the teacher's desk, and nobody takes it away.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "char": "rozi_neni",
+        "decision": "let_in"
+      },
+      "prio": 2,
+      "text": "Aunt Rozi smokes at her gate and tells you off for not saying good day loudly enough.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "char": "rozi_neni",
+        "decision": "return"
+      },
+      "prio": 2,
+      "text": "The Bírós' gate stands open. On the bench, a stubbed-out cigarette end.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "stat": "comfort",
+        "min": 4
+      },
+      "prio": 1,
+      "text": "You took Dagi home. She sleeps at the foot of the bed, and when you have bad dreams she lies across your feet.",
+      "endings": [
+        "hajnal",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "stat": "violations",
+        "min": 5
+      },
+      "prio": 1,
+      "text": "At the council hall a man is asking about you. He does not say where he has come from.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "complication": "eltunt",
+        "decision": "let_in"
+      },
+      "prio": 3,
+      "text": "A woman stops you in the shop and thanks you for letting her family home. “We had given up for missing,” she says. You do not remember her face.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "complication": "elfogato",
+        "decision": "let_in"
+      },
+      "prio": 3,
+      "text": "In the morning the police search a house in Röszke. You know whose. You let him in.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "complication": "kitiltas",
+        "decision": "return"
+      },
+      "prio": 2,
+      "text": "The one who was banished did not come back. By the rules you decided rightly, and you tell yourself so quite often."
+    },
+    {
+      "if": {
+        "char": "novak_erzsi",
+        "decision": "let_in"
+      },
+      "prio": 3,
+      "text": "On the Petőfi Estate two candles burn in a window, but a shadow moves beside only one of them.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "char": "novak_edit",
+        "decision": "return"
+      },
+      "prio": 3,
+      "text": "At the Nováks' a made bed waits for someone who does not come.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": {
+        "char": "vak_gyuri",
+        "decision": "let_in"
+      },
+      "endings": [
+        "hajnal",
+        "anya"
+      ],
+      "prio": 3,
+      "text": "There is accordion music in the tavern. People even dance, badly, laughing."
+    },
+    {
+      "if": {
+        "char": "vak_gyuri",
+        "decision": "let_in"
+      },
+      "endings": [
+        "kicserelt_falu"
+      ],
+      "prio": 3,
+      "text": "There is accordion music in the tavern. Nobody dances to it. They sit and listen."
+    },
+    {
+      "if": [
+        {
+          "char": "toth_jolan",
+          "decision": "let_in"
+        },
+        {
+          "char": "korus",
+          "decision": "let_in"
+        }
+      ],
+      "prio": 4,
+      "text": "At the Tóths' a baby girl cries, and three children sing to her out of tune.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": [
+        {
+          "char": "toth_jolan",
+          "decision": "let_in"
+        },
+        {
+          "char": "korus",
+          "decision": [
+            "return",
+            "isolate"
+          ]
+        }
+      ],
+      "prio": 4,
+      "text": "Every evening Jolán stands at the gate with the baby in her arms and looks towards the dyke.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "if": [
+        {
+          "char": "varga_palne",
+          "decision": "isolate"
+        },
+        {
+          "char": "tucsok",
+          "decision": "let_in"
+        }
+      ],
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "prio": 4,
+      "text": "Four sit in the window of the children's home. Three Varga children and a little boy who counts. The youngest Varga has learnt it from him."
+    },
+    {
+      "if": {
+        "char": "varga_palne",
+        "decision": "let_in"
+      },
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "prio": 2,
+      "text": "At the Vargas' the slippers are put out before the door every evening. By morning they are always turned to face inwards."
+    },
+    {
+      "if": {
+        "char": "lukacs_andras",
+        "decision": "let_in"
+      },
+      "endings": [
+        "anya"
+      ],
+      "prio": 6,
+      "text": "Mother looks at you for a long time. “You were here yesterday too,” she says. “In the same coat.”"
+    },
+    {
+      "if": {
+        "char": "lukacs_andras",
+        "decision": "let_in"
+      },
+      "endings": [
+        "hajnal"
+      ],
+      "prio": 6,
+      "text": "There are two caps on the window ledge. One of them is yours."
+    },
+    {
+      "if": {
+        "char": "barany_geza",
+        "decision": "let_in"
+      },
+      "endings": [
+        "kicserelt_falu"
+      ],
+      "prio": 5,
+      "text": "A new picture frame hangs on the wall in every house. Each one holds your photograph, in this uniform."
+    },
+    {
+      "if": {
+        "char": "lampas_ember",
+        "decision": "let_in"
+      },
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "prio": 9,
+      "text": "In Röszke a paraffin lamp burns in every window, day and night. In yours too. You do not remember lighting it."
+    },
+    {
+      "if": [
+        {
+          "char": "lampas_ember",
+          "decision": "let_in"
+        },
+        {
+          "flag": "lamp_traded"
+        }
+      ],
+      "prio": 10,
+      "text": "You stand on the far bank with the lamp in your hand. A young border guard sits in the booth and does not look your way. You lower the lamp. You do not lower it.",
+      "endings": [
+        "kod",
+        "uj_ellenor"
+      ]
+    },
+    {
+      "if": {
+        "char": "lampas_ember",
+        "decision": "isolate"
+      },
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "prio": 9,
+      "text": "There is no light under the booth door now. The Inspector has gone home to his place."
+    },
+    {
+      "if": {
+        "char": "lampas_ember",
+        "decision": "isolate"
+      },
+      "endings": [
+        "uj_ellenor"
+      ],
+      "prio": 9,
+      "text": "The lamp burns on the floor. The Inspector has sat back down in his place, and you in the other chair. The two of you sit in the back room, and neither of you speaks."
+    },
+    {
+      "if": {
+        "char": "lampas_ember",
+        "decision": "return"
+      },
+      "prio": 9,
+      "text": "Next year the light will be there on the far bank again. A little closer."
+    },
+    {
+      "prio": 4,
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ],
+      "if": {
+        "char": "pinter_margit",
+        "decision": "let_in"
+      },
+      "text": "At the corner table of the tavern Pintér Margit asks for two glasses. If Vida is not there, the other glass still stays full."
+    },
+    {
+      "prio": 4,
+      "if": {
+        "char": "pinter_margit",
+        "decision": "return"
+      },
+      "text": "Every November, on the dyke where Pintér Margit walked into the fog, there is a single chrysanthemum. You do not know who leaves it."
+    },
+    {
+      "prio": 4,
+      "if": [
+        {
+          "char": "pinter_margit",
+          "decision": "isolate"
+        },
+        {
+          "char": "vida_ferenc",
+          "decision": "isolate"
+        }
+      ],
+      "text": "Sometimes a woman's laughter comes from the back room. Vida's voice answers it."
+    },
+    {
+      "prio": 5,
+      "if": {
+        "char": "lukacs_andras",
+        "decision": "return"
+      },
+      "text": "Sometimes, when you look into the fog, someone waves back from it. With your movement, a moment later."
+    },
+    {
+      "prio": 5,
+      "if": {
+        "char": "lukacs_andras",
+        "decision": "isolate"
+      },
+      "text": "Sometimes you hear your own voice from the back room. It says what you would say: “Received.”"
+    },
+    {
+      "if": [
+        {
+          "char": "korus",
+          "decision": [
+            "return",
+            "isolate"
+          ]
+        },
+        {
+          "flag": "korus_reszben"
+        }
+      ],
+      "prio": 3,
+      "text": "On Sunday at the Tóths' the children sing out of tune. One voice is missing. At night someone on the dyke sings it clearly in their place.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "prio": 4,
+      "if": [
+        {
+          "char": "pinter_margit",
+          "decision": "isolate"
+        },
+        {
+          "char": "vida_ferenc",
+          "decision": [
+            "let_in",
+            "return"
+          ]
+        }
+      ],
+      "text": "Sometimes a woman's laughter comes from the back room. Nobody answers it."
+    },
+    {
+      "prio": 8,
+      "if": [
+        {
+          "char": "lampas_ember",
+          "decision": [
+            "return",
+            "isolate"
+          ]
+        },
+        {
+          "flag": "lamp_traded"
+        }
+      ],
+      "text": "There is no lamp in the booth. Bakó Imre took it. Since then you sit in the dark, and on the far bank one more light is burning."
+    }
+  ],
+  "reviews": {
+    "good": {
+      "text": "DUTY OFFICE – PERSONNEL\nBORDER GUARD LUKÁCS ANDRÁS\nSERVICE ASSESSMENT COMMENDATION\nVIOLATIONS {violations}\nTRANSFER MAY BE REQUESTED\nFURTHER SERVICE AT CROSSING NO. 2 POSSIBLE"
+    },
+    "warn": {
+      "text": "DUTY OFFICE – PERSONNEL\nBORDER GUARD LUKÁCS ANDRÁS\nSERVICE ASSESSMENT WARNING\nVIOLATIONS {violations}\nPERSONNEL FILE AMENDED"
+    },
+    "bad": {
+      "text": "DUTY OFFICE – PERSONNEL\nBORDER GUARD LUKÁCS ANDRÁS\nDISCIPLINARY PROCEEDINGS\nVIOLATIONS {violations}\nBORDER GUARD OFF DUTY\nNO QUESTIONS ACCEPTED"
+    }
+  },
+  "scenes": [
+    {
+      "id": "novak_edit_jelenet",
+      "night": 6,
+      "name": "Novák Edit",
+      "portrait": "novak_edit_jelenet",
+      "requires": [
+        {
+          "char": "novak_erzsi",
+          "decision": "return"
+        },
+        {
+          "char": "novak_edit",
+          "decision": "let_in"
+        }
+      ],
+      "lines": [
+        "Good evening. Do you remember me? I'm Edit. I came with my sister, four days ago.",
+        "You sent Erzsi back. I know you were right to. Still, every night I hear her saying my name from the dyke.",
+        "Open the barrier for me, towards the fog. Just once. Then I'll go."
+      ],
+      "choice": [
+        {
+          "label": "Open the barrier",
+          "say": "You raise the barrier. Edit does not look back. For a while two voices talk in the fog, then only one.",
+          "guilt": 1,
+          "village": "Edit went into the fog after her sister. The sewing machine is covered up.",
+          "decision": "return"
+        },
+        {
+          "label": "Keep it shut",
+          "say": "“I see.” Edit stands at the barrier for a long time, then sets off home. Once she looks back.",
+          "village": "Edit went home. In the evenings she lays two places at the table."
+        }
+      ]
+    },
+    {
+      "id": "feher_anya",
+      "night": 6,
+      "name": "Fehér Istvánné",
+      "portrait": "feher_anya",
+      "by": {
+        "char": "feher_adam",
+        "lines": {
+          "let_in": [
+            "Good evening. I'm Fehér Ádám's mother. My boy got home. He said you let him through.",
+            "I've brought you a few scones. Don't tell anyone, please. No one."
+          ],
+          "return": [
+            "Good evening. I'm Fehér Ádám's mother. I'm looking for my boy. They told me he came this way.",
+            "He went into the fog? Then I'll wait for him. Here, by the barrier, if I may."
+          ],
+          "isolate": [
+            "Good evening. I'm Fehér Ádám's mother. They say my boy is under inspection, here, with you.",
+            "Would you tell him I'm waiting for him at home? He needn't answer. Just tell him."
+          ],
+          "": [
+            "Good evening. I'm Fehér Ádám's mother. I'm looking for my boy."
+          ]
+        },
+        "flag_lines": {
+          "adam_caught": [
+            "Good evening. I'm Fehér Ádám's mother. My boy got home, but in the morning the soldiers took him. He said you let him through.",
+            "I'm not angry. At least he slept one night at home. I've brought you a few scones."
+          ]
+        }
+      }
+    }
+  ]
+}

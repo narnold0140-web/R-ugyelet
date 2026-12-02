@@ -1,0 +1,407 @@
+{
+  "_schema": "The state of Röszke after your decisions. Per character: the place, and how things stand there if you let them in / turned them back / separated them. complication: an addition if the traveller had a drawn circumstance. morning_<decision>: the next-morning version (on the pages at the start of the night), when the final text does not fit in time.",
+  "places": {
+    "halasz_mihaly": {
+      "place": "3 Révész Street, the Halász house",
+      "let_in": "Uncle Mihály sits at the gate and greets everyone. No one has seen Aunt Juliska for days.",
+      "return": "Every evening Aunt Juliska puts the lantern in the window. The skiff lies empty on the bank.",
+      "isolate": "The house is locked. Aunt Juliska asks at the post office where they have taken her husband.",
+      "complication": "The police came asking after them this morning as well.",
+      "morning_let_in": "Uncle Mihály sits at the gate and greets everyone. No one saw Aunt Juliska this morning.",
+      "morning_return": "Last night Aunt Juliska put the lantern in the window. The skiff lies empty on the bank.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "juliska",
+            "decision": "let_in"
+          },
+          "text": "Uncle Mihály sits at the gate and greets everyone. Aunt Juliska sits beside him and speaks to no one."
+        },
+        {
+          "decision": "return",
+          "if": {
+            "char": "juliska",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "The skiff lies empty on the bank. No lantern burns in the window of 3 Révész Street."
+        },
+        {
+          "decision": "isolate",
+          "if": {
+            "char": "juliska",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "The house is locked. The skiff has been chained up on the bank."
+        }
+      ]
+    },
+    "kardos_ilona": {
+      "place": "Iskola Street, the school",
+      "let_in": "Miss Kardos teaches, and marks as strictly as ever.",
+      "return": "A substitute comes out from Szeged. A red scarf has been left on the teacher’s desk.",
+      "isolate": "The school is closed. The parents say the teacher is away for an inspection.",
+      "complication": "The police came asking after them this morning as well.",
+      "morning_return": "No one set the test at the school today. They have asked Szeged for a substitute."
+    },
+    "tucsok": {
+      "place": "The children’s home",
+      "let_in": "A little boy sits in the window, counting.",
+      "return": "The children’s home was expecting a little boy. In the morning a tin soldier was found on the dyke.",
+      "isolate": "They were expecting a little boy. He never arrived."
+    },
+    "varga_pal": {
+      "place": "Red Star collective farm, the machine shop",
+      "let_in": "The tractor has been pulled out. In the evenings Varga Pál tells the tavern that someone waved to him.",
+      "return": "The workshop is a man short. His wife and three children wait for him to come home. A flask was found on the dyke.",
+      "isolate": "In the register, next to Varga Pál’s name, it says only: received. The tractor is still in the mud.",
+      "complication": "The police came asking after them this morning as well.",
+      "morning_let_in": "The tractor was pulled out this morning. Varga Pál is telling the tavern that someone waved to him.",
+      "variants": [
+        {
+          "decision": "return",
+          "if": {
+            "char": "varga_palne",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "The workshop is a man short. A flask was found on the dyke."
+        }
+      ]
+    },
+    "barany_geza": {
+      "place": "Jókai Street",
+      "let_in": "In many houses a new, empty picture frame hangs on the wall.",
+      "return": "There is no number 19 on Jókai Street. There never was.",
+      "isolate": "No one asks where Bárány Géza is. No one ever knew him.",
+      "complication": "The police came asking after them this morning as well."
+    },
+    "rozi_neni": {
+      "place": "2 Kossuth Street, Mrs Bíró",
+      "let_in": "Aunt Rozi smokes at her gate and scolds everyone who walks past.",
+      "return": "The gate is open. On the bench, a stubbed-out cigarette end.",
+      "isolate": "The neighbour takes her tobacco in. No one smokes it.",
+      "morning_isolate": "This morning the neighbour took in Aunt Rozi’s tobacco. No one will smoke it."
+    },
+    "kerekes_jani": {
+      "place": "12 Szőreg Road, the Kerekes house",
+      "let_in": "Jani has come home. Since then Szűts Kati is seen on the riverbank in the evenings.",
+      "return": "Szűts Kati has been in mourning for a year. Somehow she is calmer now.",
+      "isolate": "Every evening Kati walks out to the crossing and looks at the back door of the booth.",
+      "complication": "The police came asking after them this morning as well.",
+      "morning_let_in": "Jani has come home. Szűts Kati was seen on the riverbank in the night.",
+      "morning_return": "Szűts Kati has been in mourning for a year. This morning she was somehow calmer.",
+      "morning_isolate": "Last night Kati walked out to the crossing and looked at the back door of the booth for a long time.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "menyasszony",
+            "decision": "let_in"
+          },
+          "text": "Jani has come home, and so has Szűts Kati. In the evenings they sit together in front of the house and do not speak."
+        },
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "menyasszony",
+            "decision": "isolate"
+          },
+          "text": "Jani has come home. Kati has not. Every evening Jani walks out to the crossing and looks at the back door."
+        }
+      ]
+    },
+    "feher_adam": {
+      "place": "The barracks",
+      "let_in": "The military police are in Röszke too, asking after a deserted conscript.",
+      "return": "A military record book was found on the dyke.",
+      "isolate": "According to the barracks report, the deserter has turned up. Nothing more is written about him.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "flag": "adam_caught"
+          },
+          "text": "The military police have caught the deserted conscript. His mother has not opened her door to anyone since."
+        }
+      ]
+    },
+    "menyasszony": {
+      "place": "5 Posta Street, the Szűts house",
+      "let_in": "At the Szűts house, wedding music plays at night. No one dances.",
+      "return": "A bridal veil hangs on the barrier and does not dry.",
+      "isolate": "The post office is one postwoman short.",
+      "morning_return": "At the Szűts house the curtains were drawn all day."
+    },
+    "pap_lorinc": {
+      "place": "Church Square, the parish house",
+      "let_in": "On Sunday the priest says Mass for those, too, who have no one to pray to.",
+      "return": "The church is locked. On Sunday the bell did not ring.",
+      "isolate": "The parish house window is dark. The sexton holds Mass as best he can.",
+      "complication": "The police came asking after them this morning as well.",
+      "morning_let_in": "This morning the priest said Mass for those, too, who have no one to pray to.",
+      "morning_return": "The church is locked. This morning the bell did not ring."
+    },
+    "doktor_szentes": {
+      "place": "The surgery",
+      "let_in": "The doctor holds surgery. At night voices can be heard from it, though he lives alone.",
+      "return": "The surgery is closed. The sick go to Szeged.",
+      "isolate": "A note on the surgery door: Away at the request of the Duty Office.",
+      "complication": "The police came asking after them this morning as well."
+    },
+    "vida_ferenc": {
+      "place": "The crossing",
+      "let_in": "Vida lives in the village. He sits in the tavern and does not drink.",
+      "return": "Vida’s cap is still on the sill.",
+      "isolate": "Sometimes two voices can be heard behind the back door.",
+      "morning_return": "At the crossing no one asks what became of Vida.",
+      "morning_isolate": "In the night two voices could be heard behind the back door.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "hasonmas": "vida_ferenc",
+            "is": false
+          },
+          "text": "Vida lives in the village. He sits in the tavern over a spritzer and laughs too loudly."
+        }
+      ]
+    },
+    "vak_gyuri": {
+      "place": "Kocsma Lane, the tavern",
+      "let_in": "In the evenings there is accordion music, and dancing too.",
+      "return": "The tavern is quiet. The accordion stands on the bar.",
+      "isolate": "The tavern is quiet. The accordion went with him: the bar is empty, only its outline left in the dust.",
+      "complication": "The police came asking after them this morning as well.",
+      "morning_let_in": "Last night there was accordion music in the tavern, and dancing too."
+    },
+    "postas_kalman": {
+      "place": "Röszke Post Office No. 1",
+      "let_in": "The post delivers every letter. Each one begins: My dear son,",
+      "return": "No one knows where Kálmán is. The letters pile up on the counter.",
+      "isolate": "A new postman has come in Kálmán’s place. He does not talk much either.",
+      "morning_let_in": "The post office opened this morning. Kálmán greets everyone. His bag is empty."
+    },
+    "korus": {
+      "place": "30 Bajcsy-Zsilinszky Street, the Tóth children",
+      "let_in": "The children are at their grandmother’s. On Sunday they sing out of tune in the choir.",
+      "return": "At night a children’s song can be heard from the dyke. Clear, without a single mistake.",
+      "isolate": "The children’s beds are made, waiting.",
+      "variants": [
+        {
+          "decision": "return",
+          "if": {
+            "flag": "korus_reszben"
+          },
+          "text": "In the evenings the Tóth children sing out of tune, but one voice is missing. At night someone sings it clearly from the dyke."
+        },
+        {
+          "decision": "isolate",
+          "if": {
+            "flag": "korus_reszben"
+          },
+          "text": "The Tóth children sing out of tune. One bed is made, waiting."
+        }
+      ]
+    },
+    "toth_jolan": {
+      "place": "30 Bajcsy-Zsilinszky Street, Tóth Jolán",
+      "let_in": "Jolán made it home. At dawn she gave birth to a little girl.",
+      "return": "Jolán’s footprints in the snow lead as far as the Fog.",
+      "isolate": "Jolán did not come home.",
+      "complication": "The police came asking after them this morning as well."
+    },
+    "juliska": {
+      "place": "3 Révész Street, Aunt Juliska",
+      "let_in": "Aunt Juliska made it home. In the evening two shadows move in the kitchen window.",
+      "return": "Beside the skiff stands a basket with cold strudel in it.",
+      "isolate": "The house is dark. The lantern does not burn in the window.",
+      "morning_isolate": "This morning the neighbours knocked at Aunt Juliska’s. No one opened the door.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "halasz_mihaly",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "Aunt Juliska made it home. In the evenings she sits alone in the kitchen window, watching the road."
+        }
+      ]
+    },
+    "molnar_ornagy": {
+      "place": "Barracks headquarters",
+      "let_in": "Major Molnár has written a report on the crossing. Your name is in it.",
+      "return": "The barracks are expecting a new commanding officer. No one knows where he is coming from.",
+      "isolate": "Two army lorries stand at the crossing. No one gets out of them."
+    },
+    "szabo_belane": {
+      "place": "2 Tanácsház Street, the council",
+      "let_in": "Mrs Szabó Béla is signing again. The renewal of identity cards is suspended.",
+      "return": "At the council house the registry office is closed.",
+      "isolate": "A new clerk sits at the council house, with the same signature.",
+      "complication": "The police came asking after them this morning as well."
+    },
+    "varga_palne": {
+      "place": "47 Felszabadulás Street, the Varga house",
+      "let_in": "Mrs Varga Pál works in the workshop, in her husband’s place. The children still put his slippers out.",
+      "return": "The house is empty. The children are at their grandmother’s.",
+      "isolate": "The Varga children are in the children’s home.",
+      "complication": "The police came asking after them this morning as well.",
+      "morning_let_in": "This morning Mrs Varga Pál went into the workshop, to her husband’s place. Last night the children put his slippers out."
+    },
+    "pinter_margit": {
+      "place": "The corner table at the tavern",
+      "let_in": "In the evenings a woman from Szeged sits across from a man in uniform. Neither of them drinks.",
+      "return": "On the dyke two sets of footprints lead towards the Fog, side by side.",
+      "isolate": "Sometimes laughter can be heard behind the back door, and a man’s voice answers it.",
+      "complication": "The police came asking after them this morning as well.",
+      "morning_let_in": "Last night a woman from Szeged sat in the tavern across from a man in uniform. Neither of them drank.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "vida_ferenc",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "In the evenings a woman from Szeged sits in the corner of the tavern, alone, with two glasses in front of her.",
+          "morning_text": "Last night a woman from Szeged sat in the tavern, alone, with two glasses in front of her."
+        },
+        {
+          "decision": "return",
+          "if": {
+            "char": "vida_ferenc",
+            "decision": [
+              "let_in",
+              "isolate"
+            ]
+          },
+          "text": "On the dyke one set of footprints leads towards the Fog."
+        },
+        {
+          "decision": "isolate",
+          "if": {
+            "char": "vida_ferenc",
+            "decision": [
+              "let_in",
+              "return"
+            ]
+          },
+          "text": "Sometimes a woman’s laughter can be heard behind the back door. No one answers it."
+        }
+      ]
+    },
+    "bodo_andras": {
+      "place": "Farmstead 112, the burnt-out farmstead",
+      "let_in": "A barefoot man is seen at the fence of the children’s home, at night.",
+      "return": "At the ruins of the farmstead someone counts to two hundred, then falls silent.",
+      "isolate": "Among the ruins of the farmstead a torn collar lies soaking.",
+      "morning_let_in": "In the night a barefoot man was seen at the fence of the children’s home.",
+      "morning_return": "No one went near the burnt-out farmstead this morning.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "tucsok",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "At night a barefoot man is seen walking towards the dyke. He counts to two hundred.",
+          "morning_text": "In the night a barefoot man was seen walking towards the dyke."
+        }
+      ]
+    },
+    "uj_kezbesito": {
+      "place": "Röszke Post Office No. 1, the new postman",
+      "let_in": "Everyone gets a letter. No one writes back.",
+      "return": "The post bag stands empty at the barrier.",
+      "isolate": "There has been no delivery for two days.",
+      "morning_isolate": "There was no delivery today.",
+      "morning_let_in": "The new postman greets everyone by name, even those he cannot know.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "hasonmas": "uj_kezbesito",
+            "is": false
+          },
+          "text": "The new postman comes late and grumbles when it rains. The letters arrive.",
+          "morning_text": "The new postman came late and grumbled about the rain."
+        }
+      ]
+    },
+    "lampas_ember": {
+      "place": "The far bank",
+      "let_in": "A paraffin lamp burns in every window in the village, night and day.",
+      "return": "The light on the far bank has stayed, and it is watching.",
+      "isolate": "The light on the far bank has gone out. So has the one under the door."
+    },
+    "novak_edit": {
+      "place": "8 Petőfi Estate, Novák Edit",
+      "let_in": "Edit sews in the window. Only one person works the machine now.",
+      "return": "The sewing machine is covered. In the night the neighbours heard two voices from the dyke.",
+      "isolate": "Edit’s sewing machine is covered. No one goes into her workroom.",
+      "variants": [
+        {
+          "decision": "return",
+          "if": {
+            "char": "novak_erzsi",
+            "decision": [
+              "let_in",
+              "isolate"
+            ]
+          },
+          "text": "The sewing machine is covered. In the night the neighbours heard one voice from the dyke. It was calling for her sister."
+        }
+      ]
+    },
+    "novak_erzsi": {
+      "place": "8 Petőfi Estate, Novák Erzsi",
+      "let_in": "Two candles burn in the window, but a shadow moves beside only one of them.",
+      "return": "Erzsi’s bed is made. No one sleeps in it.",
+      "isolate": "Erzsi’s coat hangs on the peg. No one asks where she has gone."
+    },
+    "lukacs_andras": {
+      "place": "5 Révész Street, your mother’s",
+      "let_in": "Your mother’s gate is left open in the evening. Two cups stand on the kitchen table.",
+      "return": "The lamp burns late in your mother’s window. She is waiting for someone who does not come.",
+      "isolate": "This morning a man from the Duty Office came to your mother. He had her sign a paper, and took away her son’s old coat.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "anya",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "Your mother’s gate is left open in the evening. Your mother is not at home. In the kitchen a man sits in your old coat, waiting."
+        },
+        {
+          "decision": "return",
+          "if": {
+            "char": "anya",
+            "decision": "let_in"
+          },
+          "text": "The lamp burns late in your mother’s window. She no longer waits in vain."
+        }
+      ]
+    }
+  }
+}

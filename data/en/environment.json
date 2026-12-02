@@ -1,0 +1,15 @@
+{
+  "_comment": "Az ablak helye a 1280x720-as képernyőn (x, y, szélesség, magasság). Az art/env/interior.png ezen a részen átlátszó.",
+  "window": [
+    308,
+    44,
+    921,
+    387
+  ],
+  "opening": [
+    576,
+    44,
+    520,
+    388
+  ]
+}

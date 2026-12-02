@@ -34,6 +34,13 @@ Végigjátssza a 7 éjszakát, és ellenőrzi az adatokat, a képeket, az eszkö
 - Képek: `tools/sd_gen.py` (SDXL-Turbo, CPU), `tools/make_interior.py` (az ablak kivágása).
 - A korábbi 3D souls-like prototípus az `archiv/souls-like-3d` ágon van.
 
+## Nyelvek
+Magyar és angol. Első induláskor nyelvválasztó jelenik meg, később a főmenü „Nyelv / Language” gombjával lehet váltani. A választás a `user://settings.json` fájlba mentődik.
+- **Adatok:** `data/*.json` (magyar) és `data/en/*.json` (angol), azonos szerkezettel. Csak a szövegek térnek el.
+- **Felületi szövegek:** a kódban `tr("…")` veszi körül őket, a kulcs a magyar szöveg. Az angol pár a `data/en/ui.json`-ban van.
+- **Szójegyzék és fordítási szabályok:** `docs/GLOSSARY_EN.md`.
+- **Ellenőrzés:** a `python3 tools/check_translation.py` nézi a szerkezetet, az azonosítókat, a helyőrzőket és a felületi kulcsokat. A CI-ben fut, és ugyanott fut az angol befejezés-szimuláció is.
+
 ## Zene
 - `audio/music/` mind a 15 szám (menü, `night_1`–`night_7`, `letter`, `diary` – Vida naplója, az öt `end_*`): Suno (ingyenes csomag), a felhasználó generálta a megadott promptokkal; 150 mp-re vágva, -18 LUFS-re normalizálva, ki-/beúsztatva.
 - A korábbi MusicGen-változatok a git-előzményben vannak (`tools/music_gen.py`).
