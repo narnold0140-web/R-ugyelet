@@ -172,6 +172,21 @@ func _ready() -> void:
 		get_tree().paused = false
 		get_tree().quit()
 		return
+	if mode == "stamp":  # a pecsét lecsapása: <out>_1 (0,13 mp, tintagyűrű), _2 (0,2 mp)
+		booth._decide(arg_key)
+		var tprev := 0.0
+		var k := 1
+		for tt in [0.13, 0.2]:
+			await get_tree().create_timer(tt - tprev).timeout
+			tprev = tt
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(out.replace(".png", "_%d.png" % k))
+			k += 1
+		get_tree().quit()
+		return
+	if mode == "docin":  # az irat becsúszás közben (0,06 mp)
+		booth._tool_documents()
+		await get_tree().create_timer(0.06).timeout
 	if mode == "reason":
 		booth._ask_reason()
 		await get_tree().create_timer(0.3).timeout
@@ -189,7 +204,7 @@ func _ready() -> void:
 				continue
 			dv.open(c, GameState.tells(c), true, GameState.date_string(), false)
 			for k in c.documents.size():
-				await get_tree().create_timer(0.15).timeout
+				await get_tree().create_timer(0.3).timeout
 				await RenderingServer.frame_post_draw
 				var img := get_viewport().get_texture().get_image()
 				img.get_region(Rect2i(16, 12, 1248, 594)).save_png(out.replace(".png", "_%s_%d.png" % [id, k]))

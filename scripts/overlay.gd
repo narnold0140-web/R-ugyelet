@@ -127,6 +127,7 @@ func _prev() -> void:
 	if _history.is_empty():
 		return
 	_queue.push_front(_cur)
+	Sfx.play("paper_rustle", -8.0)
 	_show(_history.pop_back())
 
 
@@ -137,6 +138,7 @@ func _next() -> void:
 		return
 	if not _cur.is_empty():
 		_history.append(_cur)
+		Sfx.play("paper_rustle", -8.0)  # lapozás (az első oldal megnyitása csendes)
 	_show(_queue.pop_front())
 
 

@@ -18,6 +18,23 @@ func _ready() -> void:
 		p.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(p)
 		_players.append(p)
+	get_tree().node_added.connect(_on_node_added)
+
+
+## Minden gomb (a fülke, az iratok, a menü): lenyomáskor halk kattanás, és 60 ms-ra 0,95-re húzódik.
+func _on_node_added(n: Node) -> void:
+	if n is Button and not n.has_meta("no_click"):
+		var b: Button = n
+		b.button_down.connect(func(): press_feedback(b))
+
+
+func press_feedback(b: Button) -> void:
+	play("ui_click", -6.0, 0.08)
+	b.pivot_offset = b.size / 2.0
+	var tw := b.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(b, "scale", Vector2(0.95, 0.95), 0.03)
+	tw.tween_interval(0.03)
+	tw.tween_property(b, "scale", Vector2.ONE, 0.06)
 
 
 ## pitch_var: hangmagasság-szórás (±), hogy az ismétlés ne legyen gépies.

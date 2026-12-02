@@ -87,6 +87,14 @@ def stamp_thud():
     return norm(body + knock, 0.9)
 
 
+def ui_click():
+    # halk bakelit-kattanás: rövid, tompa koppanás (a fülke gombjai)
+    n = int(SR * 0.06)
+    body = np.sin(2 * np.pi * 1150 * t(0.06)) * env(n, 0.0003, 0.006)
+    tick = lowpass(highpass(rng.standard_normal(n), 1500), 6000) * env(n, 0.0002, 0.003) * 0.6
+    return norm(body + tick, 0.5)
+
+
 def save(name, x):
     os.makedirs(OUT, exist_ok=True)
     wav = os.path.join(OUT, name + ".wav")
@@ -104,5 +112,5 @@ def save(name, x):
 
 if __name__ == "__main__":
     for nm, fn in (("lighter_click", lighter_click), ("flame_hiss", flame_hiss), ("exhale", exhale),
-                   ("paper_rustle", paper_rustle), ("stamp_thud", stamp_thud)):
+                   ("paper_rustle", paper_rustle), ("stamp_thud", stamp_thud), ("ui_click", ui_click)):
         save(nm, fn())

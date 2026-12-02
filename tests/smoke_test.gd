@@ -609,6 +609,9 @@ func _run() -> void:
 			booth._tool_documents()
 			await _frames(2)
 			check(booth.doc_view.visible and booth.doc_view.docs.size() == 1, "iratnézet megnyílt")
+			check(Sfx.last == "paper_rustle", "az irat megnyitásakor zizeg a papír")
+			await get_tree().create_timer(0.3).timeout
+			check(is_equal_approx(booth.doc_view._paper.position.y, booth.doc_view.PAPER_Y) and absf(booth.doc_view._paper.rotation) < 0.001, "az irat becsúszott és kiegyenesedett")
 			check(gs.diary_has_new(), "új naplóoldal jelzése")
 			booth._open_diary()
 			check(booth.overlay.visible and not gs.diary_has_new(), "napló megnyílt, olvasottnak jelölve")
@@ -804,6 +807,7 @@ func _run() -> void:
 	var result := {"ending": ""}
 	main.booth.game_over.connect(func(e): result.ending = e)
 	var guard := 0
+	var stamp_checked := false
 	await _wait_inspect(booth)
 	while result.ending == "" and guard < 60:
 		guard += 1
@@ -818,7 +822,10 @@ func _run() -> void:
 		var was_twins: bool = booth.ch.get("id", "") == "novak_ikrek" and booth._twin_step == 0
 		var vi_before: int = gs.visitor_index
 		booth._decide("let_in")
-		await _frames(5)
+		await get_tree().create_timer(0.3).timeout
+		if not stamp_checked:
+			stamp_checked = true
+			check(Sfx.last == "stamp_thud" and booth.position.length() < 4.0, "döntés: a pecsét lecsap (hang, a fülke rándulása)")
 		if was_twins:
 			for i in 200:
 				if gs.decisions.has("novak_edit"):

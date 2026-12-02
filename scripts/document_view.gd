@@ -33,7 +33,7 @@ func _ready() -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
 	_paper = Control.new()
-	_paper.position = Vector2(16, 12)
+	_paper.position = Vector2(16, PAPER_Y)
 	_paper.size = Vector2(1248, 594)
 	_paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_paper.draw.connect(_draw_paper)
@@ -56,6 +56,9 @@ func _ready() -> void:
 		_uv_btn.text = "UV ki" if uv_on else "UV-lámpa")
 	bar.add_child(_uv_btn)
 	bar.add_child(_btn("Vissza", close))
+
+
+const PAPER_Y := 12.0
 
 
 func _btn(t: String, cb: Callable) -> Button:
@@ -81,6 +84,14 @@ func open(ch: Dictionary, tells: Dictionary, has_uv: bool, today: String, is_wan
 	_uv_btn.text = "UV-lámpa"
 	visible = true
 	_page(0)
+	Sfx.play("paper_rustle", -4.0)
+	# az irat alulról becsúszik, enyhén elfordulva, és kiegyenesedik (0,15 mp)
+	_paper.pivot_offset = _paper.size / 2.0
+	_paper.position.y = PAPER_Y + 90.0
+	_paper.rotation = deg_to_rad(2.5)
+	var tw := _paper.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_paper, "position:y", PAPER_Y, 0.15)
+	tw.tween_property(_paper, "rotation", 0.0, 0.15)
 
 
 func close() -> void:
@@ -115,7 +126,10 @@ func _page(d: int) -> void:
 	if docs.is_empty():
 		_page_lbl.text = "–"
 	else:
+		var was := index
 		index = clampi(index + d, 0, docs.size() - 1)
+		if index != was:
+			Sfx.play("paper_rustle", -6.0)
 		_update_photo()
 		_page_lbl.text = "%d / %d" % [index + 1, docs.size()]
 	_paper.queue_redraw()

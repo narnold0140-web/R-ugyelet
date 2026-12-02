@@ -203,8 +203,7 @@ func _build_ui() -> void:
 	stamp_btns["return"] = _stamp(Color(0.55, 0.18, 0.15), "VISSZA-\nIRÁNYÍTOM", _ask_reason)
 	stamp_btns.isolate = _stamp(Color(0.12, 0.12, 0.12), "ELKÜLÖNÍTETT\nELLENŐRZÉS", func(): _decide("isolate"))
 
-	stamp_fx = Label.new()
-	stamp_fx.set_anchors_preset(Control.PRESET_CENTER)
+	stamp_fx = Label.new()  # bal felső horgony: a középre horgonyzott felirat a fülke átméretezésekor kicsúszott
 	stamp_fx.position = Vector2(340, 160)
 	stamp_fx.size = Vector2(600, 140)
 	stamp_fx.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -922,7 +921,6 @@ func _decide(key: String, reason := "E") -> void:
 	env.flashlight_pos = null
 	var decided := ch
 	_stamp_fx(key)
-	Input.vibrate_handheld(80)
 	await get_tree().create_timer(0.9).timeout
 	if not twins.is_empty() and _twin_step < twins.size() - 1:
 		# csoport (ikrek, Kórus): egyenként döntesz; minden tag a róla hozott döntés szerint megy el
@@ -1394,6 +1392,7 @@ func _tool_breath() -> void:
 		return
 	var mouth := visitor.mouth_global_position()
 	var b = tells_now.get("breath", true)
+	Sfx.play("exhale", -9.0, 0.06)  # halkan, az üveg túloldaláról
 	if not env.heater_lit:
 		_say("", "Közel hajol, és az üvegre lehel. Az üveg nem párásodik… A kályha kialudt, bent is túl hideg van.")
 	else:
@@ -1460,6 +1459,8 @@ func _on_prop(name: String) -> void:
 		"heater":
 			if not env.heater_lit:
 				env.heater_lit = true
+				Sfx.play("lighter_click", 0.0, 0.08)
+				get_tree().create_timer(0.12).timeout.connect(func(): Sfx.play("flame_hiss", -2.0, 0.04))
 				_say("", "Újra begyújtod a kályhát. Lassan melegszik.")
 			else:
 				_say("", "A kályha ég. Petróleumszag.")
@@ -1548,5 +1549,45 @@ func _stamp_fx(key: String) -> void:
 	var tw := create_tween()
 	tw.tween_property(stamp_fx, "modulate:a", 1.0, 0.08)
 	tw.parallel().tween_property(stamp_fx, "scale", Vector2.ONE, 0.12)
+	tw.tween_callback(_stamp_impact.bind(key))  # a csapás pillanata: hang, rezgés, rázkódás, tinta
 	tw.tween_interval(0.7)
 	tw.tween_property(stamp_fx, "modulate:a", 0.0, 0.4)
+
+
+## A pecsét lecsap: tompa ütés, döntésenként más rezgés, a fülke 3 px-et rándul (0,15 mp),
+## a felirat körül a tinta szétterül.
+func _stamp_impact(key: String) -> void:
+	Sfx.play("stamp_thud", 0.0, 0.05)
+	match key:
+		"let_in":
+			Input.vibrate_handheld(40)
+		"return":
+			Input.vibrate_handheld(80)
+		"isolate":  # három ütés: rövid, rövid, hosszú
+			Input.vibrate_handheld(40)
+			get_tree().create_timer(0.1).timeout.connect(func(): Input.vibrate_handheld(40))
+			get_tree().create_timer(0.2).timeout.connect(func(): Input.vibrate_handheld(120))
+	var sh := create_tween()
+	for off in [Vector2(3, 2), Vector2(-2, -1), Vector2(1, -2), Vector2.ZERO]:
+		sh.tween_property(self, "position", off, 0.0375)
+	var col: Color = stamp_fx.get_theme_color("font_color")
+	var font := stamp_fx.get_theme_font("font")
+	var ts := font.get_multiline_string_size(stamp_fx.text, HORIZONTAL_ALIGNMENT_CENTER, -1, 64) + Vector2(48, 24)
+	var ink := Panel.new()
+	var isb := StyleBoxFlat.new()
+	isb.bg_color = Color(0, 0, 0, 0)
+	isb.border_color = Color(col.r, col.g, col.b, 0.5)
+	isb.set_border_width_all(6)
+	isb.set_corner_radius_all(4)
+	ink.add_theme_stylebox_override("panel", isb)
+	ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ink.size = ts
+	ink.position = stamp_fx.position + (stamp_fx.size - ts) / 2.0
+	ink.pivot_offset = ts / 2.0
+	ink.rotation = stamp_fx.rotation
+	add_child(ink)
+	move_child(ink, stamp_fx.get_index())  # a felirat mögé
+	var it := ink.create_tween().set_parallel()
+	it.tween_property(ink, "scale", Vector2(1.12, 1.18), 0.15).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	it.tween_property(ink, "modulate:a", 0.0, 0.15)
+	it.chain().tween_callback(ink.queue_free)
