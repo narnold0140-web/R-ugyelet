@@ -86,7 +86,7 @@
       "hint": "The card was stamped somewhere dry. Yet it is soaked through, from the inside.",
       "outcomes": {
         "let_in": "RADIO: Mrs Halász Mihály, Juliska, sixty-four, a resident of Röszke, baked strudel at dawn today. Neighbours say the whole street smells of it. No one has seen Juliska since. Uncle Mihály sits at the gate and greets everyone who passes.",
-        "return": "The Fog took him. At dawn the water carried the skiff ashore, empty. Every evening since, Juliska puts a lantern in the window.",
+        "return": "The Fog took him. At dawn the water carried the skiff ashore, empty. In the evening Juliska put a lantern in the window. In the morning it was still burning.",
         "isolate": "TRANSCRIPT: RECEIVED"
       },
       "special": {
@@ -225,7 +225,7 @@
       },
       "hint": "Too precise, but schoolteachers are like that. Every other sign is clean.",
       "outcomes": {
-        "let_in": "RADIO: The pupils of the Röszke school sat a test today. Miss Kardos marked strictly. No one was surprised.",
+        "let_in": "RADIO: The pupils of the Röszke school are sitting a test today. Miss Kardos is as exact as ever. No one is surprised.",
         "return": "At dawn a red scarf was found in the reeds. Lessons at the Röszke school were cancelled today. At first the children were glad.",
         "isolate": "TRANSCRIPT: RECEIVED"
       },
@@ -280,7 +280,7 @@
       },
       "hint": "He has no papers. By the rules he should be turned back. By the rules.",
       "outcomes": {
-        "let_in": "RADIO: A small boy has been placed in the Röszke children's home for the time being. He does not speak. He sits at the window all day, counting.",
+        "let_in": "RADIO: A small boy has been placed in the Röszke children's home for the time being. He does not speak. He has sat at the window since dawn, counting.",
         "return": "For a long time you heard him counting in the fog. Somewhere around two hundred he fell silent.",
         "isolate": "TRANSCRIPT: RECEIVED"
       },
@@ -824,7 +824,7 @@
         "cat": "hiss"
       },
       "outcomes": {
-        "let_in": "RADIO: Novák Edit, seamstress, handed in her piecework at the Szeged Clothing Factory collection point this morning. She did not speak of her sister.",
+        "let_in": "RADIO: Novák Edit, seamstress, sat at her machine this Sunday morning too. She did not speak of her sister.",
         "return": "Edit's voice came out of the fog, calling her sister's name. After a while she stopped.",
         "isolate": "TRANSCRIPT: RECEIVED. At the back door Edit looked back at her sister once more."
       },
@@ -2978,7 +2978,7 @@
       },
       "hint": "Human. Her register shows who has already died once.",
       "outcomes": {
-        "let_in": "RADIO: Röszke Village Council announces that the exchange of identity cards is temporarily suspended.",
+        "let_in": "RADIO: Röszke Village Council announces that the exchange of identity cards will continue. Mrs Szabó Béla receives the public again from this morning.",
         "return": "A sheet of paper drifted back out of the fog to the barrier: a page torn from the register. There were only names on it.",
         "isolate": "TRANSCRIPT: RECEIVED. The next day a new clerk sat in the council house. She signed with the same signature."
       },
@@ -3439,7 +3439,7 @@
       },
       "hint": "No one knows for certain. Just as with Vida. Whatever you believe about Vida is true of her as well.",
       "outcomes": {
-        "let_in": "RADIO: In the evenings a woman from Szeged sits in the Röszke tavern, across from a man in uniform. Neither of them drinks.",
+        "let_in": "RADIO: Last night a woman from Szeged sat in the Röszke tavern across from a man in uniform. Neither of them drank.",
         "return": "In the fog two figures stood on the dyke, a few paces apart. By morning they were gone.",
         "isolate": "TRANSCRIPT: RECEIVED. That night there was laughter behind the back door. For the first time since you came."
       },
@@ -3464,7 +3464,34 @@
         "shadow": "late",
         "uv": "dry",
         "cat": "purr"
-      }
+      },
+      "outcome_variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "vida_ferenc",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "RADIO: Last night a woman from Szeged sat alone in the Röszke tavern, in front of two glasses."
+        },
+        {
+          "decision": "let_in",
+          "if": [
+            {
+              "char": "vida_ferenc",
+              "decision": "let_in"
+            },
+            {
+              "hasonmas": "vida_ferenc",
+              "is": false
+            }
+          ],
+          "text": "RADIO: Last night a woman from Szeged sat in the Röszke tavern across from a man in uniform. He drank spritzers and laughed too loudly."
+        }
+      ]
     },
     {
       "id": "bodo_andras",
@@ -3547,7 +3574,20 @@
         ],
         "stamp": "DECLARED MISSING 1977. 10. 30."
       },
-      "lamp_line": "A man with a lamp led me out of the fog. He said my boy was here."
+      "lamp_line": "A man with a lamp led me out of the fog. He said my boy was here.",
+      "outcome_variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "tucsok",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "RADIO: A barefoot man was seen walking towards the dyke. By morning only his footprints remained in the frost."
+        }
+      ]
     },
     {
       "id": "uj_kezbesito",
@@ -3678,7 +3718,7 @@
       "outcomes": {
         "let_in": "In the morning two postmen walked through the village, one after the other, on the same round. Everyone got two letters. No one wrote back.",
         "return": "The postbag was left at the barrier. In the morning it was empty.",
-        "isolate": "TRANSCRIPT: RECEIVED. There was no post delivered in Röszke for two days."
+        "isolate": "TRANSCRIPT: RECEIVED. No post was delivered in Röszke that day."
       },
       "photo": [
         0.62,

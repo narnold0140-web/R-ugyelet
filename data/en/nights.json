@@ -18,9 +18,9 @@
         "Only persons holding a valid document may be let through.",
         "UV lamp: the ink of the stamp on a Double's document usually begins to run. The ink on a wet document may also run.",
         "The duty cat remains in the booth.",
-        "When turning back, the reason must be marked: A – no travel document, B – expired or invalid document, C – false or forged document, D – purpose of travel not confirmed, E – suspected Double, F – wanted or banished person.",
+        "When turning back, the reason must be marked: A – no travel document, B – expired or invalid document, C – false or forged document, E – suspected Double, F – wanted or banished person.",
         "Separate Inspection: compulsory for a wanted person. Advised in doubtful cases, where the documents are in order but the tests contradict them. Forbidden for a person reported missing or banished in the transcript. The night's quota is shown in the top line of the booth (Separate Inspection: N).",
-        "Where several reasons apply at once: wanted person – Separate Inspection; banished person – turn back (with any true reason; D and E are also accepted); person reported missing in the transcript – may be let through; document fault – turn back or Separate Inspection."
+        "Where several reasons apply at once: wanted person – Separate Inspection; banished person – turn back (with any true reason; E is also accepted); person reported missing in the transcript – may be let through; document fault – turn back or Separate Inspection."
       ],
       "letter": {
         "genuine": true,

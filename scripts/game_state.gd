@@ -36,7 +36,7 @@ var comfort := 0            ## Dagi simogatása (tompítja a bűntudatot)
 var cat_fed := false
 ## Visszairányítás okai (a valódi megtagadási okok mintájára)
 const REASONS := {"A": "nincs úti okmánya", "B": "lejárt vagy érvénytelen okmány",
-	"C": "hamis vagy hamisított okmány", "D": "az utazás célja nem igazolt", "E": "Hasonmás-gyanú",
+	"C": "hamis vagy hamisított okmány", "E": "Hasonmás-gyanú",
 	"F": "körözött vagy kitiltott személy"}
 
 var decisions := {}
@@ -451,9 +451,10 @@ func true_reasons(ch: Dictionary) -> Array:
 	return out
 
 
-## D (az utazás célja nem igazolt) és E (Hasonmás-gyanú): mérlegelésen alapuló okok, az Ügyelet nem
-## ellenőrizheti, ezért visszairányításnál mindig elfogadottak (a szabad döntésnél eddig is azok voltak).
-const JUDGEMENT_REASONS := ["D", "E"]
+## E (Hasonmás-gyanú): mérlegelésen alapuló ok (a próbák alapján), az Ügyelet nem ellenőrizheti,
+## ezért visszairányításnál mindig elfogadott. (A korábbi D – „az utazás célja nem igazolt” – semmihez
+## nem kötődött, ezért kivettük; a régi mentésekben E-nek számít.)
+const JUDGEMENT_REASONS := ["E"]
 
 
 ## Döntési rangsor: az első érvényes szabály dönt. Visszaadja a szabálysértés átirat-sorát,
@@ -519,7 +520,7 @@ func decide(ch: Dictionary, d: Decision, reason := "E", advance := true) -> Stri
 				guilt += 1  # a Köd nem nézi a papírt
 			reasons[ch.id] = reason
 			var wrong := broke == tr("AZ INDOKLÁS NEM FELEL MEG A TÉNYEKNEK")
-			pending_telex.append(tr("VISSZAIRÁNYÍTVA %s – %s%s") % [name_up, tr(REASONS[reason]).to_upper(),
+			pending_telex.append(tr("VISSZAIRÁNYÍTVA %s – %s%s") % [name_up, tr(REASONS.get(reason, REASONS.E)).to_upper(),
 				"\n" + broke if wrong else ""])
 			if wrong:
 				broke = "-"
@@ -872,8 +873,38 @@ func mark_radio_read() -> void:
 	changed.emit()
 
 
-func log_letter(title: String, text: String, genuine: bool) -> void:
-	letters_log.append({"title": title, "text": text, "genuine": genuine})
+func log_letter(title: String, text: String, genuine: bool, n := -1) -> void:
+	letters_log.append({"title": title, "text": text, "genuine": genuine, "night": night if n < 0 else n})
+
+
+## Ha a mentést más nyelven töltöd be, a naplók szövege az aktuális nyelven épül újra (csak egy
+## nyelv látszódjon): a levelek az éjszakájukból, a rádióhírek a tegnapi döntésekből. A rutin-
+## forgalmazás szövege nem állítható vissza (véletlen), ezért annak csak a recsegése marad.
+func _relocalize_logs() -> void:
+	var keep_night := night
+	for l in letters_log:
+		if not l.has("night"):
+			continue
+		night = int(l.night)
+		var lt := letter_for_night()
+		if not lt.is_empty():
+			l.text = lt.text
+		l.title = tr("Levél anyádtól – ") + date_for_day(int(nights[night - 1].day))
+	night = keep_night
+	for day in radio_log:
+		var n := int(day.night)
+		day.date = date_for_day(int(nights[clampi(n - 1, 0, nights.size() - 1)].day))
+		var news := []
+		for id in decisions:
+			var c: Dictionary = characters.get(id, {})
+			if c.is_empty() or int(c.get("night", 0)) != n - 1:
+				continue
+			var t := outcome_text(c, String(decisions[id]))
+			if t != "" and t != "ENDING":
+				news.append_array(split_news([{"name": c.name, "text": t}]).radio)
+		day.news = news
+		if not (day.chatter as Array).is_empty():
+			day.chatter = [[tr("…recsegés…")]]
 
 
 ## Rutin-forgalmazás a generátorból: hívó, hívott, üzenet.
@@ -969,7 +1000,7 @@ func truth_lines() -> PackedStringArray:
 			what += " " + String(complication_types[cp.type].truth).replace("{detail}", String(cp.detail))
 		var verb: String = verbs[decisions[id]]
 		if reasons.has(id):
-			verb += " (%s)" % tr(REASONS[reasons[id]])
+			verb += " (%s)" % tr(REASONS.get(reasons[id], REASONS.E))
 		out.append(tr("%d. éj · %s: %s. %s") % [int(c.night), c.name, verb, what])
 	return out
 
@@ -1202,6 +1233,7 @@ func save(slot := "auto") -> void:
 		"pending_news": pending_news, "tutorial_seen": tutorial_seen,
 		"reasons": reasons, "pending_telex": pending_telex,
 		"seed": seed_value, "rng_state": rng.state, "radio_log": radio_log, "letters_log": letters_log,
+		"lang": lang,
 		"heard_specials": heard_specials, "inspection_at": inspection_at,
 		"inspection_left": inspection_left, "inspection_ok": inspection_ok,
 		"night_started": night_started, "cat_fed": cat_fed, "flags": flags,
@@ -1302,6 +1334,9 @@ func load_save(slot := "") -> bool:
 	pending_news = d.get("pending_news", [])
 	tutorial_seen = d.get("tutorial_seen", {})
 	reasons = d.get("reasons", {})
+	for rid in reasons:  # a régi D ok helyett E
+		if not REASONS.has(String(reasons[rid])):
+			reasons[rid] = "E"
 	pending_telex = d.get("pending_telex", [])
 	roll(int(d.get("seed", randi())))
 	if d.has("rng_state"):
@@ -1322,6 +1357,8 @@ func load_save(slot := "") -> bool:
 	inspections_total = int(d.get("inspections_total", 0))
 	inspections_ok = int(d.get("inspections_ok", 0))
 	last_inspection = ""
+	if String(d.get("lang", "hu")) != lang:
+		_relocalize_logs()
 	changed.emit()
 	return true
 

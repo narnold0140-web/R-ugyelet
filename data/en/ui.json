@@ -149,7 +149,6 @@
  "nincs úti okmánya": "no travel document",
  "lejárt vagy érvénytelen okmány": "expired or invalid document",
  "hamis vagy hamisított okmány": "false or forged document",
- "az utazás célja nem igazolt": "purpose of travel not proven",
  "Hasonmás-gyanú": "suspected Double",
  "körözött vagy kitiltott személy": "wanted or banished person",
  "elindul a falu felé": "sets off towards the village",
@@ -168,5 +167,12 @@
  "Vissza": "Back",
  "Automatikus": "Autosave",
  "%s. hely": "Slot %s",
- "Nyelv / Language": "Nyelv / Language"
+ "Nyelv / Language": "Nyelv / Language",
+ "Nyelv": "Language",
+ "Válassz nyelvet": "Choose your language",
+ "Odaadom": "I'll give it",
+ "Elveszi a lámpádat, és a sajátját a kezedbe adja. A fülke elsötétül. Az ő lámpája nem világít, csak meleg.": "He takes your lamp and puts his own in your hand. The booth goes dark. His lamp gives no light, only warmth.",
+ "„Akkor én sem engedem le az enyémet.” A lámpája tovább ég.": "“Then I won't lower mine either.” His lamp burns on.",
+ "HAJNAL": "DAWN",
+ "…recsegés…": "…crackle…"
 }

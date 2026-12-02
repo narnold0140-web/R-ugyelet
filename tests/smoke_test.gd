@@ -185,7 +185,7 @@ func _run() -> void:
 	var cases := [
 		[{"kardos_ilona": {"type": "eltunt", "detail": ""}}, "lejart", "let_in", "E", 0, "eltűnt + lejárt irat, beléptetve: szabályos"],
 		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "lejart", "return", "B", 0, "kitiltott + lejárt irat, B ok: szabályos"],
-		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "return", "D", 0, "kitiltott, D ok: mérlegelési ok, elfogadott"],
+		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "return", "E", 0, "kitiltott, E ok: mérlegelési ok, elfogadott"],
 		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "return", "A", 1, "kitiltott, hamis A ok: szabálysértés"],
 		[{"kardos_ilona": {"type": "elfogato", "detail": ""}}, "", "let_in", "E", 1, "körözött beléptetve: szabálysértés"],
 		[{"kardos_ilona": {"type": "lejart", "detail": ""}}, "", "let_in", "E", 1, "irathibás beléptetve: szabálysértés"],
@@ -193,7 +193,7 @@ func _run() -> void:
 		[{"kardos_ilona": {"type": "lejart", "detail": ""}}, "", "return", "C", 1, "irathiba, C ok hamisítás nélkül: szabálysértés"],
 		[{"kardos_ilona": {"type": "eltunt", "detail": ""}}, "", "isolate", "E", 1, "eltűnt elkülönítve: szabálysértés"],
 		[{"kardos_ilona": {"type": "kitiltas", "detail": ""}}, "", "isolate", "E", 1, "kitiltott elkülönítve: szabálysértés"],
-		[{}, "", "return", "D", 0, "szabad döntés, D ok: szabályos"],
+		[{}, "", "return", "E", 0, "szabad döntés, E ok: szabályos"],
 		[{}, "", "isolate", "E", 0, "szabad elkülönítés: szabályos"],
 	]
 	for cs in cases:
@@ -256,10 +256,10 @@ func _run() -> void:
 	gs.decide(mo, gs.Decision.LET_IN)
 	check(gs.violations == 0 and " ".join(gs.pending_telex).contains("MN 7412"), "Molnár: igazat mondtál, beengedted → jelentés, új vétség nincs (Ádám már számított)")
 	gs.reset(); _no_random(gs); gs.decisions = {"feher_adam": "let_in"}
-	gs.decide(mo, gs.Decision.RETURN, "D")
+	gs.decide(mo, gs.Decision.RETURN, "E")
 	check(gs.violations == 1 and " ".join(gs.pending_telex).contains("AKADÁLYOZVA"), "Molnár: Ádám beengedve, Molnár visszaküldve → +1")
 	gs.reset(); _no_random(gs); gs.decisions = {"feher_adam": "isolate"}
-	gs.decide(mo, gs.Decision.RETURN, "D")
+	gs.decide(mo, gs.Decision.RETURN, "E")
 	check(gs.violations == 0, "Molnár: Ádám elkülönítve, Molnár visszaküldve → 0")
 	var lie_seen := {}
 	for sd in 12:
@@ -268,6 +268,7 @@ func _run() -> void:
 		lie_seen[gs.violations] = true
 	check(lie_seen.has(0) and lie_seen.has(2), "Molnár: hazugság után a seedtől függően 0 vagy +2 (%s)" % str(lie_seen.keys()))
 
+	check(not gs.REASONS.has("D") and gs.REASONS.size() == 5, "a D ok (utazás célja) nincs a választható okok között")
 	# Kohézió: a szövegek a többi döntéshez és a kilétekhez igazodnak (docs/KOHEZIO_JELENTES.md)
 	gs.reset(); _no_random(gs)
 	gs.decisions = {"halasz_mihaly": "return", "juliska": "let_in"}

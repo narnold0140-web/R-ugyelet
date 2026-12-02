@@ -18,9 +18,9 @@
         "Csak érvényes irattal rendelkező személy léptethető be.",
         "UV-lámpa: a Hasonmás iratán a pecsét tintája rendszerint futni kezd. Nedves irat tintája is futhat.",
         "A szolgálati macska a fülkében tartózkodik.",
-        "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, D – az utazás célja nem igazolt, E – Hasonmás-gyanú, F – körözött vagy kitiltott személy.",
+        "Visszairányításkor az okot meg kell jelölni: A – nincs úti okmánya, B – lejárt vagy érvénytelen okmány, C – hamis vagy hamisított okmány, E – Hasonmás-gyanú, F – körözött vagy kitiltott személy.",
         "Elkülönített Ellenőrzés: körözött személy esetén kötelező. Kétes esetben, ha az iratok rendben vannak, de a próbák ellentmondanak, javasolt. Az átiratban eltűntnek vagy kitiltottnak közölt személynél tilos. Az éjszakai keretet a fülke felső sora mutatja (Elkülönítés: N).",
-        "Ha több ok áll fenn egyszerre: körözött személy – Elkülönített Ellenőrzés; kitiltott személy – visszairányítás (bármely igaz okkal, a D és az E is elfogadott); az átiratban eltűntnek közölt személy – beléptethető; irathiba – visszairányítás vagy Elkülönített Ellenőrzés."
+        "Ha több ok áll fenn egyszerre: körözött személy – Elkülönített Ellenőrzés; kitiltott személy – visszairányítás (bármely igaz okkal, az E is elfogadott); az átiratban eltűntnek közölt személy – beléptethető; irathiba – visszairányítás vagy Elkülönített Ellenőrzés."
       ],
       "letter": {
         "genuine": true,

@@ -200,14 +200,14 @@ func _show_menu() -> void:
 		ends.add_theme_color_override("font_color", Color(0.75, 0.6, 0.4))
 		box.add_child(ends)
 	var lang_btn := Button.new()
-	lang_btn.text = "Nyelv / Language"
+	lang_btn.text = tr("Nyelv")
 	lang_btn.custom_minimum_size = Vector2(560, 60)
 	lang_btn.add_theme_font_size_override("font_size", 24)
 	lang_btn.pressed.connect(_show_language)
 	box.add_child(lang_btn)
 
 
-## Nyelvválasztó: az első induláskor a főmenü előtt, később a főmenü „Nyelv / Language” gombjáról.
+## Nyelvválasztó: az első induláskor a főmenü előtt, később a főmenü „Nyelv” gombjáról.
 ## A rendszer nyelvének megfelelő gomb van kiemelve (és fókuszban).
 func _show_language() -> void:
 	if menu:
@@ -233,7 +233,8 @@ func _show_language() -> void:
 	title.add_theme_color_override("font_color", Color(0.85, 0.15, 0.12))
 	box.add_child(title)
 	var sub := Label.new()
-	sub.text = "Válassz nyelvet  ·  Choose your language"
+	# az első induláskor még nincs választott nyelv: ott (és csak ott) mindkét nyelven kérdezünk
+	sub.text = tr("Válassz nyelvet") if GameState.lang_chosen else "Válassz nyelvet  ·  Choose your language"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 28)
 	box.add_child(sub)

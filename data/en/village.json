@@ -38,7 +38,7 @@
               "isolate"
             ]
           },
-          "text": "The house is locked. The skiff has been chained up on the bank."
+          "text": "The house is locked. The skiff stayed on the far bank. No one goes across for it."
         }
       ]
     },
@@ -138,14 +138,14 @@
       "place": "5 Posta Street, the Szűts house",
       "let_in": "At the Szűts house, wedding music plays at night. No one dances.",
       "return": "A bridal veil hangs on the barrier and does not dry.",
-      "isolate": "The post office is one postwoman short.",
+      "isolate": "The post office is one postwoman short. Szűts Kati's bag hangs on the peg.",
       "morning_return": "At the Szűts house the curtains were drawn all day."
     },
     "pap_lorinc": {
       "place": "Church Square, the parish house",
       "let_in": "On Sunday the priest says Mass for those, too, who have no one to pray to.",
       "return": "The church is locked. On Sunday the bell did not ring.",
-      "isolate": "The parish house window is dark. The sexton holds Mass as best he can.",
+      "isolate": "The parish house window is dark. The sexton opens the church. There is no Mass.",
       "complication": "The police came asking after them this morning as well.",
       "morning_let_in": "This morning the priest said Mass for those, too, who have no one to pray to.",
       "morning_return": "The church is locked. This morning the bell did not ring."
@@ -235,7 +235,8 @@
               "isolate"
             ]
           },
-          "text": "Aunt Juliska made it home. In the evenings she sits alone in the kitchen window, watching the road."
+          "text": "Aunt Juliska made it home. In the evenings she sits alone in the kitchen window, watching the road.",
+          "morning_text": "Aunt Juliska made it home. Last night she sat alone at the kitchen window, watching the road."
         }
       ]
     },
@@ -268,6 +269,21 @@
       "complication": "The police came asking after them this morning as well.",
       "morning_let_in": "Last night a woman from Szeged sat in the tavern across from a man in uniform. Neither of them drank.",
       "variants": [
+        {
+          "decision": "let_in",
+          "if": [
+            {
+              "char": "vida_ferenc",
+              "decision": "let_in"
+            },
+            {
+              "hasonmas": "vida_ferenc",
+              "is": false
+            }
+          ],
+          "text": "In the evenings a woman from Szeged sits in the tavern across from Vida. Vida drinks spritzers and laughs too loudly. The woman just watches.",
+          "morning_text": "Last night a woman from Szeged sat in the tavern across from Vida. Vida drank spritzers and laughed too loudly. The woman just watched."
+        },
         {
           "decision": "let_in",
           "if": {
@@ -374,7 +390,17 @@
       "place": "8 Petőfi Estate, Novák Erzsi",
       "let_in": "Two candles burn in the window, but a shadow moves beside only one of them.",
       "return": "Erzsi’s bed is made. No one sleeps in it.",
-      "isolate": "Erzsi’s coat hangs on the peg. No one asks where she has gone."
+      "isolate": "Erzsi’s coat hangs on the peg. No one asks where she has gone.",
+      "variants": [
+        {
+          "decision": "isolate",
+          "if": {
+            "char": "novak_edit",
+            "decision": "let_in"
+          },
+          "text": "Erzsi's coat hangs on the peg. Edit asks every neighbour whether they have seen her."
+        }
+      ]
     },
     "lukacs_andras": {
       "place": "5 Révész Street, your mother’s",

@@ -3,7 +3,7 @@
 ugyanazok a kulcsok, listahosszak, azonosítók, számok, dátumok és {helyőrzők}; csak a szövegek mások.
 Egy elgépelt azonosító vagy kihagyott sor különben csak angolul törne el. Hiba esetén 1-gyel lép ki (CI).
 Futtatás: python3 tools/check_translation.py [fájlnév ...]"""
-import json, os, re, sys
+import glob, json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 FILES = ["characters.json", "nights.json", "village.json", "complications.json", "radio.json",
@@ -108,6 +108,32 @@ if not sys.argv[1:]:
                 err(os.path.basename(p), f"nincs angol párja (data/en/ui.json): {k!r}")
             elif sorted(re.findall(r"%[sd]", k)) != sorted(re.findall(r"%[sd]", ui[k])):
                 err("ui.json", f"a %s/%d helyőrzők eltérnek: {k!r}")
+
+# Egynyelvűség: a kódban ne maradjon fordítás nélküli magyar (ékezetes) szöveg, mert az angol
+# játékban magyarul jelenne meg. Kivétel: tr()/translate() hívás, konstans (használatkor fordítjuk),
+# megjegyzés, {helyőrző}, nevek, és az első nyelvválasztó kétnyelvű kérdése.
+if not sys.argv[1:]:
+    ALLOW = {"Bakó Imre", "Szabó B.-né", "K. Tóthné", "Röszke", "Magyar",
+             "Válassz nyelvet  ·  Choose your language", "Kovács Kálmán"}
+    HUCH = re.compile(r"[áéíóöőúüűÁÉÍÓÖŐÚÜŰ]")
+    LIT = re.compile(r'"((?:[^"\\]|\\.)*)"')
+    for p in sorted(glob.glob(os.path.join(ROOT, "scripts", "*.gd"))):
+        depth = 0
+        for i, line in enumerate(open(p, encoding="utf-8"), 1):
+            code = line.split("##")[0]
+            code = re.sub(r"(^|\s)#\s.*$", "", code) if not code.lstrip().startswith("#") else ""
+            in_const = depth > 0 or code.lstrip().startswith("const ")
+            depth = max(0, depth + code.count("[") + code.count("{") - code.count("]") - code.count("}")) if in_const else 0
+            if in_const or not code.strip():
+                continue
+            for m in LIT.finditer(code):
+                t = m.group(1)
+                pre = code[max(0, m.start() - 26):m.start()]
+                if re.search(r"(\btr|translate)\($", pre) or t in ALLOW or not HUCH.search(PH.sub("", t)):
+                    continue
+                if t.startswith(("res://", "user://")) or code[m.end():m.end() + 1] == "]" and "[" in pre:
+                    continue
+                err(f"{os.path.basename(p)}:{i}", f"fordítás nélküli magyar szöveg: {t[:60]!r}")
 
 if errors:
     print("FORDÍTÁSI HIBA (%d):" % len(errors))

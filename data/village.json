@@ -38,7 +38,7 @@
               "isolate"
             ]
           },
-          "text": "A ház zárva. A ladikot láncra verték a parton."
+          "text": "A ház zárva. A ladik a túlparton maradt. Senki nem megy át érte."
         }
       ]
     },
@@ -138,14 +138,14 @@
       "place": "Posta utca 5., Szűtsék",
       "let_in": "Szűtséknél éjjel lakodalmi zene szól. Senki nem táncol.",
       "return": "Egy menyasszonyi fátyol lóg a sorompón, és nem szárad meg.",
-      "isolate": "A postán eggyel kevesebb a kézbesítő.",
+      "isolate": "A postán eggyel kevesebb a kézbesítő. Szűts Kati táskája a fogason lóg.",
       "morning_return": "Szűtséknél egész nap be volt húzva a függöny."
     },
     "pap_lorinc": {
       "place": "Templom tér, plébánia",
       "let_in": "A plébános vasárnap misét mond azokért is, akiknek nincs kihez imádkozniuk.",
       "return": "A templom zárva. Vasárnap nem szólt a harang.",
-      "isolate": "A plébánia ablaka sötét. A sekrestyés tartja a misét, ahogy tudja.",
+      "isolate": "A plébánia ablaka sötét. A sekrestyés kinyitja a templomot. Mise nincs.",
       "complication": "Reggel a rendőrség is kérdezősködött utána.",
       "morning_let_in": "A plébános reggel misét mondott azokért is, akiknek nincs kihez imádkozniuk.",
       "morning_return": "A templom zárva. Reggel nem szólt a harang."
@@ -235,7 +235,8 @@
               "isolate"
             ]
           },
-          "text": "Juliska néni hazaért. Esténként egyedül ül a konyhaablakban, és az utat nézi."
+          "text": "Juliska néni hazaért. Esténként egyedül ül a konyhaablakban, és az utat nézi.",
+          "morning_text": "Juliska néni hazaért. Este egyedül ült a konyhaablakban, és az utat nézte."
         }
       ]
     },
@@ -268,6 +269,21 @@
       "complication": "Reggel a rendőrség is kérdezősködött utána.",
       "morning_let_in": "Este egy szegedi asszony ült a kocsmában egy egyenruhás férfival szemben. Egyikük sem ivott.",
       "variants": [
+        {
+          "decision": "let_in",
+          "if": [
+            {
+              "char": "vida_ferenc",
+              "decision": "let_in"
+            },
+            {
+              "hasonmas": "vida_ferenc",
+              "is": false
+            }
+          ],
+          "text": "Esténként egy szegedi asszony ül a kocsmában Vidával szemben. Vida fröccsöt iszik, és túl hangosan nevet. Az asszony csak nézi.",
+          "morning_text": "Este egy szegedi asszony ült a kocsmában Vidával szemben. Vida fröccsöt ivott, és túl hangosan nevetett. Az asszony csak nézte."
+        },
         {
           "decision": "let_in",
           "if": {
@@ -374,7 +390,17 @@
       "place": "Petőfi telep 8., Novák Erzsi",
       "let_in": "Két gyertya ég az ablakban, de csak az egyik mellett mozog árnyék.",
       "return": "Erzsi ágya bevetve. Senki nem fekszik bele.",
-      "isolate": "Erzsi kabátja a fogason lóg. Senki nem kérdezi, hová lett."
+      "isolate": "Erzsi kabátja a fogason lóg. Senki nem kérdezi, hová lett.",
+      "variants": [
+        {
+          "decision": "isolate",
+          "if": {
+            "char": "novak_edit",
+            "decision": "let_in"
+          },
+          "text": "Erzsi kabátja a fogason lóg. Edit minden szomszédot megkérdez, látták-e."
+        }
+      ]
     },
     "lukacs_andras": {
       "place": "Révész utca 5., anyádnál",

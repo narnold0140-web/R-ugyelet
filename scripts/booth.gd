@@ -784,7 +784,7 @@ GONDOLJA MEG, KIRE HASZNÁLJA"))
 	Music.play("night_%d" % gs.night)  # a levél-zene a levéllapnál magától bejön (_on_page_music)
 	if not letter.is_empty():
 		var lt := tr("Levél anyádtól – ") + gs.date_string()
-		gs.log_letter(lt, letter.text, letter.genuine)
+		gs.log_letter(lt, letter.text, letter.genuine, gs.night)
 		pages.append({"style": Overlay.Style.LETTER, "title": lt, "text": letter.text, "genuine": letter.genuine})
 	var night_tx := gs.night_telex()
 	if gs.radio_silent():
@@ -989,7 +989,7 @@ func _decide(key: String, reason := "E") -> void:
 			"let_in":
 				_say("", tr("Felnyitod a sorompót. %s elindul a falu felé.") % decided.name)
 			"return":
-				_say("", tr("Visszairányítod (%s). %s megfordul, és belesétál a ködbe.") % [tr(gs.REASONS[reason]), decided.name])
+				_say("", tr("Visszairányítod (%s). %s megfordul, és belesétál a ködbe.") % [tr(gs.REASONS.get(reason, gs.REASONS.E)), decided.name])
 			"isolate":
 				_say("", tr("Kinyitod a hátsó ajtót. Bentről meleg, sárga fény árad. %s belép. Az ajtó becsukódik.") % decided.name)
 				env.door_flash()
@@ -1083,7 +1083,7 @@ func _ask_lamp() -> void:
 	_lamp_panel.position = Vector2(470, 320)
 	_lamp_panel.add_theme_constant_override("separation", 8)
 	add_child(_lamp_panel)
-	for opt in [["Odaadom", true], [tr("Nem adom"), false]]:
+	for opt in [[tr("Odaadom"), true], [tr("Nem adom"), false]]:
 		var b := Button.new()
 		b.text = opt[0]
 		b.custom_minimum_size = Vector2(340, 70)
@@ -1099,9 +1099,9 @@ func lamp_choice(give: bool) -> void:
 	if give:
 		GameState.flags["lamp_traded"] = true
 		env.dark_overlay.visible = true
-		_say("Bakó Imre", "Elveszi a lámpádat, és a sajátját a kezedbe adja. A fülke elsötétül. Az ő lámpája nem világít, csak meleg.")
+		_say("Bakó Imre", tr("Elveszi a lámpádat, és a sajátját a kezedbe adja. A fülke elsötétül. Az ő lámpája nem világít, csak meleg."))
 	else:
-		_say("Bakó Imre", "„Akkor én sem engedem le az enyémet.” A lámpája tovább ég.")
+		_say("Bakó Imre", tr("„Akkor én sem engedem le az enyémet.” A lámpája tovább ég."))
 
 
 ## Ellenőrzés alatt az Ügyelet szárazon reagál a rádióban.
@@ -1205,7 +1205,7 @@ Felfedezett befejezések: %d / %d
 		return
 	_say("", tr("Hajnalodik. A Köd visszahúzódik a folyóra."))
 	await _wait_read()
-	overlay.show_pages([{"style": Overlay.Style.TITLE, "title": "HAJNAL", "text": tr("A szolgálat véget ért.")}])
+	overlay.show_pages([{"style": Overlay.Style.TITLE, "title": tr("HAJNAL"), "text": tr("A szolgálat véget ért.")}])
 	await overlay.finished
 	gs.next_night()
 	start_night()

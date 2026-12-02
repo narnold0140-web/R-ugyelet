@@ -86,7 +86,7 @@
       "hint": "Az irat száraz helyen lett bélyegezve, mégis átázott, belülről.",
       "outcomes": {
         "let_in": "RÁDIÓ: Halász Mihályné, Juliska, hatvannégy éves röszkei lakos ma hajnalban rétest sütött. A szomszédok szerint az egész utca rétesillatú. Juliskát azóta senki nem látta. Mihály bácsi a kapuban ül, és köszön mindenkinek.",
-        "return": "A Köd elnyelte. Hajnalban a ladikot üresen sodorta partra a víz. Juliska azóta is minden este kiteszi a lámpást az ablakba.",
+        "return": "A Köd elnyelte. Hajnalban a ladikot üresen sodorta partra a víz. Juliska este kitette a lámpást az ablakba. Reggel is ott égett.",
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "special": {
@@ -225,7 +225,7 @@
       },
       "hint": "Túl pontos, de a tanítónők ilyenek. Minden más jel tiszta.",
       "outcomes": {
-        "let_in": "RÁDIÓ: A röszkei iskolában ma dolgozatot írtak. Kardos tanárnő szigorúan pontozott. Senki nem csodálkozott.",
+        "let_in": "RÁDIÓ: A röszkei iskolában ma dolgozatot íratnak. Kardos tanárnő pontos, mint mindig. Senki nem csodálkozik.",
         "return": "Hajnalban a nádasban egy piros sálat találtak. A röszkei iskolában ma elmaradt az óra. A gyerekek először örültek.",
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
@@ -280,7 +280,7 @@
       },
       "hint": "Nincs irata. A szabály szerint vissza kellene küldeni. A szabály szerint.",
       "outcomes": {
-        "let_in": "RÁDIÓ: Egy kisfiút ideiglenesen a röszkei gyermekotthonban helyeztek el. Nem beszél. Egész nap az ablakban ül, és számol.",
+        "let_in": "RÁDIÓ: Egy kisfiút ideiglenesen a röszkei gyermekotthonban helyeztek el. Nem beszél. Hajnal óta az ablakban ül, és számol.",
         "return": "Sokáig hallottad, ahogy számol a ködben. Valahol kétszáz körül hallgatott el.",
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
@@ -824,7 +824,7 @@
         "cat": "hiss"
       },
       "outcomes": {
-        "let_in": "RÁDIÓ: Novák Edit varrónő reggel leadta a bedolgozói munkát a Szegedi Ruhagyár gyűjtőjén. A testvéréről nem beszélt.",
+        "let_in": "RÁDIÓ: Novák Edit varrónő vasárnap reggel is a gép mellett ült. A testvéréről nem beszélt.",
         "return": "A ködből Edit hangja hallatszott, a testvére nevét kiabálta. Egy idő után abbahagyta.",
         "isolate": "ÁTIRAT: ÁTVÉVE. Edit a hátsó ajtóban még visszanézett a testvérére."
       },
@@ -2978,7 +2978,7 @@
       },
       "hint": "Ember. Az anyakönyvéből kiderül, ki halt meg már egyszer.",
       "outcomes": {
-        "let_in": "RÁDIÓ: A Röszkei Községi Tanács közli: az igazolványok cseréje átmenetileg szünetel.",
+        "let_in": "RÁDIÓ: A Röszkei Községi Tanács közli: az igazolványok cseréje folytatódik. Szabó Béláné ma délelőtt újra fogad ügyfeleket.",
         "return": "A ködből egy papírlap szállt vissza a sorompóig: az anyakönyv egy kitépett oldala. Csak nevek voltak rajta.",
         "isolate": "ÁTIRAT: ÁTVÉVE. Másnap a tanácsházán új ügyintéző ült. Ugyanazzal az aláírással írt alá."
       },
@@ -3439,7 +3439,7 @@
       },
       "hint": "Senki nem tudja biztosan. Ahogy Vidánál sem. Amit Vidáról gondolsz, az igaz rá is.",
       "outcomes": {
-        "let_in": "RÁDIÓ: Egy szegedi asszony esténként a röszkei kocsmában ül egy egyenruhás férfival szemben. Egyikük sem iszik.",
+        "let_in": "RÁDIÓ: Egy szegedi asszony tegnap este a röszkei kocsmában ült egy egyenruhás férfival szemben. Egyikük sem ivott.",
         "return": "A ködben két alak állt a gáton, néhány lépésre egymástól. Reggelre eltűntek.",
         "isolate": "ÁTIRAT: ÁTVÉVE. A hátsó ajtó mögül aznap éjjel nevetés hallatszott. Először, mióta itt vagy."
       },
@@ -3464,7 +3464,34 @@
         "shadow": "late",
         "uv": "dry",
         "cat": "purr"
-      }
+      },
+      "outcome_variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "vida_ferenc",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "RÁDIÓ: Egy szegedi asszony tegnap este egyedül ült a röszkei kocsmában, két pohár előtt."
+        },
+        {
+          "decision": "let_in",
+          "if": [
+            {
+              "char": "vida_ferenc",
+              "decision": "let_in"
+            },
+            {
+              "hasonmas": "vida_ferenc",
+              "is": false
+            }
+          ],
+          "text": "RÁDIÓ: Egy szegedi asszony tegnap este a röszkei kocsmában ült egy egyenruhás férfival szemben. A férfi fröccsöt ivott, és túl hangosan nevetett."
+        }
+      ]
     },
     {
       "id": "bodo_andras",
@@ -3547,7 +3574,20 @@
         ],
         "stamp": "ELTŰNTNEK NYILVÁNÍTVA 1977. 10. 30."
       },
-      "lamp_line": "Egy lámpás ember vezetett ki a ködből. Azt mondta, a fiam itt van."
+      "lamp_line": "Egy lámpás ember vezetett ki a ködből. Azt mondta, a fiam itt van.",
+      "outcome_variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "tucsok",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "RÁDIÓ: Egy mezítlábas férfit láttak a gát felé menni. Reggelre csak a lábnyomai maradtak a dérben."
+        }
+      ]
     },
     {
       "id": "uj_kezbesito",
@@ -3678,7 +3718,7 @@
       "outcomes": {
         "let_in": "Reggel két kézbesítő járta végig a falut, egymás után, ugyanazon a körön. Mindenki két levelet kapott. Senki nem válaszolt.",
         "return": "A levéltáska a sorompónál maradt. Reggel üres volt.",
-        "isolate": "ÁTIRAT: ÁTVÉVE. Röszkén két napig nem volt postai kézbesítés."
+        "isolate": "ÁTIRAT: ÁTVÉVE. Röszkén aznap nem volt postai kézbesítés."
       },
       "photo": [
         0.62,
