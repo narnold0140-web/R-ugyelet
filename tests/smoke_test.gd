@@ -742,21 +742,23 @@ func _run() -> void:
 	var cigi := booth.get_children().filter(func(n): return n is Button and n.text == "Cigi szünet")
 	check(cigi.size() == 1, "a felső gomb: Cigi szünet")
 	booth._open_menu()
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(1.2).timeout
 	check(booth.menu_panel != null and booth._menu_book.modulate.a > 0.95 and booth._menu_book.position.y == booth.BOOK.position.y, "a napló felcsúszva kinyílt")
+	check(booth._cig.lit and (booth._cig.smoke as CPUParticles2D).emitting and float(booth._cig.flame) < 0.01, "rágyújtás: a cigaretta ég, füstöl, a láng lehúzódott")
 	var nbox: VBoxContainer = booth._menu_book.get_children().filter(func(n): return n is VBoxContainer)[0]
 	check(String((nbox.get_child(1) as Label).text).contains("Szolgálati szám: %d" % gs.seed_value), "a napló fejlécében a szolgálati szám")
 	booth._save_slot("2", nbox.get_child(3))
 	check(nbox.get_child(3).has_meta("stamp"), "mentéskor IKTATVA bélyegző a sor mellett")
+	check(Sfx.last == "stamp_thud", "a bélyegzőnek hangja van")
 	booth._close_menu()
 	booth._open_menu()  # bezárás közben újra: visszafordul, nem lesz két napló
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(1.2).timeout
 	check(booth.get_children().filter(func(n): return n == booth.menu_panel).size() == 1 and not booth._menu_closing and booth._menu_book.modulate.a > 0.95, "gyors zárás-nyitás: egy napló, újra nyitva")
 	booth._close_menu()
 	await get_tree().create_timer(0.6).timeout
 	check(booth.menu_panel == null and not get_tree().paused, "a napló bezárult, a játék megy tovább")
 	booth._open_menu()
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(1.2).timeout
 	nbox = booth._menu_book.get_children().filter(func(n): return n is VBoxContainer)[0]
 	check(nbox.get_child(3).has_meta("stamp"), "újranyitáskor az IKTATVA bélyegző ott marad")
 	booth._close_menu()

@@ -251,6 +251,7 @@ func _open_menu() -> void:
 	Music.duck(true)  # szünetben halkabban szól a zene
 	if menu_panel and _menu_closing:
 		_menu_closing = false
+		_light_cigarette()  # az elnyomott cigarettára újra rágyújtasz
 		_menu_animate(true)
 		return
 	if menu_panel:
@@ -271,7 +272,7 @@ func _open_menu() -> void:
 	_menu_book.modulate.a = 0.0
 	_menu_book.draw.connect(_draw_book)
 	menu_panel.add_child(_menu_book)
-	_add_cigarette(_menu_book)
+	_add_cigarette(menu_panel)
 	var box := VBoxContainer.new()
 	box.position = Vector2(66, 34)
 	box.custom_minimum_size = Vector2(BOOK.size.x - 110, 0)
@@ -304,10 +305,16 @@ func _open_menu() -> void:
 	for c in box.get_children():
 		c.modulate.a = 0.0
 		var tw := c.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-		tw.tween_interval(0.12 + i * 0.08)
+		tw.tween_interval(0.37 + i * 0.08)  # a napló a láng után jön (+250 ms)
 		tw.tween_property(c, "modulate:a", 1.0, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		i += 1
-	_menu_animate(true)
+	_light_cigarette()
+	var later := menu_panel.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	later.tween_interval(0.25)
+	later.tween_callback(func():
+		if menu_panel and not _menu_closing:
+			Sfx.play("paper_rustle", -4.0)
+			_menu_animate(true))
 
 
 func _menu_animate(open: bool) -> void:
@@ -411,6 +418,29 @@ func _stamp_row(row: Control, sl: String, animate: bool) -> void:
 		tw.tween_property(st, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		tw.tween_property(st, "modulate:a", 1.0, 0.12)
 		Input.vibrate_handheld(40)
+		Sfx.play("stamp_thud", 0.0, 0.05)
+		if _menu_book:  # a napló megrezzen a csapástól: 2 px le, 80 ms
+			var by := _menu_book.position.y
+			var sh := _menu_book.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+			sh.tween_property(_menu_book, "position:y", by + 2.0, 0.04)
+			sh.tween_property(_menu_book, "position:y", by, 0.04)
+		# a tinta szétterül: halvány perem a lenyomat körül, 150 ms alatt kitágul és elhalványul
+		var ink := Panel.new()
+		var isb := StyleBoxFlat.new()
+		isb.bg_color = Color(0, 0, 0, 0)
+		isb.border_color = Color(0.7, 0.12, 0.1, 0.45)
+		isb.set_border_width_all(6)
+		ink.add_theme_stylebox_override("panel", isb)
+		ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ink.position = st.position
+		ink.size = st.size
+		ink.pivot_offset = st.size / 2.0
+		ink.rotation = st.rotation
+		row.add_child(ink)
+		var it := ink.create_tween().set_parallel().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		it.tween_property(ink, "scale", Vector2(1.12, 1.18), 0.15).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		it.tween_property(ink, "modulate:a", 0.0, 0.15)
+		it.chain().tween_callback(ink.queue_free)
 
 
 func _save_slot(sl: String, row: Control) -> void:
@@ -440,61 +470,152 @@ func _draw_book() -> void:
 	_menu_book.draw_line(Vector2(page.position.x + 40, page.position.y), Vector2(page.position.x + 40, page.end.y), Color(0.75, 0.25, 0.2, 0.55), 2.0)
 
 
-## Parázsló cigaretta a hamutartóban, a lap jobb alsó sarkában: lassan felszálló füst, pislákoló parázs.
-func _add_cigarette(book: Control) -> void:
+## A hamutartó a cigarettával a napló jobb alsó sarkánál (a lap alatt, az asztalon).
+## Állapot: ember (parázs fényereje), flame (láng 0..1), tilt (a „szívás” billenése), lit.
+var _cig := {}
+var _cig_opens := 0          ## hányszor gyújtottál rá (az 5. után már égő cigarettát veszel fel)
+
+
+func _add_cigarette(parent: Control) -> void:
 	var tray := Node2D.new()
-	tray.position = Vector2(BOOK.size.x - 92, BOOK.size.y - 70)
+	tray.position = BOOK.position + Vector2(BOOK.size.x - 92, BOOK.size.y - 70)
 	tray.process_mode = Node.PROCESS_MODE_ALWAYS
-	book.add_child(tray)
-	var tt := [0.0]
+	tray.z_index = 1
+	parent.add_child(tray)
+	_cig = {"tray": tray, "t": 0.0, "ember": 0.3, "flame": 0.0, "tilt": 0.0, "lit": false}
+	var tip := Vector2(28, 4)
 	tray.draw.connect(func():
 		tray.draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.45))
 		tray.draw_circle(Vector2(0, 30), 46, Color(0.32, 0.3, 0.28))
 		tray.draw_circle(Vector2(0, 30), 36, Color(0.18, 0.17, 0.16))
+		tray.draw_set_transform(Vector2(-30, 12), float(_cig.tilt))
+		tray.draw_line(Vector2.ZERO, Vector2(56, -8), Color(0.93, 0.9, 0.84), 7.0)  # cigaretta
+		tray.draw_line(Vector2.ZERO, Vector2(16, -2), Color(0.8, 0.6, 0.35), 7.0)  # füstszűrő
 		tray.draw_set_transform(Vector2.ZERO)
-		tray.draw_line(Vector2(-30, 12), Vector2(26, 4), Color(0.93, 0.9, 0.84), 7.0)  # cigaretta
-		tray.draw_line(Vector2(-30, 12), Vector2(-14, 10), Color(0.8, 0.6, 0.35), 7.0)  # füstszűrő
-		var ember := 0.75 + 0.25 * sin(tt[0] * 2.3) * sin(tt[0] * 0.9)
-		tray.draw_circle(Vector2(28, 4), 4.5, Color(1.0, 0.35 + 0.25 * ember, 0.1, 0.6 + 0.4 * ember)))
-	tray.set_process(true)
-	var smoke := CPUParticles2D.new()
-	smoke.process_mode = Node.PROCESS_MODE_ALWAYS
-	smoke.position = Vector2(30, 0)
-	smoke.amount = 26
-	smoke.lifetime = 4.0
-	smoke.direction = Vector2(0.15, -1)
-	smoke.spread = 8.0
-	smoke.gravity = Vector2(4, -6)
-	smoke.initial_velocity_min = 14.0
-	smoke.initial_velocity_max = 22.0
-	smoke.scale_amount_min = 5.0
-	smoke.scale_amount_max = 11.0
-	var grad := Gradient.new()
-	grad.set_color(0, Color(0.38, 0.38, 0.36, 0.55))
-	grad.set_color(1, Color(0.5, 0.5, 0.48, 0.0))
-	smoke.color_ramp = grad
-	var puff := GradientTexture2D.new()  # puha, kerek füstfolt (nem négyzet)
-	puff.width = 32
-	puff.height = 32
-	puff.fill = GradientTexture2D.FILL_RADIAL
-	puff.fill_from = Vector2(0.5, 0.5)
-	puff.fill_to = Vector2(1.0, 0.5)
+		var t: float = _cig.t
+		var flick := 0.75 + 0.25 * sin(t * 2.3) * sin(t * 0.9)
+		var e: float = float(_cig.ember) * (flick if _cig.lit else 1.0)
+		if e > 0.02:
+			tray.draw_circle(tip, 9.0 + 6.0 * e, Color(1.0, 0.5, 0.15, 0.12 * e))  # meleg fény
+			tray.draw_circle(tip, 4.5, Color(1.0, 0.3 + 0.3 * e, 0.1, 0.35 + 0.65 * e))
+		var f: float = _cig.flame
+		if f > 0.01:  # öngyújtó lángja: keskeny és magas (0,7 × 1,4)
+			var h := 14.0 * f
+			tray.draw_colored_polygon(PackedVector2Array([tip + Vector2(-4.2 * f, 2), tip + Vector2(0, -h * 1.4),
+				tip + Vector2(4.2 * f, 2)]), Color(1.0, 0.75, 0.3, 0.85 * f))
+			tray.draw_colored_polygon(PackedVector2Array([tip + Vector2(-2.0 * f, 2), tip + Vector2(0, -h * 0.8),
+				tip + Vector2(2.0 * f, 2)]), Color(1.0, 0.95, 0.75, 0.9 * f)))
+	var puff_tex := GradientTexture2D.new()  # puha, kerek füstfolt (nem négyzet)
+	puff_tex.width = 32
+	puff_tex.height = 32
+	puff_tex.fill = GradientTexture2D.FILL_RADIAL
+	puff_tex.fill_from = Vector2(0.5, 0.5)
+	puff_tex.fill_to = Vector2(1.0, 0.5)
 	var pg := Gradient.new()
 	pg.set_color(0, Color(1, 1, 1, 1))
 	pg.set_color(1, Color(1, 1, 1, 0))
-	puff.gradient = pg
-	smoke.texture = puff
-	smoke.scale_amount_min = 0.35
-	smoke.scale_amount_max = 0.8
+	puff_tex.gradient = pg
+	var grad := Gradient.new()
+	grad.set_color(0, Color(0.38, 0.38, 0.36, 0.55))
+	grad.set_color(1, Color(0.5, 0.5, 0.48, 0.0))
+	var smoke := _smoke_emitter(tip, 26, 4.0, 0.35, 0.8, puff_tex, grad)
+	smoke.emitting = false  # csak a rágyújtás után
 	tray.add_child(smoke)
+	var puff := _smoke_emitter(tip, 4, 2.5, 0.9, 1.4, puff_tex, grad)  # az első, sűrű pamacs
+	puff.one_shot = true
+	puff.explosiveness = 0.85
+	puff.emitting = false
+	tray.add_child(puff)
+	var sparks := CPUParticles2D.new()  # öngyújtó-szikrák
+	sparks.process_mode = Node.PROCESS_MODE_ALWAYS
+	sparks.position = tip
+	sparks.amount = 6
+	sparks.lifetime = 0.25
+	sparks.one_shot = true
+	sparks.explosiveness = 1.0
+	sparks.direction = Vector2(0, -1)
+	sparks.spread = 50.0
+	sparks.initial_velocity_min = 40.0
+	sparks.initial_velocity_max = 90.0
+	sparks.gravity = Vector2(0, 260)
+	sparks.scale_amount_min = 1.5
+	sparks.scale_amount_max = 2.5
+	var sg := Gradient.new()
+	sg.set_color(0, Color(1.0, 0.9, 0.4))
+	sg.set_color(1, Color(1.0, 0.4, 0.1, 0.0))
+	sparks.color_ramp = sg
+	sparks.emitting = false
+	tray.add_child(sparks)
+	_cig.smoke = smoke
+	_cig.puff = puff
+	_cig.sparks = sparks
 	var ticker := Timer.new()  # a parázs pislákolása (szünetben is)
-	ticker.wait_time = 0.05
+	ticker.wait_time = 0.033
 	ticker.process_mode = Node.PROCESS_MODE_ALWAYS
 	ticker.autostart = true
 	ticker.timeout.connect(func():
-		tt[0] += 0.05
+		_cig.t = float(_cig.t) + 0.033
 		tray.queue_redraw())
 	tray.add_child(ticker)
+
+
+func _smoke_emitter(at: Vector2, amount: int, life: float, smin: float, smax: float, tex: Texture2D, ramp: Gradient) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.process_mode = Node.PROCESS_MODE_ALWAYS
+	p.position = at + Vector2(2, -2)
+	p.amount = amount
+	p.lifetime = life
+	p.direction = Vector2(0.15, -1)
+	p.spread = 8.0
+	p.gravity = Vector2(4, -6)
+	p.initial_velocity_min = 14.0
+	p.initial_velocity_max = 22.0
+	p.scale_amount_min = smin
+	p.scale_amount_max = smax
+	p.texture = tex
+	p.color_ramp = ramp
+	return p
+
+
+## Rágyújtás: KATT (szikra, rezdülés) → a láng felcsap → a parázs felizzik, szisszenés → a láng lehúzódik,
+## a cigaretta visszabillen (szívás) → az első pamacs, utána a folyamatos füst. Az 5. megnyitástól
+## már égő cigarettát veszel fel: csak a kattanás és a felizzás marad.
+func _light_cigarette() -> void:
+	_cig_opens += 1
+	var light := _cig_opens >= 5
+	var tray: Node2D = _cig.tray
+	var tw := tray.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	Sfx.play("lighter_click", 0.0, 0.08)
+	Input.vibrate_handheld(20)
+	if not light:
+		(_cig.sparks as CPUParticles2D).restart()
+		tw.tween_method(func(v): _cig.flame = v, 0.0, 1.0, 0.08).set_ease(Tween.EASE_OUT)
+		tw.tween_callback(func(): Sfx.play("flame_hiss", -2.0, 0.04))
+		tw.parallel().tween_method(func(v): _cig.ember = v, 0.3, 1.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(0.04)
+		tw.tween_method(func(v): _cig.flame = v, 1.0, 0.0, 0.1).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_method(func(v): _cig.tilt = v, 0.0, -0.06, 0.12).set_trans(Tween.TRANS_SINE)
+		tw.tween_method(func(v): _cig.tilt = v, -0.06, 0.0, 0.18).set_trans(Tween.TRANS_SINE)
+	else:
+		tw.tween_method(func(v): _cig.ember = v, 0.3, 1.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(func():
+		_cig.lit = true
+		(_cig.puff as CPUParticles2D).restart()
+		if _cig_opens % 2 == 1:  # a kifújás minden második rágyújtásnál: ne legyen gépies
+			Sfx.play("exhale", -3.0, 0.05))
+	tw.tween_method(func(v): _cig.ember = v, 1.0, 0.75, 0.4).set_trans(Tween.TRANS_CUBIC)
+	tw.parallel().tween_callback(func(): (_cig.smoke as CPUParticles2D).emitting = true).set_delay(0.3)
+
+
+## Elnyomás bezáráskor: egy pamacs, a parázs kialszik, a füst elfogy.
+func _crush_cigarette() -> void:
+	if _cig.is_empty() or not is_instance_valid(_cig.tray):
+		return
+	(_cig.puff as CPUParticles2D).restart()
+	(_cig.smoke as CPUParticles2D).emitting = false
+	_cig.lit = false
+	var tw := (_cig.tray as Node2D).create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_method(func(v): _cig.ember = v, float(_cig.ember), 0.0, 0.15)
 
 
 func _close_menu() -> void:
@@ -503,6 +624,8 @@ func _close_menu() -> void:
 		get_tree().paused = false
 		return
 	_menu_closing = true
+	_crush_cigarette()
+	Sfx.play("paper_rustle", -6.0)
 	_menu_animate(false)
 
 

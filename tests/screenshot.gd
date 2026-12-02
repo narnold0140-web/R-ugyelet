@@ -159,6 +159,19 @@ func _ready() -> void:
 		booth.overlay._scroll_target = booth.overlay.max_scroll()  # a lap alja: a több okra vonatkozó szabály
 		booth.overlay._scroll = booth.overlay._scroll_target
 		await get_tree().create_timer(0.3).timeout
+	if mode == "cigi":  # rágyújtás képsorozat: <out>_1 … _4 (0,05 / 0,12 / 0,45 / 1,6 mp)
+		booth._open_menu()
+		var tprev := 0.0
+		var k := 1
+		for tt in [0.05, 0.12, 0.45, 1.6]:
+			await get_tree().create_timer(tt - tprev).timeout
+			tprev = tt
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(out.replace(".png", "_%d.png" % k))
+			k += 1
+		get_tree().paused = false
+		get_tree().quit()
+		return
 	if mode == "reason":
 		booth._ask_reason()
 		await get_tree().create_timer(0.3).timeout
