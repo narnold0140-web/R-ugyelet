@@ -159,6 +159,19 @@ func _ready() -> void:
 		booth.overlay._scroll_target = booth.overlay.max_scroll()  # a lap alja: a több okra vonatkozó szabály
 		booth.overlay._scroll = booth.overlay._scroll_target
 		await get_tree().create_timer(0.3).timeout
+	if mode == "cigiconfirm":  # foglalt hely felülírásának megerősítése a bélyegző mellett
+		GameState.save("2")
+		booth._open_menu()
+		await get_tree().create_timer(1.5).timeout
+		var nb: VBoxContainer = booth._menu_book.get_children().filter(func(n): return n is VBoxContainer)[0]
+		booth._save_slot("2", nb.get_child(3))
+		await get_tree().create_timer(0.3).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(out)
+		GameState.delete_all_saves()
+		get_tree().paused = false
+		get_tree().quit()
+		return
 	if mode == "cigi":  # rágyújtás képsorozat: <out>_1 … _4 (0,05 / 0,12 / 0,45 / 1,6 mp)
 		booth._open_menu()
 		var tprev := 0.0

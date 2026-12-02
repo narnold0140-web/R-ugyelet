@@ -296,7 +296,9 @@ func _open_menu() -> void:
 	var quit := _book_button("Kilépés a menübe")
 	quit.pressed.connect(func():
 		GameState.save("auto")
-		_close_menu()
+		# a fülke rögtön törlődik: a bezáró animáció vége (ami a szünetet feloldaná) már nem futna le
+		get_tree().paused = false
+		Music.duck(false)
 		quit_to_menu.emit())
 	box.add_child(quit)
 	# a lap sorai lépcsőzve, 80 ms-onként
@@ -370,8 +372,10 @@ func _save_row(sl: String) -> Control:
 	info.add_theme_color_override("font_color", Color(0.35, 0.32, 0.28))
 	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(info)
-	var note := Label.new()  # felülírás előtti megerősítés: Vida kézírása
-	note.position = Vector2(250, 44)
+	var note := Label.new()  # felülírás előtti megerősítés: Vida kézírása, az info sor helyén (a bélyegző előtt véget ér)
+	note.position = Vector2(10, 36)
+	note.size = Vector2(290, 28)
+	note.clip_text = true
 	note.add_theme_font_override("font", Overlay.hand_font("vida"))
 	note.add_theme_font_size_override("font_size", 20)
 	note.add_theme_color_override("font_color", Color(0.15, 0.2, 0.45))
@@ -446,13 +450,15 @@ func _save_slot(sl: String, row: Control) -> void:
 	var note: Label = row.get_meta("note")
 	if GameState.has_save(sl) and not row.has_meta("confirm"):
 		row.set_meta("confirm", true)
-		note.text = "Már van itt valami. Koppints újra, ha felülírod."
+		note.text = "Felülírod? Koppints újra."
 		note.visible = true
+		(row.get_meta("info") as Label).visible = false
 		return
 	GameState.save(sl)
 	if row.has_meta("confirm"):
 		row.remove_meta("confirm")
 	note.visible = false
+	(row.get_meta("info") as Label).visible = true
 	(row.get_meta("info") as Label).text = GameState.slot_info(sl)
 	_stamp_row(row, sl, true)
 

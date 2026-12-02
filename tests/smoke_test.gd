@@ -776,6 +776,15 @@ func _run() -> void:
 	booth._save_slot("2", nbox.get_child(3))
 	check(nbox.get_child(3).has_meta("stamp"), "mentéskor IKTATVA bélyegző a sor mellett")
 	check(Sfx.last == "stamp_thud", "a bélyegzőnek hangja van")
+	booth._save_slot("2", nbox.get_child(3))  # foglalt hely: megerősítést kér
+	var srow: Control = nbox.get_child(3)
+	var note: Label = srow.get_meta("note")
+	var st: Control = srow.get_meta("stamp")
+	var nw: float = note.get_theme_font("font").get_string_size(note.text, HORIZONTAL_ALIGNMENT_LEFT, -1, note.get_theme_font_size("font_size")).x
+	check(note.visible and not (srow.get_meta("info") as Label).visible and note.position.x + nw <= st.position.x - 4.0 and nw <= note.size.x,
+		"felülírás-megerősítés: a felirat a bélyegző előtt véget ér (%d ≤ %d)" % [note.position.x + nw, st.position.x])
+	booth._save_slot("2", srow)
+	check(not note.visible and (srow.get_meta("info") as Label).visible, "megerősítés után a mentés-adat újra látszik")
 	booth._close_menu()
 	booth._open_menu()  # bezárás közben újra: visszafordul, nem lesz két napló
 	await get_tree().create_timer(1.2).timeout
@@ -873,6 +882,20 @@ func _run() -> void:
 	check(gs.letters_log.size() >= 3, "anyád levelei a borítékban (%d)" % gs.letters_log.size())
 	check(gs.truth_lines().size() >= 24, "az igazság-oldal minden döntést felsorol (%d)" % gs.truth_lines().size())
 	check(not gs.has_save(), "a mentés törlődött a játék végén")
+
+	# Kilépés a menübe a Cigi szünetből: a főmenü nem marad szüneteltetve (a gombok működnek)
+	main._start(false)
+	await get_tree().create_timer(0.5).timeout
+	main.booth._open_menu()
+	await get_tree().create_timer(1.0).timeout
+	var qbox: VBoxContainer = main.booth._menu_book.get_children().filter(func(n): return n is VBoxContainer)[0]
+	var qbtn: Button = qbox.get_child(qbox.get_child_count() - 1)
+	check(qbtn.text == "Kilépés a menübe", "a napló utolsó gombja: Kilépés a menübe")
+	qbtn.pressed.emit()
+	await get_tree().create_timer(0.5).timeout
+	check(not get_tree().paused and main.menu != null and is_instance_valid(main.menu) and main.booth == null,
+		"kilépés után a főmenü él, a játék nincs szüneteltetve")
+	gs.delete_all_saves()
 
 	print("\n", "MINDEN RENDBEN" if failures == 0 else "%d HIBA" % failures)
 	get_tree().quit(1 if failures > 0 else 0)

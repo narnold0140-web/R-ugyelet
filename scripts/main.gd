@@ -117,6 +117,7 @@ func _make_theme() -> Theme:
 
 
 func _show_menu() -> void:
+	get_tree().paused = false  # biztonsági háló: a főmenü soha ne induljon szüneteltetve
 	if booth:
 		booth.queue_free()
 		booth = null
