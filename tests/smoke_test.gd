@@ -267,6 +267,29 @@ func _run() -> void:
 		lie_seen[gs.violations] = true
 	check(lie_seen.has(0) and lie_seen.has(2), "Molnár: hazugság után a seedtől függően 0 vagy +2 (%s)" % str(lie_seen.keys()))
 
+	# Kohézió: a szövegek a többi döntéshez és a kilétekhez igazodnak (docs/KOHEZIO_JELENTES.md)
+	gs.reset(); _no_random(gs)
+	gs.decisions = {"halasz_mihaly": "return", "juliska": "let_in"}
+	check(gs.village_line("juliska", true).contains("egyedül"), "Juliska reggel: ha Mihály nincs otthon, egyedül ül (a variáns a reggeli oldalon is)")
+	check(not gs.outcome_text(gs.characters.juliska, "let_in").contains("két árnyék"), "Juliska híre: két árnyék csak Mihállyal")
+	gs.decisions = {"korus": "return", "korus_agi": "let_in", "korus_bence": "let_in", "korus_csilla": "return"}
+	gs.flags = {"korus_reszben": true}
+	gs.seeded_hasonmas["korus_csilla"] = false
+	check(not " ".join(gs.returned_humans()).contains("Kórus"), "a visszaküldöttek listájában a csoport nem szerepel, csak a tag")
+	check(gs.village_line("korus").contains("szólam hiányzik"), "Kórus részben hazament: saját falusor")
+	var frs := " ".join(gs.ending_fragments("hajnal"))
+	check(not frs.contains("gyerekdal jön a gát felől"), "Kórus részben: a „mind elment” töredék nem jön")
+	gs.decisions = {"feher_adam": "isolate", "vida_ferenc": "let_in"}; gs.flags = {}
+	var tx6: String = gs.night_telex(6)
+	check(not tx6.contains("FEHÉR ÁDÁM") and tx6.contains("VIDA FERENC"), "6. átirat: a lezárt ügy (Ádám átadva) lekerül a körözési listáról")
+	gs.seeded_hasonmas["vida_ferenc"] = false
+	check(gs.outcome_text(gs.characters.vida_ferenc, "let_in").contains("az ő kézírásával"), "ember Vida: nem a Hasonmás-hír")
+	check(gs.tells(gs.characters.pinter_margit).breath == true, "ember Vida mellett Margit lehel")
+	gs.seeded_hasonmas["vida_ferenc"] = true
+	check(gs.tells(gs.characters.pinter_margit).breath == false, "Hasonmás Vida mellett Margit sem lehel (same_as)")
+	gs.decisions = {"anya": "return"}
+	check(not " ".join(gs.ending_pages("kicserelt_falu")).contains("Anyád nézi"), "kicserélt falu: visszaküldött anya nem terít otthon")
+
 	for c in gs.characters.values():
 		if c.get("visit", true) and c.id != "novak_ikrek":
 			check(c.get("behind_door", []).size() >= 2, "ajtó mögötti sorok: " + c.id) if c.get("behind_door", []).size() < 2 else null

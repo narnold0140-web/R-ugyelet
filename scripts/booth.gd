@@ -766,7 +766,7 @@ func start_night(resume := false) -> void:
 		var lt := "Levél anyádtól – " + gs.date_string()
 		gs.log_letter(lt, letter.text, letter.genuine)
 		pages.append({"style": Overlay.Style.LETTER, "title": lt, "text": letter.text, "genuine": letter.genuine})
-	var night_tx := String(nd.telex)
+	var night_tx := gs.night_telex()
 	if gs.radio_silent():
 		night_tx = ""  # az Ügyelet nincs: üres papír
 	elif gs.flags.get("megbizott", false):
@@ -857,7 +857,7 @@ func _build_questions() -> void:
 			# a válasz egy korábbi döntésedtől függhet ("if": egy feltétel vagy feltételek listája)
 			var conds: Array = q["if"] if q.get("if") is Array else ([q["if"]] if q.has("if") else [])
 			for cnd in conds:
-				if GameState.decisions.get(cnd.char, "") == cnd.decision:
+				if GameState._cond_ok(cnd):  # döntés, jelző, kilét, vagy "all": több együtt
 					ans = String(cnd.a)
 					break
 			# "if_flag": a válasz egy korábbi kérdésedtől függ; "sets": a kérdés jelzőt állít
@@ -1041,8 +1041,11 @@ func play_scene(sc: Dictionary) -> void:
 		_lamp_panel = null
 		var ch_opt: Dictionary = sc.choice[idx]
 		gs.guilt += int(ch_opt.get("guilt", 0))
+		var of := String(sc.get("village_of", "novak_edit"))
 		if ch_opt.has("village"):
-			gs.village_override[String(sc.get("village_of", "novak_edit"))] = String(ch_opt.village)
+			gs.village_override[of] = String(ch_opt.village)
+		if ch_opt.has("decision"):  # pl. Edit mégis a ködbe ment: a nyilvántartás is így tudja
+			gs.decisions[of] = String(ch_opt.decision)
 		_say("", String(ch_opt.say))
 		await _wait_read()
 	visitor.leave("return" if sc.has("choice") else "let_in")
@@ -1347,6 +1350,8 @@ func _tool_special() -> void:
 	var text := String(sp.text)
 	if sp.has("depends"):
 		text = String(sp.texts.get(gs.decisions.get(sp.depends, ""), sp.text))
+		if gs.flags.get(String(sp.depends) + "_reszben", false) and sp.texts.has("reszben"):
+			text = String(sp.texts.reszben)  # a csoport egy része hazament, a többi nem
 	var effect := String(sp.effect)
 	if sp.has("by_hasonmas") and ch.has("twins"):
 		for t in ch.twins:
@@ -1448,7 +1453,7 @@ func _on_prop(name: String) -> void:
 			for n in gs.night:
 				for r in gs.nights[n].rules:
 					rules.append("• " + String(r))
-			overlay.show_pages([{"style": Overlay.Style.TELEX, "title": "ÁTIRAT – " + gs.date_string(), "text": String(gs.night_data().telex)},
+			overlay.show_pages([{"style": Overlay.Style.TELEX, "title": "ÁTIRAT – " + gs.date_string(), "text": gs.night_telex()},
 				{"style": Overlay.Style.NEWS, "title": "SZABÁLYZAT – 2-es átkelő", "text": "\n".join(rules)}])
 		"radio":
 			_open_radio()

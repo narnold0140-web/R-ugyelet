@@ -85,7 +85,7 @@
       },
       "hint": "Az irat száraz helyen lett bélyegezve, mégis átázott, belülről.",
       "outcomes": {
-        "let_in": "RÁDIÓ: Halász Mihályné, Juliska, hetvenkét éves röszkei lakos szombaton rétest sütött. A szomszédok szerint a ház azóta is rétesillatú. Juliskát azóta senki nem látta. Mihály bácsi a kapuban ül, és köszön mindenkinek.",
+        "let_in": "RÁDIÓ: Halász Mihályné, Juliska, hatvannégy éves röszkei lakos ma hajnalban rétest sütött. A szomszédok szerint az egész utca rétesillatú. Juliskát azóta senki nem látta. Mihály bácsi a kapuban ül, és köszön mindenkinek.",
         "return": "A Köd elnyelte. Hajnalban a ladikot üresen sodorta partra a víz. Juliska azóta is minden este kiteszi a lámpást az ablakba.",
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
@@ -1022,7 +1022,7 @@
       },
       "hint": "Alig lehel párát, de hetven éve dohányzik. A többi jel tiszta, az irata viszont lejárt.",
       "outcomes": {
-        "let_in": "RÁDIÓ: Bíró Rozália jövő karácsonykor lesz nyolcvanéves. Azt üzeni a 2-es átkelőnek: „Köszönöm a tüzet, kölyök.”",
+        "let_in": "RÁDIÓ: Bíró Rozália idén karácsonykor lesz hetvenkilenc éves. Azt üzeni a 2-es átkelőnek: „Köszönöm a tüzet, kölyök.”",
         "return": "A ködből még sokáig köhögés hallatszott. Aztán egy öngyújtó kattant, egyszer, kétszer.",
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
@@ -1601,7 +1601,7 @@
             {
               "char": "pap_lorinc",
               "decision": "let_in",
-              "a": "A plébános úr miséje után indultam el, egyenesen a templomtól."
+              "a": "A plébános úr épp most ment el mellettem a gáton. Ő mondta, hogy siessek."
             },
             {
               "char": "pap_lorinc",
@@ -1632,7 +1632,7 @@
       },
       "hint": "Ha a halászt beengedted, Juliska néni már nem Juliska néni.",
       "outcomes": {
-        "let_in": "Juliska néni hazaért a Révész utcába. Este a szomszédok két árnyékot láttak a konyhaablakban.",
+        "let_in": "Juliska néni hazaért a Révész utcába. Este sokáig égett a lámpa a konyhaablakban.",
         "return": "Juliska néni lámpása sokáig himbálózott a ködben, a Tisza felé. Reggel a ladik mellett találták meg a kosarát.",
         "isolate": "ÁTIRAT: ÁTVÉVE. A Révész utca 3. ablakában aznap este nem égett lámpás."
       },
@@ -1646,7 +1646,17 @@
         "Rétesillat szivárog ki az ajtó alatt. Hideg.",
         "Egy lámpás ég odabent, ide-oda viszik, mintha keresnének valakit."
       ],
-      "lamp_line": "A gáton egy lámpás ember világított nekem. Kedves volt."
+      "lamp_line": "A gáton egy lámpás ember világított nekem. Kedves volt.",
+      "outcome_variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "halasz_mihaly",
+            "decision": "let_in"
+          },
+          "text": "Juliska néni hazaért a Révész utcába. Este a szomszédok két árnyékot láttak a konyhaablakban."
+        }
+      ]
     },
     {
       "id": "doktor_szentes",
@@ -1934,7 +1944,10 @@
         "uv": "smear",
         "cat": "purr"
       },
-      "human_seeded": true
+      "human_seeded": true,
+      "outcomes_if_human": {
+        "let_in": "Vida a párkányról felvette a sapkáját, rád nézett, és elsétált a falu felé. Reggel a napló utolsó oldalán egy új bejegyzés volt, az ő kézírásával: »Jól csinálja.«"
+      }
     },
     {
       "id": "vak_gyuri",
@@ -2008,9 +2021,14 @@
           "a": "Odaát lakodalmat tartottak. Szép volt, csak senki nem táncolt. Ültek, és hallgattak. Taps se volt.",
           "if": [
             {
+              "char": "menyasszony",
+              "decision": "let_in",
+              "a": "Röszkén lakodalmat tartottak. A vőlegény húros volt, a menyasszony fátyla csöpögött. Szép volt, csak senki nem táncolt. Taps se volt."
+            },
+            {
               "char": "kerekes_jani",
               "decision": "let_in",
-              "a": "Odaát lakodalmat tartottak. A vőlegény húros volt, a menyasszony fátyla csöpögött. Szép volt, csak senki nem táncolt. Taps se volt."
+              "a": "Röszkén egy vőlegény várt egész este a kocsma előtt, fehér szegfűvel. A menyasszony nem jött. Játszottam neki, de nem táncolt."
             }
           ]
         },
@@ -2259,7 +2277,7 @@
       },
       "hint": "Hasonlítsd össze a levél kézírását anyád korábbi leveleivel.",
       "outcomes": {
-        "let_in": "Reggel nem jött levél anyádtól. Délben sem. Este a postás anyád kapujában állt, és integetett.",
+        "let_in": "Reggel levél jött anyádtól. A kézírás majdnem az övé. Este a postás anyád kapujában állt, és integetett.",
         "return": "A levelet nem vitte vissza. Az asztalon maradt. Még nedves volt a tinta.",
         "isolate": "ÁTIRAT: ÁTVÉVE. A levéltáska a hátsó ajtó előtt maradt. Mind a harminc levél neked szólt."
       },
@@ -2280,7 +2298,7 @@
         "Egy pecsételő koppan, ütemesen. Bélyegző nincs alatta."
       ],
       "kartotek": {
-        "name": "Postás Kálmán",
+        "name": "Kovács Kálmán",
         "born": "1931. 09. 09.",
         "fields": [
           [
@@ -2406,8 +2424,8 @@
       },
       "no_complication": true,
       "behind_door": [
-        "Gyerekdal, három hangon, egy ütemre. Hamis hang nincs benne.",
-        "Három gyerek nevet egyszerre, pontosan ugyanakkor hagyják abba."
+        "Gyerekdal szól, halkan, egy ütemre. Hamis hang nincs benne.",
+        "Gyereknevetés, aztán hirtelen csend."
       ],
       "twins": [
         "korus_agi",
@@ -2518,9 +2536,12 @@
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "behind_door": [
-        "Gyerekdal, három hangon, egy ütemre. Hamis hang nincs benne.",
-        "Három gyerek nevet egyszerre, pontosan ugyanakkor hagyják abba."
-      ]
+        "Gyerekdal szól, halkan, egy ütemre. Hamis hang nincs benne.",
+        "Egy gyerek nevet, aztán pontosan ugyanakkor hagyja abba, mint tegnap."
+      ],
+      "outcomes_if_hasonmas": {
+        "let_in": "RÁDIÓ: Tóth Ágnes hazaért a nagymamához. A szomszédok szerint szépen énekel. Tisztán, egyetlen hamis hang nélkül."
+      }
     },
     {
       "id": "korus_bence",
@@ -2619,9 +2640,12 @@
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "behind_door": [
-        "Gyerekdal, három hangon, egy ütemre. Hamis hang nincs benne.",
-        "Három gyerek nevet egyszerre, pontosan ugyanakkor hagyják abba."
-      ]
+        "Gyerekdal szól, halkan, egy ütemre. Hamis hang nincs benne.",
+        "Egy gyerek nevet, aztán pontosan ugyanakkor hagyja abba, mint tegnap."
+      ],
+      "outcomes_if_hasonmas": {
+        "let_in": "RÁDIÓ: Tóth Bence hazaért a nagymamához. A szomszédok szerint szépen énekel. Tisztán, egyetlen hamis hang nélkül."
+      }
     },
     {
       "id": "korus_csilla",
@@ -2720,9 +2744,12 @@
         "isolate": "ÁTIRAT: ÁTVÉVE"
       },
       "behind_door": [
-        "Gyerekdal, három hangon, egy ütemre. Hamis hang nincs benne.",
-        "Három gyerek nevet egyszerre, pontosan ugyanakkor hagyják abba."
-      ]
+        "Gyerekdal szól, halkan, egy ütemre. Hamis hang nincs benne.",
+        "Egy gyerek nevet, aztán pontosan ugyanakkor hagyja abba, mint tegnap."
+      ],
+      "outcomes_if_hasonmas": {
+        "let_in": "RÁDIÓ: Tóth Csilla hazaért a nagymamához. A szomszédok szerint szépen énekel. Tisztán, egyetlen hamis hang nélkül."
+      }
     },
     {
       "id": "toth_jolan",
@@ -2757,7 +2784,7 @@
             ],
             [
               "Foglalkozás",
-              "háztartásbeli (GYES)"
+              "háztartásbeli"
             ],
             [
               "Családi állapot",
@@ -2808,7 +2835,7 @@
       },
       "hint": "Ember. Mit mondasz neki a gyerekeiről?",
       "outcomes": {
-        "let_in": "RÁDIÓ: Röszkén hajnalban egészséges kislány született. Az anyja azt mondta, a testvérei énekeltek neki.",
+        "let_in": "RÁDIÓ: Röszkén hajnalban egészséges kislány született.",
         "return": "A hóban a lábnyomai a ködig vezettek. Ott kettéváltak.",
         "isolate": "ÁTIRAT: ÁTVÉVE ÁTVÉVE"
       },
@@ -2819,7 +2846,8 @@
         "texts": {
           "let_in": "„Átjöttek, beengedtem őket. A nagymamához mentek.” Jolán térdre rogy, sír, nevet. „Hamisan énekeltek? Akkor ők voltak.”",
           "return": "Nem tudod a szemébe mondani. Jolán a ködre néz, ahová a gyerekei mentek. „Visszaküldte őket… oda?” Nem kiabál. Csak elindul a sorompó felé.",
-          "isolate": "„Itt vannak, a hátsó szobában… ellenőrzésen.” Jolán az ajtóra néz. Az ajtó alatt a fénycsík szélesebb, mint tegnap."
+          "isolate": "„Itt vannak, a hátsó szobában… ellenőrzésen.” Jolán az ajtóra néz. Az ajtó alatt a fénycsík szélesebb, mint tegnap.",
+          "reszben": "„Néhányan átjöttek, őket beengedtem. A többit… nem.” Jolán megtántorodik. „Melyiket?” Nem tudsz felelni."
         },
         "text": "„Nem láttam őket.” Jolán bólint, mintha erre számított volna."
       },
@@ -2840,7 +2868,7 @@
       "title": "tanácsi ügyintéző, anyakönyvvezető",
       "human": true,
       "anim": "still",
-      "greeting": "Szabó Béláné vagyok a tanácsról. Ön az új határőr? Az elmúlt húsz évben minden röszkei igazolványt én írtam alá. Ezért jöttem.",
+      "greeting": "Szabó Béláné vagyok a tanácsról. Ön az új határőr? Az elmúlt húsz évben a legtöbb röszkei igazolványt én írtam alá. Ezért jöttem.",
       "documents": [
         {
           "type": "Személyi igazolvány",
@@ -3076,6 +3104,16 @@
       "behind_door": [
         "Egy pár papucsot raknak az ajtó elé. Odabentről.",
         "Valaki egy termoszt rázogat, aztán kitölti, és nem iszik belőle."
+      ],
+      "outcome_variants": [
+        {
+          "decision": "return",
+          "if": {
+            "char": "varga_pal",
+            "decision": "isolate"
+          },
+          "text": "Varga Pálné a ködbe indult, az urát keresni. Nem tudja, hogy Pál a hátsó szobában ül. A gyerekek a nagymamánál maradtak."
+        }
       ]
     },
     {
@@ -3235,7 +3273,7 @@
         },
         {
           "q": "Mi anyám neve?",
-          "a": "Lukács Erzsébet, lánykori nevén Bodor. Szombatonként kalácsot süt, túl édeset. Ezen a szombaton már nem ő sütötte."
+          "a": "Lukács Erzsébet, lánykori nevén Bodor. Szombatonként kalácsot süt, túl édeset. Ezen a szombaton is túl édes lett."
         },
         {
           "q": "Miért van vizes?",
@@ -3364,9 +3402,22 @@
           "a": "Nem. Senki nem mond semmit.",
           "if": [
             {
+              "all": [
+                {
+                  "char": "vida_ferenc",
+                  "decision": "let_in"
+                },
+                {
+                  "hasonmas": "vida_ferenc",
+                  "is": true
+                }
+              ],
+              "a": "Azt mondják, a faluban van, a kocsmában ül, és nem iszik. Az nem ő. Ő mindig ivott egy kupicával."
+            },
+            {
               "char": "vida_ferenc",
               "decision": "let_in",
-              "a": "Azt mondják, a faluban van, a kocsmában ül, és nem iszik. Az nem ő. Ő mindig ivott egy kupicával."
+              "a": "Azt mondják, a faluban van, a kocsmában túl hangosan nevet, és fröccsöt iszik. Akkor ő az. Megkeresem."
             },
             {
               "char": "vida_ferenc",
@@ -3386,12 +3437,6 @@
         "effect": "none",
         "text": "Elővesz egy fényképet 1964-ből. A gáton állnak, Vida egyenruhában, mellette ő, rövid hajjal. Vida a képen mosolyog. A naplóban soha nem írta le, hogy beszéltek. A kép hátulján Vida kézírása: „M.-nek. Ne várj.”"
       },
-      "tells": {
-        "breath": true,
-        "shadow": "late",
-        "uv": "dry",
-        "cat": "purr"
-      },
       "hint": "Senki nem tudja biztosan. Ahogy Vidánál sem. Amit Vidáról gondolsz, az igaz rá is.",
       "outcomes": {
         "let_in": "RÁDIÓ: Egy szegedi asszony esténként a röszkei kocsmában ül egy egyenruhás férfival szemben. Egyikük sem iszik.",
@@ -3407,7 +3452,19 @@
         "Nevetés, két emberé. Az egyik a tiéd.",
         "Valaki egy fényképet simít ki az asztalon, hosszan."
       ],
-      "no_complication": true
+      "no_complication": true,
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "late",
+        "uv": "dry",
+        "cat": "purr"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "dry",
+        "cat": "purr"
+      }
     },
     {
       "id": "bodo_andras",
@@ -3477,7 +3534,7 @@
         "fields": [
           [
             "Anyja neve",
-            "Fehér Rozália"
+            "Szekeres Ilona"
           ],
           [
             "Lakóhely",
@@ -3536,7 +3593,7 @@
             ],
             [
               "Szolgálatban",
-              "1978. 11. 13. óta"
+              "1978. 11. 15. óta"
             ],
             [
               "Magasság",
@@ -3578,17 +3635,17 @@
         },
         {
           "q": "Mióta kézbesít?",
-          "a": "Tegnap óta. Előtte a tanácson dolgoztam, Szabó Bélánénál.",
+          "a": "Ma reggel óta. Előtte a tanácson dolgoztam, Szabó Bélánénál.",
           "if": [
             {
               "char": "szabo_belane",
               "decision": "isolate",
-              "a": "Tegnap óta. A tanácson úgysincs, aki aláírjon, Szabónét ellenőrzésre vitték."
+              "a": "Ma reggel óta. A tanácson úgysincs, aki aláírjon, Szabónét ellenőrzésre vitték."
             },
             {
               "char": "menyasszony",
               "decision": "isolate",
-              "a": "Tegnap óta. A postán eggyel kevesebb a kézbesítő, ezért vettek fel engem."
+              "a": "Ma reggel óta. A postán eggyel kevesebb a kézbesítő, ezért vettek fel engem."
             }
           ]
         }
@@ -3646,7 +3703,10 @@
           ]
         ]
       },
-      "lamp_line": "A táskát egy lámpás ember adta át a gáton."
+      "lamp_line": "A táskát egy lámpás ember adta át a gáton.",
+      "outcomes_if_human": {
+        "let_in": "RÁDIÓ: Röszkén újra van kézbesítés. Az új kézbesítő késve jár, és morog, ha esik."
+      }
     },
     {
       "id": "lampas_ember",

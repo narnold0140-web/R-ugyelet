@@ -1,8 +1,8 @@
 # Karakterek – R2
 
-Minden utazó egyedi. A pontos adatok (iratok, válaszok, jelek, következmények) a `data/characters.json`-ban vannak; ez az összefoglaló.
+Minden utazó egyedi. A pontos adatok (iratok, válaszok, jelek, következmények) a `data/characters.json`-ban vannak; ez az összefoglaló, és a `tools/gen_karakterek.py` állítja elő belőle (kézzel ne szerkeszd).
 
-Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltött irata. Jelölés: **Ember** / **Hasonmás** / **Kétértelmű**. Jelek: lehelet · árnyék · UV · Dagi.
+Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltött irata. Jelölés: **Ember** / **Hasonmás** / **Kétértelmű** / **Sorsolt** (játékonként más) / döntésfüggő. Jelek: lehelet · árnyék · UV · Dagi.
 
 
 ## 1. éjszaka
@@ -38,7 +38,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
 
-*Egyedi próba – ★ Ideiglenes nyilatkozat:* Kitöltöd vele a nyilatkozatot. Név: Bodó Ferenc. Anyja neve: Bodó Mária. Lakcím: Röszke, Tanya 112. A tanya tavaly ősszel leégett, a szülei azóta „ismeretlen helyen”. A gyerek reszket. A tollat a markában tartja, nem engedi el.
+*Egyedi próba – ★ Ideiglenes nyilatkozat:* Kitöltöd vele a nyilatkozatot. Név: Bodó Ferenc. Anyja neve: Bodó Mária. Lakcím: Röszke, Tanya 112. A tanya tavaly ősszel leégett, a szülei azóta „ismeretlen helyen”. A gyerek reszket. A tollat a markában tartja, nem engedi el. A gyerek ugyanabban a ruhában van, amit a nyilvántartás szerint a tűz éjszakáján viselt. A ruháján hamu van. A hamu egy éve hullott.
 
 ### Varga Pál – traktoros
 ![Varga Pál](../art/characters/varga_pal.png)
@@ -68,11 +68,13 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Novák Edit és Novák Erzsi – ikertestvérek
 ![Novák Edit és Novák Erzsi](../art/characters/novak_ikrek.png)
 
-**Kétértelmű.** Csak egyikük lehel párát az üvegre. Egy döntés jut kettejükre.
+**Kétértelmű.** Csak egyikük lehel párát az üvegre. Kettejükről külön döntesz.
 
 > „Edit: Jó estét. – Erzsi: Jó estét. – Edit: Együtt jöttünk. – Erzsi: Együtt megyünk.”
 
-*Jelek:* lehelet: csak Editnek · árnyék: késik · UV: fut · Dagi: fúj
+*Novák Edit jelei:* lehelet: van · árnyék: késik · UV: fut · Dagi: fúj
+
+*Novák Erzsébet jelei:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
 
 *Egyedi próba – ★ Külön kikérdezés:* Egyenként kérdezed őket: mikor temették az apjukat? Edit: „Hetvenegy tavaszán, esett az eső.” Erzsi: „Hetvenegy tavaszán, esett az eső.” Erzsi akkor nem volt ott, a kórházban feküdt. Edit megfordul, és a testvérére néz.
 
@@ -104,7 +106,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Fehér Ádám – szökött sorkatona
 ![Fehér Ádám](../art/characters/feher_adam.png)
 
-**Ember.** Ember. Az Ügyelet szerint körözött, és a szabály szerint az Ellenőrnek kell átadni.
+**Ember.** Az Ügyelet szerint körözött, és a szabály szerint az Ellenőrnek kell átadni.
 
 > „Ne... ne hívja őket. Kérem. Láttam, mi van a laktanya mögött. Láttam, mi jön ki a ködből éjjel. Haza kell mennem.”
 
@@ -115,7 +117,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Szűts Katalin – a menyasszony
 ![Szűts Katalin](../art/characters/menyasszony.png)
 
-*Csak akkor jön, ha a(z) kerekes_jani beengedted.*
+*Csak akkor jön, ha Kerekes János esetében ezt döntötted: beengedted.*
 
 **Hasonmás.** Csak akkor jön el, ha a vőlegényt tegnap beengedted.
 
@@ -139,13 +141,19 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Halász Mihályné – Juliska néni, a halász felesége
 ![Halász Mihályné](../art/characters/juliska.png)
 
-**Egy korábbi döntésedtől függ.** Ha a halászt beengedted, Juliska néni már nem Juliska néni.
+**Egy korábbi döntésedtől függ (Halász Mihály).** Ha a halászt beengedted, Juliska néni már nem Juliska néni.
 
 > „Jó estét, fiam. Az uramat keresem, Halász Mihályt. Varsát nézni ment, és nem jött haza.”
 
-*Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+> Hasonmásként: „Jó estét, fiam. Átmennék egy kicsit a túlpartra. Mihály vár. Mindig vár.”
+
+*Jelek, ha ember:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+
+*Jelek, ha Hasonmás:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
 
 *Egyedi próba – ★ A kosara:* Felhajtod a kendőt. A rétesből gőz száll fel, a mák illata betölti a fülkét. Juliska néni zavartan mosolyog: „Még meleg. Mihálynak sütöttem.”
+
+*Ha Hasonmás:* Felhajtod a kendőt. A rétes jéghideg és nedves, mintha a Tiszából húzták volna ki. Pedig azt mondta, ma délután sütötte.
 
 
 ## 4. éjszaka
@@ -153,7 +161,7 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Dr. Szentes Ottó – körzeti orvos
 ![Dr. Szentes Ottó](../art/characters/doktor_szentes.png)
 
-**Ember.** Ember. De az egyik tanácsa hamis: az UV-próba igenis működik.
+**Ember.** De az egyik tanácsa hamis: az UV-próba igenis működik.
 
 > „Jó estét, kolléga. Szentes, körzeti orvos. Hosszú éjszakája lesz. Hadd adjak egy tanácsot, ingyen.”
 
@@ -164,18 +172,22 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Vida Ferenc – őrmester, az elődöd
 ![Vida Ferenc](../art/characters/vida_ferenc.png)
 
-**Kétértelmű.** Minden jel ellentmondásos. Dagi ismeri. Az árnyéka késik. A lehelete látszik.
+**Sorsolt: játékonként más, ember vagy Hasonmás.** Minden jel ellentmondásos. Dagi ismeri. Az árnyéka késik. A lehelete látszik.
 
 > „Lukács András, ugye? Jó, hogy maga van itt. Visszajöttem szolgálatba. A sapkám még ott van a párkányon?”
 
-*Jelek:* lehelet: van · árnyék: késik · UV: száraz · Dagi: dorombol
+*Jelek, ha ember:* lehelet: van · árnyék: késik · UV: száraz · Dagi: dorombol
 
-*Egyedi próba – ★ Kézírás-összevetés:* A fiókból előveszed Vida levelét, és megkéred, írja le a nevét. Az „F” ugyanúgy hurkol, a „V” ugyanúgy dől. De a levélben a „Ferenc” után mindig pont volt. Most nincs. Vagy csak elfelejtette?
+*Jelek, ha Hasonmás:* lehelet: nincs · árnyék: késik · UV: elkenődik · Dagi: dorombol
+
+*Egyedi próba – ★ Aláírás-összevetés:* Előveszed a fiókból Vida átadási jegyzőkönyvét, és megkéred, írja alá a szolgálati naplót. Az „F” ugyanúgy hurkol, a „V” ugyanúgy dől. A jegyzőkönyvön a „Ferenc” után pont áll. Most is tesz egyet, határozottan, ahogy mindig.
+
+*Ha Hasonmás:* Előveszed a fiókból Vida átadási jegyzőkönyvét, és megkéred, írja alá a szolgálati naplót. Az „F” ugyanúgy hurkol, a „V” ugyanúgy dől. A jegyzőkönyvön a „Ferenc” után pont áll. Most nincs a végén pont. Vida a papírra néz, és nem érti, mit keresel rajta.
 
 ### Somogyi György – vak harmonikás
 ![Somogyi György](../art/characters/vak_gyuri.png)
 
-**Ember.** Ember. Különös, de ember.
+**Ember.** Különös, de ember.
 
 > „Szép jó estét. Gyuri vagyok, harmonikás. Én nem látom, maga milyen. Maga se nézze, milyen vagyok. Csak hallgasson.”
 
@@ -186,9 +198,9 @@ Minden utazónak van egy egyedi próbája (★ gomb) és részletesen kitöltöt
 ### Molnár Gyula – őrnagy, Fehér Ádám parancsnoka
 ![Molnár Gyula](../art/characters/molnar_ornagy.png)
 
-**Ember.** Ember. Tudja, mit döntöttél a katonájáról.
+**Ember.** Tudja, mit döntöttél a katonájáról.
 
-> „Molnár őrnagy, MN 7412. Egy szökött sorkatonát keresek, Fehér Ádámot. Ugye nem járt erre?”
+> „Molnár őrnagy, MN 7412. Délután kimentem a ködbe egy szökött sorkatona után, Fehér Ádám a neve. Ketten indultunk, egyedül jöttem vissza. Ugye erre nem járt?”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: nem érdekli
 
@@ -215,7 +227,7 @@ Ma, Kálmántól: „Drága fiam! Jól vagyok, ne aggódj. Gyere haza…” – 
 ### A Kórus – három gyerek kézen fogva
 ![A Kórus](../art/characters/korus.png)
 
-**Ember.** Dagi fúj rájuk. De a gyerekek hamisan énekelnek, és nevetnek. A Hasonmások nem tudnak hamisan énekelni.
+**Sorsolt: egyikük Hasonmás.** Három gyerek, három pecsét. Egyikük nem az, akinek látszik.
 
 > „– Jó – estét – bácsi! – Mi – a nagymamához – megyünk!”
 
@@ -226,7 +238,7 @@ Ma, Kálmántól: „Drága fiam! Jól vagyok, ne aggódj. Gyere haza…” – 
 ### Tóth Jolán – várandós asszony
 ![Tóth Jolán](../art/characters/toth_jolan.png)
 
-**Ember.** Ember. Mit mondasz neki a gyerekeiről?
+**Ember.** Mit mondasz neki a gyerekeiről?
 
 > „Kérem... a gyerekeim. Három gyerek, kézen fogva. Erre jöttek? A nagymamához mentek, és nem érkeztek meg.”
 
@@ -237,9 +249,9 @@ Ma, Kálmántól: „Drága fiam! Jól vagyok, ne aggódj. Gyere haza…” – 
 ### Szabó Béláné – tanácsi ügyintéző, anyakönyvvezető
 ![Szabó Béláné](../art/characters/szabo_belane.png)
 
-**Ember.** Ember. Az anyakönyvéből kiderül, ki halt meg már egyszer.
+**Ember.** Az anyakönyvéből kiderül, ki halt meg már egyszer.
 
-> „Szabó Béláné vagyok a tanácsról. Ön az új határőr? Az elmúlt húsz évben minden röszkei igazolványt én írtam alá. Ezért jöttem.”
+> „Szabó Béláné vagyok a tanácsról. Ön az új határőr? Az elmúlt húsz évben a legtöbb röszkei igazolványt én írtam alá. Ezért jöttem.”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
 
@@ -254,11 +266,11 @@ Szabó Béláné becsukja a könyvet. „Mindegyiküknek én állítottam ki a h
 ### Varga Pálné – a traktoros felesége
 ![Varga Pálné](../art/characters/varga_palne.png)
 
-*Csak akkor jön, ha a(z) varga_pal esetében ezt döntötted: return, isolate.*
+*Csak akkor jön, ha Varga Pál esetében ezt döntötted: visszaküldted, elkülönítetted.*
 
-**Ember.** Ember. Csak akkor jön, ha a férjét nem engedted haza.
+**Ember.** Csak akkor jön, ha a férjét nem engedted haza.
 
-> „Varga Pálné vagyok. Az uram itt jött át, ugye? A traktor miatt. Nem ért haza. Ezt a termoszt a gáton találtam.”
+> „Varga Pálné vagyok. Az uram itt jött át, ugye? A traktor miatt. Nem ért haza.”
 
 *Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
 
@@ -276,7 +288,7 @@ Szabó Béláné becsukja a könyvet. „Mindegyiküknek én állítottam ki a h
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: száraz · Dagi: fúj
 
-*Egyedi próba – ★ Saját iratod átadása:* Átadod a szolgálati igazolványodat. Végigsimít rajta kesztyűs ujjal, és a megbízólevélbe a „Megbízott” rovatba beírja: Lukács András. A tinta nem szárad. Aztán visszaadja. „Köszönöm, ellenőr úr.”
+*Egyedi próba – ★ Saját iratod átadása:* Átadod a szolgálati igazolványodat. Végigsimít rajta kesztyűs ujjal, és a megbízólevélbe a „Megbízott” rovatba beírja: Lukács András. A tinta nem szárad. Aztán visszaadja. „Köszönöm, ellenőr úr.” A nyilvántartásodból eltűnnek a szabálysértések. Helyettük egy sor áll: MEGBÍZOTT.
 
 ### Lukács András – határrendész
 ![Lukács András](../art/characters/lukacs_andras.png)
@@ -292,11 +304,13 @@ Szabó Béláné becsukja a könyvet. „Mindegyiküknek én állítottam ki a h
 ### Pintér Margit – egy szegedi asszony
 ![Pintér Margit](../art/characters/pinter_margit.png)
 
-**Kétértelmű.** Senki nem tudja biztosan. Ahogy Vidánál sem.
+**Ugyanaz a kilét, mint Vida Ferenc.** Senki nem tudja biztosan. Ahogy Vidánál sem. Amit Vidáról gondolsz, az igaz rá is.
 
 > „Jó estét. Pintér Margit vagyok, Szegedről. Vida Ferencet keresem. Tizennégy éve ő mutatta meg nekem az utat a faluba.”
 
-*Jelek:* lehelet: van · árnyék: késik · UV: száraz · Dagi: dorombol
+*Jelek, ha ember:* lehelet: van · árnyék: késik · UV: száraz · Dagi: dorombol
+
+*Jelek, ha Hasonmás:* lehelet: nincs · árnyék: késik · UV: száraz · Dagi: dorombol
 
 *Egyedi próba – ★ A fénykép:* Elővesz egy fényképet 1964-ből. A gáton állnak, Vida egyenruhában, mellette ő, rövid hajjal. Vida a képen mosolyog. A naplóban soha nem írta le, hogy beszéltek. A kép hátulján Vida kézírása: „M.-nek. Ne várj.”
 
@@ -309,20 +323,26 @@ Szabó Béláné becsukja a könyvet. „Mindegyiküknek én állítottam ki a h
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
 
-*Egyedi próba – ★ A kabát:* A bal belső zseb, a bádogkatona: egyezik. A kabátról pedig senkinek nem beszéltél. Megkérdezed, milyen színű a fia szeme. Nem tudja. Aztán a sajátjáét sem.
+*Egyedi próba – ★ A kabát:* Előveszed Ferike első éjszakai nyilatkozatát. A bádogkatona stimmel. A dióból Ferike szerint három volt, ő ebből kettőt megevett. Bodó kettőt mond, és arról, ki ment el először a ködbe, a fia mást mondott. Megkérdezed, milyen színű a fia szeme. Nem tudja. Aztán a sajátjáét sem.
 
 ### Bajzát Imre – az új kézbesítő
 ![Bajzát Imre](../art/characters/uj_kezbesito.png)
 
-*Csak akkor jön, ha a(z) postas_kalman esetében ezt döntötted: let_in, isolate.*
+*Csak akkor jön, ha Postás Kálmán esetében ezt döntötted: beengedted, elkülönítetted.*
 
-**Egy korábbi döntésedtől függ.** Ha Kálmánt beengedted, a posta már az övék.
+**Egy korábbi döntésedtől függ (Postás Kálmán).** Ha Kálmánt beengedted, a posta már az övék.
 
 > „Posta. Lukács András? Önnek szól. Mind önnek szól.”
 
-*Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+> Hasonmásként: „Posta. Drága fiam… bocsánat. Lukács András? Önnek szól. Mind.”
+
+*Jelek, ha ember:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+
+*Jelek, ha Hasonmás:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
 
 *Egyedi próba – ★ A levéltáska:* A táskában három levél, anyád kézírásával, balra dőlve, kék tintával. Mind így kezdődik: „Andriskám!”
+
+*Ha Hasonmás:* A táskában ötvenkét levél. Mind neked szól, mind így kezdődik: „Drága fiam!” Egyik bélyegen sincs pecsét.
 
 
 ## 7. éjszaka
@@ -336,15 +356,21 @@ Szabó Béláné becsukja a könyvet. „Mindegyiküknek én állítottam ki a h
 
 *Jelek:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
 
-*Egyedi próba – ★ Az arca:* A lámpa fénye egyre erősebb. Mögötte az arc hol Vidáé, hol a tiéd, hol egy idegené. Megkéred, engedje le a lámpát. Nem engedi.
+*Egyedi próba – ★ A lámpa:* Felemeli a lámpáját, és a te lámpádra néz. „Cseréljünk, határőr. Maga az enyémet viszi, én a magáét.”
 
 ### Lukács Erzsébet – az anyád
 ![Lukács Erzsébet](../art/characters/anya.png)
 
-**Egy korábbi döntésedtől függ.** Ha a postást beengedted, az anyád már nem az anyád.
+**Egy korábbi döntésedtől függ (Postás Kálmán).** Ha a postást beengedted, az anyád már nem az anyád.
 
 > „Andriskám. Gyere haza. Hoztam kalácsot. Nem kell itt maradnod, nem kell döntened többé.”
 
-*Jelek:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+> Hasonmásként: „Fiam. András. Gyere haza. Hoztam kalácsot. Nem kell itt maradnod, nem kell döntened többé.”
+
+*Jelek, ha ember:* lehelet: van · árnyék: rendben · UV: száraz · Dagi: dorombol
+
+*Jelek, ha Hasonmás:* lehelet: nincs · árnyék: késik · UV: fut · Dagi: fúj
 
 *Egyedi próba – ★ Amit csak ő tudhat:* „Mit tettél a kabátom belső zsebébe?” Anyád elmosolyodik. „Két pogácsát. Megetted egyáltalán?” A levélben is ez állt.
+
+*Ha Hasonmás:* „Mit tettél a kabátom belső zsebébe?” Anyád mosolyog. „Kalácsot. Mindig kalácsot, fiam.” A levélben pogácsa állt. És anyád soha nem mondta, hogy „fiam”.

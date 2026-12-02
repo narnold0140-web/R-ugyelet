@@ -99,13 +99,40 @@
       "complication": "Reggel a rendőrség is kérdezősködött utána.",
       "morning_let_in": "Jani hazajött. Szűts Katit éjjel a folyóparton látták.",
       "morning_return": "Szűts Kati egy éve gyászol. Ma reggel valahogy nyugodtabb volt.",
-      "morning_isolate": "Kati este kisétált az átkelőhöz, és sokáig nézte a fülke hátsó ajtaját."
+      "morning_isolate": "Kati este kisétált az átkelőhöz, és sokáig nézte a fülke hátsó ajtaját.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "menyasszony",
+            "decision": "let_in"
+          },
+          "text": "Jani hazajött, és Szűts Kati is. Esténként együtt ülnek a ház előtt, és nem beszélnek."
+        },
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "menyasszony",
+            "decision": "isolate"
+          },
+          "text": "Jani hazajött. Kati nem. Jani minden este kisétál az átkelőhöz, és a hátsó ajtót nézi."
+        }
+      ]
     },
     "feher_adam": {
       "place": "A laktanya",
       "let_in": "A katonai rendőrség Röszkén is kérdezősködik egy szökött sorkatona után.",
       "return": "A gáton találtak egy katonakönyvet.",
-      "isolate": "A laktanya jelentése szerint a szökevény előkerült. Többet nem írnak róla."
+      "isolate": "A laktanya jelentése szerint a szökevény előkerült. Többet nem írnak róla.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "flag": "adam_caught"
+          },
+          "text": "A szökött sorkatonát a katonai rendőrség elfogta. Az anyja azóta nem nyit ajtót senkinek."
+        }
+      ]
     },
     "menyasszony": {
       "place": "Posta utca 5., Szűtsék",
@@ -168,8 +195,22 @@
       "let_in": "A gyerekek a nagymamájuknál vannak. Vasárnap a kórusban hamisan énekelnek.",
       "return": "Éjszakánként gyerekdal hallatszik a gát felől. Tisztán, hiba nélkül.",
       "isolate": "A gyerekek ágya bevetve vár.",
-      "morning_let_in": "A gyerekek a nagymamájuknál vannak. Reggel hamisan énekeltek az udvaron.",
-      "morning_return": "Tóthéknál két gyerekágy bevetve maradt."
+      "variants": [
+        {
+          "decision": "return",
+          "if": {
+            "flag": "korus_reszben"
+          },
+          "text": "Tóthéknál esténként hamisan énekelnek a gyerekek, de egy szólam hiányzik. Éjjel a gát felől valaki tisztán énekli."
+        },
+        {
+          "decision": "isolate",
+          "if": {
+            "flag": "korus_reszben"
+          },
+          "text": "Tóthéknál hamisan énekelnek a gyerekek. Egy ágy bevetve vár."
+        }
+      ]
     },
     "toth_jolan": {
       "place": "Bajcsy-Zsilinszky utca 30., Tóth Jolán",
@@ -223,9 +264,45 @@
       "place": "A kocsma sarokasztala",
       "let_in": "Esténként egy szegedi asszony ül egy egyenruhás férfival szemben. Egyikük sem iszik.",
       "return": "A gáton két lábnyompár vezet a köd felé, egymás mellett.",
-      "isolate": "A hátsó ajtó mögül néha nevetés hallatszik.",
+      "isolate": "A hátsó ajtó mögül néha nevetés hallatszik, és egy férfihang felel rá.",
       "complication": "Reggel a rendőrség is kérdezősködött utána.",
-      "morning_let_in": "Este egy szegedi asszony ült a kocsmában egy egyenruhás férfival szemben. Egyikük sem ivott."
+      "morning_let_in": "Este egy szegedi asszony ült a kocsmában egy egyenruhás férfival szemben. Egyikük sem ivott.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "vida_ferenc",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "Esténként egy szegedi asszony ül a kocsma sarkában, egyedül, két pohár előtt.",
+          "morning_text": "Este egy szegedi asszony ült a kocsmában, egyedül, két pohár előtt."
+        },
+        {
+          "decision": "return",
+          "if": {
+            "char": "vida_ferenc",
+            "decision": [
+              "let_in",
+              "isolate"
+            ]
+          },
+          "text": "A gáton egy lábnyompár vezet a köd felé."
+        },
+        {
+          "decision": "isolate",
+          "if": {
+            "char": "vida_ferenc",
+            "decision": [
+              "let_in",
+              "return"
+            ]
+          },
+          "text": "A hátsó ajtó mögül néha egy nő nevetése hallatszik. Senki nem felel rá."
+        }
+      ]
     },
     "bodo_andras": {
       "place": "Tanya 112., a leégett tanya",
@@ -233,7 +310,21 @@
       "return": "A tanya romjainál valaki kétszázig számol, aztán elhallgat.",
       "isolate": "A tanya romjai között egy szakadt gallér ázik.",
       "morning_let_in": "Éjjel egy mezítlábas férfit láttak a gyermekotthon kerítésénél.",
-      "morning_return": "A leégett tanya felé reggel senki nem ment."
+      "morning_return": "A leégett tanya felé reggel senki nem ment.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "tucsok",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "Egy mezítlábas férfit látnak éjjelente a gát felé menni. Kétszázig számol.",
+          "morning_text": "Éjjel egy mezítlábas férfit láttak a gát felé menni."
+        }
+      ]
     },
     "uj_kezbesito": {
       "place": "Röszke 1. sz. posta, az új kézbesítő",
@@ -241,7 +332,18 @@
       "return": "A levéltáska üresen áll a sorompónál.",
       "isolate": "Két napja nincs kézbesítés.",
       "morning_isolate": "Ma nem volt kézbesítés.",
-      "morning_let_in": "Az új kézbesítő mindenkinek név szerint köszön, azoknak is, akiket nem ismerhet."
+      "morning_let_in": "Az új kézbesítő mindenkinek név szerint köszön, azoknak is, akiket nem ismerhet.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "hasonmas": "uj_kezbesito",
+            "is": false
+          },
+          "text": "Az új kézbesítő késve jár, és morog, ha esik. A levelek megérkeznek.",
+          "morning_text": "Az új kézbesítő késve jött, és morgott az eső miatt."
+        }
+      ]
     },
     "lampas_ember": {
       "place": "A túlpart",
@@ -253,7 +355,20 @@
       "place": "Petőfi telep 8., Novák Edit",
       "let_in": "Edit varr az ablakban. A gépet már csak egy ember hajtja.",
       "return": "A varrógép le van takarva. A szomszédok éjjel két hangot hallottak a gát felől.",
-      "isolate": "Edit varrógépe le van takarva. Senki nem jár be a műhelyébe."
+      "isolate": "Edit varrógépe le van takarva. Senki nem jár be a műhelyébe.",
+      "variants": [
+        {
+          "decision": "return",
+          "if": {
+            "char": "novak_erzsi",
+            "decision": [
+              "let_in",
+              "isolate"
+            ]
+          },
+          "text": "A varrógép le van takarva. A szomszédok éjjel egy hangot hallottak a gát felől. A testvérét szólította."
+        }
+      ]
     },
     "novak_erzsi": {
       "place": "Petőfi telep 8., Novák Erzsi",
@@ -265,7 +380,28 @@
       "place": "Révész utca 5., anyádnál",
       "let_in": "Anyád kapuja este nyitva marad. A konyhaasztalon két csésze áll.",
       "return": "Anyád ablakában késő estig ég a lámpa. Valakit vár, aki nem jön.",
-      "isolate": "Anyádhoz reggel az Ügyelet embere jött. Egy papírt íratott alá vele, és elvitte a fia régi kabátját."
+      "isolate": "Anyádhoz reggel az Ügyelet embere jött. Egy papírt íratott alá vele, és elvitte a fia régi kabátját.",
+      "variants": [
+        {
+          "decision": "let_in",
+          "if": {
+            "char": "anya",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "text": "Anyád kapuja este nyitva marad. Anyád nincs otthon. A konyhában egy férfi ül a régi kabátodban, és vár."
+        },
+        {
+          "decision": "return",
+          "if": {
+            "char": "anya",
+            "decision": "let_in"
+          },
+          "text": "Anyád ablakában késő estig ég a lámpa. Most már nem vár hiába."
+        }
+      ]
     }
   }
 }

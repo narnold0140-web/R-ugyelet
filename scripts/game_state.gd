@@ -477,13 +477,42 @@ func decide(ch: Dictionary, d: Decision, reason := "E", advance := true) -> Stri
 		_molnar_consequence(key)
 	if ch.id == "pinter_margit" and key == "let_in":
 		tutorial_seen["pinter_let_in"] = true  # a 7. éjjel előkerül Vida kitépett naplólapja
-	var text: String = ch.outcomes.get(key, "")
+	var text: String = outcome_text(ch, key)
 	if text != "" and text != "ENDING":
 		pending_news.append({"id": ch.id, "name": ch.name, "text": text})
 	if advance:
 		visitor_index += 1
 	changed.emit()
 	return text
+
+
+## A döntés reggeli híre: outcome_variants (feltételhez kötve, pl. a pár sorsa) → outcomes_if_hasonmas /
+## outcomes_if_human (a kilét szerint) → outcomes.
+func outcome_text(ch: Dictionary, key: String) -> String:
+	for v in ch.get("outcome_variants", []):
+		var conds: Array = v["if"] if v["if"] is Array else [v["if"]]
+		if String(v.decision) == key and conds.all(func(c): return _cond_ok(c)):
+			return String(v.text)
+	var h = is_hasonmas(ch)
+	var alt := "outcomes_if_hasonmas" if h == true else ("outcomes_if_human" if h == false else "")
+	if alt != "" and ch.get(alt, {}).has(key):
+		return String(ch[alt][key])
+	return String(ch.outcomes.get(key, ""))
+
+
+## Az éjszaka átirata: a "telex_drop_if" sorai kimaradnak, ha az ügy már lezárult
+## (pl. a körözött személyt átadtad), különben a körözési lista ellentmondana a korábbi átiratnak.
+func night_telex(n := -1) -> String:
+	var nd: Dictionary = nights[(night if n < 0 else n) - 1]
+	var lines := String(nd.get("telex", "")).split("\n")
+	var drop: Dictionary = nd.get("telex_drop_if", {})
+	var out := PackedStringArray()
+	for l in lines:
+		var conds: Array = drop.get(l, [])
+		if conds.any(func(c): return _cond_ok(c)):
+			continue
+		out.append(l)
+	return "\n".join(out)
 
 
 ## Ha Ádámot beengedted: Molnár jelentést ír, ha igazat mondtál; ha hazudtál vagy nem kérdezett,
@@ -718,7 +747,7 @@ func morning_events(news: Array) -> Array:
 		if village.has(id) and decisions.has(id):
 			place = String(village[id].place)
 			var v: Dictionary = village[id]
-			var today := String(village_override.get(id, v.get("morning_" + decisions[id], v[decisions[id]])))
+			var today := village_line(id, true)
 			if not _overlaps(" ".join(parts), today):  # ha az emlék már elmondta, nem ismételjük
 				parts.append("Röszke ma: " + today)
 		if parts.is_empty():
@@ -889,26 +918,38 @@ func village_report() -> Array:
 	for id in decisions:
 		if village.has(id):
 			var v: Dictionary = village[id]
-			var txt := String(village_override.get(id, v[decisions[id]]))
-			# változat, ha a pár (Halász–Juliska, Varga Pál–Pálné) döntése mást mond: ne mondjanak ellent egymásnak
-			if not village_override.has(id):
-				for var_ in v.get("variants", []):
-					var conds: Array = var_["if"] if var_["if"] is Array else [var_["if"]]
-					if String(var_.decision) == decisions[id] and conds.all(func(c): return _cond_ok(c)):
-						txt = String(var_.text)
-						break
+			var txt := village_line(id)
+			# a rendőrség csak körözésnél és eltűnésnél kérdezősködik (lejárt iratnál nem)
 			var cp := complication(characters.get(id, {"id": id}))
-			if not cp.is_empty() and v.has("complication"):
+			if not cp.is_empty() and v.has("complication") and String(cp.type) in ["elfogato", "eltunt"]:
 				txt += " " + String(v.complication)
 			items.append([String(v.place), txt])
 	return items
+
+
+## Egy szereplő falusora a döntés szerint. Sorrend: felülírás (pl. Molnár) → változat, ha a
+## feltétele teljesül (a pár, a csoport, a kilét más sorsot mond: ne mondjanak ellent egymásnak) →
+## reggeli szöveg (morning_<döntés>, csak a reggeli oldalon) → alapszöveg.
+func village_line(id: String, morning := false) -> String:
+	var v: Dictionary = village[id]
+	var d := String(decisions[id])
+	if village_override.has(id):
+		return String(village_override[id])
+	for var_ in v.get("variants", []):
+		var conds: Array = var_["if"] if var_["if"] is Array else [var_["if"]]
+		if String(var_.decision) == d and conds.all(func(c): return _cond_ok(c)):
+			return String(var_.get("morning_text", var_.text)) if morning else String(var_.text)
+	if morning and v.has("morning_" + d):
+		return String(v["morning_" + d])
+	return String(v[d])
 
 
 ## Akiket emberként küldtél vissza a ködbe.
 func returned_humans() -> PackedStringArray:
 	var out := PackedStringArray()
 	for id in decisions:
-		if decisions[id] == "return" and is_hasonmas(characters[id]) == false:
+		# a csoport (Kórus) maga nem személy: a tagjai külön szerepelnek
+		if decisions[id] == "return" and is_hasonmas(characters[id]) == false and not characters[id].has("twins"):
 			out.append(String(characters[id].name))
 	return out
 
@@ -991,11 +1032,13 @@ func echo_ending() -> String:
 
 
 func _cond_ok(c: Dictionary) -> bool:
+	if c.has("all"):  # több feltétel együtt (pl. kérdés-válasznál: döntés ÉS kilét)
+		return (c.all as Array).all(func(x): return _cond_ok(x))
 	if c.has("char"):
 		var ds: Array = c.decision if c.decision is Array else [c.decision]
 		return decisions.get(c.char, "") in ds
-	if c.has("flag"):
-		return bool(flags.get(c.flag, false))
+	if c.has("flag"):  # "is": false → a jelző NINCS beállítva
+		return bool(flags.get(c.flag, false)) == bool(c.get("is", true))
 	if c.has("hasonmas"):
 		return (is_hasonmas(characters.get(c.hasonmas, {})) == true) == bool(c["is"])
 	if c.has("stat"):

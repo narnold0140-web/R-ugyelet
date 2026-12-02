@@ -220,7 +220,7 @@
       ],
       "letter": {
         "genuine": "depends:postas_kalman",
-        "text": "Andriskám!\nMiért nem jöttél haza? Kálmán azt mondta, nem vetted át a levelemet. Kálmán azóta nem hord postát. Senki nem hord. Írom ezt, és nem tudom, hogyan jut el hozzád.\nAnyád",
+        "text": "Andriskám!\nMiért nem jöttél haza? Kálmán nem jött vissza a fülkétől. Azóta senki nem hord postát. Írom ezt, és nem tudom, hogyan jut el hozzád.\nAnyád",
         "text_if_replaced": "Drága fiam!\nMinden rendben. Mindenki vár. A kapu nyitva.\nAnyád",
         "append_if": [
           {
@@ -248,14 +248,37 @@
                   "return",
                   "isolate"
                 ]
+              },
+              {
+                "flag": "korus_reszben",
+                "is": false
               }
             ],
             "text": "Tóth Jolánnak kislánya született hajnalban. A bábán kívül senki nem volt mellette. A gyerekágyak üresek."
           },
           {
+            "if": [
+              {
+                "char": "toth_jolan",
+                "decision": "let_in"
+              },
+              {
+                "char": "korus",
+                "decision": [
+                  "return",
+                  "isolate"
+                ]
+              },
+              {
+                "flag": "korus_reszben"
+              }
+            ],
+            "text": "Tóth Jolánnak kislánya született hajnalban. A gyerekei közül nem mind volt ott mellette."
+          },
+          {
             "char": "toth_jolan",
             "decision": "return",
-            "text": "Tóth Jolán nem jött haza. A házban három gyerekágy és egy bölcső vár."
+            "text": "Tóth Jolán nem jött haza. A házban a gyerekágyak és egy bölcső várnak."
           },
           {
             "char": "toth_jolan",
@@ -274,6 +297,23 @@
           "feher_adam",
           "vida_ferenc",
           "lukacs_andras"
+        ]
+      },
+      "telex_drop_if": {
+        "FEHÉR ÁDÁM": [
+          {
+            "char": "feher_adam",
+            "decision": "isolate"
+          },
+          {
+            "flag": "adam_caught"
+          }
+        ],
+        "VIDA FERENC": [
+          {
+            "char": "vida_ferenc",
+            "decision": "isolate"
+          }
         ]
       }
     },
@@ -311,7 +351,7 @@
       "pages": [
         "A hetedik éjszaka után a Köd nem húzódik vissza a folyóra, csak elvékonyodik, mint a füst egy kialudt kályha fölött. A távközlő eszköz fél hatkor kattan utoljára: VÁLTÁS ÚTON.",
         "Hatkor egy alak jön a falu felől a gáton, egyenruhában. Lassan jár, mint aki nem siet sehová. Ilyen járása annak van, aki huszonkét évig állt ebben a fülkében.",
-        "Vida belép, felveszi a sapkát a párkányról, megforgatja a kezében, aztán visszateszi. »Jól csinálta« mondja. Megsimogatja Dagit, leül veled szemben, és sokáig egyikőtök sem szól.",
+        "Vida belép, a fején a sapka, amit a párkányról vitt el. Leveszi, megforgatja a kezében, aztán visszateszi a régi helyére. »Jól csinálta« mondja. Megsimogatja Dagit, leül veled szemben, és sokáig egyikőtök sem szól.",
         "Amikor kilépsz, visszanézel az ablakra. Vida közel hajol az üveghez, és ráteszi a tenyerét.\nAz üveg nem párásodik.\nVagy csak a felkelő nap miatt nem látod."
       ],
       "image": "res://art/endings/hajnal.jpg",
@@ -350,7 +390,7 @@
           "pages": [
             "A hetedik éjszaka után a Köd nem húzódik vissza a folyóra, csak elvékonyodik, mint a füst egy kialudt kályha fölött. A távközlő eszköz fél hatkor kattan utoljára: VÁLTÁS ÚTON.",
             "Hatkor egy alak jön a falu felől a gáton, egyenruhában. Lassan jár, mint aki nem siet sehová. Ilyen járása annak van, aki huszonkét évig állt ebben a fülkében.",
-            "Vida belép, felveszi a sapkát a párkányról, megforgatja a kezében, aztán visszateszi. »Jól csinálta« mondja. Megsimogatja Dagit, leül veled szemben, és sokáig egyikőtök sem szól.",
+            "Vida belép, a fején a sapka, amit a párkányról vitt el. Leveszi, megforgatja a kezében, aztán visszateszi a régi helyére. »Jól csinálta« mondja. Megsimogatja Dagit, leül veled szemben, és sokáig egyikőtök sem szól.",
             "Amikor kilépsz, visszanézel az ablakra. Vida közel hajol az üveghez, és ráteszi a tenyerét.\nAz üveg bepárásodik a lehelete alatt. Vida elmosolyodik, és letörli a kabátujjával."
           ]
         }
@@ -386,7 +426,22 @@
             "Hajnalban leváltanak. Egy fiatal fiú jön, a nevét sem mondja meg. Kezet fog veled. A keze hideg és száraz, mint a papír.",
             "Röszkén minden ablakban ég a villany, pedig már reggel van. A szomszédok a kapuban állnak, és integetnek. Mindenki mosolyog, azok is, akiket nem ismersz.",
             "Anyád megterített. A konyha meleg, a kalács túl édes, pont olyan, mint régen. Anyád nézi, ahogy eszel, és pislog, és sír. A szomszédok az ablakon át néznek be. Ők nem pislognak.",
-            "Kinézel a konyhaablakon. Odakint fagy van, az üveg tiszta. Közel hajolsz, és ráleheled.\nNem párásodik.\nAnyád megszólal mögötted: »Ugye, hogy jó itthon, fiam?«"
+            "Kinézel a konyhaablakon. Odakint fagy van, az üveg tiszta. Közel hajolsz, és ráleheled.\nNem párásodik.\nAnyád megszólal mögötted: »Ugye, hogy jó itthon, Andriskám?«"
+          ]
+        },
+        {
+          "if": {
+            "char": "anya",
+            "decision": [
+              "return",
+              "isolate"
+            ]
+          },
+          "pages": [
+            "Hajnalban leváltanak. Egy fiatal fiú jön, a nevét sem mondja meg. Kezet fog veled. A keze hideg és száraz, mint a papír.",
+            "Röszkén minden ablakban ég a villany, pedig már reggel van. A szomszédok a kapuban állnak, és integetnek. Mindenki mosolyog, azok is, akiket nem ismersz.",
+            "Anyád háza üres. Az asztalon két tányér, a kalács túl édes, pont olyan, mint régen. Valaki megterített neked. Nem tudod, ki.",
+            "Kinézel a konyhaablakon. Odakint fagy van, az üveg tiszta. Közel hajolsz, és ráleheled.\nNem párásodik.\nA szomszéd integet a kapuból: »Ugye, hogy jó itthon, fiam?«"
           ]
         }
       ]
@@ -397,7 +452,7 @@
         "A hetedik éjszaka után már nem jön senki. Csak a kopogás: először az üvegen, aztán az ajtón, aztán valahol a padló alatt.",
         "Ismered a hangokat. {visszakuldottek}. Mind a nevedet mondják, türelmesen, mintha csak késnél valahonnan.",
         "Felállsz. Dagi a lábad elé ül, és nem enged. Kikerülöd. A sorompó nehezebb, mint gondoltad, de felemelkedik.",
-        "Odaát valaki számol, valaki harmonikázik, valaki egy nevet kiabál. A Köd hideg, mint a Tisza novemberben.\nReggel a váltás üresen találja a fülkét. A kályha még meleg."
+        "Odaát hangok szólnak, közel és messze. Mind ismerős. A Köd hideg, mint a Tisza novemberben.\nReggel a váltás üresen találja a fülkét. A kályha még meleg."
       ],
       "image": "res://art/endings/kod.jpg",
       "echo": "A ködben néha valaki a nevedet mondja. Nem mindig emlékszel, kié a hang.",
@@ -558,7 +613,7 @@
         "decision": "let_in"
       },
       "prio": 3,
-      "text": "Vasárnap a gyerekek hamisan énekelnek a templomban. A plébános nem szól rájuk.",
+      "text": "Vasárnap a gyerekek hamisan énekelnek a templomban. Senki nem szól rájuk.",
       "endings": [
         "hajnal",
         "anya",
@@ -566,10 +621,16 @@
       ]
     },
     {
-      "if": {
-        "char": "korus",
-        "decision": "return"
-      },
+      "if": [
+        {
+          "char": "korus",
+          "decision": "return"
+        },
+        {
+          "flag": "korus_reszben",
+          "is": false
+        }
+      ],
       "prio": 3,
       "text": "Éjszakánként gyerekdal jön a gát felől, tisztán, hiba nélkül. Becsukod az ablakot.",
       "endings": [
@@ -916,10 +977,16 @@
     },
     {
       "prio": 4,
-      "if": {
-        "char": "pinter_margit",
-        "decision": "isolate"
-      },
+      "if": [
+        {
+          "char": "pinter_margit",
+          "decision": "isolate"
+        },
+        {
+          "char": "vida_ferenc",
+          "decision": "isolate"
+        }
+      ],
       "text": "A hátsó szobából néha egy nő nevetése hallatszik. Vida hangja felel rá."
     },
     {
@@ -937,6 +1004,60 @@
         "decision": "isolate"
       },
       "text": "A hátsó szobából néha a saját hangodat hallod. Ugyanazt mondja, amit te mondanál: „Átvéve.”"
+    },
+    {
+      "if": [
+        {
+          "char": "korus",
+          "decision": [
+            "return",
+            "isolate"
+          ]
+        },
+        {
+          "flag": "korus_reszben"
+        }
+      ],
+      "prio": 3,
+      "text": "Tóthéknál vasárnap hamisan énekelnek a gyerekek. Egy szólam hiányzik. Éjjel a gát felől valaki tisztán énekli helyettük.",
+      "endings": [
+        "hajnal",
+        "anya",
+        "kicserelt_falu"
+      ]
+    },
+    {
+      "prio": 4,
+      "if": [
+        {
+          "char": "pinter_margit",
+          "decision": "isolate"
+        },
+        {
+          "char": "vida_ferenc",
+          "decision": [
+            "let_in",
+            "return"
+          ]
+        }
+      ],
+      "text": "A hátsó szobából néha egy nő nevetése hallatszik. Senki nem felel rá."
+    },
+    {
+      "prio": 8,
+      "if": [
+        {
+          "char": "lampas_ember",
+          "decision": [
+            "return",
+            "isolate"
+          ]
+        },
+        {
+          "flag": "lamp_traded"
+        }
+      ],
+      "text": "A fülkében nincs lámpa. Bakó Imre elvitte. Azóta sötétben ülsz, és a túlparton eggyel több fény ég."
     }
   ],
   "reviews": {
@@ -976,7 +1097,8 @@
           "label": "Kinyitom a sorompót",
           "say": "Felnyitod a sorompót. Edit nem néz vissza. A ködben egy ideig két hang beszél, aztán csak egy.",
           "guilt": 1,
-          "village": "Edit a ködbe ment a testvére után. A varrógép le van takarva."
+          "village": "Edit a ködbe ment a testvére után. A varrógép le van takarva.",
+          "decision": "return"
         },
         {
           "label": "Nem nyitom ki",
@@ -988,7 +1110,7 @@
     {
       "id": "feher_anya",
       "night": 6,
-      "name": "Fehér Ádámné",
+      "name": "Fehér Istvánné",
       "portrait": "feher_anya",
       "by": {
         "char": "feher_adam",

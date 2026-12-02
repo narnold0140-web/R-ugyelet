@@ -74,9 +74,9 @@ A fülkében egy asztal, egy szék, egy petróleumkályha, egy távközlő eszk�
 
 ## Te
 
-**Lukács András** határrendész vagy, huszonhárom éves, három hete végeztél. A parancs szerint egy hétre helyeztek ide, „amíg a beosztás rendeződik”. Anyád, **Lukács Erzsébet**, Röszkén él, negyven percre gyalog. Minden reggel ír neked egy levelet, a postás hozza ki a fülkéhez.
+**Lukács András** határrendész vagy, huszonhárom éves, hat hete végeztél. A parancs szerint egy hétre helyeztek ide, „amíg a beosztás rendeződik”. Anyád, **Lukács Erzsébet**, Röszkén él, negyven percre gyalog. Minden reggel ír neked egy levelet, a postás hozza ki a fülkéhez.
 
-Az elődöd, **Vida Ferenc őrmester**, huszonkét évig szolgált itt. A jelentés szerint múlt kedden „szolgálaton kívül, ismeretlen helyre távozott”. A sapkája az ablakpárkányon maradt, a teája a bögrében még meleg volt, amikor a váltás megérkezett. Az asztal fiókjában egy félbehagyott levél van, és a fában karcolás: **NE NÉZZ A SZEMÉBE.**
+Az elődöd, **Vida Ferenc őrmester**, huszonkét évig szolgált itt. A jelentés szerint november 3-án, pénteken „szolgálaton kívül, ismeretlen helyre távozott”. A sapkája az ablakpárkányon maradt, a teája a bögrében még meleg volt, amikor a váltás megérkezett. Az asztal fiókjában egy félbehagyott levél van, és a fában karcolás: **NE NÉZZ A SZEMÉBE.**
 
 ## A Hasonmások
 
@@ -141,7 +141,7 @@ Dagi a Hasonmásokra fúj, és bebújik az asztal alá. Az emberekhez odadörgö
 ## Befejezések
 
 1. **Hajnal.** Kevés hibát vétettél. A hetedik éjszaka után hajnalban megérkezik a váltásod. Felismered: Vida az. A lehelete látszik a hidegben. Talán.
-2. **A kicserélt falu.** Túl sok Hasonmást engedtél be. Hazamész, és mindenki köszön, mindenki mosolyog. Anyád főzött neked. Nem lehel párát az ablakra.
+2. **A kicserélt falu.** Túl sok Hasonmást engedtél be. Hazamész, és mindenki köszön, mindenki mosolyog. Anyád főzött neked. Az ablakra lehelsz, és az üveg nem párásodik: már te sem vagy az, aki voltál.
 3. **A Köd.** Túl sok embert küldtél vissza. Az utolsó éjszakán már nem tudod megkülönböztetni a kopogást a szívveréstől. Kinyitod a sorompót, és átsétálsz.
 4. **Az új Ellenőr.** Túl sokszor nyitottad ki a hátsó ajtót. Az utolsó éjszakán az ajtó magától kinyílik. Bent egy asztal, egy szék és egy távközlő eszköz van. A szék üres. Neked hagyták.
 5. **Anya** *(titkos).* Végig összevetetted anyád leveleit. Tudod, melyik napon változott meg a kézírás. A hetedik éjszakán ott áll az ablaknál, kosárral, kendőben, és azt mondja, hazavisz.

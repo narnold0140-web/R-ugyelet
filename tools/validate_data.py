@@ -28,7 +28,10 @@ comps = load("complications.json")["types"]
 
 def check_cond(where, c, allow_flag=True):
     """Egy feltétel: {char, decision}, {stat}, {complication}, {flag}, {hasonmas, is}."""
-    if "char" in c:
+    if "all" in c:
+        for x in c["all"]:
+            check_cond(where + ".all", x, allow_flag)
+    elif "char" in c:
         if c["char"] not in chars:
             err(where, f"ismeretlen szereplő: {c['char']}")
         ds = c.get("decision")
@@ -98,8 +101,17 @@ for cid, c in chars.items():
         if sp["depends"] not in chars:
             err(w + ".special", f"depends: ismeretlen {sp['depends']}")
         for k in sp.get("texts", {}):
-            if k not in DEC:
+            if k not in DEC | {"reszben"}:  # reszben: a csoport egy része ment haza
                 err(w + ".special.texts", f"ismeretlen döntés: {k}")
+    for i, ov in enumerate(c.get("outcome_variants", [])):
+        if ov.get("decision") not in DEC or "text" not in ov:
+            err(f"{w}.outcome_variants[{i}]", "decision + text kell")
+        for cd in conds(ov["if"]):
+            check_cond(f"{w}.outcome_variants[{i}]", cd)
+    for alt in ("outcomes_if_hasonmas", "outcomes_if_human"):
+        for k in c.get(alt, {}):
+            if k not in DEC:
+                err(f"{w}.{alt}", f"ismeretlen döntés: {k}")
     sl = c.get("member_slots")
     if sl is not None and sorted(sl) != list(range(len(c.get("twins", [])))):
         err(w, "member_slots: a tagok helyeinek permutációja kell")
@@ -141,6 +153,11 @@ for i, f in enumerate(nights.get("ending_fragments", [])):
         if x not in ending_ids:
             err(f"ending_fragments[{i}]", f"ismeretlen befejezés: {x}")
 for n, nd in enumerate(nights["nights"], 1):
+    for ln, cs in nd.get("telex_drop_if", {}).items():
+        if ln not in nd.get("telex", "").split("\n"):
+            err(f"nights[{n}].telex_drop_if", f"nincs ilyen telexsor: {ln}")
+        for cd in cs:
+            check_cond(f"nights[{n}].telex_drop_if", cd)
     l = nd.get("letter")
     if l:
         if isinstance(l.get("genuine"), str) and l["genuine"][8:] not in chars:

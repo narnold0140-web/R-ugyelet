@@ -86,3 +86,26 @@ Nem mind hiba: egy mellékszereplőnek elég egy falusor. A T3 és a Z15 viszont
 2. **Kód:** T2, T4 (`returned_humans`, `morning_events` + variánsok).
 3. **Új feltételek** (T1, T3, Z1–Z3, Z5, Z8, Z11–Z18): a `validate_data.py` ellenőrzi őket. Utána kötelező a füstteszt és az `ending_sim`.
 4. **Dokumentáció** (Z20).
+
+## Állapot (javítás után)
+Mind javítva, két kivétellel:
+- **A11:** a holt alapszövegek maradnak. Tartalék szövegek: ha egy feltétel valaha nem teljesül, ezek jelennek meg, ezért nem töröltem őket.
+- **A13:** a Molnár ↔ Ádám ellentmondás marad. Ez szándékos hivatalos hazugság: Molnár a jelentés nyelvén beszél, Ádám a valóságot mondja.
+
+Új adatmezők:
+- `outcome_variants` és `outcomes_if_hasonmas` / `outcomes_if_human`: a reggeli hír igazodik a többi döntéshez és a kiléthez.
+- `{"all": [...]}` feltétel (kérdés-válaszoknál is).
+- `{"flag": …, "is": false}`.
+- `morning_text` a falu-variánsokban.
+- `telex_drop_if`: a lezárt körözések lekerülnek a listáról.
+- `special.texts.reszben`: ha a csoport csak részben ment haza.
+- `choice.decision` a jelenetekben.
+
+Kódváltozások:
+- a reggeli oldal a falu-variánsokat használja (`village_line`);
+- a `returned_humans` kihagyja a csoportot;
+- a rendőrségi falusor csak körözésnél és eltűnésnél jelenik meg.
+
+A `docs/KARAKTEREK.md` mostantól generált fájl: `python3 tools/gen_karakterek.py`.
+
+Mindhárom ellenőrzés zöld: `validate_data.py`, a füstteszt (benne 12 új kohézió-ellenőrzés) és az `ending_sim` (mind az 5 befejezés elérhető).
