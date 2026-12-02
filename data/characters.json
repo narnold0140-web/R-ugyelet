@@ -3609,7 +3609,7 @@
             ],
             [
               "Megjegyzés",
-              "az elődje: Kovács Kálmán"
+              "Kovács Kálmán körzetében"
             ]
           ]
         }
@@ -3621,7 +3621,7 @@
           "if": {
             "char": "postas_kalman",
             "decision": "let_in",
-            "a": "Kálmán? Nyugdíjba ment. Reggelente a kapuban áll, és integet."
+            "a": "Kálmán úr? Ő is kézbesít. Ketten járjuk ugyanazt a kört, ő elöl, én utána. Mindenki kétszer kap levelet."
           }
         },
         {
@@ -3637,6 +3637,11 @@
           "q": "Mióta kézbesít?",
           "a": "Ma reggel óta. Előtte a tanácson dolgoztam, Szabó Bélánénál.",
           "if": [
+            {
+              "char": "postas_kalman",
+              "decision": "let_in",
+              "a": "Ma reggel óta. Kálmán úr vitt be a postára. Azt mondta, most sok lesz a levél, egy ember nem győzi."
+            },
             {
               "char": "szabo_belane",
               "decision": "isolate",
@@ -3671,7 +3676,7 @@
       },
       "hint": "Ha Kálmánt beengedted, a posta már az övék.",
       "outcomes": {
-        "let_in": "Reggel újra járt a posta. Mindenki kapott levelet. Senki nem válaszolt.",
+        "let_in": "Reggel két kézbesítő járta végig a falut, egymás után, ugyanazon a körön. Mindenki két levelet kapott. Senki nem válaszolt.",
         "return": "A levéltáska a sorompónál maradt. Reggel üres volt.",
         "isolate": "ÁTIRAT: ÁTVÉVE. Röszkén két napig nem volt postai kézbesítés."
       },

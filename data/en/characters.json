@@ -3609,7 +3609,7 @@
             ],
             [
               "Remarks",
-              "predecessor: Kovács Kálmán"
+              "in Kovács Kálmán's district"
             ]
           ]
         }
@@ -3621,7 +3621,7 @@
           "if": {
             "char": "postas_kalman",
             "decision": "let_in",
-            "a": "Kálmán? He's retired. In the mornings he stands at his gate and waves."
+            "a": "Mr Kálmán? He delivers too. We walk the same round, the two of us, him in front, me behind. Everyone gets their letters twice."
           }
         },
         {
@@ -3637,6 +3637,11 @@
           "q": "How long have you been delivering?",
           "a": "Since this morning. Before that I worked at the council, under Szabó Béláné.",
           "if": [
+            {
+              "char": "postas_kalman",
+              "decision": "let_in",
+              "a": "Since this morning. Mr Kálmán took me to the post office himself. He said there'd be a lot of letters now, too many for one man."
+            },
             {
               "char": "szabo_belane",
               "decision": "isolate",
@@ -3671,7 +3676,7 @@
       },
       "hint": "If you let Kálmán in, the post is theirs now.",
       "outcomes": {
-        "let_in": "In the morning the post came again. Everyone got a letter. No one wrote back.",
+        "let_in": "In the morning two postmen walked through the village, one after the other, on the same round. Everyone got two letters. No one wrote back.",
         "return": "The postbag was left at the barrier. In the morning it was empty.",
         "isolate": "TRANSCRIPT: RECEIVED. There was no post delivered in Röszke for two days."
       },

@@ -188,7 +188,7 @@
       "let_in": "A posta minden levelet kihord. Mindegyik így kezdődik: Drága fiam!",
       "return": "Senki nem tudja, hol van Kálmán. A levelek a pulton gyűlnek.",
       "isolate": "Kálmán helyére új kézbesítő jött. Ő sem beszél sokat.",
-      "morning_let_in": "A posta reggel kinyitott. Kálmán mindenkinek köszön, a táskája üres."
+      "morning_let_in": "A posta reggel kinyitott. Kálmán mindenkinek köszön, a táskája üres. Délután egy új, fiatal kézbesítő is elindult ugyanazon a körön."
     },
     "korus": {
       "place": "Bajcsy-Zsilinszky utca 30., Tóthék gyerekei",
@@ -328,7 +328,7 @@
     },
     "uj_kezbesito": {
       "place": "Röszke 1. sz. posta, az új kézbesítő",
-      "let_in": "Mindenki kap levelet. Senki nem válaszol.",
+      "let_in": "Két kézbesítő jár a faluban, ugyanazon a körön. Mindenki kap levelet. Senki nem válaszol.",
       "return": "A levéltáska üresen áll a sorompónál.",
       "isolate": "Két napja nincs kézbesítés.",
       "morning_isolate": "Ma nem volt kézbesítés.",

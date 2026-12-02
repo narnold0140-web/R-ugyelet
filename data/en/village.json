@@ -188,7 +188,7 @@
       "let_in": "The post delivers every letter. Each one begins: My dear son,",
       "return": "No one knows where Kálmán is. The letters pile up on the counter.",
       "isolate": "A new postman has come in Kálmán’s place. He does not talk much either.",
-      "morning_let_in": "The post office opened this morning. Kálmán greets everyone. His bag is empty."
+      "morning_let_in": "The post office opened this morning. Kálmán greets everyone. His bag is empty. In the afternoon a new, young postman set off on the same round."
     },
     "korus": {
       "place": "30 Bajcsy-Zsilinszky Street, the Tóth children",
@@ -328,7 +328,7 @@
     },
     "uj_kezbesito": {
       "place": "Röszke Post Office No. 1, the new postman",
-      "let_in": "Everyone gets a letter. No one writes back.",
+      "let_in": "Two postmen walk the village on the same round. Everyone gets letters. No one writes back.",
       "return": "The post bag stands empty at the barrier.",
       "isolate": "There has been no delivery for two days.",
       "morning_isolate": "There was no delivery today.",
