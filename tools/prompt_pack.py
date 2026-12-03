@@ -510,14 +510,15 @@ def format_en(it: dict) -> str:
                      "labels, no numbers, no grid lines.")
     elif bg == "transparent":
         edge = {"b": "the bottom edge", "lrb": "the left, right and bottom edges"}.get(it["edges"], "")
-        lines.append("Transparent background (PNG with alpha channel), no floor shadow, no backdrop.")
+        # A ChatGPT átlátszó kérésre fehér vagy festett sakktábla hátteret ad; a tiszta zöld kivágható.
+        lines.append("Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, "
+                     "no floor shadow, no backdrop, and no green reflected on the subject. Not white, not "
+                     "transparent, not a checkerboard.")
         if edge:
             lines.append(f"The subject may run off {edge} only; keep a clear empty margin at every other edge.")
         else:
             lines.append("The whole figure must fit inside the image with a clear empty margin on every side: "
                          "nothing (hair, elbows, shoes, coat) may touch or cross the image edges.")
-        lines.append("If true transparency is not possible, use a perfectly flat, pure chroma green (#00FF00) "
-                     "background with no shading, and no green reflected on the subject.")
     elif bg == "key":
         lines.append("Fill every window-glass area with a perfectly flat, pure chroma green (#00FF00): no "
                      "reflections, no raindrops, no frame shadow on it. Everything else is fully painted to the "
@@ -546,14 +547,14 @@ def format_hu(it: dict) -> str:
                      "Nincs felirat, szám, rácsvonal.")
     elif bg == "transparent":
         edge = {"b": "csak az alsó szélen", "lrb": "csak a bal, a jobb és az alsó szélen"}.get(it["edges"], "")
-        lines.append("Átlátszó háttér (PNG alfacsatornával), padlóárnyék és háttérfal nélkül.")
+        lines.append("Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, "
+                     "padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne "
+                     "átlátszó, ne sakktábla.")
         if edge:
             lines.append(f"A téma {edge} futhat ki a képből; a többi szélnél maradjon üres sáv.")
         else:
             lines.append("Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, "
                          "cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki.")
-        lines.append("Ha valódi átlátszóság nem lehetséges: tökéletesen egyszínű, tiszta zöld (#00FF00) háttér, "
-                     "árnyalás nélkül, és a témán ne legyen zöld visszaverődés.")
     elif bg == "key":
         lines.append("Minden ablaküveg-felület legyen tökéletesen egyszínű, tiszta zöld (#00FF00): tükröződés, "
                      "esőcsepp, keretárnyék nélkül. Minden más a szélekig ki van festve.")

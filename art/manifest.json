@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 0,
-  "missing": 42,
+  "ok": 8,
+  "missing": 34,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -15,10 +15,15 @@
    "aspect": "3:2",
    "bg": "sheet",
    "group": "ref",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "e06ad85db3a118b8c3e1aa4d0c745335994bb8d1",
+   "imported": "2026-12-03"
   },
   "kovacs_lap": {
    "id": "A02",
@@ -26,10 +31,15 @@
    "aspect": "3:2",
    "bg": "sheet",
    "group": "ref",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "b84444b8adee0b57f25e3a6ea022ac1d4fa35fcd",
+   "imported": "2026-12-03"
   },
   "kovacs_arcok_lap": {
    "id": "A03",
@@ -37,10 +47,15 @@
    "aspect": "3:2",
    "bg": "sheet",
    "group": "ref",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    2000,
+    667
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "2e4732fb4aa01abda286c0502c142c2e86cefd54",
+   "imported": "2026-12-03"
   },
   "kardos_lap": {
    "id": "A04",
@@ -48,10 +63,15 @@
    "aspect": "3:2",
    "bg": "sheet",
    "group": "ref",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1500,
+    1000
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "f4aff14737525f77fe5b4632f37e19e5d593e77a",
+   "imported": "2026-12-03"
   },
   "mirko_lap": {
    "id": "A05",
@@ -59,10 +79,15 @@
    "aspect": "3:2",
    "bg": "sheet",
    "group": "ref",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "eefc856d5011cc0226c56f7f60c016bc055224b2",
+   "imported": "2026-12-03"
   },
   "fokos_dezso_lap": {
    "id": "A06",
@@ -70,10 +95,15 @@
    "aspect": "3:2",
    "bg": "sheet",
    "group": "ref",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "18343ef6e862b8d3a9e046f5e4719e373615e318",
+   "imported": "2026-12-03"
   },
   "fokos_peter_lap": {
    "id": "A07",
@@ -81,10 +111,15 @@
    "aspect": "3:2",
    "bg": "sheet",
    "group": "ref",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "1e51fb56023cc5cbd98391214efd0d2ce823afa5",
+   "imported": "2026-12-03"
   },
   "ellenor_lap": {
    "id": "A08",
@@ -92,10 +127,15 @@
    "aspect": "3:2",
    "bg": "sheet",
    "group": "ref",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "395a8ca3dd87aa5a3cbb819a6e819db3b80fc8c0",
+   "imported": "2026-12-03"
   },
   "kez_pihen": {
    "id": "B01",

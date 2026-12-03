@@ -451,7 +451,8 @@ def process(src: str, it: dict, use_cutout: bool = True) -> dict:
         res.update(status="invalid", issues=[f"nem olvasható kép: {e}"])
         return res
     res["w"], res["h"] = w, h
-    res["issues"] += check_aspect(w, h, it["aspect"])
+    if it.get("bg") != "sheet":  # a referencialap nem kerül a játékba, az aránya mindegy
+        res["issues"] += check_aspect(w, h, it["aspect"])
     res["warnings"] += check_resolution(w, h)
     if res["issues"]:
         res["status"] = "invalid"
@@ -600,7 +601,7 @@ def run(root: str, dry: bool = False, use_cutout: bool = True, quiet: bool = Fal
             prev = old.get(key, {})
             entry.update(path="res://" + rel, status="ok", size=[w, h], sha1=digest,
                          imported=prev.get("imported", today) if prev.get("sha1") == digest else today)
-            entry["issues"] = check_aspect(w, h, it["aspect"])
+            entry["issues"] = [] if it.get("bg") == "sheet" else check_aspect(w, h, it["aspect"])
             if entry["issues"]:
                 entry["status"] = "invalid"
             if it["crop"] == "16:9":
