@@ -750,7 +750,7 @@ def self_test() -> int:
             "kez_toll.png": _synthetic(96, 64, green, skin, (20, 20, 76, 80)),         # zöld háttér, alul kifut (szabad)
             "fulke_l1_belso.png": _synthetic(96, 64, (60, 50, 40, 255), green, (30, 10, 66, 40)),  # zöld ablak
             "fulke_l0_kint.png": _synthetic(96, 64, (200, 120, 40, 255)),              # jelenet
-            "ugyelet_l2_asztal.png": _synthetic(96, 64, (90, 80, 70, 255), (30, 30, 30, 255), (10, 30, 86, 70)),
+            "bodone_alak.png": _synthetic(64, 96, (90, 80, 70, 255), (30, 30, 30, 255), (10, 20, 54, 70)),
             "veletlen.png": _synthetic(10, 10, T),
         }
         for name, img in cases.items():
@@ -782,7 +782,7 @@ def self_test() -> int:
         b = read_png(os.path.join(tmp, "art/rp/env/fulke/fulke_l1_belso.png"))
         ok(b.get(48, 25)[3] == 0 and b.get(2, 2)[3] == 255, "az ablak átlátszó, a fal tömör")
         ok(st["fulke_l0_kint"] == "ok" and items["fulke_l0_kint"]["region"] == [0, 5, 96, 54], "16:9 kivágási régió a manifestben")
-        ok(st["ugyelet_l2_asztal"] == "pending_cutout", "alfa és zöld nélkül: kivágásra vár")
+        ok(st["bodone_alak"] == "pending_cutout", "alfa és zöld nélkül: kivágásra vár")
         ok(rep["unknown"] == ["veletlen.png"], "ismeretlen fájlnév jelezve")
         ok(os.path.exists(os.path.join(inbox, "veletlen.png")) and os.path.exists(os.path.join(inbox, "mirko.png")),
            "a hibás és az ismeretlen kép az inboxban marad")
