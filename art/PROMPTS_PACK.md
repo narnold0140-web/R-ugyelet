@@ -450,7 +450,7 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Fegyverszoba: PA-63 kiadás és visszavétel (nem célzás).
 - **Fájlnév:** `kez_pisztoly.png` → `art/rp/hands/kez_pisztoly.png`
 - **Méretarány:** 3:2 fekvő (1536×1024)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: balra, jobbra, alul kifuthat
 - **Melléklet a ChatGPT-be:** szabo_kezek_lap.png (A01)
 
 **Prompt (EN):**
@@ -460,9 +460,9 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer in his early thirties, seen in first person: lean male hands, short clean nails, a faint yellow nicotine stain on the right index and middle fingers, a plain thin gold wedding ring on the left ring finger, a worn steel wristwatch with a plain dial on the left wrist, the cuffs of an olive-grey winter uniform jacket.
 
-First-person view: both hands holding a Hungarian PA-63 semi-automatic pistol (compact, aluminium frame, black grips) flat and pointing down and to the side at a safe angle, finger straight along the frame, off the trigger; the magazine is out and held in the left hand. Both enter from the bottom edge. Restrained, procedural, no drama. Cold fluorescent light.
+First-person view of an armory counter, like a quiet still life: an unloaded, holstered service pistol in a brown leather holster lies flat on the counter next to an open weapons logbook and a few loose cartridges standing upright in a row. The right hand signs the logbook with a plain dark ballpoint pen, the left hand rests flat beside the book. The hands do not touch the pistol. Both hands enter from the bottom edge. Restrained, procedural, bureaucratic. Cold fluorescent light.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -472,9 +472,9 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó magyar határőrtiszté, első személyből: szikár férfikéz, rövid, tiszta köröm, halvány sárga nikotinfolt a jobb mutató- és középujjon, vékony, sima arany jegygyűrű a bal gyűrűsujjon, kopott acél karóra egyszerű számlappal a bal csuklón, olajzöld-szürke téli egyenruhakabát ujjvége.
 
-Első személyű nézet: a két kéz egy magyar PA-63 félautomata pisztolyt tart (kompakt, alumínium tok, fekete markolat), laposan, lefelé és oldalra, biztonságos szögben, a mutatóujj kinyújtva a tokon, nem a ravaszon; a tár kivéve, a bal kézben. Mindkettő a kép aljáról nyúlik be. Visszafogott, eljárásszerű, nincs dráma. Hideg neonfény.
+Első személyű nézet egy fegyverszobai pultra, mint egy csendes csendélet: egy üres, bőrtokba tett szolgálati pisztoly fekszik laposan a pulton egy nyitott fegyverkönyv mellett, előtte néhány töltény állva, sorban. A jobb kéz egy egyszerű sötét golyóstollal aláírja a fegyverkönyvet, a bal kéz laposan pihen a könyv mellett. A kezek nem érnek a pisztolyhoz. Mindkét kéz a kép aljáról nyúlik be. Visszafogott, eljárásszerű, hivatali. Hideg neonfény.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B06 · Kovács – száraz
@@ -482,7 +482,7 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Alap arc: szolgálatátvétel, rövid megjegyzések.
 - **Fájlnév:** `kovacs_szaraz.png` → `art/rp/characters/kovacs_szaraz.png`
 - **Méretarány:** 2:3 álló (1024×1536)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
 - **Melléklet a ChatGPT-be:** kovacs_lap.png (A02); kovacs_arcok_lap.png (A03)
 
 **Prompt (EN):**
@@ -494,7 +494,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, three-quarter view, dry deadpan expression, one eyebrow slightly raised, turning the red-handled screwdriver in his fingers. Lit like the booth: sodium orange from the upper left, cold green-grey fill.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -506,7 +506,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, félprofil, száraz, rezzenéstelen arc, egyik szemöldöke kissé felhúzva, a piros nyelű csavarhúzót forgatja az ujjai között. Fény, mint a fülkében: nátriumnarancs balról felülről, hideg zöldesszürke derítés.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B07 · Kovács – fáradt
@@ -514,7 +514,7 @@ Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Késő éjjel, alacsony bizalomnál, hajnal felé.
 - **Fájlnév:** `kovacs_faradt.png` → `art/rp/characters/kovacs_faradt.png`
 - **Méretarány:** 2:3 álló (1024×1536)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
 - **Melléklet a ChatGPT-be:** kovacs_lap.png (A02); kovacs_arcok_lap.png (A03)
 
 **Prompt (EN):**
@@ -526,7 +526,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, front view, tired: eyes half closed, shoulders sunk, holding a chipped enamel tea mug in both hands. Same lighting as the booth.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -538,7 +538,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, elölnézet, fáradt: félig lehunyt szem, beesett váll, két kézben csorba zománcos teásbögre. A fülke fénye.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B08 · Kovács – dühös
@@ -546,7 +546,7 @@ Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Ha hazudsz neki, vagy ÁTVÉVE-kérés teljesítése után.
 - **Fájlnév:** `kovacs_duhos.png` → `art/rp/characters/kovacs_duhos.png`
 - **Méretarány:** 2:3 álló (1024×1536)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
 - **Melléklet a ChatGPT-be:** kovacs_lap.png (A02); kovacs_arcok_lap.png (A03)
 
 **Prompt (EN):**
@@ -558,7 +558,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, front view, angry but contained: jaw set, looking straight at the viewer, the screwdriver gripped still in one fist. Same lighting as the booth.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -570,7 +570,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, elölnézet, dühös, de visszafogott: összeszorított állkapocs, egyenesen a nézőre néz, a csavarhúzó mozdulatlanul az öklében. A fülke fénye.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B09 · Kovács – nevet
@@ -578,7 +578,7 @@ Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Magas bizalom, kettesben (Fokos-poénok, paprika).
 - **Fájlnév:** `kovacs_nevet.png` → `art/rp/characters/kovacs_nevet.png`
 - **Méretarány:** 2:3 álló (1024×1536)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
 - **Melléklet a ChatGPT-be:** kovacs_lap.png (A02); kovacs_arcok_lap.png (A03)
 
 **Prompt (EN):**
@@ -590,7 +590,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, three-quarter view, laughing: a rare, open laugh, eyes creased, head tilted back a little. Same lighting as the booth.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -602,7 +602,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, félprofil, nevet: ritka, nyílt nevetés, ráncba szaladt szem, a fej kissé hátrabillen. A fülke fénye.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B10 · Kovács – gyászol
@@ -610,7 +610,7 @@ Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Vida és 1978 szóba kerülésekor.
 - **Fájlnév:** `kovacs_gyaszol.png` → `art/rp/characters/kovacs_gyaszol.png`
 - **Méretarány:** 2:3 álló (1024×1536)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
 - **Melléklet a ChatGPT-be:** kovacs_lap.png (A02); kovacs_arcok_lap.png (A03)
 
 **Prompt (EN):**
@@ -622,7 +622,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, three-quarter view, grieving: looking down, very still, the screwdriver lying forgotten in his open palm. Same lighting as the booth, a little darker.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -634,7 +634,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, félprofil, gyászol: lefelé néz, egészen mozdulatlan, a csavarhúzó elfeledve fekszik a nyitott tenyerében. A fülke fénye, kissé sötétebben.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B11 · Kardos Ilona (átkelő, 1. éj)
@@ -642,7 +642,7 @@ Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Fülke, az ablak mögött: az első átkelő, aki nem öregedett.
 - **Fájlnév:** `kardos_ilona_1986.png` → `art/rp/characters/kardos_ilona_1986.png`
 - **Méretarány:** 2:3 álló (1024×1536)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
 - **Melléklet a ChatGPT-be:** kardos_lap.png (A04); art/characters/kardos_ilona.png (az R2-portré)
 
 **Prompt (EN):**
@@ -654,7 +654,7 @@ Subject: Ilona Kardos, a stern village schoolteacher who looks exactly as she di
 
 Waist-up portrait, front view, standing at a border booth window at night, holding her papers out with both hands, a polite, slightly frozen smile. No breath vapour is visible in the cold air. Sodium orange light from the upper left, cold green-grey fill.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -666,7 +666,7 @@ Szereplő: Kardos Ilona, szigorú falusi tanítónő, aki pontosan úgy néz ki,
 
 Derékig érő portré, elölnézet, éjszaka egy határfülke ablakánál áll, két kézzel nyújtja az iratait, udvarias, kissé megfagyott mosoly. A hideg levegőben nem látszik a lehelete. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B12 · Mirko (átkelő, 2. éjtől)
@@ -674,7 +674,7 @@ Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Fülke, az ablak mögött: minden éjjel új kifogás.
 - **Fájlnév:** `mirko.png` → `art/rp/characters/mirko.png`
 - **Méretarány:** 2:3 álló (1024×1536)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
 - **Melléklet a ChatGPT-be:** mirko_lap.png (A05)
 
 **Prompt (EN):**
@@ -686,7 +686,7 @@ Subject: Mirko, a cheerful Yugoslav long-haul truck driver around forty: thick d
 
 Waist-up portrait, three-quarter view, leaning toward a border booth window at night with an innocent grin, papers in one hand, visible breath vapour in the cold. Sodium orange light from the upper left, cold green-grey fill.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -698,7 +698,7 @@ Szereplő: Mirko, jókedvű jugoszláv kamionsofőr, negyven körül: sűrű, s�
 
 Derékig érő portré, félprofil, éjszaka a határfülke ablakához hajol ártatlan vigyorral, egyik kezében az iratok, a hidegben látszik a lehelete. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B13 · Fokos 2511 – Dezső (rádiós keret)

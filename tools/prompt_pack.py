@@ -247,14 +247,18 @@ ITEMS = [
        char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="b"),
     _i("B05", "Szabó keze – pisztoly", "Fegyverszoba: PA-63 kiadás és visszavétel (nem célzás).",
        "kez_pisztoly.png", "hands", "3:2", "transparent",
-       "First-person view: both hands holding a Hungarian PA-63 semi-automatic pistol (compact, aluminium "
-       "frame, black grips) flat and pointing down and to the side at a safe angle, finger straight along the "
-       "frame, off the trigger; the magazine is out and held in the left hand. Both enter from the bottom "
-       "edge. Restrained, procedural, no drama. Cold fluorescent light.",
-       "Első személyű nézet: a két kéz egy magyar PA-63 félautomata pisztolyt tart (kompakt, alumínium tok, "
-       "fekete markolat), laposan, lefelé és oldalra, biztonságos szögben, a mutatóujj kinyújtva a tokon, nem "
-       "a ravaszon; a tár kivéve, a bal kézben. Mindkettő a kép aljáról nyúlik be. Visszafogott, eljárásszerű, "
-       "nincs dráma. Hideg neonfény.", char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="b"),
+       # A ChatGPT a kézben tartott fegyvert elutasítja; csendéletként, a fegyverkönyv aláírásával átmegy.
+       "First-person view of an armory counter, like a quiet still life: an unloaded, holstered service pistol "
+       "in a brown leather holster lies flat on the counter next to an open weapons logbook and a few loose "
+       "cartridges standing upright in a row. The right hand signs the logbook with a plain dark ballpoint "
+       "pen, the left hand rests flat beside the book. The hands do not touch the pistol. Both hands enter "
+       "from the bottom edge. Restrained, procedural, bureaucratic. Cold fluorescent light.",
+       "Első személyű nézet egy fegyverszobai pultra, mint egy csendes csendélet: egy üres, bőrtokba tett "
+       "szolgálati pisztoly fekszik laposan a pulton egy nyitott fegyverkönyv mellett, előtte néhány töltény "
+       "állva, sorban. A jobb kéz egy egyszerű sötét golyóstollal aláírja a fegyverkönyvet, a bal kéz laposan "
+       "pihen a könyv mellett. A kezek nem érnek a pisztolyhoz. Mindkét kéz a kép aljáról nyúlik be. "
+       "Visszafogott, eljárásszerű, hivatali. Hideg neonfény.",
+       char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="lrb"),
     _i("B06", "Kovács – száraz", "Alap arc: szolgálatátvétel, rövid megjegyzések.",
        "kovacs_szaraz.png", "char", "2:3", "transparent",
        "Waist-up portrait, three-quarter view, dry deadpan expression, one eyebrow slightly raised, turning the "
@@ -263,34 +267,34 @@ ITEMS = [
        "Derékig érő portré, félprofil, száraz, rezzenéstelen arc, egyik szemöldöke kissé felhúzva, a piros "
        "nyelű csavarhúzót forgatja az ujjai között. Fény, mint a fülkében: nátriumnarancs balról felülről, "
        "hideg zöldesszürke derítés.", char="kovacs",
-       attach=["kovacs_lap.png (A02)", "kovacs_arcok_lap.png (A03)"]),
+       attach=["kovacs_lap.png (A02)", "kovacs_arcok_lap.png (A03)"], edges="b"),
     _i("B07", "Kovács – fáradt", "Késő éjjel, alacsony bizalomnál, hajnal felé.",
        "kovacs_faradt.png", "char", "2:3", "transparent",
        "Waist-up portrait, front view, tired: eyes half closed, shoulders sunk, holding a chipped enamel tea mug "
        "in both hands. Same lighting as the booth.",
        "Derékig érő portré, elölnézet, fáradt: félig lehunyt szem, beesett váll, két kézben csorba zománcos "
        "teásbögre. A fülke fénye.", char="kovacs",
-       attach=["kovacs_lap.png (A02)", "kovacs_arcok_lap.png (A03)"]),
+       attach=["kovacs_lap.png (A02)", "kovacs_arcok_lap.png (A03)"], edges="b"),
     _i("B08", "Kovács – dühös", "Ha hazudsz neki, vagy ÁTVÉVE-kérés teljesítése után.",
        "kovacs_duhos.png", "char", "2:3", "transparent",
        "Waist-up portrait, front view, angry but contained: jaw set, looking straight at the viewer, the "
        "screwdriver gripped still in one fist. Same lighting as the booth.",
        "Derékig érő portré, elölnézet, dühös, de visszafogott: összeszorított állkapocs, egyenesen a nézőre "
        "néz, a csavarhúzó mozdulatlanul az öklében. A fülke fénye.", char="kovacs",
-       attach=["kovacs_lap.png (A02)", "kovacs_arcok_lap.png (A03)"]),
+       attach=["kovacs_lap.png (A02)", "kovacs_arcok_lap.png (A03)"], edges="b"),
     _i("B09", "Kovács – nevet", "Magas bizalom, kettesben (Fokos-poénok, paprika).",
        "kovacs_nevet.png", "char", "2:3", "transparent",
        "Waist-up portrait, three-quarter view, laughing: a rare, open laugh, eyes creased, head tilted back a "
        "little. Same lighting as the booth.",
        "Derékig érő portré, félprofil, nevet: ritka, nyílt nevetés, ráncba szaladt szem, a fej kissé hátrabillen. "
-       "A fülke fénye.", char="kovacs", attach=["kovacs_lap.png (A02)", "kovacs_arcok_lap.png (A03)"]),
+       "A fülke fénye.", char="kovacs", attach=["kovacs_lap.png (A02)", "kovacs_arcok_lap.png (A03)"], edges="b"),
     _i("B10", "Kovács – gyászol", "Vida és 1978 szóba kerülésekor.",
        "kovacs_gyaszol.png", "char", "2:3", "transparent",
        "Waist-up portrait, three-quarter view, grieving: looking down, very still, the screwdriver lying "
        "forgotten in his open palm. Same lighting as the booth, a little darker.",
        "Derékig érő portré, félprofil, gyászol: lefelé néz, egészen mozdulatlan, a csavarhúzó elfeledve fekszik "
        "a nyitott tenyerében. A fülke fénye, kissé sötétebben.", char="kovacs",
-       attach=["kovacs_lap.png (A02)", "kovacs_arcok_lap.png (A03)"]),
+       attach=["kovacs_lap.png (A02)", "kovacs_arcok_lap.png (A03)"], edges="b"),
     _i("B11", "Kardos Ilona (átkelő, 1. éj)", "Fülke, az ablak mögött: az első átkelő, aki nem öregedett.",
        "kardos_ilona_1986.png", "char", "2:3", "transparent",
        "Waist-up portrait, front view, standing at a border booth window at night, holding her papers out "
@@ -299,7 +303,7 @@ ITEMS = [
        "Derékig érő portré, elölnézet, éjszaka egy határfülke ablakánál áll, két kézzel nyújtja az iratait, "
        "udvarias, kissé megfagyott mosoly. A hideg levegőben nem látszik a lehelete. Nátriumnarancs fény "
        "balról felülről, hideg zöldesszürke derítés.",
-       char="kardos", attach=["kardos_lap.png (A04)", "art/characters/kardos_ilona.png (" + R2 + ")"]),
+       char="kardos", attach=["kardos_lap.png (A04)", "art/characters/kardos_ilona.png (" + R2 + ")"], edges="b"),
     _i("B12", "Mirko (átkelő, 2. éjtől)", "Fülke, az ablak mögött: minden éjjel új kifogás.",
        "mirko.png", "char", "2:3", "transparent",
        "Waist-up portrait, three-quarter view, leaning toward a border booth window at night with an innocent "
@@ -307,7 +311,7 @@ ITEMS = [
        "cold green-grey fill.",
        "Derékig érő portré, félprofil, éjszaka a határfülke ablakához hajol ártatlan vigyorral, egyik kezében "
        "az iratok, a hidegben látszik a lehelete. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés.",
-       char="mirko", attach=["mirko_lap.png (A05)"]),
+       char="mirko", attach=["mirko_lap.png (A05)"], edges="b"),
     _i("B13", "Fokos 2511 – Dezső (rádiós keret)", "Rádióforgalmazás: a rádiós keretben jelenik meg.",
        "fokos_dezso.png", "char", "1:1", "scene",
        "Head-and-shoulders portrait inside the dark cab of a UAZ patrol jeep at night, holding a radio handset "
