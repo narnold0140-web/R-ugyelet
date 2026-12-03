@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 33,
-  "missing": 8,
+  "ok": 34,
+  "missing": 7,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -589,10 +589,15 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "torony",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "f20e0578eee2be042c41826b40c70ac088b250b6",
+   "imported": "2026-12-03"
   },
   "torony_tiszta_kozep": {
    "id": "C14",
