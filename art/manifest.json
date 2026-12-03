@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 23,
-  "missing": 20,
+  "ok": 24,
+  "missing": 19,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -191,10 +191,15 @@
    "aspect": "3:2",
    "bg": "transparent",
    "group": "hands",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "1ed3dabc23f14a1d04abe4c5b539d9c61ad5d427",
+   "imported": "2026-12-03"
   },
   "kez_pisztoly": {
    "id": "B05",
