@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 38,
-  "missing": 3,
+  "ok": 39,
+  "missing": 2,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -669,10 +669,15 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "torony",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "3f8fa77a2f42d8ac29b56ebbcbd9dbfbcdc387d7",
+   "imported": "2026-12-04"
   },
   "torony_eszkalalt_jobb": {
    "id": "C19",
