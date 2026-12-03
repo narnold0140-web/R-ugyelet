@@ -4,8 +4,8 @@
  "act": 1,
  "counts": {
   "ok": 40,
-  "missing": 1,
-  "invalid": 0,
+  "missing": 0,
+  "invalid": 1,
   "pending_cutout": 0
  },
  "items": {
@@ -399,10 +399,12 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
+   "status": "invalid",
    "size": null,
    "region": null,
-   "issues": []
+   "issues": [
+    "levágott szél: a figura eléri a alsó szélet (16 px) – kérj több helyet körülötte"
+   ]
   },
   "fulke_l0_kint": {
    "id": "C01",
