@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 31,
-  "missing": 10,
+  "ok": 32,
+  "missing": 9,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -557,10 +557,15 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "torony",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "77abe1a3cf7e3ff330b7180423575566c83d4a05",
+   "imported": "2026-12-03"
   },
   "torony_alap_bal": {
    "id": "C12",
