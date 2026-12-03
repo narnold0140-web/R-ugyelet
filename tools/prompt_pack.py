@@ -219,7 +219,7 @@ ITEMS = [
        "below.",
        "Első személyű nézet lefelé: a két kéz egy nem látszó asztal szélén pihen, a kép aljáról nyúlik be, "
        "lazán, kissé fázósan. Meleg asztali lámpafény balról felülről, hideg zöldes derítés alulról.",
-       char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="b"),
+       char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="lrb"),
     _i("B02", "Szabó keze – toll", "Jelentés és fegyverkönyv: aláírás, kitöltés.",
        "kez_toll.png", "hands", "3:2", "transparent",
        "First-person view: the right hand holding a plain dark ballpoint pen as if about to sign, the left hand "
@@ -227,7 +227,7 @@ ITEMS = [
        "upper left.",
        "Első személyű nézet: a jobb kéz egyszerű sötét golyóstollat tart, mintha épp aláírna, a bal kéz "
        "laposan leszorít egy nem látszó lapot; mindkettő a kép aljáról nyúlik be. Meleg asztali lámpafény "
-       "balról felülről.", char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="b"),
+       "balról felülről.", char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="lrb"),
     _i("B03", "Szabó keze – cigaretta", "Cigiszünet, Kováccsal közös cigi.",
        "kez_cigi.png", "hands", "3:2", "transparent",
        "First-person view: the right hand holding a lit filterless cigarette between index and middle finger, "
@@ -235,7 +235,7 @@ ITEMS = [
        "light with a small warm glow from the ember.",
        "Első személyű nézet: a jobb kéz mutató- és középujja között égő, filter nélküli cigaretta, vékony "
        "füstszál száll fel belőle, a bal kéz pihen; mindkettő a kép aljáról nyúlik be. Hideg éjszakai fény, "
-       "a parázs kis meleg fényével.", char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="b"),
+       "a parázs kis meleg fényével.", char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="lrb"),
     _i("B04", "Szabó keze – pecsét", "Pecsételés (a lenyomatot a shader rajzolja, a kéz csak tart).",
        "kez_pecset.png", "hands", "3:2", "transparent",
        "First-person view: the right hand gripping the turned wooden handle of an office rubber stamp, held "
@@ -244,10 +244,21 @@ ITEMS = [
        "Első személyű nézet: a jobb kéz egy hivatali gumibélyegző esztergált fa nyelét markolja, függőlegesen "
        "egy nem látszó papír fölött tartja, a gumilap lefelé néz, nem látszik; a bal kéz a papírt tartja. "
        "Mindkettő a kép aljáról nyúlik be. Meleg asztali lámpafény balról felülről.",
-       char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="b"),
+       char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="lrb"),
     _i("B05", "Szabó keze – pisztoly", "Fegyverszoba: PA-63 kiadás és visszavétel (nem célzás).",
        "kez_pisztoly.png", "hands", "3:2", "transparent",
-       # A ChatGPT a kézben tartott fegyvert elutasítja; csendéletként, a fegyverkönyv aláírásával átmegy.
+       # A ChatGPT néha elutasítja; ilyenkor új beszélgetésben, a „fictional video game” bevezetővel próbáld.
+       "First-person view: both hands holding a Hungarian PA-63 semi-automatic pistol (compact, aluminium "
+       "frame, black grips) pointing up and to the side at a safe angle, finger straight along the frame, off "
+       "the trigger; the empty magazine is out and held in the left hand. Both enter from the bottom edge. "
+       "Restrained, procedural, no drama. Cold fluorescent light.",
+       "Első személyű nézet: a két kéz egy magyar PA-63 félautomata pisztolyt tart (kompakt, alumínium tok, "
+       "fekete markolat), felfelé és oldalra, biztonságos szögben, a mutatóujj kinyújtva a tokon, nem a "
+       "ravaszon; az üres tár kivéve, a bal kézben. Mindkettő a kép aljáról nyúlik be. Visszafogott, "
+       "eljárásszerű, nincs dráma. Hideg neonfény.",
+       char="szabo", attach=["szabo_kezek_lap.png (A01)"], edges="lrb"),
+    _i("B16", "Szabó keze – fegyverkönyv", "Fegyverszoba: a kiadás és a visszavétel aláírása.",
+       "kez_fegyverkonyv.png", "hands", "3:2", "transparent",
        "First-person view of an armory counter, like a quiet still life: an unloaded, holstered service pistol "
        "in a brown leather holster lies flat on the counter next to an open weapons logbook and a few loose "
        "cartridges standing upright in a row. The right hand signs the logbook with a plain dark ballpoint "

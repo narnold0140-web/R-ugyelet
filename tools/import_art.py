@@ -329,7 +329,47 @@ def key_green(img: Img) -> Img:
         a = 0 if gr >= 90 else int(255 * (1.0 - (gr - 30) / 60.0))
         px[i + 3] = min(px[i + 3], a)
         px[i + 1] = r if r > b else b  # despill
+    _despill_fringe(out)
     return out
+
+
+def _despill_fringe(img: Img, radius: int = 4) -> None:
+    """A kivágás szélén (haj, szőrme) maradt zöld szóródás levétele.
+    Csak az átlátszó rész közelében dolgozik, hogy a zöld ruha (például az ellenőr kabátja) érintetlen maradjon."""
+    w, h, px = img.w, img.h, img.px
+    clear = bytearray(w * h)
+    for j in range(w * h):
+        if px[j * 4 + 3] < 250:
+            clear[j] = 1
+    for y in range(h):
+        row = y * w
+        for x in range(w):
+            j = row + x
+            i = j * 4
+            if px[i + 3] == 0:
+                continue
+            r, g, b = px[i], px[i + 1], px[i + 2]
+            m = (r + b) // 2  # a max(r, b) sárgán hagyná a hajszálakat
+            if g <= m:
+                continue
+            if clear[j]:  # félig átlátszó szélpixel: mindig levesszük
+                px[i + 1] = m
+                continue
+            near = False
+            for dy in range(-radius, radius + 1):
+                yy = y + dy
+                if yy < 0 or yy >= h:
+                    continue
+                base = yy * w
+                for dx in (-radius, 0, radius):
+                    xx = x + dx
+                    if 0 <= xx < w and clear[base + xx]:
+                        near = True
+                        break
+                if near:
+                    break
+            if near:
+                px[i + 1] = m
 
 
 def check_edges(img: Img, allowed: str) -> list[str]:
@@ -730,6 +770,14 @@ def self_test() -> int:
         ok(st["kez_toll"] == "ok", "zöld háttér kulcsolva, az alsó szél kifuthat")
         k = read_png(os.path.join(tmp, "art/rp/hands/kez_toll.png"))
         ok(k.get(0, 0)[3] == 0 and k.get(48, 50)[3] == 255, "a kulcsolt háttér átlátszó, a figura tömör")
+        # Zöld szegély a hajon: a szélen levesszük, a távoli zöld ruhához nem nyúlunk.
+        fr = Img(20, 1, bytearray([0, 255, 0, 255] * 20))
+        fr.px[4 * 4:4 * 4 + 3] = bytes([170, 200, 60])   # sárgászöld hajszál a háttér mellett
+        for x in range(10, 20):
+            fr.px[x * 4:x * 4 + 3] = bytes([40, 75, 45])  # sötétzöld kabát, messze a széltől
+        kf = key_green(fr)
+        ok(kf.px[4 * 4 + 1] <= (170 + 60) // 2, "a hajszál zöld szegélye eltűnik")
+        ok(kf.px[16 * 4 + 1] == 75, "a széltől távoli zöld ruha érintetlen marad")
         ok(st["fulke_l1_belso"] == "ok", "zöld ablak kulcsolva")
         b = read_png(os.path.join(tmp, "art/rp/env/fulke/fulke_l1_belso.png"))
         ok(b.get(48, 25)[3] == 0 and b.get(2, 2)[3] == 255, "az ablak átlátszó, a fal tömör")

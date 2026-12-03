@@ -4,7 +4,7 @@
 
 **Menet:** blokkonként bemásolod a promptot (angol VAGY magyar, mindkettő teljes) a ChatGPT-be, csatolod a megadott referenciát, a képet **pontosan a megadott fájlnéven** az `art/inbox/` mappába mented, majd: `python tools/import_art.py`. Az import a helyére teszi, ellenőrzi (arány, levágott szél, sakktábla-hamis átlátszóság), és frissíti az `art/manifest.json`-t. Amíg egy kép hiányzik, a játék helyőrzőt mutat.
 
-Összesen **42 kép**: A: 8, B: 15, C: 19.
+Összesen **43 kép**: A: 8, B: 16, C: 19.
 
 ## Áttekintő
 
@@ -23,6 +23,7 @@
 | B03 | `kez_cigi.png` | `art/rp/hands/` | 3:2 | transparent |
 | B04 | `kez_pecset.png` | `art/rp/hands/` | 3:2 | transparent |
 | B05 | `kez_pisztoly.png` | `art/rp/hands/` | 3:2 | transparent |
+| B16 | `kez_fegyverkonyv.png` | `art/rp/hands/` | 3:2 | transparent |
 | B06 | `kovacs_szaraz.png` | `art/rp/characters/` | 2:3 | transparent |
 | B07 | `kovacs_faradt.png` | `art/rp/characters/` | 2:3 | transparent |
 | B08 | `kovacs_duhos.png` | `art/rp/characters/` | 2:3 | transparent |
@@ -322,7 +323,7 @@ A jóváhagyott lapokkal. Az átlátszó hátterűeket az import kivágja/ellen�
 - **Cél / hely a játékban:** Fülke és ügyelet: alapállás, a két kéz a pult szélén.
 - **Fájlnév:** `kez_pihen.png` → `art/rp/hands/kez_pihen.png`
 - **Méretarány:** 3:2 fekvő (1536×1024)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: balra, jobbra, alul kifuthat
 - **Melléklet a ChatGPT-be:** szabo_kezek_lap.png (A01)
 
 **Prompt (EN):**
@@ -334,7 +335,7 @@ Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer i
 
 First-person view looking down: both hands resting on an unseen desk edge, entering the image from the bottom, relaxed, slightly cold. Warm desk-lamp light from the upper left, cold green bounce from below.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -346,7 +347,7 @@ Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó mag
 
 Első személyű nézet lefelé: a két kéz egy nem látszó asztal szélén pihen, a kép aljáról nyúlik be, lazán, kissé fázósan. Meleg asztali lámpafény balról felülről, hideg zöldes derítés alulról.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B02 · Szabó keze – toll
@@ -354,7 +355,7 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Jelentés és fegyverkönyv: aláírás, kitöltés.
 - **Fájlnév:** `kez_toll.png` → `art/rp/hands/kez_toll.png`
 - **Méretarány:** 3:2 fekvő (1536×1024)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: balra, jobbra, alul kifuthat
 - **Melléklet a ChatGPT-be:** szabo_kezek_lap.png (A01)
 
 **Prompt (EN):**
@@ -366,7 +367,7 @@ Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer i
 
 First-person view: the right hand holding a plain dark ballpoint pen as if about to sign, the left hand flat holding down an unseen sheet; both enter from the bottom edge. Warm desk-lamp light from the upper left.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -378,7 +379,7 @@ Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó mag
 
 Első személyű nézet: a jobb kéz egyszerű sötét golyóstollat tart, mintha épp aláírna, a bal kéz laposan leszorít egy nem látszó lapot; mindkettő a kép aljáról nyúlik be. Meleg asztali lámpafény balról felülről.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B03 · Szabó keze – cigaretta
@@ -386,7 +387,7 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Cigiszünet, Kováccsal közös cigi.
 - **Fájlnév:** `kez_cigi.png` → `art/rp/hands/kez_cigi.png`
 - **Méretarány:** 3:2 fekvő (1536×1024)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: balra, jobbra, alul kifuthat
 - **Melléklet a ChatGPT-be:** szabo_kezek_lap.png (A01)
 
 **Prompt (EN):**
@@ -398,7 +399,7 @@ Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer i
 
 First-person view: the right hand holding a lit filterless cigarette between index and middle finger, a thin thread of smoke rising, the left hand resting; both enter from the bottom edge. Cold night light with a small warm glow from the ember.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -410,7 +411,7 @@ Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó mag
 
 Első személyű nézet: a jobb kéz mutató- és középujja között égő, filter nélküli cigaretta, vékony füstszál száll fel belőle, a bal kéz pihen; mindkettő a kép aljáról nyúlik be. Hideg éjszakai fény, a parázs kis meleg fényével.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B04 · Szabó keze – pecsét
@@ -418,7 +419,7 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszín
 - **Cél / hely a játékban:** Pecsételés (a lenyomatot a shader rajzolja, a kéz csak tart).
 - **Fájlnév:** `kez_pecset.png` → `art/rp/hands/kez_pecset.png`
 - **Méretarány:** 3:2 fekvő (1536×1024)
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: balra, jobbra, alul kifuthat
 - **Melléklet a ChatGPT-be:** szabo_kezek_lap.png (A01)
 
 **Prompt (EN):**
@@ -430,7 +431,7 @@ Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer i
 
 First-person view: the right hand gripping the turned wooden handle of an office rubber stamp, held upright just above an unseen paper, the rubber face pointing down and not visible; the left hand steadying the paper. Both enter from the bottom edge. Warm desk-lamp light from the upper left.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -442,13 +443,45 @@ Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó mag
 
 Első személyű nézet: a jobb kéz egy hivatali gumibélyegző esztergált fa nyelét markolja, függőlegesen egy nem látszó papír fölött tartja, a gumilap lefelé néz, nem látszik; a bal kéz a papírt tartja. Mindkettő a kép aljáról nyúlik be. Meleg asztali lámpafény balról felülről.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
 ```
 
 ### B05 · Szabó keze – pisztoly
 
 - **Cél / hely a játékban:** Fegyverszoba: PA-63 kiadás és visszavétel (nem célzás).
 - **Fájlnév:** `kez_pisztoly.png` → `art/rp/hands/kez_pisztoly.png`
+- **Méretarány:** 3:2 fekvő (1536×1024)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: balra, jobbra, alul kifuthat
+- **Melléklet a ChatGPT-be:** szabo_kezek_lap.png (A01)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer in his early thirties, seen in first person: lean male hands, short clean nails, a faint yellow nicotine stain on the right index and middle fingers, a plain thin gold wedding ring on the left ring finger, a worn steel wristwatch with a plain dial on the left wrist, the cuffs of an olive-grey winter uniform jacket.
+
+First-person view: both hands holding a Hungarian PA-63 semi-automatic pistol (compact, aluminium frame, black grips) pointing up and to the side at a safe angle, finger straight along the frame, off the trigger; the empty magazine is out and held in the left hand. Both enter from the bottom edge. Restrained, procedural, no drama. Cold fluorescent light.
+
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó magyar határőrtiszté, első személyből: szikár férfikéz, rövid, tiszta köröm, halvány sárga nikotinfolt a jobb mutató- és középujjon, vékony, sima arany jegygyűrű a bal gyűrűsujjon, kopott acél karóra egyszerű számlappal a bal csuklón, olajzöld-szürke téli egyenruhakabát ujjvége.
+
+Első személyű nézet: a két kéz egy magyar PA-63 félautomata pisztolyt tart (kompakt, alumínium tok, fekete markolat), felfelé és oldalra, biztonságos szögben, a mutatóujj kinyújtva a tokon, nem a ravaszon; az üres tár kivéve, a bal kézben. Mindkettő a kép aljáról nyúlik be. Visszafogott, eljárásszerű, nincs dráma. Hideg neonfény.
+
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+```
+
+### B16 · Szabó keze – fegyverkönyv
+
+- **Cél / hely a játékban:** Fegyverszoba: a kiadás és a visszavétel aláírása.
+- **Fájlnév:** `kez_fegyverkonyv.png` → `art/rp/hands/kez_fegyverkonyv.png`
 - **Méretarány:** 3:2 fekvő (1536×1024)
 - **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: balra, jobbra, alul kifuthat
 - **Melléklet a ChatGPT-be:** szabo_kezek_lap.png (A01)

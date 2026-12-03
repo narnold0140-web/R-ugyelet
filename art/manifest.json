@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 18,
-  "missing": 24,
+  "ok": 23,
+  "missing": 20,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -143,10 +143,15 @@
    "aspect": "3:2",
    "bg": "transparent",
    "group": "hands",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "f041a469be6b31e4e449c5d2f88b78047862958f",
+   "imported": "2026-12-03"
   },
   "kez_toll": {
    "id": "B02",
@@ -154,10 +159,15 @@
    "aspect": "3:2",
    "bg": "transparent",
    "group": "hands",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "8cdaedb3f84ae69419994e8e37e9c5114c8e3446",
+   "imported": "2026-12-03"
   },
   "kez_cigi": {
    "id": "B03",
@@ -165,10 +175,15 @@
    "aspect": "3:2",
    "bg": "transparent",
    "group": "hands",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "16e4132c244d13631723f283198dedb2ec77b410",
+   "imported": "2026-12-03"
   },
   "kez_pecset": {
    "id": "B04",
@@ -194,7 +209,23 @@
    ],
    "region": null,
    "issues": [],
-   "sha1": "d01707fbd6a7e6312910112beb2bd67df007ab96",
+   "sha1": "1e3e8ca94b72bd894289486988eebba21df62f8f",
+   "imported": "2026-12-03"
+  },
+  "kez_fegyverkonyv": {
+   "id": "B16",
+   "path": "res://art/rp/hands/kez_fegyverkonyv.png",
+   "aspect": "3:2",
+   "bg": "transparent",
+   "group": "hands",
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
+   "region": null,
+   "issues": [],
+   "sha1": "05127c7a8bd9a217a1a6700f7cce2f55055623b8",
    "imported": "2026-12-03"
   },
   "kovacs_szaraz": {
@@ -210,7 +241,7 @@
    ],
    "region": null,
    "issues": [],
-   "sha1": "df9ffffbb79443fbac76dde51b7c26e0858b9f0b",
+   "sha1": "f2e3a2946da62efa36d15babc65b14dc6b07ec26",
    "imported": "2026-12-03"
   },
   "kovacs_faradt": {
@@ -226,7 +257,7 @@
    ],
    "region": null,
    "issues": [],
-   "sha1": "69977efd27586c038b4fed20c582e5298691a9e4",
+   "sha1": "868650c615388d531da9e8a1fa6b6ba5ded8f8b0",
    "imported": "2026-12-03"
   },
   "kovacs_duhos": {
@@ -242,7 +273,7 @@
    ],
    "region": null,
    "issues": [],
-   "sha1": "42a5d687327bbd8b2622302fdc47687ee4e58d70",
+   "sha1": "43a6876eabf0c7d57e4af361938e855e0a410253",
    "imported": "2026-12-03"
   },
   "kovacs_nevet": {
@@ -258,7 +289,7 @@
    ],
    "region": null,
    "issues": [],
-   "sha1": "b63e633f8afa6844eb5ec9e3c4a9418caf9b788d",
+   "sha1": "e9159b7e5a3c8ddad40119cd7c0b82335dc0eba6",
    "imported": "2026-12-03"
   },
   "kovacs_gyaszol": {
@@ -274,7 +305,7 @@
    ],
    "region": null,
    "issues": [],
-   "sha1": "d4e4881d168cb931a39c76163d93118de551ec0c",
+   "sha1": "0f01dd2cd3872ee98d5e8995ea477fabdbc5d049",
    "imported": "2026-12-03"
   },
   "kardos_ilona_1986": {
@@ -283,10 +314,15 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    2304
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "2df29cf901b9aaba6d05820c2a5a7fa94c2da0ae",
+   "imported": "2026-12-03"
   },
   "mirko": {
    "id": "B12",
@@ -301,7 +337,7 @@
    ],
    "region": null,
    "issues": [],
-   "sha1": "50db5a54eb21a01463b485f45dba23121aa5eda0",
+   "sha1": "220ed11fd950357a3a0506101d51dc653d9e1947",
    "imported": "2026-12-03"
   },
   "fokos_dezso": {
@@ -349,7 +385,7 @@
    ],
    "region": null,
    "issues": [],
-   "sha1": "fa2f776a183c9b7ee75d2f2b5d8110686cc57afe",
+   "sha1": "f2912382425c7fee5f8b0d2e96cba1fd81e55b9e",
    "imported": "2026-12-03"
   },
   "fulke_l0_kint": {
