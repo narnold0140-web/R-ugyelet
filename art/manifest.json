@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 36,
-  "missing": 5,
+  "ok": 37,
+  "missing": 4,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -637,10 +637,15 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "torony",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "dfa51665965e57ea8c82663300beaed640dadb85",
+   "imported": "2026-12-04"
   },
   "torony_eszkalalt_kozep": {
    "id": "C17",
