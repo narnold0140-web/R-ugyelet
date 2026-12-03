@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 35,
-  "missing": 6,
+  "ok": 36,
+  "missing": 5,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -621,10 +621,15 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "torony",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "90d6c1bb7ff1bc777bbc825b77e8ad2349606345",
+   "imported": "2026-12-04"
   },
   "torony_tiszta_jobb": {
    "id": "C16",
