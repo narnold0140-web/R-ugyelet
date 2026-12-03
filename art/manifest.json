@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 29,
-  "missing": 12,
+  "ok": 30,
+  "missing": 11,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -515,10 +515,20 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "fegyver",
-   "status": "missing",
-   "size": null,
-   "region": null,
-   "issues": []
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
+   "region": [
+    0,
+    80,
+    1536,
+    864
+   ],
+   "issues": [],
+   "sha1": "80cdb91ae4278a986338f3b1b452670421ffd22d",
+   "imported": "2026-12-03"
   },
   "torony_l2_keret": {
    "id": "C10",
