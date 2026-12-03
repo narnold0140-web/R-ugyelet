@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 28,
-  "missing": 13,
+  "ok": 29,
+  "missing": 12,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -494,10 +494,20 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "fegyver",
-   "status": "missing",
-   "size": null,
-   "region": null,
-   "issues": []
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
+   "region": [
+    0,
+    80,
+    1536,
+    864
+   ],
+   "issues": [],
+   "sha1": "df3934a897442201d1e82e68992fed6ec5f392f0",
+   "imported": "2026-12-03"
   },
   "fegyver_l0_szoba_nyitva": {
    "id": "C08",

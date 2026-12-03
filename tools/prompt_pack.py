@@ -455,8 +455,9 @@ ITEMS = [
     _i("C07", "Fegyverszoba – L0: szoba (szekrény zárva)", "Fegyverszoba alapállapot: zárt fegyverszekrény.",
        "fegyver_l0_szoba.png", "fegyver", "3:2", "scene",
        "Interior of a small, windowless 1980s border guard armoury at night: a tall grey steel weapon cabinet "
-       "with closed double doors and a padlock hasp against the back wall, a wall-mounted rifle rack (empty) "
-       "behind wire mesh, a single caged ceiling lamp, painted concrete walls with damp stains. A small "
+       "with closed double doors and a padlock hasp against the back wall, a wall-mounted rifle rack behind "
+       "locked wire mesh holding a row of AMD-65 assault rifles standing upright with folded stocks, a single "
+       "caged ceiling lamp, painted concrete walls with damp stains. A small "
        "grey-and-white kitten sleeps on top of the cabinet. In the foreground the near edge of a wooden issue "
        "counter with an open, thick, cloth-bound weapons register (blank pages) and a small enamel tray.",
        "Egy kis, ablaktalan, 1980-as évekbeli határőr fegyverszoba belseje éjjel: a hátsó falnál magas, szürke "
