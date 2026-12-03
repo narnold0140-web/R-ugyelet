@@ -4,7 +4,7 @@
 
 **Menet:** blokkonként bemásolod a promptot (angol VAGY magyar, mindkettő teljes) a ChatGPT-be, csatolod a megadott referenciát, a képet **pontosan a megadott fájlnéven** az `art/inbox/` mappába mented, majd: `python tools/import_art.py`. Az import a helyére teszi, ellenőrzi (arány, levágott szél, sakktábla-hamis átlátszóság), és frissíti az `art/manifest.json`-t. Amíg egy kép hiányzik, a játék helyőrzőt mutat.
 
-Összesen **44 kép**: A: 8, B: 17, C: 19.
+Összesen **41 kép**: A: 8, B: 17, C: 16.
 
 ## Áttekintő
 
@@ -37,13 +37,10 @@
 | B17 | `bodone_alak.png` | `art/rp/characters/` | 2:3 | transparent |
 | C01 | `fulke_l0_kint.png` | `art/rp/env/fulke/` | 3:2 | scene |
 | C02 | `fulke_l1_belso.png` | `art/rp/env/fulke/` | 3:2 | key |
-| C03 | `fulke_l2_pult.png` | `art/rp/env/fulke/` | 3:2 | transparent |
 | C04 | `ugyelet_l0_kint.png` | `art/rp/env/ugyelet/` | 3:2 | scene |
 | C05 | `ugyelet_l1_szoba.png` | `art/rp/env/ugyelet/` | 3:2 | key |
-| C06 | `ugyelet_l2_asztal.png` | `art/rp/env/ugyelet/` | 3:2 | transparent |
 | C07 | `fegyver_l0_szoba.png` | `art/rp/env/fegyver/` | 3:2 | scene |
 | C08 | `fegyver_l0_szoba_nyitva.png` | `art/rp/env/fegyver/` | 3:2 | scene |
-| C09 | `fegyver_l2_pult.png` | `art/rp/env/fegyver/` | 3:2 | transparent |
 | C10 | `torony_l2_keret.png` | `art/rp/env/torony/` | 3:2 | key |
 | C11 | `torony_alap_kozep.png` | `art/rp/env/torony/` | 3:2 | scene |
 | C12 | `torony_alap_bal.png` | `art/rp/env/torony/` | 3:2 | scene |
@@ -923,34 +920,6 @@ Első személyű nézet a tiszti székből egy kis, 1980-as évekbeli határelle
 Formátum: fekvő, 3:2 képarány (1536×1024). Minden ablaküveg-felület legyen tökéletesen egyszínű, tiszta zöld (#00FF00): tükröződés, esőcsepp, keretárnyék nélkül. Minden más a szélekig ki van festve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
-### C03 · Fülke – L2: pult (előtér)
-
-- **Cél / hely a játékban:** Az előtér: a pult széle, ide kerülnek az iratok és a kezek.
-- **Fájlnév:** `fulke_l2_pult.png` → `art/rp/env/fulke/fulke_l2_pult.png`
-- **Méretarány:** 3:2 fekvő (1536×1024), a játék középről 16:9-re vágja
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: balra, jobbra, alul kifuthat
-- **Melléklet a ChatGPT-be:** fulke_l1_belso.png (C02)
-
-**Prompt (EN):**
-
-```text
-Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
-
-Foreground element only: the front edge of a worn wooden document counter seen from the seated officer, running across the full width of the bottom third, with an ink pad, a wooden rubber stamp lying on its side, a pencil and a ceramic ashtray. Everything above the counter is empty.
-
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
-```
-
-**Prompt (HU):**
-
-```text
-Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
-
-Csak előtér-elem: egy kopott fa iratpult első széle, az ülő tiszt szemszögéből, a kép alsó harmadában teljes szélességben, rajta bélyegzőpárna, egy oldalára fektetett fa bélyegző, ceruza és kerámia hamutál. A pult fölött minden üres.
-
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
-```
-
 ### C04 · Ügyeleti szoba – L0: kint
 
 - **Cél / hely a játékban:** Az ügyeleti szoba ablakán át: az udvar és a kerítés.
@@ -992,7 +961,7 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig k
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Interior of a small 1980s border guard duty room at night, seen from behind the duty desk: a telex machine with paper tape on a stand to the left, a large military radio set with dials to the right, a wall map of sectors with pins, a window in the back wall with three potted pepper plants on the sill, a wall clock (no readable numbers), a coat rack with a greatcoat. Lit by a green-shaded desk lamp and a cold fluorescent tube.
+Interior of a small 1980s border guard duty room at night, seen from behind the duty desk: a telex machine with paper tape on a stand to the left, a large military radio set with dials to the right, a wall map of sectors with pins, a window in the back wall with three potted pepper plants on the sill, a wall clock (no readable numbers), a coat rack with a greatcoat. In the foreground the near edge of the worn duty desk with an open logbook, a stack of blank forms, an enamel tea mug and a heavy black telephone. Lit by a green-shaded desk lamp and a cold fluorescent tube.
 
 Format: landscape orientation, aspect ratio 3:2 (1536x1024). Fill every window-glass area with a perfectly flat, pure chroma green (#00FF00): no reflections, no raindrops, no frame shadow on it. Everything else is fully painted to the edges. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
@@ -1005,34 +974,6 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 Egy kis, 1980-as évekbeli határőr ügyeleti szoba belseje éjjel, az ügyeleti asztal mögül: balra állványon telexgép papírszalaggal, jobbra nagy katonai rádió tárcsákkal, a falon szektortérkép tűkkel, a hátsó falon ablak, a párkányon három cserép paprikapalánta, falióra (olvasható számok nélkül), fogas egy köpennyel. Zöld ernyős asztali lámpa és egy hideg neoncső világítja.
 
 Formátum: fekvő, 3:2 képarány (1536×1024). Minden ablaküveg-felület legyen tökéletesen egyszínű, tiszta zöld (#00FF00): tükröződés, esőcsepp, keretárnyék nélkül. Minden más a szélekig ki van festve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
-```
-
-### C06 · Ügyeleti szoba – L2: asztal (előtér)
-
-- **Cél / hely a játékban:** Előtér: az ügyeleti asztal, ide kerül a jelentés-űrlap.
-- **Fájlnév:** `ugyelet_l2_asztal.png` → `art/rp/env/ugyelet/ugyelet_l2_asztal.png`
-- **Méretarány:** 3:2 fekvő (1536×1024), a játék középről 16:9-re vágja
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: balra, jobbra, alul kifuthat
-- **Melléklet a ChatGPT-be:** ugyelet_l1_szoba.png (C05)
-
-**Prompt (EN):**
-
-```text
-Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
-
-Foreground element only: the near edge of a worn duty desk across the full width of the bottom third, with an open logbook, a stack of blank forms, an enamel tea mug, a ballpoint pen and a heavy black desk telephone at the right. Everything above the desk is empty.
-
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
-```
-
-**Prompt (HU):**
-
-```text
-Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
-
-Csak előtér-elem: egy kopott ügyeleti asztal közeli széle a kép alsó harmadában, teljes szélességben, rajta nyitott napló, üres űrlapok kötege, zománcos teásbögre, golyóstoll, jobbra nehéz fekete asztali telefon. Az asztal fölött minden üres.
-
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C07 · Fegyverszoba – L0: szoba (szekrény zárva)
@@ -1048,7 +989,7 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszín
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Interior of a small, windowless 1980s border guard armoury at night: a tall grey steel weapon cabinet with closed double doors and a padlock hasp against the back wall, a narrow wooden issue counter, a wall-mounted rifle rack (empty) behind wire mesh, a single caged ceiling lamp, painted concrete walls with damp stains. A small grey-and-white kitten sleeps on top of the cabinet.
+Interior of a small, windowless 1980s border guard armoury at night: a tall grey steel weapon cabinet with closed double doors and a padlock hasp against the back wall, a wall-mounted rifle rack (empty) behind wire mesh, a single caged ceiling lamp, painted concrete walls with damp stains. A small grey-and-white kitten sleeps on top of the cabinet. In the foreground the near edge of a wooden issue counter with an open, thick, cloth-bound weapons register (blank pages) and a small enamel tray.
 
 Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%.
 ```
@@ -1089,34 +1030,6 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 Pontosan ugyanaz a fegyverszoba-kép, minden részletében változatlanul, csak az acélszekrény kétszárnyú ajtaja most nyitva áll: bent egy sor PA-63 pisztoly számozott helyeken, két AMD-65 gépkarabély függőlegesen, a polcon kartondoboz lőszer. A kiscica továbbra is a tetején alszik.
 
 Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
-```
-
-### C09 · Fegyverszoba – L2: pult (előtér)
-
-- **Cél / hely a játékban:** Előtér: a fegyverkönyv és a lőszertálca a kiadópulton.
-- **Fájlnév:** `fegyver_l2_pult.png` → `art/rp/env/fegyver/fegyver_l2_pult.png`
-- **Méretarány:** 3:2 fekvő (1536×1024), a játék középről 16:9-re vágja
-- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: balra, jobbra, alul kifuthat
-- **Melléklet a ChatGPT-be:** fegyver_l0_szoba.png (C07)
-
-**Prompt (EN):**
-
-```text
-Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
-
-Foreground element only: the near edge of a wooden issue counter across the full width of the bottom third, with an open, thick, cloth-bound weapons register, a small enamel tray with seven loose 9 mm cartridges, and an empty pistol magazine. Everything above the counter is empty.
-
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
-```
-
-**Prompt (HU):**
-
-```text
-Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
-
-Csak előtér-elem: egy fa kiadópult közeli széle a kép alsó harmadában, teljes szélességben, rajta nyitott, vastag, vászonkötésű fegyverkönyv, kis zománctálca hét darab, szabadon fekvő 9 mm-es tölténnyel, és egy üres pisztolytár. A pult fölött minden üres.
-
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C10 · Torony – L2: ablakkeret (előtér, kulcsolva)

@@ -435,8 +435,9 @@ ITEMS = [
        "Interior of a small 1980s border guard duty room at night, seen from behind the duty desk: a telex "
        "machine with paper tape on a stand to the left, a large military radio set with dials to the right, a "
        "wall map of sectors with pins, a window in the back wall with three potted pepper plants on the sill, "
-       "a wall clock (no readable numbers), a coat rack with a greatcoat. Lit by a green-shaded desk lamp and "
-       "a cold fluorescent tube.",
+       "a wall clock (no readable numbers), a coat rack with a greatcoat. In the foreground the near edge of "
+       "the worn duty desk with an open logbook, a stack of blank forms, an enamel tea mug and a heavy black "
+       "telephone. Lit by a green-shaded desk lamp and a cold fluorescent tube.",
        "Egy kis, 1980-as évekbeli határőr ügyeleti szoba belseje éjjel, az ügyeleti asztal mögül: balra "
        "állványon telexgép papírszalaggal, jobbra nagy katonai rádió tárcsákkal, a falon szektortérkép "
        "tűkkel, a hátsó falon ablak, a párkányon három cserép paprikapalánta, falióra (olvasható számok "
@@ -454,9 +455,10 @@ ITEMS = [
     _i("C07", "Fegyverszoba – L0: szoba (szekrény zárva)", "Fegyverszoba alapállapot: zárt fegyverszekrény.",
        "fegyver_l0_szoba.png", "fegyver", "3:2", "scene",
        "Interior of a small, windowless 1980s border guard armoury at night: a tall grey steel weapon cabinet "
-       "with closed double doors and a padlock hasp against the back wall, a narrow wooden issue counter, a "
-       "wall-mounted rifle rack (empty) behind wire mesh, a single caged ceiling lamp, painted concrete "
-       "walls with damp stains. A small grey-and-white kitten sleeps on top of the cabinet.",
+       "with closed double doors and a padlock hasp against the back wall, a wall-mounted rifle rack (empty) "
+       "behind wire mesh, a single caged ceiling lamp, painted concrete walls with damp stains. A small "
+       "grey-and-white kitten sleeps on top of the cabinet. In the foreground the near edge of a wooden issue "
+       "counter with an open, thick, cloth-bound weapons register (blank pages) and a small enamel tray.",
        "Egy kis, ablaktalan, 1980-as évekbeli határőr fegyverszoba belseje éjjel: a hátsó falnál magas, szürke "
        "acél fegyverszekrény zárt kétszárnyú ajtóval és lakatpánttal, keskeny fa kiadópult, a falon "
        "dróthálós (üres) fegyverállvány, egyetlen rácsos mennyezeti lámpa, festett betonfal nyirkos foltokkal. "
@@ -538,6 +540,10 @@ def _fix_panorama_order() -> None:
 
 
 _fix_panorama_order()
+
+# Az előtér-pultok (L2) kimaradnak: a ChatGPT a szobaképre (L1/L0) eleve rárajzolja az asztalt.
+DROPPED = {"fulke_l2_pult.png", "ugyelet_l2_asztal.png", "fegyver_l2_pult.png"}
+ITEMS[:] = [it for it in ITEMS if it["file"] not in DROPPED]
 
 
 # ---------------------------------------------------------------------------------------------

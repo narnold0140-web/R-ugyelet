@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 24,
-  "missing": 20,
+  "ok": 26,
+  "missing": 15,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -410,10 +410,20 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "fulke",
-   "status": "missing",
-   "size": null,
-   "region": null,
-   "issues": []
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
+   "region": [
+    0,
+    80,
+    1536,
+    864
+   ],
+   "issues": [],
+   "sha1": "7bc2e206e27aca940e2d755d9fc0e404a252bc65",
+   "imported": "2026-12-03"
   },
   "fulke_l1_belso": {
    "id": "C02",
@@ -421,21 +431,20 @@
    "aspect": "3:2",
    "bg": "key",
    "group": "fulke",
-   "status": "missing",
-   "size": null,
-   "region": null,
-   "issues": []
-  },
-  "fulke_l2_pult": {
-   "id": "C03",
-   "path": "res://art/rp/env/fulke/fulke_l2_pult.png",
-   "aspect": "3:2",
-   "bg": "transparent",
-   "group": "fulke",
-   "status": "missing",
-   "size": null,
-   "region": null,
-   "issues": []
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
+   "region": [
+    0,
+    80,
+    1536,
+    864
+   ],
+   "issues": [],
+   "sha1": "e324918bec4201f1bf31144bc6c69be8092f73b6",
+   "imported": "2026-12-03"
   },
   "ugyelet_l0_kint": {
    "id": "C04",
@@ -459,17 +468,6 @@
    "region": null,
    "issues": []
   },
-  "ugyelet_l2_asztal": {
-   "id": "C06",
-   "path": "res://art/rp/env/ugyelet/ugyelet_l2_asztal.png",
-   "aspect": "3:2",
-   "bg": "transparent",
-   "group": "ugyelet",
-   "status": "missing",
-   "size": null,
-   "region": null,
-   "issues": []
-  },
   "fegyver_l0_szoba": {
    "id": "C07",
    "path": "res://art/rp/env/fegyver/fegyver_l0_szoba.png",
@@ -486,17 +484,6 @@
    "path": "res://art/rp/env/fegyver/fegyver_l0_szoba_nyitva.png",
    "aspect": "3:2",
    "bg": "scene",
-   "group": "fegyver",
-   "status": "missing",
-   "size": null,
-   "region": null,
-   "issues": []
-  },
-  "fegyver_l2_pult": {
-   "id": "C09",
-   "path": "res://art/rp/env/fegyver/fegyver_l2_pult.png",
-   "aspect": "3:2",
-   "bg": "transparent",
    "group": "fegyver",
    "status": "missing",
    "size": null,
