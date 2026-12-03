@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "_doc": "Helyszínek (4. ágens). Koordináták normalizáltak (0..1) az 1280x720-as tervmérethez; a safe_zone a látható nézethez normalizált. A rétegek 'art' útja a későbbi festett kép, addig a 'gradient'/'color'/'blocks' helyőrző rajzolódik. depth: 0 = távoli, 1 = közeli (parallax). Horgony: pos = a talppont, height = az alak magassága a nézet magasságához képest, z = melyik réteg után áll.",
+  "design_size": [1280, 720],
+  "clock": {
+    "start": "19:00",
+    "step_minutes": 20,
+    "service_cap": "04:40",
+    "events": {
+      "szolgalatatvetel": "19:00",
+      "fulke_nyit": "19:30",
+      "kod_erkezik": "20:15",
+      "tea": "00:00",
+      "lezaras": "05:00",
+      "reggel": "06:00"
+    },
+    "phase_events": {
+      "SZOLGALATATVETEL": "szolgalatatvetel",
+      "FULKE": "fulke_nyit",
+      "LEZARAS": "lezaras",
+      "REGGEL": "reggel"
+    }
+  },
+  "unlock_fallback": {
+    "1": ["fulke", "ugyeleti_szoba", "jelentes"],
+    "2": ["fegyverszoba", "kovacs"],
+    "3": ["torony", "fenykepezo"],
+    "4": ["ellenorzes"],
+    "5": ["fokos", "radio"],
+    "6": ["lukacs"],
+    "7": ["r2_ugyelet", "bizonyitekfal"],
+    "8": ["telefon", "magno"],
+    "9": ["fogda"],
+    "10": ["szabotazs"]
+  },
+  "phase_start": {
+    "SZOLGALATATVETEL": "ugyeleti_szoba"
+  },
+  "takeover": {
+    "booth": "fulke",
+    "requires": "kovacs",
+    "phases": ["FULKE", "NYOMOZAS"]
+  },
+  "locations": {
+    "fulke": {
+      "name": "Fülke",
+      "kind": "scene",
+      "unlock": ["fulke"],
+      "phases": ["SZOLGALATATVETEL", "FULKE", "NYOMOZAS", "LEZARAS"],
+      "light": [1.0, 0.62, 0.28],
+      "cold": 0.7,
+      "safe_zone": [0.24, 0.08, 0.7, 0.52],
+      "layers": [
+        {"id": "kulvilag", "depth": 0.1, "art": "res://art/rp/loc/fulke/0_kulvilag.png",
+         "gradient": [[0.05, 0.08, 0.07], [0.2, 0.16, 0.1]]},
+        {"id": "belso", "depth": 0.45, "art": "res://art/rp/loc/fulke/1_belso.png",
+         "blocks": [
+           {"rect": [0.0, 0.0, 0.23, 1.0], "color": [0.09, 0.08, 0.07]},
+           {"rect": [0.96, 0.0, 0.04, 1.0], "color": [0.09, 0.08, 0.07]},
+           {"rect": [0.0, 0.0, 1.0, 0.07], "color": [0.09, 0.08, 0.07]},
+           {"rect": [0.0, 0.6, 1.0, 0.4], "color": [0.12, 0.1, 0.08]},
+           {"rect": [0.044, 0.122, 0.109, 0.814], "color": [0.17, 0.13, 0.09]}
+         ]},
+        {"id": "pult", "depth": 0.75, "art": "res://art/rp/loc/fulke/2_pult.png", "rect": [0.0, 0.72, 1.0, 0.28],
+         "gradient": [[0.24, 0.17, 0.1], [0.1, 0.07, 0.05]]},
+        {"id": "eloter", "depth": 1.0, "art": "res://art/rp/loc/fulke/3_eloter.png",
+         "blocks": [
+           {"rect": [0.52, 0.8, 0.2, 0.05], "color": [0.85, 0.82, 0.72, 0.85]}
+         ]}
+      ],
+      "anchors": {
+        "utas_ablak": {"pos": [0.64, 0.62], "height": 0.48, "scale": 1.0, "z": 0},
+        "kovacs_pult": {"pos": [0.36, 0.86], "height": 0.6, "scale": 1.0, "z": 1}
+      },
+      "doors": [
+        {"id": "fulke_ajto", "to": "ugyeleti_szoba", "rect": [0.044, 0.122, 0.109, 0.814], "hinge": "left",
+         "label": "Ügyeleti szoba"},
+        {"id": "fulke_letra", "to": "torony", "rect": [0.0, 0.0, 0.2, 0.1], "hinge": "left",
+         "label": "Létra – torony", "hidden_when_locked": true}
+      ]
+    },
+    "ugyeleti_szoba": {
+      "name": "Ügyeleti szoba",
+      "kind": "scene",
+      "unlock": ["ugyeleti_szoba", "jelentes"],
+      "phases": ["SZOLGALATATVETEL", "FULKE", "NYOMOZAS", "LEZARAS"],
+      "light": [0.95, 0.85, 0.6],
+      "cold": 0.4,
+      "safe_zone": [0.18, 0.06, 0.64, 0.62],
+      "layers": [
+        {"id": "fal", "depth": 0.15, "art": "res://art/rp/loc/ugyeleti_szoba/0_fal.png",
+         "gradient": [[0.16, 0.17, 0.14], [0.09, 0.09, 0.08]]},
+        {"id": "ablak_szekreny", "depth": 0.4, "art": "res://art/rp/loc/ugyeleti_szoba/1_ablak.png",
+         "blocks": [
+           {"rect": [0.38, 0.1, 0.24, 0.3], "color": [0.05, 0.08, 0.07]},
+           {"rect": [0.15, 0.18, 0.14, 0.55], "color": [0.13, 0.12, 0.1]}
+         ]},
+        {"id": "asztal", "depth": 0.7, "art": "res://art/rp/loc/ugyeleti_szoba/2_asztal.png", "rect": [0.0, 0.7, 1.0, 0.3],
+         "gradient": [[0.27, 0.2, 0.12], [0.12, 0.09, 0.06]]},
+        {"id": "lampa", "depth": 1.0, "art": "res://art/rp/loc/ugyeleti_szoba/3_lampa.png",
+         "blocks": [
+           {"rect": [0.55, 0.62, 0.16, 0.1], "color": [0.95, 0.78, 0.45, 0.35]}
+         ]}
+      ],
+      "anchors": {
+        "kovacs_asztal": {"pos": [0.7, 0.9], "height": 0.62, "scale": 1.0, "z": 1},
+        "osztaly_ellenor": {"pos": [0.42, 0.88], "height": 0.64, "scale": 1.0, "z": 1}
+      },
+      "doors": [
+        {"id": "ugy_fulke", "to": "fulke", "rect": [0.02, 0.12, 0.12, 0.8], "hinge": "left", "label": "Fülke"},
+        {"id": "ugy_fegyver", "to": "fegyverszoba", "rect": [0.86, 0.14, 0.12, 0.78], "hinge": "right",
+         "label": "Fegyverszoba"},
+        {"id": "ugy_r2", "to": "r2_ugyelet", "rect": [0.72, 0.2, 0.1, 0.55], "hinge": "right",
+         "label": "Régi 2-es ügyelet", "hidden_when_locked": true},
+        {"id": "ugy_fogda", "to": "fogda", "rect": [0.3, 0.2, 0.08, 0.5], "hinge": "left",
+         "label": "Fogda", "hidden_when_locked": true}
+      ]
+    },
+    "fegyverszoba": {
+      "name": "Fegyverszoba",
+      "kind": "scene",
+      "unlock": ["fegyverszoba"],
+      "phases": ["SZOLGALATATVETEL", "NYOMOZAS", "LEZARAS"],
+      "closed_text": "A fegyverszoba csak szolgálatátvételkor és lezáráskor nyit. Szabályzat szerint.",
+      "light": [0.7, 0.82, 0.72],
+      "cold": 0.8,
+      "safe_zone": [0.2, 0.06, 0.6, 0.62],
+      "layers": [
+        {"id": "fal", "depth": 0.15, "art": "res://art/rp/loc/fegyverszoba/0_fal.png",
+         "gradient": [[0.12, 0.14, 0.12], [0.07, 0.08, 0.07]]},
+        {"id": "racs", "depth": 0.45, "art": "res://art/rp/loc/fegyverszoba/1_racs.png",
+         "blocks": [
+           {"rect": [0.2, 0.12, 0.6, 0.5], "color": [0.1, 0.11, 0.1]},
+           {"rect": [0.3, 0.12, 0.01, 0.5], "color": [0.3, 0.32, 0.3]},
+           {"rect": [0.45, 0.12, 0.01, 0.5], "color": [0.3, 0.32, 0.3]},
+           {"rect": [0.6, 0.12, 0.01, 0.5], "color": [0.3, 0.32, 0.3]}
+         ]},
+        {"id": "pult", "depth": 0.8, "art": "res://art/rp/loc/fegyverszoba/2_pult.png", "rect": [0.0, 0.74, 1.0, 0.26],
+         "gradient": [[0.2, 0.18, 0.14], [0.08, 0.07, 0.06]]}
+      ],
+      "anchors": {
+        "kovacs_racs": {"pos": [0.5, 0.9], "height": 0.6, "scale": 1.0, "z": 1}
+      },
+      "doors": [
+        {"id": "fegyver_ki", "to": "ugyeleti_szoba", "rect": [0.03, 0.12, 0.12, 0.8], "hinge": "left",
+         "label": "Ügyeleti szoba"}
+      ]
+    },
+    "torony": {
+      "name": "Őrtorony",
+      "kind": "tower",
+      "unlock": ["torony"],
+      "phases": ["FULKE", "NYOMOZAS"],
+      "gate": "torony_hivas",
+      "gate_text": "A toronyba csak riasztásra vagy telex-utasításra lehet felmenni.",
+      "light": [0.55, 0.68, 0.6],
+      "cold": 1.0,
+      "safe_zone": [0.1, 0.08, 0.8, 0.7],
+      "layers": [
+        {"id": "egbolt", "depth": 0.05, "art": "res://art/rp/tower/0_egbolt.png",
+         "gradient": [[0.03, 0.05, 0.05], [0.12, 0.14, 0.12]]},
+        {"id": "horizont", "depth": 0.3, "art": "res://art/rp/tower/1_horizont.png", "rect": [0.0, 0.48, 1.0, 0.52],
+         "gradient": [[0.08, 0.1, 0.09], [0.04, 0.05, 0.04]]},
+        {"id": "palya", "depth": 0.6, "art": "res://art/rp/tower/2_palya.png", "rect": [0.0, 0.62, 1.0, 0.1],
+         "gradient": [[0.14, 0.13, 0.11], [0.09, 0.08, 0.07]]},
+        {"id": "korlat", "depth": 1.0, "art": "res://art/rp/tower/3_korlat.png", "rect": [0.0, 0.86, 1.0, 0.14],
+         "gradient": [[0.1, 0.09, 0.08], [0.04, 0.04, 0.03]]}
+      ],
+      "anchors": {},
+      "doors": [
+        {"id": "torony_le", "to": "fulke", "rect": [0.0, 0.6, 0.08, 0.38], "hinge": "left", "label": "Lépcső le – fülke"}
+      ],
+      "tower": {
+        "pano_width": 3.0,
+        "zoom": 2.5,
+        "feature_layer": "horizont",
+        "kod_states": [
+          {"id": "deeszkalacio", "max": 3},
+          {"id": "semleges", "max": 5},
+          {"id": "eszkalacio", "max": 10}
+        ],
+        "panoramas": {
+          "3": {
+            "title": "Harmadik éj a toronyból",
+            "art": "res://art/rp/tower/n03_{state}.png",
+            "states": {
+              "deeszkalacio": {"tint": [0.85, 0.9, 0.88], "fog": 0.15, "features": [
+                {"id": "palya_lampak", "kind": "light", "pos": [0.3, 0.66], "color": [1.0, 0.62, 0.28]},
+                {"id": "falu_sotet", "kind": "window", "pos": [0.55, 0.56], "color": [0.12, 0.11, 0.09]},
+                {"id": "holtag_ures", "kind": "marker", "pos": [0.78, 0.6]}
+              ]},
+              "semleges": {"tint": [0.8, 0.85, 0.82], "fog": 0.4, "features": [
+                {"id": "palya_lampak", "kind": "light", "pos": [0.3, 0.66], "color": [1.0, 0.62, 0.28]},
+                {"id": "falu_ablak", "kind": "window", "pos": [0.55, 0.56], "color": [0.95, 0.8, 0.45]},
+                {"id": "kamionsor", "kind": "truck", "pos": [0.22, 0.67]}
+              ]},
+              "eszkalacio": {"tint": [0.7, 0.8, 0.76], "fog": 0.7, "features": [
+                {"id": "palya_lampak", "kind": "light", "pos": [0.3, 0.66], "color": [1.0, 0.62, 0.28]},
+                {"id": "holtag_alak", "kind": "figure", "pos": [0.8, 0.62], "scale": 0.5},
+                {"id": "kamionsor", "kind": "truck", "pos": [0.22, 0.67]}
+              ]}
+            }
+          },
+          "4": {
+            "title": "Negyedik éj a toronyból",
+            "art": "res://art/rp/tower/n04_{state}.png",
+            "states": {
+              "deeszkalacio": {"tint": [0.86, 0.9, 0.88], "fog": 0.1, "features": [
+                {"id": "palya_lampak", "kind": "light", "pos": [0.3, 0.66], "color": [1.0, 0.62, 0.28]},
+                {"id": "falu_sotet", "kind": "window", "pos": [0.55, 0.56], "color": [0.12, 0.11, 0.09]},
+                {"id": "holtag_ures", "kind": "marker", "pos": [0.78, 0.6]}
+              ]},
+              "semleges": {"tint": [0.78, 0.84, 0.8], "fog": 0.45, "features": [
+                {"id": "palya_lampak", "kind": "light", "pos": [0.3, 0.66], "color": [1.0, 0.62, 0.28]},
+                {"id": "holtag_alak", "kind": "figure", "pos": [0.8, 0.62], "scale": 0.5},
+                {"id": "kamionsor", "kind": "truck", "pos": [0.22, 0.67]}
+              ]},
+              "eszkalacio": {"tint": [0.68, 0.78, 0.74], "fog": 0.8, "features": [
+                {"id": "holtag_ket_alak", "kind": "figure", "pos": [0.8, 0.62], "scale": 0.5},
+                {"id": "holtag_ket_alak_2", "kind": "figure", "pos": [0.82, 0.625], "scale": 0.45},
+                {"id": "kamion_leallosav", "kind": "truck", "pos": [0.4, 0.675], "lights": true},
+                {"id": "falu_minden_ablak", "kind": "window", "pos": [0.55, 0.56], "color": [1.0, 0.85, 0.5], "count": 7}
+              ]}
+            }
+          },
+          "default": {
+            "title": "Panoráma",
+            "art": "res://art/rp/tower/default_{state}.png",
+            "states": {
+              "deeszkalacio": {"tint": [0.85, 0.9, 0.88], "fog": 0.15, "features": []},
+              "semleges": {"tint": [0.8, 0.85, 0.82], "fog": 0.4, "features": []},
+              "eszkalacio": {"tint": [0.7, 0.8, 0.76], "fog": 0.75, "features": []}
+            }
+          }
+        },
+        "bodone": {
+          "3": {"pos": [0.74, 0.61], "scale": 0.35},
+          "4": {"pos": [0.7, 0.64], "scale": 0.5}
+        }
+      }
+    },
+    "r2_ugyelet": {
+      "name": "A régi 2-es ügyelet",
+      "kind": "scene",
+      "unlock": ["r2_ugyelet"],
+      "phases": ["NYOMOZAS"],
+      "light": [0.6, 0.7, 0.62],
+      "cold": 1.0,
+      "safe_zone": [0.18, 0.06, 0.64, 0.62],
+      "layers": [
+        {"id": "fal", "depth": 0.15, "art": "res://art/rp/loc/r2_ugyelet/0_fal.png",
+         "gradient": [[0.1, 0.12, 0.1], [0.05, 0.06, 0.05]]},
+        {"id": "asztal", "depth": 0.7, "art": "res://art/rp/loc/r2_ugyelet/1_asztal.png", "rect": [0.0, 0.72, 1.0, 0.28],
+         "gradient": [[0.18, 0.15, 0.1], [0.07, 0.06, 0.04]]}
+      ],
+      "anchors": {
+        "latogato": {"pos": [0.5, 0.9], "height": 0.6, "scale": 1.0, "z": 0}
+      },
+      "doors": [
+        {"id": "r2_vissza", "to": "ugyeleti_szoba", "rect": [0.02, 0.12, 0.12, 0.8], "hinge": "left",
+         "label": "Ügyeleti szoba"}
+      ]
+    },
+    "fogda": {
+      "name": "Fogda",
+      "kind": "scene",
+      "unlock": ["fogda"],
+      "phases": ["NYOMOZAS"],
+      "gate": "fogda_nyitva",
+      "gate_text": "Az Osztály kocsija az udvaron áll. A fogda most nem látogatható.",
+      "light": [0.5, 0.6, 0.55],
+      "cold": 0.9,
+      "safe_zone": [0.2, 0.06, 0.6, 0.62],
+      "layers": [
+        {"id": "fal", "depth": 0.15, "art": "res://art/rp/loc/fogda/0_fal.png",
+         "gradient": [[0.09, 0.1, 0.09], [0.04, 0.05, 0.04]]},
+        {"id": "racs", "depth": 0.9, "art": "res://art/rp/loc/fogda/1_racs.png",
+         "blocks": [
+           {"rect": [0.25, 0.0, 0.012, 1.0], "color": [0.22, 0.23, 0.22]},
+           {"rect": [0.5, 0.0, 0.012, 1.0], "color": [0.22, 0.23, 0.22]},
+           {"rect": [0.75, 0.0, 0.012, 1.0], "color": [0.22, 0.23, 0.22]}
+         ]}
+      ],
+      "anchors": {
+        "fogoly": {"pos": [0.62, 0.9], "height": 0.58, "scale": 1.0, "z": 0}
+      },
+      "doors": [
+        {"id": "fogda_ki", "to": "ugyeleti_szoba", "rect": [0.02, 0.12, 0.12, 0.8], "hinge": "left",
+         "label": "Ügyeleti szoba"}
+      ]
+    }
+  }
+}

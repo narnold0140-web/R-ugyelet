@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "_doc": "Ügyeleti jelentés sémája. Mezőnként legördülő. A választható opciók: amit a játékos tudott (incident.data.known), amit az esemény még felkínál (incident.data.options), a típus hihető alternatívái és mindig a 'nem észleltem'. Opció lehet sztring (id = felirat) vagy {id, label, show_if?, requires?, deltas?}. kinds: az incident.data.kind szerinti változat (például anomaly + kind=extra_round), felülírja a típus kulcsait, az options-t mezőnként. Beadáskor az incident.data.report_grade a legrosszabb mező minősítése (pontos/hianyos/hamis). key_field (alapból esemeny): ennek a mezőnek az értékelése dönti el az on_truth / on_conceal / on_lie mérőváltozásokat. show_if: csak akkor látszik, ha az esemény adataiban ez a kulcs igaz. requires: ha a játékos ezt választja, de az esemény adataiban ez a kulcs nem igaz, a mező 'hamis'.",
+  "fields": [
+    {"id": "idopont", "label": "Időpont"},
+    {"id": "szektor", "label": "Szektor"},
+    {"id": "esemeny", "label": "Esemény"},
+    {"id": "erintett", "label": "Érintett"},
+    {"id": "intezkedes", "label": "Intézkedés"},
+    {"id": "loszer", "label": "Lőszer"},
+    {"id": "megjegyzes", "label": "Megjegyzés"}
+  ],
+  "none_option": {"id": "nem_eszleltem", "label": "nem észleltem"},
+  "omission_options": ["nem_eszleltem", "nincs"],
+  "max_alternatives": 3,
+  "pools": {
+    "idopont": ["19:00", "20:30", "21:45", "23:10", "23:40", "00:15", "01:20", "01:50", "02:40", "03:20", "04:10", "04:40"],
+    "szektor": [
+      {"id": "I", "label": "I. szektor"},
+      {"id": "II", "label": "II. szektor"},
+      {"id": "III", "label": "III. szektor"},
+      {"id": "IV", "label": "IV. szektor"},
+      {"id": "holtag", "label": "holtág (Tisza)"},
+      {"id": "fulke", "label": "ellenőrző fülke"},
+      {"id": "torony", "label": "őrtorony"},
+      {"id": "fegyverszoba", "label": "fegyverszoba"}
+    ],
+    "erintett": [
+      {"id": "ismeretlen_szemely", "label": "ismeretlen személy"},
+      {"id": "atkelo", "label": "átkelő (okmány szerint)"},
+      {"id": "fokos_2511", "label": "Fokos 2511 járőr"},
+      {"id": "kovacs", "label": "Kovács Béla törzszászlós"},
+      {"id": "senki", "label": "személy nem volt érintett"}
+    ],
+    "loszer": [
+      {"id": "0", "label": "lőszer-felhasználás nem volt"},
+      {"id": "1", "label": "1 db 9 mm-es töltény"},
+      {"id": "2", "label": "2 db 9 mm-es töltény"},
+      {"id": "3", "label": "3 db 9 mm-es töltény"}
+    ],
+    "megjegyzes": [
+      {"id": "nincs", "label": "nincs megjegyzés"},
+      {"id": "onbevallas", "label": "saját mulasztásomat rögzítem", "show_if": "own_fault"},
+      {"id": "parancs_utkozes", "label": "a kapott parancs ütközött a szabálylappal", "requires": "conflicting_order"},
+      {"id": "parancsnoksagi_hiba", "label": "a parancsnokság hibás utasítást adott", "requires": "command_error"}
+    ]
+  },
+  "types": {
+    "alarm": {
+      "title": "Riasztás",
+      "fields": ["idopont", "szektor", "esemeny", "erintett", "intezkedes", "megjegyzes"],
+      "options": {
+        "esemeny": [
+          {"id": "jelzo_riasztas", "label": "a szektorjelző riasztott"},
+          {"id": "teves_riasztas", "label": "téves riasztás (műszaki hiba)"},
+          {"id": "hatarsertes", "label": "határsértési kísérlet"},
+          {"id": "vadmozgas", "label": "vadmozgás a sávban"}
+        ],
+        "intezkedes": [
+          {"id": "fokos_kikuldve", "label": "járőrt küldtem a helyszínre"},
+          {"id": "toronybol_megfigyelve", "label": "a toronyból megfigyeltem"},
+          {"id": "nyugtazva", "label": "a riasztást nyugtáztam"},
+          {"id": "nem_intezkedtem", "label": "intézkedés nem történt"}
+        ]
+      },
+      "on_truth": {}, "on_conceal": {}, "on_lie": {}
+    },
+    "patrol": {
+      "title": "Járőr kiküldése (Fokos 2511)",
+      "fields": ["idopont", "szektor", "esemeny", "erintett", "intezkedes", "megjegyzes"],
+      "options": {
+        "esemeny": [
+          {"id": "jaror_rendben", "label": "a járőr rendben jelentett"},
+          {"id": "jaror_nyomok", "label": "a járőr nyomokat talált"},
+          {"id": "jaror_kapcsolat_megszakadt", "label": "a rádiókapcsolat megszakadt"},
+          {"id": "jaror_szemelyt_latott", "label": "a járőr személyt látott"}
+        ],
+        "intezkedes": [
+          {"id": "visszarendelve", "label": "a járőrt visszarendeltem"},
+          {"id": "tovabbi_figyeles", "label": "további figyelést rendeltem el"},
+          {"id": "felettesnek_jelentve", "label": "a felettes parancsnokságnak jelentettem"}
+        ]
+      },
+      "on_truth": {}, "on_conceal": {}, "on_lie": {}
+    },
+    "shot": {
+      "title": "Fegyverhasználat",
+      "fields": ["idopont", "szektor", "esemeny", "erintett", "intezkedes", "loszer", "megjegyzes"],
+      "options": {
+        "esemeny": [
+          {"id": "figyelmezteto_loves", "label": "figyelmeztető lövés"},
+          {"id": "celzott_loves", "label": "célzott lövés"},
+          {"id": "veletlen_elsules", "label": "véletlen elsülés"}
+        ],
+        "intezkedes": [
+          {"id": "helyszin_biztositva", "label": "a helyszínt biztosítottam"},
+          {"id": "holttest_nincs", "label": "a helyszínen holttest nem maradt"},
+          {"id": "mentok_riasztva", "label": "mentőt riasztottam"}
+        ]
+      },
+      "on_truth": {}, "on_conceal": {}, "on_lie": {}
+    },
+    "isolate": {
+      "title": "Átkelő elkülönítése",
+      "fields": ["idopont", "szektor", "esemeny", "erintett", "intezkedes", "megjegyzes"],
+      "options": {
+        "esemeny": [
+          {"id": "atkelo_elkulonitve", "label": "átkelőt elkülönítettem"},
+          {"id": "okmanyhiany", "label": "hiányos okmányok"},
+          {"id": "gyanus_viselkedes", "label": "gyanús viselkedés"}
+        ],
+        "intezkedes": [
+          {"id": "fogdaba", "label": "a fogdába kísértem"},
+          {"id": "osztalynak_atadva", "label": "az Osztálynak átadtam"},
+          {"id": "visszafordítva", "label": "visszafordítottam"}
+        ]
+      },
+      "on_truth": {"osztaly": 1}, "on_conceal": {}, "on_lie": {}
+    },
+    "anomaly": {
+      "title": "Rendkívüli észlelés",
+      "fields": ["idopont", "szektor", "esemeny", "erintett", "intezkedes", "megjegyzes"],
+      "options": {
+        "esemeny": [
+          {"id": "nyomok_vizbol", "label": "nyomok a vízből"},
+          {"id": "idegen_bejegyzes", "label": "idegen bejegyzés a fegyverkönyvben"},
+          {"id": "tobblet_tolteny", "label": "eggyel több töltény a tárban"},
+          {"id": "nem_letezo_hivas", "label": "nem létező hívás"},
+          {"id": "fenyjelenseg", "label": "ismeretlen fényjelenség"}
+        ],
+        "intezkedes": [
+          {"id": "dokumentalva", "label": "írásban rögzítettem"},
+          {"id": "fenykep", "label": "fényképet készítettem"},
+          {"id": "nem_intezkedtem", "label": "intézkedés nem történt"}
+        ]
+      },
+      "on_truth": {"osztaly": 1}, "on_conceal": {"kod": 1}, "on_lie": {},
+      "kinds": {
+        "extra_round": {
+          "title": "Rendkívüli észlelés (lőszer-többlet)",
+          "fields": ["idopont", "esemeny", "intezkedes", "loszer", "megjegyzes"],
+          "options": {
+            "esemeny": [
+              {"id": "tobblet_tolteny", "label": "eggyel több töltény a tárban"},
+              {"id": "szamolasi_hiba", "label": "számolási hiba a kiadáskor"},
+              {"id": "eltero_gyartasi_jel", "label": "eltérő gyártási jelzésű töltény"}
+            ],
+            "intezkedes": [
+              {"id": "fegyverkonyvbe_bejegyezve", "label": "a fegyverkönyvbe bejegyeztem"},
+              {"id": "tolteny_elkulonitve", "label": "a töltényt elkülönítve megőriztem"},
+              {"id": "nem_intezkedtem", "label": "intézkedés nem történt"}
+            ],
+            "loszer": [
+              {"id": "+1", "label": "1 db tölténnyel több a kiadottnál"}
+            ]
+          },
+          "on_truth": {"osztaly": 1}, "on_conceal": {"kod": 1}, "on_lie": {}
+        }
+      }
+    },
+    "ammo_shortfall": {
+      "title": "Lőszerhiány (fegyver-visszavétel)",
+      "fields": ["idopont", "esemeny", "intezkedes", "loszer", "megjegyzes"],
+      "default_own_fault": {"id": "el_nem_szamolt_tolteny", "weight": "kozepes"},
+      "options": {
+        "esemeny": [
+          {"id": "tolteny_hianyzik", "label": "visszavételkor töltény hiányzott"},
+          {"id": "loves_tortent", "label": "a hiány lövésből ered"},
+          {"id": "szamolasi_hiba", "label": "számolási hiba a kiadáskor"},
+          {"id": "tolteny_elveszett", "label": "a töltény szolgálat közben elveszett"}
+        ],
+        "intezkedes": [
+          {"id": "fegyverkonyvbe_bejegyezve", "label": "a fegyverkönyvbe bejegyeztem"},
+          {"id": "kereses", "label": "a töltényt kerestettem"},
+          {"id": "felettesnek_jelentve", "label": "a felettes parancsnokságnak jelentettem"},
+          {"id": "nem_intezkedtem", "label": "intézkedés nem történt"}
+        ]
+      },
+      "on_truth": {}, "on_conceal": {}, "on_lie": {}
+    },
+    "kovacs_decision": {
+      "title": "Helyettesi döntés (Kovács tzls.)",
+      "fields": ["idopont", "esemeny", "erintett", "intezkedes", "megjegyzes"],
+      "options": {
+        "esemeny": [
+          {"id": "atengedte", "label": "a helyettes átkelőt engedett át"},
+          {"id": "visszafordította", "label": "a helyettes átkelőt fordított vissza"},
+          {"id": "elkulonitette", "label": "a helyettes átkelőt különített el"},
+          {"id": "radion_hivott", "label": "a helyettes rádión kért utasítást"}
+        ],
+        "intezkedes": [
+          {"id": "utolag_jovahagyva", "label": "a döntést utólag jóváhagytam", "deltas": {"kovacs_trust": 1}},
+          {"id": "utolag_kifogasolva", "label": "a döntést kifogásoltam"},
+          {"id": "nem_intezkedtem", "label": "intézkedés nem történt"}
+        ]
+      },
+      "on_truth": {}, "on_conceal": {}, "on_lie": {"kovacs_trust": -1}
+    },
+    "sabotage": {
+      "title": "Rendkívüli esemény",
+      "fields": ["idopont", "szektor", "esemeny", "erintett", "intezkedes", "megjegyzes"],
+      "key_field": "erintett",
+      "default_own_fault": {"id": "szabotazs", "weight": "sulyos"},
+      "self_report_if": {"field": "erintett", "value": "sajat"},
+      "options": {
+        "esemeny": [
+          {"id": "telexvonal", "label": "a telexvonal megszakadt"},
+          {"id": "jelzo_kikapcsolva", "label": "egy szektorjelző nem működött"},
+          {"id": "cella_nyitva", "label": "a fogdacella nyitva maradt"},
+          {"id": "kocsi_serult", "label": "az Osztály gépkocsija megrongálódott"},
+          {"id": "bejegyzes_modositva", "label": "egy bejegyzés módosult"}
+        ],
+        "erintett": [
+          {"id": "ismeretlen_tettes", "label": "ismeretlen tettes"},
+          {"id": "muszaki_hiba", "label": "műszaki hiba, személy nem érintett"},
+          {"id": "sajat", "label": "Szabó Gergő százados (saját kezűleg)"}
+        ],
+        "intezkedes": [
+          {"id": "hibabejelentes", "label": "hibabejelentést tettem"},
+          {"id": "helyreallitva", "label": "helyreállítottam"},
+          {"id": "nem_intezkedtem", "label": "intézkedés nem történt"}
+        ]
+      },
+      "on_truth": {"osztaly": 1}, "on_conceal": {}, "on_lie": {}
+    }
+  }
+}

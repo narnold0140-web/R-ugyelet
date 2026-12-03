@@ -1,0 +1,135 @@
+{
+  "_schema": "Éjszakánkénti telexforgalom. nights.<n>: [üzenet]. Üzenet: id, line (szeged = a parancsnokság vonala | osztaly = az Elkülönített Osztály saját vonala), at (shift_start | after_visitor:<k> = a k. átkelő döntése után | midnight | shift_close | morning), kind (parancs | tajekoztatas | atveteli_keres | nyugta | helyesbites), text (nagybetűs telexszöveg; a soremelés sorváltás), code (a hitelesítő kódnap, ha van; egyeznie kell a nights.json code mezőjével), anomaly (rendellenesség: {field, printed, correct}), thread_id (a TERV szála, amelyhez nyomként tartozik), reportable (jelentésköteles esemény, Duty.log_incident type-pal), reply (válaszlehetőségek: options[{text, if?, sets?, meters?, incident?, next?}]), if (csak akkor érkezik, ha a feltétel teljesül; R2 _cond_ok), note (Szabó jegyzetfüzetébe kerülő sor). A shift_start üzenet szövege azonos a nights.json telex mezőjével.",
+  "nights": {
+    "1": [
+      {
+        "id": "t1_start",
+        "line": "szeged",
+        "at": "shift_start",
+        "kind": "parancs",
+        "text": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1986 FEBR 10\nSZABÓ GERGELY SZÁZADOS SZOLGÁLATBA LÉPÉSE TUDOMÁSUL VÉVE\nKÓDNAP NÁDAS 1\nA SZABÁLYLAP A FÜLKÉBEN\nA KÖD 19 ÓRA 40 PERCKOR ÉRKEZIK\nAZ ÜGYELETI JELENTÉS A SZOLGÁLAT LEZÁRÁSA ELŐTT BEADANDÓ\nJÓ SZOLGÁLATOT"
+      },
+      {
+        "id": "t1_osztaly_udvozles",
+        "line": "osztaly",
+        "at": "after_visitor:2",
+        "kind": "tajekoztatas",
+        "text": "ELKÜLÖNÍTETT OSZTÁLY – RÖSZKEI KIRENDELTSÉG\nSZABÓ GERGELY HADNAGY RÖSZKÉRE ÉRKEZÉSE NYILVÁNTARTVA\nAZ 1978 ÉVI ÜGYBEN TOVÁBBI INTÉZKEDÉS NEM SZÜKSÉGES\nVÁLASZT NEM VÁRUNK",
+        "code": "NÁDAS 1",
+        "thread_id": "r2_akta",
+        "note": "Az Osztály hadnagynak szólít. 1978-ban voltam hadnagy."
+      },
+      {
+        "id": "t1_zaras",
+        "line": "szeged",
+        "at": "shift_close",
+        "kind": "tajekoztatas",
+        "text": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nA JELENTÉST A SZOLGÁLAT LEZÁRÁSAKOR VÁRJUK\nA NEM ÉSZLELT ESEMÉNYT NEM KELL JELENTENI\nA JELENTETT ESEMÉNYT NEM LEHET VISSZAVONNI"
+      }
+    ],
+    "2": [
+      {
+        "id": "t2_start",
+        "line": "szeged",
+        "at": "shift_start",
+        "kind": "parancs",
+        "text": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1986 FEBR 11\nKÓDNAP GÁT 2\nFEGYVERSZOBA ÁTADVA\nA PA-63 KIADÁSA ÉS VISSZAVÉTELE A FEGYVERKÖNYVBEN RÖGZÍTENDŐ\nHELYETTES KOVÁCS BÉLA TÖRZSZÁSZLÓS\nÚJ ELJÁRÁS ZSEBLÁMPA\nA HASONMÁS ÁRNYÉKA KÉSIK\nTIR-PLOMBÁT A FÜLKE NEM BONT"
+      },
+      {
+        "id": "t2_kave",
+        "line": "szeged",
+        "at": "midnight",
+        "kind": "tajekoztatas",
+        "text": "TÁJÉKOZTATÁS\nJUGOSZLÁV FUVAROZÓK KÁVÉCSEMPÉSZÉSÉRŐL BEJELENTÉS ÉRKEZETT\nA GYANÚT A VÁMSZERVNEK KELL JELEZNI\nA FÜLKE A RAKTERET NEM BONTJA\nA KÁVÉT NEM KÓSTOLJA",
+        "thread_id": "mirko"
+      }
+    ],
+    "3": [
+      {
+        "id": "t3_start",
+        "line": "szeged",
+        "at": "shift_start",
+        "kind": "parancs",
+        "text": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1978 NOV 16\nKÓDNAP LADIK 3\nA FIGYELŐTORONY ÁTADVA\nAZ AMD-65 KIZÁRÓLAG A TORONYBAN\nÚJ ELJÁRÁS FÉNYKÉPEZŐGÉP\nA FÉNYKÉP REGGEL HÍVÓDIK ELŐ",
+        "code": "LADIK 3",
+        "anomaly": {"field": "date", "printed": "1978 NOV 16", "correct": "1986 FEBR 12"},
+        "thread_id": "bizonyitek_6",
+        "reportable": "anomaly",
+        "note": "A telex 1978. november 16-ot nyomtatott dátumnak. Kódnap stimmel."
+      },
+      {
+        "id": "t3_riasztas",
+        "line": "szeged",
+        "at": "after_visitor:2",
+        "kind": "parancs",
+        "text": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nIII SZEKTOR HOLTÁG MOZGÁS ÉSZLELVE\nA TORONYBÓL MEGERŐSÍTENDŐ VAGY TÉVES RIASZTÁSKÉNT JELENTENDŐ",
+        "code": "LADIK 3",
+        "reportable": "alarm",
+        "thread_id": "bodone_torony"
+      },
+      {
+        "id": "t3_helyesbites",
+        "line": "szeged",
+        "at": "midnight",
+        "kind": "helyesbites",
+        "text": "HELYESBÍTÉS\nAZ ESTI TÁVIRAT DÁTUMA HELYESEN 1986 FEBR 12\nA HIBA OKA ISMERETLEN\nA KÉSZÜLÉK KARBANTARTÁSA KÉRVÉNYEZVE",
+        "thread_id": "bizonyitek_6"
+      }
+    ],
+    "4": [
+      {
+        "id": "t4_start",
+        "line": "szeged",
+        "at": "shift_start",
+        "kind": "parancs",
+        "text": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1986 FEBR 13\nKÓDNAP SZEGFŰ 4\nÚJ ELJÁRÁS TANÁCSI KARTOTÉK\nRÖSZKEI LAKOS IRATÁT A NYILVÁNTARTÁSSAL KELL ÖSSZEVETNI\nRENDKÍVÜLI SZEMLE REGGEL"
+      },
+      {
+        "id": "t4_atvetel",
+        "line": "osztaly",
+        "at": "shift_start",
+        "kind": "atveteli_keres",
+        "text": "ELKÜLÖNÍTETT OSZTÁLY – RÖSZKEI KIRENDELTSÉG\nÁTVÉTELI KÉRÉS\nPÁLINKÁS MÁRIA SZÜL 1948 SZEGED ANYJA NEVE SZÉL MÁRIA\nRÖSZKE FELSZABADULÁS U 22\nMA ÉJJEL JUGOSZLÁVIA FELŐL ÉRKEZIK\nELKÜLÖNÍTENDŐ A KERET TERHÉRE\nINDOKLÁS NEM SZÜKSÉGES\nHITELESÍTÉS SZEGFŰ 4\nA VÉGREHAJTÁST TELEXEN NYUGTÁZNI – ÁTVÉVE",
+        "code": "SZEGFŰ 4",
+        "thread_id": "osztaly",
+        "target": "palinkas_maria",
+        "note": "Átvételi kérés: Pálinkás Mária, röszkei. Indoklás nélkül. Hitelesítve.",
+        "reply": {
+          "prompt": "Válasz az Osztály vonalán",
+          "options": [
+            {"text": "ÁTVÉVE", "if": {"char": "palinkas_maria", "decision": "isolate"}, "sets": ["atvetel_1_nyugtazva"], "meters": {"osztaly": -1}, "next": "t4_nyugta_koszonet"},
+            {"text": "NEM TELJESÍTHETŐ", "sets": ["atvetel_1_megtagadva"], "meters": {"osztaly": 2}, "incident": "atvetel_megtagadva", "next": "t4_nyugta_megtagadas"},
+            {"text": "(Nem válaszolsz.)", "sets": ["atvetel_1_hallgatas"], "meters": {"osztaly": 1}, "next": "t4_nyugta_hallgatas"}
+          ]
+        }
+      },
+      {
+        "id": "t4_nyugta_koszonet",
+        "line": "osztaly",
+        "at": "shift_close",
+        "kind": "nyugta",
+        "if": {"flag": "atvetel_1_nyugtazva"},
+        "text": "ELKÜLÖNÍTETT OSZTÁLY – RÖSZKEI KIRENDELTSÉG\nNYUGTÁZVA\nKÖSZÖNJÜK A FEGYELMEZETT VÉGREHAJTÁST\nAZ IRATOKAT REGGEL ÁTVESSZÜK",
+        "code": "SZEGFŰ 4"
+      },
+      {
+        "id": "t4_nyugta_megtagadas",
+        "line": "osztaly",
+        "at": "shift_close",
+        "kind": "nyugta",
+        "if": {"flag": "atvetel_1_megtagadva"},
+        "text": "ELKÜLÖNÍTETT OSZTÁLY – RÖSZKEI KIRENDELTSÉG\nA MEGTAGADÁS RÖGZÍTVE\nAZ ÜGYELETES SZEMÉLYI ANYAGA KIEGÉSZÍTVE\nREGGEL SZEMLE",
+        "code": "SZEGFŰ 4"
+      },
+      {
+        "id": "t4_nyugta_hallgatas",
+        "line": "osztaly",
+        "at": "shift_close",
+        "kind": "nyugta",
+        "if": {"flag": "atvetel_1_hallgatas"},
+        "text": "ELKÜLÖNÍTETT OSZTÁLY – RÖSZKEI KIRENDELTSÉG\nA KÉRÉSRE VÁLASZ NEM ÉRKEZETT\nA HALLGATÁST IS RÖGZÍTJÜK\nREGGEL SZEMLE",
+        "code": "SZEGFŰ 4"
+      }
+    ]
+  }
+}

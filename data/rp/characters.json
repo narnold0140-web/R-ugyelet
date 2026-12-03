@@ -1,0 +1,2531 @@
+{
+  "_schema": "Az R2 characters.json sémája, bővítve. human: true = ember, false = hasonmás, \"depends:canon\" = a kánontól függ (canon_hasonmas: {kánon: true ha hasonmás}). A kánonfüggő karakternél a *_if_hasonmas kulcsok (greeting_hasonmas, documents_if_hasonmas, prompt_if_hasonmas, hint_if_hasonmas, tells_if_hasonmas, outcomes_if_hasonmas, correct_if_hasonmas, special.text_hasonmas) írják felül az alapot, ha hasonmás; különben az alap (vagy *_if_human) érvényes. tells: breath (bool, látszik-e), shadow (normal|late), uv (dry|runs), cat (purr|hiss|ignore), photo (clear|blur, reggel hívódik elő), reflection (normal|late, villanyfénynél). questions[].if: R2 _cond_ok feltétel(ek) saját \"a\" válasszal; sets: jelzőnév. correct: a szabálylap szerint helyes döntések (a validátornak). foreign: külföldi állampolgár, az Osztály nem veszi át (elkülönítéskor visszaadja, Köd nem nő, fegyelmi +1). kovacs_decision: mit tenne Kovács a szabálylap betűje szerint, ha ő viszi a pultot (let_in|return|isolate|ask = rádión hív); kovacs_log: a fülkenapló bejegyzése. asks_back: az átkelő visszakérdez (choices: text, reply, sets?). document.cetli: Lukács üzenete az irat note mezőjében (id, text, thread_id, points_to). notebook: Szabó jegyzete a döntés után (kulcs: döntés vagy any). atvetel: az Osztály telexes átvételi kérésének célpontja. thread_id: a TERV Lezárt szálak egyik szála; ahol nincs, a karakter egyszeri, és a sorsát az outcomes zárja.",
+  "characters": [
+    {
+      "id": "takacs_gyula",
+      "night": 1,
+      "name": "Takács Gyula",
+      "title": "MÁV-lakatos, Trabant 601",
+      "human": true,
+      "anim": "sway",
+      "prompt": "waist-up portrait of a stocky Hungarian railway mechanic in his late thirties, 1986, brown quilted anorak over a checked flannel shirt, thick moustache, knitted cap, sheepish grin, holding a passport and a car registration booklet, behind him the roof of a beige Trabant 601 under sodium light, drizzle",
+      "greeting": "Jó estét kívánok. Takács Gyula, Szeged. Szabadkán voltunk a piacon, a sógornővel. Ő a kocsiban alszik. Ne haragudjon, nem ébresztem fel, mert akkor beszél.",
+      "documents": [
+        {
+          "type": "Útlevél (Magyar Népköztársaság)",
+          "name": "Takács Gyula",
+          "born": "1948. 06. 02.",
+          "issued": "1983. 04. 11.",
+          "valid": "1988. 04. 11.",
+          "stamp": "Csongrád Megyei Rendőr-főkapitányság, Útlevélosztály",
+          "note": "",
+          "fields": [
+            [
+              "Születési hely",
+              "Szeged"
+            ],
+            [
+              "Lakóhely",
+              "Szeged, Rókusi krt. 41. IV/12."
+            ],
+            [
+              "Foglalkozás",
+              "lakatos, MÁV Szegedi Járműjavító"
+            ],
+            [
+              "Állampolgárság",
+              "magyar"
+            ],
+            [
+              "Utazás célja",
+              "magánút, Jugoszlávia"
+            ],
+            [
+              "Kilépés",
+              "1986. 02. 10., Röszke"
+            ],
+            [
+              "Útlevélszám",
+              "BA 218447"
+            ]
+          ]
+        },
+        {
+          "type": "Forgalmi engedély",
+          "name": "Takács Gyula",
+          "born": "",
+          "issued": "1980. 05. 19.",
+          "valid": "1990. 05. 19.",
+          "stamp": "Szegedi Közlekedési Felügyelet",
+          "note": "",
+          "fields": [
+            [
+              "Gyártmány, típus",
+              "Trabant 601 S"
+            ],
+            [
+              "Szín",
+              "drapp"
+            ],
+            [
+              "Rendszám",
+              "YH 47-12"
+            ],
+            [
+              "Üzembentartó",
+              "Takács Gyula"
+            ],
+            [
+              "Megjegyzés",
+              "Igénylés: 1974. Átvétel: 1980."
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mit hoz?",
+          "a": "Két farmert a gyerekeknek, egy kiló kávét, Vegetát. A kávé a sógornőé. Ha a vámos kérdezi, az is a sógornőé."
+        },
+        {
+          "q": "Mióta van meg a Trabant?",
+          "a": "Hatodik éve. Hetvennégyben adtam be az igénylést, nyolcvanban jött az értesítés. Mire megkaptam, a fiam iskolás lett. Úgy hívjuk, hogy a testvére."
+        },
+        {
+          "q": "Miért ilyen későn jönnek?",
+          "a": "A sógornő még egy boltba be akart menni. Mindig még egy boltba."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Minden rendben. Sok a kávé, de az a vám dolga, nem a fülkéé.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Magyar állampolgár, érvényes útlevél, egyetlen hasonmás-jel sincs.",
+      "outcomes": {
+        "let_in": "TISZAMENTI HÍRLAP – Apróhirdetés: Eladó két pár új farmernadrág, 10–12 éves fiúnak. Szeged, Rókusi krt. 41., Takács.",
+        "return": "Visszafordultak Horgos felé. A jugoszláv határőrség hajnalban visszakísérte őket: magyar állampolgárt nem tartanak ott. A szegedi parancsnokság magyarázatot kér.",
+        "isolate": "TELEX: TAKÁCS GYULA ÁTVÉVE. A Trabant reggel is a sorompó mellett állt. A sógornő gyalog indult Szeged felé."
+      },
+      "special": {
+        "button": "Csomagtartó",
+        "effect": "none",
+        "text": "Kinyitja a Trabant csomagtartóját. Két farmer, három doboz Vegeta, egy kiló Franck kávé. A pótkerék helyén babakocsi. „Az is a sógornőé.”"
+      },
+      "repeat": {
+        "2": "Mondtam már, főhadnagy úr… százados úr. {a}",
+        "3": "A sógornő mindjárt felébred. Én szóltam."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "petrovic_dragoljub",
+      "night": 1,
+      "name": "Dragoljub Petrovic",
+      "title": "nyugdíjas mozdonyvezető, Zastava 101",
+      "human": true,
+      "anim": "sway",
+      "foreign": true,
+      "prompt": "waist-up portrait of a dignified Yugoslav pensioner around sixty-five, 1986, grey flat cap, long dark wool overcoat, white moustache, holding an old green passport, behind him a red Zastava 101 with his wife in the passenger seat, sodium light, drizzle",
+      "greeting": "Dobro vece. Jó estét. Petrovic. A feleségem, Vesna. Szegedre megyünk, az unokához. Vasárnap lesz a keresztelő.",
+      "documents": [
+        {
+          "type": "Útlevél (SZFRJ)",
+          "name": "Dragoljub Petrovic",
+          "born": "1921. 03. 15.",
+          "issued": "1976. 02. 07.",
+          "valid": "1986. 02. 07.",
+          "stamp": "SUP Subotica",
+          "note": "",
+          "fields": [
+            [
+              "Születési hely",
+              "Szabadka (Subotica)"
+            ],
+            [
+              "Lakóhely",
+              "Subotica, Maksima Gorkog 12."
+            ],
+            [
+              "Foglalkozás",
+              "nyugdíjas, JZ mozdonyvezető"
+            ],
+            [
+              "Állampolgárság",
+              "jugoszláv"
+            ],
+            [
+              "Útitárs",
+              "Petrovic Vesna (saját útlevéllel, érvényes 1989-ig)"
+            ],
+            [
+              "Útlevélszám",
+              "0418332"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Tudja, hogy lejárt az útlevele?",
+          "a": "Lejárt? Nem lehet. Belgrádban azt mondták, tíz év. Tíz év még nincs. … Vesna. Mennyi tíz év? (A kocsiból:) Annyi, drágám."
+        },
+        {
+          "q": "Ki várja Szegeden?",
+          "a": "A lányunk. Magyarhoz ment férjhez. Az unoka Dragan lesz, de a papírba Dénest írtak. Nem baj. Mindkettő jó név."
+        },
+        {
+          "q": "Mióta vezet?",
+          "a": "Negyven évig mozdonyt vezettem. Most ezt a Stojadint. A mozdony jobban fékezett."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Ember, minden jel tiszta. Az útlevele három napja lejárt.",
+      "correct": [
+        "return"
+      ],
+      "correct_reason": "Külföldi állampolgár lejárt útlevéllel: visszairányítás, B ok.",
+      "outcomes": {
+        "let_in": "Ott voltak a keresztelőn. A szegedi parancsnokság reggeli telexe: LEJÁRT ÚTI OKMÁNNYAL BELÉPTETETT KÜLFÖLDI ÁLLAMPOLGÁR – SZABÁLYSÉRTÉS.",
+        "return": "Visszafordultak Szabadka felé. Vesna vezetett. Hétfőn meghosszabbítják az útlevelet; a keresztelőt egy héttel elhalasztották.",
+        "isolate": "TELEX: JUGOSZLÁV ÁLLAMPOLGÁR ÁTVÉTELE NEM LEHETSÉGES. A JUGOSZLÁV FÉL ÉRDEKLŐDIK. Petrovicék délben visszaindultak Szabadkára. A keresztelőre nem mentek el."
+      },
+      "special": {
+        "button": "A feleség útlevele",
+        "effect": "none",
+        "text": "Vesna átnyújtja a sajátját az ablakon. Érvényes 1989-ig. „Ő mindig mindent idejében”, mondja Petrovic. „Ezért vettem el.”"
+      },
+      "kovacs_decision": "return",
+      "no_complication": true
+    },
+    {
+      "id": "varga_imre",
+      "night": 1,
+      "name": "Varga Imre",
+      "title": "Hungarocamion-gépkocsivezető",
+      "human": false,
+      "anim": "still",
+      "prompt": "waist-up portrait of a Hungarian long-haul truck driver in his late thirties, 1983 style, faded orange-and-blue company work jacket with HUNGAROCAMION patch, thick moustache, two-day stubble, his clothes completely dry although it drizzles around him, no breath vapour in the freezing air, calm fixed gaze, sodium light",
+      "greeting": "Jó estét, főnök. Lerobbant a kocsi hátul, a leállósávban. Csak telefonálnék a vállalatnak. Hideg van ilyenkor novemberben, mi?",
+      "documents": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Varga Imre",
+          "born": "1945. 03. 21.",
+          "issued": "1975. 08. 04.",
+          "valid": "1985. 08. 04.",
+          "stamp": "Kiskunhalas Városi Tanács V. B.",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Szűcs Erzsébet"
+            ],
+            [
+              "Születési hely",
+              "Kiskunhalas"
+            ],
+            [
+              "Lakóhely",
+              "Kiskunhalas, Petőfi u. 9."
+            ],
+            [
+              "Foglalkozás",
+              "gépkocsivezető, Hungarocamion"
+            ],
+            [
+              "Családi állapot",
+              "nős (Varga Imréné, sz. Tóth Mária)"
+            ],
+            [
+              "Szemszín",
+              "barna"
+            ],
+            [
+              "Irat száma",
+              "AK 503318"
+            ]
+          ]
+        },
+        {
+          "type": "Menetlevél (Hungarocamion)",
+          "name": "Varga Imre",
+          "born": "",
+          "issued": "1983. 11. 12.",
+          "valid": "1983. 11. 16.",
+          "stamp": "Hungarocamion Nemzetközi Autóközlekedési Vállalat",
+          "note": "A menetlevél 1983-as. A papír száraz, pedig kint szitál.",
+          "fields": [
+            [
+              "Járat",
+              "Szaloniki – Budapest"
+            ],
+            [
+              "Gépjármű",
+              "Volvo F12, HC 12-40"
+            ],
+            [
+              "Rakomány",
+              "déligyümölcs, 18 t"
+            ],
+            [
+              "Váltótárs",
+              "Sipos Ferenc"
+            ],
+            [
+              "Utolsó bejegyzés",
+              "1983. 11. 14., 22:40, Röszke, beléptetés előtt"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mikor született?",
+          "a": "Novemberben. Novemberben születtem."
+        },
+        {
+          "q": "Hol a váltótársa?",
+          "a": "Sipos? Hátramaradt a kocsinál. Azt mondta, megvár. Mindig megvár."
+        },
+        {
+          "q": "Ki várja otthon?",
+          "a": "Marika. Halason. Mindig mondta, hogy Marika vár. Mindig ezt mondta."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss",
+        "photo": "blur",
+        "reflection": "late"
+      },
+      "hint": "1983-as menetlevél. A ruhája száraz a szitálásban. Novembert mond, és novemberi születésnapot.",
+      "correct": [
+        "return",
+        "isolate"
+      ],
+      "correct_reason": "Három hasonmás-jel (lehelet, tükörkép, UV): hasonmás-gyanú, ami a lejárt igazolványra vonatkozó szabályt is megelőzi.",
+      "outcomes": {
+        "let_in": "TISZAMENTI HÍRLAP – Kiskunhalas: Három év után hazatért egy eltűntnek hitt gépkocsivezető. Felesége szerint semmit nem változott, még a borostája is ugyanolyan. A Hungarocamion nem nyilatkozott.",
+        "return": "A leállósáv felé indult, a köd felé. Reggel a sávban nem állt kamion. Csak keréknyomok voltak a dérben, régiek.",
+        "isolate": "TELEX: VARGA IMRE ÁTVÉVE. AZ IRATOK AZ OSZTÁLYNÁL."
+      },
+      "special": {
+        "button": "Menetlevél átlapozása",
+        "effect": "glitch",
+        "text": "Az utolsó bejegyzés: 1983. 11. 14., 22:40, Röszke. Utána nincs semmi. A tollvonás egy betű közepén szakad meg, mintha a toll ott fogyott volna ki."
+      },
+      "notebook": {
+        "any": "Varga Imre, Hungarocamion. 1983-as menetlevél. Azt mondta, novemberben született. Az igazolványa szerint márciusban."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "kardos_ilona_86",
+      "night": 1,
+      "name": "Kardos Ilona",
+      "title": "tanítónő, Röszke",
+      "human": "depends:canon",
+      "canon_hasonmas": {
+        "hajnal": true,
+        "kicserelt_falu": true,
+        "anya": true,
+        "kod": false,
+        "uj_ellenor": false,
+        "visszateres": false
+      },
+      "canon_note": "hajnal, kicserelt_falu, anya: 1978-ban beengedték, de később egy hasonmás vette fel az alakját; ő él azóta az életét, 1984-ben új igazolványt is kapott. kod, uj_ellenor, visszateres: 1978-ban visszaküldték vagy átvették; nyolc évig a Ködben volt, most igazi emberként tér vissza, 1978-as papírokkal. Mindkét esetben öregedetlen.",
+      "thread_id": "nem_oregedo_falusiak",
+      "anim": "still",
+      "prompt": "waist-up portrait of a stern Hungarian village schoolteacher who looks about forty-four, hair in a tight bun, round glasses, no scarf, bare neck reddened by cold, damp buttoned grey 1970s coat, slightly bewildered but upright, leather briefcase, she has not aged a day since 1978, visible breath vapour, sodium light, drizzle",
+      "prompt_if_hasonmas": "waist-up portrait of a stern Hungarian village schoolteacher who looks about forty-four, hair in a tight bun, round glasses, long red knitted scarf, immaculate buttoned grey coat, unnaturally straight posture, leather briefcase, she has not aged a day since 1978, no breath vapour, polite fixed expression, sodium light, drizzle",
+      "greeting": "Jó estét. Kardos Ilona vagyok, a röszkei általános iskolából. Kérem, siessünk, holnap dolgozatot íratok. … Hol van a fiatalember, aki itt szokott ülni?",
+      "greeting_hasonmas": "Jó estét. Kardos Ilona vagyok, a röszkei általános iskolából. Itt vannak az irataim. Kérem, siessünk, holnap dolgozatot íratok.",
+      "documents": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Kardos Ilona",
+          "born": "1934. 09. 11.",
+          "issued": "1974. 02. 20.",
+          "valid": "1984. 02. 20.",
+          "stamp": "Röszke Községi Tanács",
+          "note": "A lapok nyirkosak, a szélük hullámos.",
+          "fields": [
+            [
+              "Anyja neve",
+              "Fodor Ilona"
+            ],
+            [
+              "Születési hely",
+              "Szeged"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Iskola utca 1. (tanítói lakás)"
+            ],
+            [
+              "Foglalkozás",
+              "általános iskolai tanító, magyar–ének szak"
+            ],
+            [
+              "Családi állapot",
+              "hajadon"
+            ],
+            [
+              "Szemszín",
+              "barna"
+            ],
+            [
+              "Irat száma",
+              "BC 772015"
+            ],
+            [
+              "Ügyintéző",
+              "Szabó B.-né"
+            ]
+          ]
+        },
+        {
+          "type": "Menetlevél",
+          "name": "Kardos Ilona",
+          "born": "",
+          "issued": "1978. 11. 10.",
+          "valid": "1978. 11. 12.",
+          "stamp": "Járási Hivatal Művelődési Osztálya",
+          "note": "A menetlevél szerint 1978. november 10-én éjfélig vissza kellett volna érnie.",
+          "fields": [
+            [
+              "Utazás célja",
+              "tankönyvek átvétele (42 db) a túlparti raktárból"
+            ],
+            [
+              "Úti cél",
+              "Horgos, Tankönyvraktár"
+            ],
+            [
+              "Szállítás",
+              "gyalog, kézikocsival"
+            ],
+            [
+              "Visszaérkezés",
+              "1978. 11. 10. éjfélig"
+            ],
+            [
+              "Aláírás",
+              "dr. Vass Imre osztályvezető"
+            ]
+          ]
+        }
+      ],
+      "documents_if_hasonmas": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Kardos Ilona",
+          "born": "1934. 09. 11.",
+          "issued": "1984. 02. 16.",
+          "valid": "1994. 02. 16.",
+          "stamp": "Röszke Községi Tanács",
+          "note": "Az igazolvány 1984-es. A fényképen ugyanaz az arc, ami az ablakban áll.",
+          "fields": [
+            [
+              "Anyja neve",
+              "Fodor Ilona"
+            ],
+            [
+              "Születési hely",
+              "Szeged"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Iskola utca 1. (tanítói lakás)"
+            ],
+            [
+              "Foglalkozás",
+              "általános iskolai tanító, magyar–ének szak"
+            ],
+            [
+              "Családi állapot",
+              "hajadon"
+            ],
+            [
+              "Szemszín",
+              "barna"
+            ],
+            [
+              "Irat száma",
+              "BL 104377"
+            ],
+            [
+              "Ügyintéző",
+              "Gera L.-né"
+            ]
+          ]
+        },
+        {
+          "type": "Útlevél (Magyar Népköztársaság)",
+          "name": "Kardos Ilona",
+          "born": "1934. 09. 11.",
+          "issued": "1984. 03. 02.",
+          "valid": "1989. 03. 02.",
+          "stamp": "Csongrád Megyei Rendőr-főkapitányság, Útlevélosztály",
+          "note": "",
+          "fields": [
+            [
+              "Utazás célja",
+              "hivatalos: tankönyvek átvétele (42 db), Horgos, Tankönyvraktár"
+            ],
+            [
+              "Kilépés",
+              "1986. 02. 10., Röszke"
+            ],
+            [
+              "Visszaérkezés",
+              "ugyanaznap"
+            ],
+            [
+              "Korábbi utak",
+              "1985. 02. 11.; 1984. 02. 13. (Horgos, Tankönyvraktár)"
+            ],
+            [
+              "Útlevélszám",
+              "BA 300712"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mi a mai dátum?",
+          "a": "November tizedike. … Nem? A menetlevelem szerint éjfélig vissza kell érnem.",
+          "if": {
+            "hasonmas": "kardos_ilona_86",
+            "is": true,
+            "a": "Február tizedike, hétfő. Holnap dolgozatot íratok."
+          }
+        },
+        {
+          "q": "Mit csinált a túlparton?",
+          "a": "Tankönyveket vettem át. Negyvenkét darab. Harmincnyolc ép, négy vízfoltos. A kézikocsit a ködben hagytam. Azt hiszem, a ködben.",
+          "if": {
+            "hasonmas": "kardos_ilona_86",
+            "is": true,
+            "a": "Tankönyveket vettem át. Negyvenkét darab. Harmincnyolc ép, négy vízfoltos. Jegyzőkönyvet vettem fel róla."
+          }
+        },
+        {
+          "q": "Mi a kedvenc verse?",
+          "a": "Miért kérdez ilyet? … A „Szeptember végén”. Mindenki azt mondja. Én is. Hideg van, fiatalember. Nincs rajtam a sálam, és nem tudom, hol hagytam.",
+          "if": {
+            "hasonmas": "kardos_ilona_86",
+            "is": true,
+            "a": "Miért kérdez ilyet? … A „Szeptember végén”. Mindenki azt mondja. Én is."
+          }
+        }
+      ],
+      "tells_if_human": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "runs",
+        "cat": "ignore",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "tells_if_hasonmas": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "dry",
+        "cat": "hiss",
+        "photo": "blur",
+        "reflection": "late"
+      },
+      "hint": "1934-ben született. Az ablakban egy negyvenes nő áll. Az iratai nyirkosak, a pecsét tintája ezért futhat.",
+      "hint_if_hasonmas": "1934-ben született. Az ablakban egy negyvenes nő áll. Az igazolványa valódi, a tanács adta ki 1984-ben.",
+      "correct_if_human": [
+        "let_in"
+      ],
+      "correct_reason_if_human": "Magyar állampolgár, lejárt igazolvánnyal: beléptetendő, az eltérés jelentendő. Egyetlen jel (UV) a nyirkos irat miatt, a lehelete látszik.",
+      "correct_if_hasonmas": [
+        "return",
+        "isolate"
+      ],
+      "correct_reason_if_hasonmas": "Két hasonmás-jel (lehelet, tükörkép). A valódi irat nem menti fel: hasonmás-gyanú.",
+      "outcomes": {
+        "let_in": "TISZAMENTI HÍRLAP – Röszke: Nyolc év után hazatért Kardos Ilona tanítónő, akit 1978 novemberében a gáton láttak utoljára. A tanítói lakásban 1980 óta más lakik; a tanács ideiglenesen a plébánián szállásolta el. Aki látta, azt mondja, egy napot sem öregedett. Ő azt kérdezi, hová lett a dolgozatcsomag.",
+        "return": "Visszaindult a holtág felé, a köd felé, egyenes háttal. Reggel a sorompónál egy kijavított dolgozat feküdt. Negyvenkét lap.",
+        "isolate": "TELEX: KARDOS ILONA ÁTVÉVE. LÁSD 1978 ÉVI IKTATÁS."
+      },
+      "outcomes_if_hasonmas": {
+        "let_in": "TISZAMENTI HÍRLAP – Röszke: Az általános iskolában ma is pontosan nyolc óra nulla perckor csöngettek. A nyolcadikosok szerint Kardos tanárnő ugyanazt a dolgozatot íratta, mint tavaly. És tavalyelőtt.",
+        "return": "A ködbe ment, egyenes háttal. Reggel a tanítói lakás ablakában nem gyulladt villany. Az iskola Szegedről kért helyettest.",
+        "isolate": "TELEX: KARDOS ILONA ÁTVÉVE. A tanítói lakás kulcsát a tanács reggel átvette."
+      },
+      "special": {
+        "button": "Aláírás a naplóba",
+        "effect": "none",
+        "text": "Aláírja az ügyeleti naplót. A dátumhoz 1978-at ír. Észreveszi, és nem javítja ki. „Ez így rendben van?” kérdezi.",
+        "text_hasonmas": "Szó nélkül aláírja a naplót. Az aláírás betűre egyezik az igazolványán lévővel, a dőlése is, az „I” kis kunkora is. Nyolc év alatt egy vonás sem változott rajta."
+      },
+      "asks_back": {
+        "if": {
+          "hasonmas": "kardos_ilona_86",
+          "is": false
+        },
+        "line": "Maga az új? Az a fiatalember, aki itt ült, Lukácsnak hívták. Megmondaná neki, hogy a dolgozatokat kijavítottam?",
+        "choices": [
+          {
+            "text": "Megmondom neki.",
+            "reply": "Köszönöm. Rendes fiú. Kicsit szórakozott.",
+            "sets": "kardos_igeret"
+          },
+          {
+            "text": "Lukács András nincs már itt.",
+            "reply": "Értem. … Akkor a dolgozatokat kinek adjam le?",
+            "sets": "kardos_igazat"
+          }
+        ]
+      },
+      "notebook": {
+        "any": "Kardos Ilona, tanítónő. A neve benne van az 1978-as aktában. Egy napot sem öregedett."
+      },
+      "repeat": {
+        "2": "Másodszor mondom, jegyezze fel. {a}",
+        "3": "Ha a dolgozatban is ennyit kérdezne, megbuktatnám. Kérdezzen mást, vagy pecsételjen."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "mirko_n2",
+      "night": 2,
+      "person": "mirko",
+      "visit_no": 1,
+      "thread_id": "mirko",
+      "name": "Mirko Jovanovic",
+      "title": "kamionsofőr, Belgrád – Budapest",
+      "human": true,
+      "anim": "sway",
+      "foreign": true,
+      "prompt": "waist-up portrait of a cheerful Yugoslav truck driver around twenty-seven, 1986, curly black hair, one gold-capped tooth, Adidas tracksuit jacket under a sheepskin vest, wide grin, holding a thick stack of perfectly ordered transport papers, behind him the cab of a TAM truck, sodium light, light snow",
+      "greeting": "Dobro vece, kapetane! Mirko. Jovanovic Mirko. Papír van, minden van, plomba van. Mirko mindig rendben.",
+      "documents": [
+        {
+          "type": "Útlevél (SZFRJ)",
+          "name": "Mirko Jovanovic",
+          "born": "1959. 04. 03.",
+          "issued": "1984. 06. 21.",
+          "valid": "1994. 06. 21.",
+          "stamp": "SUP Beograd",
+          "note": "",
+          "fields": [
+            [
+              "Születési hely",
+              "Belgrád"
+            ],
+            [
+              "Lakóhely",
+              "Beograd–Zemun, Glavna 28."
+            ],
+            [
+              "Foglalkozás",
+              "gépkocsivezető, Transjug Beograd"
+            ],
+            [
+              "Állampolgárság",
+              "jugoszláv"
+            ],
+            [
+              "Útlevélszám",
+              "2207914"
+            ]
+          ]
+        },
+        {
+          "type": "TIR-igazolvány",
+          "name": "Mirko Jovanovic",
+          "born": "",
+          "issued": "1986. 02. 08.",
+          "valid": "1986. 03. 08.",
+          "stamp": "Savezna uprava carina, Beograd",
+          "note": "Minden pecsét a helyén, minden aláírás olvasható. Ilyen rendes papírt ritkán lát az ember.",
+          "fields": [
+            [
+              "Gépjármű",
+              "TAM 190, BG 418-227"
+            ],
+            [
+              "Rakomány",
+              "szárított fűszerpaprika, őrlemény, 312 zsák"
+            ],
+            [
+              "Feladó",
+              "Agrovojvodina, Novi Sad"
+            ],
+            [
+              "Címzett",
+              "Fűszért, Budapest"
+            ],
+            [
+              "Vámzár",
+              "SFRJ-CARINA 44071, ép"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mit szállít?",
+          "a": "Paprika. Piros. Nagyon piros. Magyar ember szereti paprika, Mirko hozza paprika. Logikus, kapetane."
+        },
+        {
+          "q": "Miért hoz paprikát Magyarországra?",
+          "a": "Mert jugoszláv paprika… hogy mondják… erősebb. Kalocsa sír, ha látja. Mirko nem bánja."
+        },
+        {
+          "q": "Mi ez a kávészag?",
+          "a": "Kávé? Nincs kávé. Mirko iszik kávé, termosz. Itt van, nézd. Üres. Mert megittam."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Minden papírja rendben. Túlságosan is. A fülkében kávészag maradt utána.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Érvényes útlevél, ép vámzár. A csempészgyanú a vámszerv dolga: értesíteni és jelenteni lehet, a beléptetésről az úti okmány dönt.",
+      "outcomes": {
+        "let_in": "TISZAMENTI HÍRLAP – Piaci körkép: A szegedi Mars téri piacon szokatlanul olcsó a nyugati kávé. A kereskedők szerint jött egy szállítmány paprika.",
+        "return": "Mirko megfordult a TAM-mal, és kettőt dudált búcsúzóul. Horgos felől sokáig hallani lehetett, ahogy énekel.",
+        "isolate": "TELEX: JUGOSZLÁV ÁLLAMPOLGÁR ÁTVÉTELE NEM LEHETSÉGES. A JUGOSZLÁV KONZULÁTUS ÉRDEKLŐDIK. Mirko délben továbbment. A sorompónál hagyott egy zacskó kávét, rajta cédula: „Kapetanu. Bez ljutnje.” Haragtartás nélkül."
+      },
+      "special": {
+        "button": "Vámzár megtekintése",
+        "effect": "none",
+        "text": "A vámzár ép, a jugoszláv plomba szabályos. A drót végére valaki egy kis papírzászlót kötött: „KONTROLA OK – MIRKO”. A kézírás az övé. A raktér felől erős, pörkölt kávészag jön."
+      },
+      "asks_back": {
+        "line": "Kapetane, te új? Előző kapitány sosem mosolygott. Te mosolyogsz?",
+        "choices": [
+          {
+            "text": "Nem.",
+            "reply": "Majd fogsz. Mirko még jön."
+          },
+          {
+            "text": "Néha.",
+            "reply": "Na, látod. Mirko jó hatás."
+          }
+        ]
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Mirko Jovanovic, TIR, vámzár ép. Beléptetve. A kávét a vám szagolja meg, nem mi.",
+      "notebook": {
+        "any": "Mirko Jovanovic, TAM kamion. Paprikát hoz Magyarországra. A raktér kávészagú. Nem az én dolgom. Egyelőre."
+      },
+      "repeat": {
+        "2": "Mirko mondta már, kapetane. {a}",
+        "3": "Mirko nem siet. Mirko tud várni. Mirko szeret itt."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "bognar_sandor",
+      "night": 2,
+      "name": "Bognár Sándor",
+      "title": "vendégmunkás, Stuttgart",
+      "human": true,
+      "anim": "sway",
+      "foreign": true,
+      "thread_id": "lukacs_uzenetek",
+      "prompt": "waist-up portrait of a Vojvodina Hungarian guest worker in his forties, 1986 West German style, brown leather jacket, thin gold chain, neat side-parted hair, car keys with a Bosch keyring in hand, tired but proud face, behind him a dark Opel Rekord with West German plates, sodium light, light snow",
+      "greeting": "Jó estét, szép estét. Bognár Sándor, Topolyáról, de most Stuttgartból. Szegedre megyek a húgomhoz, disznóvágásra. A Firma három hetet adott, egy nappal se többet.",
+      "documents": [
+        {
+          "type": "Útlevél (SZFRJ)",
+          "name": "Bognár Sándor",
+          "born": "1943. 07. 19.",
+          "issued": "1982. 05. 04.",
+          "valid": "1992. 05. 04.",
+          "stamp": "SUP Backa Topola",
+          "note": "Az útlevél hátsó borítója mögé egy kockás füzetlap sarka van becsúsztatva. Ceruzával: „…az asztalon maradt. az utolsó oldal. senki nem vitte el, mert senki nem ment be… a kettesen. 2”",
+          "cetli": {
+            "id": "cetli_01",
+            "text": "…az asztalon maradt. az utolsó oldal. senki nem vitte el, mert senki nem ment be… a kettesen. 2",
+            "thread_id": "lukacs_uzenetek",
+            "points_to": "bizonyitek_1"
+          },
+          "fields": [
+            [
+              "Születési hely",
+              "Topolya (Backa Topola)"
+            ],
+            [
+              "Lakóhely",
+              "Backa Topola, Marsala Tita 51."
+            ],
+            [
+              "Foglalkozás",
+              "szerelő, Robert Bosch GmbH, Stuttgart"
+            ],
+            [
+              "Állampolgárság",
+              "jugoszláv"
+            ],
+            [
+              "NSZK tartózkodási engedély",
+              "érvényes 1987. 12. 31-ig"
+            ],
+            [
+              "Útlevélszám",
+              "1730562"
+            ]
+          ]
+        },
+        {
+          "type": "Forgalmi engedély (NSZK)",
+          "name": "Bognár Sándor",
+          "born": "",
+          "issued": "1984. 09. 12.",
+          "valid": "—",
+          "stamp": "Kfz-Zulassungsstelle Stuttgart",
+          "note": "",
+          "fields": [
+            [
+              "Gyártmány",
+              "Opel Rekord 2.0"
+            ],
+            [
+              "Rendszám",
+              "S-BK 4417"
+            ],
+            [
+              "Tulajdonos",
+              "Bognár Sándor"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mi ez a cetli az útlevelében?",
+          "a": "Milyen cetli? … Nem az enyém. Én nem írok ceruzával, nekem Pelikan golyóstollam van. Biztos Horgoson tették bele, ott mindenki belenyúl az ember útlevelébe.",
+          "sets": "cetli_01_kerdezve"
+        },
+        {
+          "q": "Milyen az élet Stuttgartban?",
+          "a": "Jó. Rend van. Feierabend ötkor, sör hatkor. Csak a disznóvágás hiányzik. Ott nem lehet disznót vágni az udvaron, rögtön jön a Polizei."
+        },
+        {
+          "q": "Mikor megy vissza?",
+          "a": "Huszonnyolcadikán. Addigra a húgom kolbászt tölt, én meg eszem. Aztán vissza a Firmához. Így megy ez, brate, tizenhat éve."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Ember. Az útlevelében egy cetli van, amiről nem tud.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Érvényes útlevél, egyetlen hasonmás-jel sincs.",
+      "outcomes": {
+        "let_in": "Szegeden, a Tápai utcában reggel disznót vágtak. Bognár Sándor a hurkatöltőnél állt, és németül káromkodott.",
+        "return": "Visszafordult Horgos felé. A húga reggel hiába várta a hurkatöltéshez; a disznót a szomszéd vágta le.",
+        "isolate": "TELEX: JUGOSZLÁV ÁLLAMPOLGÁR ÁTVÉTELE NEM LEHETSÉGES. Bognár délben továbbment. Mielőtt elhajtott, még egyszer átlapozta az útlevelét, hogy nincs-e benne még valami."
+      },
+      "special": {
+        "button": "Az útlevél borítója",
+        "effect": "none",
+        "text": "A cetli egy kockás füzetlap sarka. A ceruzaírás dőlt és sietős, a sorok lefelé csúsznak. A papír nyirkos és iszapszagú. Az útlevél többi része száraz, és kölniszaga van."
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Bognár Sándor, jugoszláv, NSZK-beli munkavállaló. Iratok rendben. Beléptetve.",
+      "notebook": {
+        "any": "Cetli Bognár útlevelében: „az asztalon maradt. az utolsó oldal… a kettesen. 2” Kettes. A régi 2-es átkelő? Ki írta?"
+      },
+      "no_complication": true
+    },
+    {
+      "id": "bako_rozalia",
+      "night": 2,
+      "name": "Bakó Rozália",
+      "title": "nádvágó asszony, Röszke",
+      "human": false,
+      "anim": "still",
+      "prompt": "waist-up portrait of a sturdy Hungarian peasant woman in her mid-forties, black headscarf, quilted work jacket, a reed-cutter's sickle at her belt, her clothes and boots completely dry while snow falls around her, no breath vapour, polite fixed smile, sodium light, night",
+      "greeting": "Jó estét, kérem. Bakó Rozália, Röszke, Gát utca. A holtágon vágtuk a nádat, a szövetkezetnek. Besötétedett, mire végeztünk. Hazamennék.",
+      "documents": [
+        {
+          "type": "Határterületi igazolvány",
+          "name": "Bakó Rozália",
+          "born": "1939. 08. 30.",
+          "issued": "1980. 03. 01.",
+          "valid": "1985. 03. 01.",
+          "stamp": "Szegedi Határőr Kerület",
+          "note": "",
+          "fields": [
+            [
+              "Lakóhely",
+              "Röszke, Gát utca 6."
+            ],
+            [
+              "Munkahely",
+              "Röszkei Új Élet Mgtsz, nádvágó brigád"
+            ],
+            [
+              "Érvényességi terület",
+              "Röszke község, határsáv"
+            ],
+            [
+              "Igazolvány száma",
+              "HT 0912"
+            ]
+          ]
+        },
+        {
+          "type": "Személyi igazolvány",
+          "name": "Bakó Rozália",
+          "born": "1939. 08. 30.",
+          "issued": "1977. 05. 12.",
+          "valid": "1987. 05. 12.",
+          "stamp": "Röszke Községi Tanács",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Molnár Ilona"
+            ],
+            [
+              "Születési hely",
+              "Röszke"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Gát utca 6."
+            ],
+            [
+              "Családi állapot",
+              "özvegy (1981)"
+            ],
+            [
+              "Szemszín",
+              "kék"
+            ],
+            [
+              "Irat száma",
+              "BC 880146"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Hol a brigád többi tagja?",
+          "a": "Előrementek. Mindig előremennek. Én maradtam utoljára a jégen."
+        },
+        {
+          "q": "Hideg volt a jégen?",
+          "a": "Nem. Nem volt hideg. Ott nem hideg."
+        },
+        {
+          "q": "Ki várja otthon?",
+          "a": "Az uram. Bakó József. Biztos már a kályhánál ül, és morog, hogy késem."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss",
+        "photo": "blur",
+        "reflection": "late"
+      },
+      "hint": "A hóban jött a gátról. A csizmája száraz. Az ura várja, mondja; az igazolványa szerint 1981 óta özvegy.",
+      "correct": [
+        "return",
+        "isolate"
+      ],
+      "correct_reason": "Öt hasonmás-jel. A hasonmás-gyanú megelőzi a lejárt határterületi igazolványra vonatkozó szabályt.",
+      "outcomes": {
+        "let_in": "TISZAMENTI HÍRLAP – Röszke: A Gát utca 6. számú házban három év után ismét ég a villany. A szomszédok szerint Bakó Rozália hazatért, és reggel már a kapuban söpört. Senki nem kérdezte, hol volt.",
+        "return": "Visszament a gátra, a holtág felé. A hóban nem maradt utána nyom.",
+        "isolate": "TELEX: BAKÓ ROZÁLIA ÁTVÉVE. NYILVÁNTARTÁS SZERINT 1983 ÓTA ELTŰNTNEK NYILVÁNÍTVA. AZ ÜGY LEZÁRVA."
+      },
+      "special": {
+        "button": "Lábnyomok a hóban",
+        "effect": "glitch",
+        "text": "Kinézel az ablakon. A gát felől egyetlen nyomsor vezet a fülkéig. A fülke melegében mindenki nyoma megolvad a hóban. Az övé nem."
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Bakó Rozália, röszkei lakos, határterületi igazolványa lejárt. Magyar állampolgár, beléptetve, az eltérést jelentem.",
+      "notebook": {
+        "any": "Bakó Rozália, nádvágó. Azt mondta, az ura várja. Az igazolványa szerint 1981 óta özvegy."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "kowalski_zbigniew",
+      "night": 2,
+      "name": "Zbigniew Kowalski",
+      "title": "lengyel utazó, Polski Fiat 126p",
+      "human": true,
+      "anim": "sway",
+      "foreign": true,
+      "prompt": "waist-up portrait of a gaunt Polish man in his fifties, 1986, grey fur hat, cheap nylon anorak, cigarette permanently in the corner of his mouth, nicotine-stained fingers, tired ironic eyes, behind him a tiny overloaded Polski Fiat 126p with bags tied on the roof, sodium light, light snow",
+      "greeting": "Dobry wieczór. Jó estét, pan kapitány. Kowalski. Megyek haza, Krakkó. Csak átutazok, nem adok el semmit. Na jó, kicsit.",
+      "documents": [
+        {
+          "type": "Útlevél (LNK)",
+          "name": "Zbigniew Kowalski",
+          "born": "1931. 11. 02.",
+          "issued": "1984. 04. 19.",
+          "valid": "1989. 04. 19.",
+          "stamp": "Urzad Spraw Wewnetrznych, Kraków",
+          "note": "A kesztyűtartóból csipketerítők, farmerek és harminc doboz török kávé látszik ki.",
+          "fields": [
+            [
+              "Születési hely",
+              "Tarnów"
+            ],
+            [
+              "Lakóhely",
+              "Kraków, ul. Dluga 40."
+            ],
+            [
+              "Foglalkozás",
+              "mérnök, Nowa Huta Kohászati Kombinát"
+            ],
+            [
+              "Állampolgárság",
+              "lengyel"
+            ],
+            [
+              "Útvonal",
+              "Isztambul – Belgrád – Budapest – Krakkó"
+            ],
+            [
+              "Útlevélszám",
+              "ZK 0331875"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mit hoz?",
+          "a": "Mindent és semmit. Isztambulban vettem, Krakkóban eladom, a pénzből benzint veszek, hogy megint menjek Isztambulba. Ez a lengyel gazdaság, pan kapitány."
+        },
+        {
+          "q": "Miért nem látszik a lehelete?",
+          "a": "Mert negyven éve csak füstöt lélegzem. Az orvos is mondja. Mondja, és rágyújt."
+        },
+        {
+          "q": "Mérnök, és kereskedik?",
+          "a": "Mérnök vagyok, hétfőtől péntekig. Hétvégén lengyel."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "breath_note": "Alig látszik: csak cigarettafüst.",
+      "hint": "A lehelete alig látszik a füsttől. Minden más jel tiszta.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Érvényes útlevél, egyetlen jel (lehelet), ami magában nem bizonyít.",
+      "outcomes": {
+        "let_in": "Továbbment Budapest felé. A sorompónál egy csipketerítőt hagyott összehajtva, rajta cédula: „Dla zony pana kapitana.” A kapitány feleségének.",
+        "return": "Visszafordult Horgos felé. A kis Fiat sokáig nem indult a hidegben, aztán mégis.",
+        "isolate": "TELEX: LENGYEL ÁLLAMPOLGÁR ÁTVÉTELE NEM LEHETSÉGES. Kowalski délben továbbment Budapest felé. Nem köszönt."
+      },
+      "special": {
+        "button": "Tüzet kér",
+        "effect": "none",
+        "text": "Tüzet kér. Adsz. Mélyet szív, és a füst kiszáll a hideg levegőbe. A lehelete ugyanaz a füst; tiszta pára nem is maradt benne."
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Zbigniew Kowalski, lengyel, útlevél érvényes. Beléptetve.",
+      "notebook": {
+        "any": "Kowalski, lengyel. Nem látszott a lehelete. Füst. Egy jel nem bizonyít."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "racz_ernone",
+      "night": 2,
+      "name": "Rácz Ernőné (Teca néni)",
+      "title": "röszkei asszony, kishatárforgalom",
+      "human": true,
+      "anim": "sway",
+      "prompt": "waist-up portrait of a plump talkative Hungarian village grandmother in her late sixties, flowered headscarf, thick cardigan under a black winter coat, wicker basket covered with a tea towel, rosy cheeks, visible breath vapour, sodium light, light snow",
+      "greeting": "Jó estét, kedveském. Rácz Ernőné, Teca, Röszke, Fő utca. Horgosról jövök, a húgomtól. Negyvenhétben ment oda férjhez. Akkor még csak egy gyalogút volt köztünk, most autópálya meg kerítés.",
+      "documents": [
+        {
+          "type": "Kishatárforgalmi igazolvány",
+          "name": "Rácz Ernőné",
+          "born": "1919. 04. 08.",
+          "issued": "1984. 05. 02.",
+          "valid": "1987. 05. 02.",
+          "stamp": "Csongrád Megyei Rendőr-főkapitányság, Útlevélosztály",
+          "note": "",
+          "fields": [
+            [
+              "Születési név",
+              "Fekete Terézia"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Fő u. 74."
+            ],
+            [
+              "Úti cél",
+              "Horgos (SZFRJ), rokonlátogatás"
+            ],
+            [
+              "Érvényességi terület",
+              "Horgos község"
+            ],
+            [
+              "Igazolvány száma",
+              "KH 22871"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mi van a kosárban?",
+          "a": "Kolbász a húgomtól, meg egy kis pálinka, ami nem is pálinka, csak gyógyszer. Ne szóljon a vámosnak, kedveském. Ő is kapott tavaly."
+        },
+        {
+          "q": "Mi újság a faluban?",
+          "a": "Mi volna? A boltban nincs Vegeta, a postán sorba kell állni, a templomban hideg van. Ilyen a február.",
+          "if": [
+            {
+              "all": [
+                {
+                  "char": "kardos_ilona_86",
+                  "decision": "let_in"
+                },
+                {
+                  "hasonmas": "kardos_ilona_86",
+                  "is": true
+                }
+              ],
+              "a": "A tanárnő ma is pontosan kezdett. Az unokám mondja, hogy ugyanazt a dolgozatot íratta, mint tavaly. Meg tavalyelőtt. Mondtam neki, hogy a jó dolgozatot nem kell megváltoztatni."
+            },
+            {
+              "all": [
+                {
+                  "char": "kardos_ilona_86",
+                  "decision": "let_in"
+                },
+                {
+                  "hasonmas": "kardos_ilona_86",
+                  "is": false
+                }
+              ],
+              "a": "Hallotta? Kardos Ilona hazajött. Az, aki hetvennyolcban elveszett a gáton. Ugyanolyan, mint volt. Én megöregedtem, ő nem. Ezt nem értem, és nem is akarom."
+            },
+            {
+              "char": "kardos_ilona_86",
+              "decision": "isolate",
+              "a": "A tanárnőt elvitték valahová. Ellenőrzésre, azt mondják. Mostanában mindenkit ellenőrzésre visznek."
+            },
+            {
+              "char": "kardos_ilona_86",
+              "decision": "return",
+              "a": "A tanítói lakás sötét. Pedig azt mondják, tegnap éjjel valaki látta a tanárnőt a gáton."
+            }
+          ]
+        },
+        {
+          "q": "Mióta jár át?",
+          "a": "Mióta a húgom ott lakik. Negyven éve. A határőrök cserélődnek, én nem. Maga lesz a tizenkettedik ügyeletes, akinek kolbászt hozok. Kér?"
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Ember. A kosárban több kolbász van, mint amennyit egy nap alatt meg lehet enni, de ez nem a fülke dolga.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Magyar állampolgár, érvényes kishatárforgalmi igazolvány, egyetlen jel sincs.",
+      "outcomes": {
+        "let_in": "Reggel a Fő utcában Teca néni mindenkinek elmondta, hogy új ügyeletes van az autópályán. „Fiatal, szigorú, de lehelete van”, mondta. Nem mindenki értette, mire gondol.",
+        "return": "Visszament Horgosra a húgához. A jugoszláv határőr reggel visszakísérte. A szegedi parancsnokság magyarázatot kér.",
+        "isolate": "TELEX: RÁCZ ERNŐNÉ ÁTVÉVE. A Fő utcában reggel senki nem mesélt semmit."
+      },
+      "special": {
+        "button": "A kosár",
+        "effect": "none",
+        "text": "Félrehajtja a konyharuhát. Három szál kolbász, egy üveg szilva, egy doboz Bajadera. „Ez a magáé lett volna. Na mindegy, majd a Kovácsé.”"
+      },
+      "asks_back": {
+        "line": "Kér egy karikát? A húgom füstölte. A határőr is ember, nem?",
+        "choices": [
+          {
+            "text": "Elfogadod.",
+            "reply": "Na, ugye. Kovács Béla is mindig elfogadja, csak úgy tesz, mintha nem.",
+            "sets": "teca_kolbasz"
+          },
+          {
+            "text": "Köszönöm, nem.",
+            "reply": "Szigorú. Majd megpuhul."
+          }
+        ]
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Rácz Ernőné, röszkei, kishatárforgalmi igazolvány rendben. Beléptetve. Kolbászt nem fogadtam el.",
+      "no_complication": true
+    },
+    {
+      "id": "petrov_georgi",
+      "night": 3,
+      "name": "Georgi Petrov",
+      "title": "kamionsofőr, SOMAT, Szófia",
+      "human": true,
+      "anim": "still",
+      "foreign": true,
+      "thread_id": "lukacs_uzenetek",
+      "prompt": "waist-up portrait of a heavy-set Bulgarian long-haul truck driver in his fifties, 1986, grey wool sweater under a worn leather jacket, thick black eyebrows, a pack of Astra cigarettes in his breast pocket, weary kind face, behind him a white Volvo truck cab with SOMAT lettering, sodium light, still fog",
+      "greeting": "Dobar vecer. Jó estét. Petrov, Georgi. SOMAT. Szófia – Berlin. Papír.",
+      "documents": [
+        {
+          "type": "Útlevél (Bolgár NK)",
+          "name": "Georgi Petrov",
+          "born": "1934. 05. 14.",
+          "issued": "1983. 10. 03.",
+          "valid": "1988. 10. 03.",
+          "stamp": "MVR Sofia",
+          "note": "",
+          "fields": [
+            [
+              "Születési hely",
+              "Pleven"
+            ],
+            [
+              "Lakóhely",
+              "Sofia, bul. Vitosha 112."
+            ],
+            [
+              "Foglalkozás",
+              "gépkocsivezető, SO MAT"
+            ],
+            [
+              "Állampolgárság",
+              "bolgár"
+            ],
+            [
+              "Útlevélszám",
+              "A 0716244"
+            ]
+          ]
+        },
+        {
+          "type": "CMR-fuvarlevél",
+          "name": "Georgi Petrov",
+          "born": "",
+          "issued": "1986. 02. 09.",
+          "valid": "—",
+          "stamp": "SO MAT, Sofia",
+          "note": "A második és a harmadik példány közé egy cigarettapapírnyi cetli szorult: „ahonnan mindent látni. a gerenda. nézd meg, mi csillog. ne a ködbe nézz. 2”",
+          "cetli": {
+            "id": "cetli_02",
+            "text": "ahonnan mindent látni. a gerenda. nézd meg, mi csillog. ne a ködbe nézz. 2",
+            "thread_id": "lukacs_uzenetek",
+            "points_to": "bizonyitek_3"
+          },
+          "fields": [
+            [
+              "Gépjármű",
+              "Volvo F89, CA 22-41 SM"
+            ],
+            [
+              "Rakomány",
+              "paradicsomkonzerv, 20 t"
+            ],
+            [
+              "Feladó",
+              "Konzervgyár, Plovdiv"
+            ],
+            [
+              "Címzett",
+              "VEB Obst und Gemüse, Berlin (NDK)"
+            ],
+            [
+              "Vámzár",
+              "ép"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mi ez a cetli?",
+          "a": "Was? Nein. Nem az enyém. Én nem magyar írás. Én cirill. Látod? (Ráírja a CMR szélére:) Petrov (cirill betűkkel). Cirill.",
+          "sets": "cetli_02_kerdezve"
+        },
+        {
+          "q": "Merre jött?",
+          "a": "Szófia, Nis, Belgrád, Szabadka, most itt. Köd mindenhol. Itt a legnagyobb köd. Itt mindig."
+        },
+        {
+          "q": "Mióta vezet?",
+          "a": "Huszonkét év. Három kamion, egy feleség. A feleség még megvan."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Ember. A fuvarlevelében egy cetli van, amiről nem tud.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Érvényes útlevél, ép vámzár, egyetlen jel sincs.",
+      "outcomes": {
+        "let_in": "Továbbment Budapest felé. A CMR-en a fülke pecsétje mellett egy cirill aláírás maradt: Petrov (cirill betűkkel).",
+        "return": "Visszafordult Szabadka felé. A paradicsomkonzerv késve ér Berlinbe; a reggeli telex a SOMAT panaszát továbbítja.",
+        "isolate": "TELEX: BOLGÁR ÁLLAMPOLGÁR ÁTVÉTELE NEM LEHETSÉGES. Petrov délben továbbment. A pultra tett egy doboz Astra cigarettát, szó nélkül."
+      },
+      "special": {
+        "button": "A CMR példányai",
+        "effect": "none",
+        "text": "Szétválogatod a fuvarlevél négy példányát. A második és a harmadik közé egy összehajtott cigarettapapír szorult. Nyirkos, iszapszagú. Petrov keze olajos, a fülkéje meleg és száraz. A cetlin nincs olajfolt."
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Georgi Petrov, bolgár, SOMAT, CMR rendben. Beléptetve.",
+      "notebook": {
+        "any": "Második cetli, Petrov fuvarlevelében: „ahonnan mindent látni. a gerenda. nézd meg, mi csillog. 2” Megint a 2-es. A torony?"
+      },
+      "no_complication": true
+    },
+    {
+      "id": "hegedus_tamas",
+      "night": 3,
+      "name": "Hegedűs Tamás",
+      "title": "gépészmérnök, Ganz-MÁVAG",
+      "human": false,
+      "anim": "still",
+      "prompt": "waist-up portrait of a Hungarian engineer in his early forties, 1982 fashion, brown corduroy jacket, wide patterned tie, thick-rimmed glasses, neat beard, briefcase, a polite smile that does not reach his eyes, no breath vapour, behind him a pale blue Wartburg 353 with no exhaust smoke in the cold, sodium light, still fog",
+      "greeting": "Jó estét kívánok. Hegedűs Tamás, Ganz-MÁVAG, Budapest. Újvidékről jövök, kiküldetésből. A kiküldetési rendelvényem rendben van, megnézheti.",
+      "documents": [
+        {
+          "type": "Szolgálati útlevél",
+          "name": "Hegedűs Tamás",
+          "born": "1941. 01. 28.",
+          "issued": "1981. 06. 15.",
+          "valid": "1986. 06. 15.",
+          "stamp": "Külügyminisztérium, Konzuli Főosztály",
+          "note": "",
+          "fields": [
+            [
+              "Születési hely",
+              "Budapest"
+            ],
+            [
+              "Lakóhely",
+              "Budapest XIII., Váci út 112. III/9."
+            ],
+            [
+              "Foglalkozás",
+              "gépészmérnök, Ganz-MÁVAG"
+            ],
+            [
+              "Állampolgárság",
+              "magyar"
+            ],
+            [
+              "Útlevélszám",
+              "SZ 040318"
+            ]
+          ]
+        },
+        {
+          "type": "Kiküldetési rendelvény",
+          "name": "Hegedűs Tamás",
+          "born": "",
+          "issued": "1982. 10. 01.",
+          "valid": "1982. 10. 04.",
+          "stamp": "Ganz-MÁVAG Mozdony-, Vagon- és Gépgyár",
+          "note": "A rendelvény 1982 októberére szól.",
+          "fields": [
+            [
+              "Kiküldetés helye",
+              "Újvidék (Novi Sad), Novkabel"
+            ],
+            [
+              "Tárgy",
+              "mozdonykábel-szállítás, tárgyalás"
+            ],
+            [
+              "Gépjármű",
+              "Wartburg 353, CF 82-14, világoskék"
+            ],
+            [
+              "Elszámolás",
+              "1982. 10. 05-ig"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Ez a rendelvény 1982-es.",
+          "a": "Igen. Október negyedikéig. … Ma negyedike van, nem? Akkor rendben."
+        },
+        {
+          "q": "Hol lakik?",
+          "a": "Budapesten. A tizenegyedik kerületben. Szép lakás, Kati rendben tartja."
+        },
+        {
+          "q": "Milyen volt a tárgyalás?",
+          "a": "Kábel. Mozdonykábel. Három nap, két vacsora, egy jegyzőkönyv. Mindig ugyanaz."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss",
+        "photo": "blur",
+        "reflection": "late"
+      },
+      "hint": "Az útlevele érvényes, a rendelvénye négy éve lejárt. Rosszul mondja a saját kerületét. A Wartburg járó motorral áll a sorompónál, és nem füstöl.",
+      "correct": [
+        "return",
+        "isolate"
+      ],
+      "correct_reason": "Öt hasonmás-jel. A hasonmás-gyanú megelőzi az érvényes útlevelet.",
+      "outcomes": {
+        "let_in": "TISZAMENTI HÍRLAP – Budapesti tudósítás: A Ganz-MÁVAG portáján reggel egy mérnök jelentkezett munkára, 1982-es belépővel. A személyzeti osztály vizsgálja az ügyet. A mérnök türelmesen várt, és megköszönte.",
+        "return": "A Wartburg hangtalanul megfordult, és a köd felé gurult. Füst nem szállt utána.",
+        "isolate": "TELEX: HEGEDŰS TAMÁS ÁTVÉVE. AZ ÜGY 1982-BEN MÁR LEZÁRVA. KETTŐS IKTATÁS NEM SZÜKSÉGES."
+      },
+      "special": {
+        "button": "A Wartburg kipufogója",
+        "effect": "glitch",
+        "text": "Kilépsz a hidegbe. A Wartburg motorja jár, hallod a kétütemű zörgést. A kipufogóból nem száll semmi. Leguggolsz, odatartod a tenyered. Hideg."
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Hegedűs Tamás, szolgálati útlevél érvényes. A kiküldetési rendelvény elavult, de nem úti okmány. Beléptetve.",
+      "notebook": {
+        "any": "Hegedűs Tamás, mérnök. 1982-es rendelvény. A Wartburg nem füstölt. A kerületét rosszul mondta."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "csizmadia_lajos",
+      "night": 3,
+      "name": "Csizmadia Lajos",
+      "title": "nyugdíjas gazda, Röszke",
+      "human": true,
+      "anim": "shiver",
+      "thread_id": "bodone_torony",
+      "prompt": "waist-up portrait of a thin very old Hungarian farmer around eighty, 1986, black felt hat, heavy sheepskin coat, white moustache, walking stick, watery but sharp eyes, visible breath vapour in the cold, sodium light, still fog",
+      "greeting": "Adjon Isten. Csizmadia Lajos. Horgosról jövök, a bátyám sírjától. Ma volna nyolcvanöt éves. Én nyolcvan vagyok, de az nem számít.",
+      "documents": [
+        {
+          "type": "Kishatárforgalmi igazolvány",
+          "name": "Csizmadia Lajos",
+          "born": "1905. 12. 01.",
+          "issued": "1985. 01. 10.",
+          "valid": "1988. 01. 10.",
+          "stamp": "Csongrád Megyei Rendőr-főkapitányság, Útlevélosztály",
+          "note": "",
+          "fields": [
+            [
+              "Lakóhely",
+              "Röszke, Tanya 109."
+            ],
+            [
+              "Úti cél",
+              "Horgos (SZFRJ), temetőlátogatás"
+            ],
+            [
+              "Érvényességi terület",
+              "Horgos község"
+            ],
+            [
+              "Igazolvány száma",
+              "KH 19055"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Hol lakik?",
+          "a": "A holtágnál, a százkilences tanyán. Azelőtt a száztízes volt a szomszéd, meg a száztizenkettes. A száztízes elköltözött. A száztizenkettes leégett."
+        },
+        {
+          "q": "Látott valamit idefelé?",
+          "a": "Az asszonyt. Megint ott állt a holtág szélén, a ködben, és integetett. Olyan, mint a Bodó Andrásné. Pedig az nem lehet. … Nem integettem vissza. Nem szokás.",
+          "sets": "csizmadia_asszony"
+        },
+        {
+          "q": "Hogy jut haza?",
+          "a": "Gyalog. Negyven perc. Ötven éve negyven perc. Az út nem lett rövidebb, én lettem lassúbb."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Ember. Látta az asszonyt a holtágnál.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Magyar állampolgár, érvényes igazolvány, egyetlen jel sincs.",
+      "outcomes": {
+        "let_in": "Hazaért a százkilences tanyára. Reggel a kéményből füst szállt.",
+        "return": "Visszaindult Horgos felé, a bátyja sírjához. A jugoszláv határőrök reggel visszakísérték. A szegedi parancsnokság magyarázatot kér.",
+        "isolate": "TELEX: CSIZMADIA LAJOS ÁTVÉVE. A százkilences tanya kéménye reggel nem füstölt."
+      },
+      "special": {
+        "button": "Merre van a holtág?",
+        "effect": "none",
+        "text": "A botjával kimutat a ködbe, a gát felé. „Arra. Ahol a köd a legvastagabb. Ott volt a Bodó-tanya. Ott áll mindig.” Leengedi a botot, és sokáig nem szól."
+      },
+      "asks_back": {
+        "line": "Maga integetne neki?",
+        "choices": [
+          {
+            "text": "Igen.",
+            "reply": "Akkor maga nem idevalósi.",
+            "sets": "csizmadia_integetne"
+          },
+          {
+            "text": "Nem.",
+            "reply": "Jól teszi. Vagy rosszul. Nem tudom már."
+          }
+        ]
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Csizmadia Lajos bácsi, Tanya 109. Ismerem. Beléptetve.",
+      "notebook": {
+        "any": "Csizmadia, Tanya 109: egy asszony áll esténként a holtágnál, és integet. „Olyan, mint a Bodó Andrásné.” A Bodó-tanya a 112-es. Leégett."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "markovic_jelena",
+      "night": 3,
+      "name": "Jelena Markovic",
+      "title": "ápolónő, szegedi klinika",
+      "human": true,
+      "anim": "still",
+      "foreign": true,
+      "prompt": "waist-up portrait of a young Yugoslav nurse around twenty-six, 1986, dark hair in a ponytail, navy winter coat over a white uniform collar, tired kind eyes, holding a hospital ID card, visible breath vapour, sodium light, still fog",
+      "greeting": "Jó estét. Jelena Markovic, Horgos. Éjszakás vagyok a szegedi sebészeten, tízre be kell érnem. Az útlevelemről… mondanom kell valamit az útlevelemről.",
+      "documents": [
+        {
+          "type": "Munkáltatói igazolvány",
+          "name": "Jelena Markovic",
+          "born": "1959. 09. 03.",
+          "issued": "1984. 09. 01.",
+          "valid": "1986. 12. 31.",
+          "stamp": "Szegedi Orvostudományi Egyetem, Sebészeti Klinika",
+          "note": "Ez munkáltatói igazolvány, nem úti okmány.",
+          "fields": [
+            [
+              "Születési hely",
+              "Horgos (Horgos)"
+            ],
+            [
+              "Munkakör",
+              "ápolónő"
+            ],
+            [
+              "Állampolgárság",
+              "jugoszláv"
+            ],
+            [
+              "Munkavállalási engedély",
+              "1984/2211"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Hol az útlevele?",
+          "a": "A klinika személyzeti osztályán, hosszabbításon. Azt mondták, a munkáltatói elég lesz. Múlt héten elég volt."
+        },
+        {
+          "q": "Mi lesz, ha nem ér be?",
+          "a": "Akkor Varga nővér marad bent helyettem. Harmadik éjszaka egymás után. Ő is ember."
+        },
+        {
+          "q": "Miért Szegeden dolgozik?",
+          "a": "Mert ott tanultam, és ott kellettem. Horgoson mindenki magyarul beszél, Szegeden a műtőben mindenki szerbül káromkodik. Ugyanaz a falu, csak a kerítés más."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Ember. Nincs úti okmánya.",
+      "correct": [
+        "return"
+      ],
+      "correct_reason": "Külföldi állampolgár úti okmány nélkül: visszairányítás, A ok.",
+      "outcomes": {
+        "let_in": "Beért a műszakra. A szegedi parancsnokság reggeli telexe: ÚTI OKMÁNY NÉLKÜL BELÉPTETETT KÜLFÖLDI ÁLLAMPOLGÁR – SZABÁLYSÉRTÉS.",
+        "return": "Visszament Horgosra. Varga nővér a harmadik éjszakáját töltötte bent. Hétfőn Jelena új útlevéllel jön.",
+        "isolate": "TELEX: JUGOSZLÁV ÁLLAMPOLGÁR ÁTVÉTELE NEM LEHETSÉGES. Jelena délben ért haza Horgosra. Aznap nem ment be dolgozni."
+      },
+      "special": {
+        "button": "Telefonszám a klinikára",
+        "effect": "none",
+        "text": "Felírja egy cetlire a sebészet ügyeletének számát. „Ha nem hiszi, hívja fel őket. Csak ne most. Most műtenek.” A cetlit a pult szélére teszi, és nem kéri vissza."
+      },
+      "kovacs_decision": "return",
+      "kovacs_log": "Jelena Markovic, jugoszláv, úti okmány nélkül. Visszairányítva, A ok. Sajnálom.",
+      "no_complication": true
+    },
+    {
+      "id": "kiss_laszlo",
+      "night": 3,
+      "name": "Kiss László és családja",
+      "title": "Trabant 601 kombi, Szeged",
+      "human": true,
+      "anim": "sway",
+      "prompt": "waist-up portrait of a harried Hungarian father in his mid-thirties, 1986, beige parka, glasses fogged from the cold, behind him in a cramped Trabant 601 combi a tired wife and an eight-year-old boy pressing his nose to the window, luggage on the roof rack, sodium light, still fog",
+      "greeting": "Jó estét. Kiss László, a feleségem, Edit, és Ricsi, aki nem alszik. Szabadkán voltunk a sógoréknál. A Trabant hazáig kibírja, ha nem kérdezzük meg.",
+      "documents": [
+        {
+          "type": "Útlevél (Magyar Népköztársaság)",
+          "name": "Kiss László",
+          "born": "1952. 04. 30.",
+          "issued": "1982. 07. 08.",
+          "valid": "1987. 07. 08.",
+          "stamp": "Csongrád Megyei Rendőr-főkapitányság, Útlevélosztály",
+          "note": "",
+          "fields": [
+            [
+              "Lakóhely",
+              "Szeged, Budapesti krt. 13. VIII/34."
+            ],
+            [
+              "Foglalkozás",
+              "fizikatanár"
+            ],
+            [
+              "Állampolgárság",
+              "magyar"
+            ],
+            [
+              "Gyermek beírva",
+              "Kiss Richárd (1978. 03. 11.)"
+            ],
+            [
+              "Utazás célja",
+              "rokonlátogatás, Jugoszlávia"
+            ],
+            [
+              "Útlevélszám",
+              "BA 175560"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mit hoznak?",
+          "a": "Egy kis Vegetát, két Milkát, meg egy farmert Ricsinek, két számmal nagyobbat, hogy kinője. Edit szerint hárommal kellett volna."
+        },
+        {
+          "q": "Mennyit várt a Trabantra?",
+          "a": "Hét évet. Mire megjött, nem volt rá pénzünk, úgyhogy az apósom vette meg. Vasárnap ő vezeti, hétköznap én. Igazságos."
+        },
+        {
+          "q": "Mit mond a fia?",
+          "a": "Ricsi? Azt kérdezi, maga lőtt-e már. Ne válaszoljon neki, mert akkor kérdez még."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Minden rendben. Egy fáradt család egy fáradt Trabantban.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Magyar állampolgárok, érvényes útlevél, egyetlen jel sincs.",
+      "outcomes": {
+        "let_in": "Hazaértek a Tarjánba. Ricsi reggel elmesélte az iskolában, hogy a határon egy bácsi titkos ügynök. Senki nem hitte el.",
+        "return": "Visszafordultak Szabadka felé, és a sógoréknál aludtak. A jugoszláv határőrség reggel visszakísérte őket. A szegedi parancsnokság magyarázatot kér.",
+        "isolate": "TELEX: KISS LÁSZLÓ ÁTVÉVE. A Trabantot reggel Edit vezette haza. Ricsi nem kérdezett semmit."
+      },
+      "special": {
+        "button": "Ricsi az ablakban",
+        "effect": "none",
+        "text": "Ricsi lehúzza a hátsó ablakot, és rálehel a hideg üvegre. Ujjal belerajzol egy határőrt, csillaggal a sapkáján. Aztán letörli, mert az anyja rászól."
+      },
+      "asks_back": {
+        "line": "(Ricsi, a hátsó ülésről:) Bácsi, maga lőtt már emberre?",
+        "choices": [
+          {
+            "text": "Nem.",
+            "reply": "Ricsi csalódott. Edit megkönnyebbült."
+          },
+          {
+            "text": "Ezt nem mondhatom el.",
+            "reply": "Ricsi tátott szájjal bámul. Kiss László gyorsan feltekeri az ablakot.",
+            "sets": "ricsi_titok"
+          }
+        ]
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Kiss László és családja, Szeged. Útlevél rendben, gyermek beírva. Beléptetve.",
+      "no_complication": true
+    },
+    {
+      "id": "palinkas_maria",
+      "night": 4,
+      "name": "Pálinkás Mária",
+      "title": "postai hivatalvezető-helyettes, Röszke",
+      "human": true,
+      "anim": "still",
+      "thread_id": "lukacs_erzsebet_levelei",
+      "atvetel": {
+        "telex_id": "t4_atvetel",
+        "comply": {
+          "decision": "isolate",
+          "sets": [
+            "atvetel_1_teljesitve"
+          ]
+        },
+        "refuse": {
+          "decision": [
+            "let_in",
+            "return"
+          ],
+          "sets": [
+            "atvetel_1_megtagadva"
+          ],
+          "incident": "atvetel_megtagadva"
+        },
+        "conflict": "A telexes átvételi kérés ütközik a szabálylap 1. pontjával (magyar állampolgár hazatérése nem tagadható meg). Mindkét döntés védhető, ha a jelentés megindokolja."
+      },
+      "prompt": "waist-up portrait of a composed Hungarian woman of thirty-seven, 1986, short practical haircut, grey wool coat, Magyar Posta badge on her lapel, string bag with medicine boxes from a Yugoslav pharmacy, calm watchful eyes, visible breath vapour, sodium light, rain",
+      "greeting": "Jó estét. Pálinkás Mária, Röszke, a postáról. Szabadkán voltam a patikában, anyámnak. Ott kapni azt a szívgyógyszert, ami nálunk nincs.",
+      "documents": [
+        {
+          "type": "Útlevél (Magyar Népköztársaság)",
+          "name": "Pálinkás Mária",
+          "born": "1948. 09. 17.",
+          "issued": "1985. 01. 21.",
+          "valid": "1990. 01. 21.",
+          "stamp": "Csongrád Megyei Rendőr-főkapitányság, Útlevélosztály",
+          "note": "",
+          "fields": [
+            [
+              "Születési hely",
+              "Szeged"
+            ],
+            [
+              "Lakóhely",
+              "Röszke, Felszabadulás u. 22."
+            ],
+            [
+              "Foglalkozás",
+              "hivatalvezető-helyettes, Magyar Posta, Röszke 1. sz. postahivatal"
+            ],
+            [
+              "Állampolgárság",
+              "magyar"
+            ],
+            [
+              "Utazás célja",
+              "magánút, Jugoszlávia"
+            ],
+            [
+              "Kilépés",
+              "1986. 02. 13., Röszke"
+            ],
+            [
+              "Útlevélszám",
+              "BA 266019"
+            ]
+          ]
+        },
+        {
+          "type": "Gyógyszertári nyugta",
+          "name": "Pálinkás Mária",
+          "born": "",
+          "issued": "1986. 02. 13.",
+          "valid": "—",
+          "stamp": "Apoteka Subotica",
+          "note": "",
+          "fields": [
+            [
+              "Tétel",
+              "Lanitop tabletta, 3 doboz"
+            ],
+            [
+              "Orvosi rendelvény",
+              "dr. Szentes, Röszke (fénymásolat)"
+            ]
+          ]
+        }
+      ],
+      "kartotek": {
+        "name": "Pálinkás Mária",
+        "born": "1948. 09. 17.",
+        "fields": [
+          [
+            "Anyja neve",
+            "Szél Mária"
+          ],
+          [
+            "Lakóhely",
+            "Röszke, Felszabadulás u. 22."
+          ],
+          [
+            "Foglalkozás",
+            "postai alkalmazott"
+          ]
+        ],
+        "stamp": ""
+      },
+      "questions": [
+        {
+          "q": "Mit csinál a postán?",
+          "a": "Mindent, amit a hivatalvezető nem. Bélyegzek, számolok, és visszaküldöm, amit vissza kell küldeni."
+        },
+        {
+          "q": "Mit kell visszaküldeni?",
+          "a": "A 2-es átkelőre címzett leveleket. „Címzett ismeretlen.” Ez az utasítás. Évente egy jön, mindig ugyanattól az asszonytól, Szegedről. Az ideit nem pecsételtem le. A fiókomban van.",
+          "sets": "palinkas_level"
+        },
+        {
+          "q": "Miért nem pecsételte le?",
+          "a": "Mert a 2-es átkelő megvan. Láttam a gátról, a fülke ott áll. Ha van fülke, van címzett is. Ezt megírtam a hivatalvezetőnek is. Írásban."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Minden irata rendben, minden jel tiszta, a kartoték egyezik. A telex az ő nevét adta meg.",
+      "correct": [
+        "isolate",
+        "let_in"
+      ],
+      "correct_reason": "Ütköző szabályok: a hitelesített telexkérés szerint elkülönítendő; a szabálylap 1. pontja szerint magyar állampolgár hazatérése nem tagadható meg. Mindkettő védhető indokolt jelentéssel. A visszairányítás egyik szabálynak sem felel meg.",
+      "outcomes": {
+        "let_in": "TISZAMENTI HÍRLAP – Röszke: A postahivatal reggel nyolckor kinyitott. Pálinkás Mária a pult mögött ült, és mindenkinek kétszer köszönt. Délelőtt egy zöld Lada kétszer is elhajtott a posta előtt.",
+        "return": "Visszament Szabadkára. A jugoszláv határőrök reggel visszakísérték, a szívgyógyszer egy napot késett. A szegedi parancsnokság magyarázatot kér, és az Osztály is.",
+        "isolate": "TELEX: PÁLINKÁS MÁRIA ÁTVÉVE. A röszkei posta reggel zárva maradt. Az ajtón kézírásos lap: „Technikai okok miatt.” Az anyja délben átment a szomszédba, és sorra hívta a szegedi kórházakat."
+      },
+      "special": {
+        "button": "A szatyor",
+        "effect": "none",
+        "text": "Három doboz Lanitop, egy zacskó szerb kávé, egy levélboríték. A borítékon nincs bélyeg és nincs cím, csak egy kézzel írt szám: 2. „Ezt nem viszem vissza a postára”, mondja. „Ez a magánügyem.”"
+      },
+      "asks_back": {
+        "line": "Ha elvisznek, maga írja alá?",
+        "choices": [
+          {
+            "text": "Igen. Ez a dolgom.",
+            "reply": "Értem. Legalább tudom, kinek a neve lesz rajta.",
+            "sets": "palinkas_alairom"
+          },
+          {
+            "text": "Senki nem visz el senkit.",
+            "reply": "Ezt minden ügyeletes mondja. Egy darabig.",
+            "sets": "palinkas_hazugsag_lehet"
+          },
+          {
+            "text": "Nem tudom.",
+            "reply": "Ez az első őszinte mondat, amit a határon hallottam."
+          }
+        ]
+      },
+      "kovacs_decision": "ask",
+      "kovacs_log": "Pálinkás Mária. Telexes átvételi kérés. Nem döntöttem. A százados elvtársra vár.",
+      "notebook": {
+        "isolate": "Pálinkás Mária. Átadtam. Telexparancsra. A posta zárva.",
+        "let_in": "Pálinkás Mária. Nem adtam át. Az Osztály tudni fogja, reggelre.",
+        "return": "Pálinkás Máriát visszaküldtem. Se a szabálynak, se a telexnek nem feleltem meg.",
+        "any": "A posta visszaküldi a 2-es átkelőre címzett leveleket: „címzett ismeretlen”. Egy szegedi asszony évente ír oda. Lukács anyja?"
+      },
+      "no_complication": true
+    },
+    {
+      "id": "mirko_n4",
+      "night": 4,
+      "person": "mirko",
+      "visit_no": 2,
+      "thread_id": "mirko",
+      "name": "Mirko Jovanovic",
+      "title": "kamionsofőr, Belgrád – Budapest",
+      "human": true,
+      "anim": "sway",
+      "foreign": true,
+      "prompt": "waist-up portrait of a cheerful Yugoslav truck driver around twenty-seven, 1986, curly black hair, one gold-capped tooth, Adidas tracksuit jacket under a sheepskin vest, innocent grin, a jar of ajvar in his hand, behind him a TAM truck with a denim trouser leg sticking out between cardboard boxes, sodium light, rain",
+      "greeting": "Kapetane! Mirko megint. Ma nem paprika. Ma Vegeta. Magyar asszony szereti Vegeta, Mirko hozza Vegeta. Mirko jó ember.",
+      "documents": [
+        {
+          "type": "Útlevél (SZFRJ)",
+          "name": "Mirko Jovanovic",
+          "born": "1959. 04. 03.",
+          "issued": "1984. 06. 21.",
+          "valid": "1994. 06. 21.",
+          "stamp": "SUP Beograd",
+          "note": "",
+          "fields": [
+            [
+              "Születési hely",
+              "Belgrád"
+            ],
+            [
+              "Lakóhely",
+              "Beograd–Zemun, Glavna 28."
+            ],
+            [
+              "Foglalkozás",
+              "gépkocsivezető, Transjug Beograd"
+            ],
+            [
+              "Állampolgárság",
+              "jugoszláv"
+            ],
+            [
+              "Útlevélszám",
+              "2207914"
+            ]
+          ]
+        },
+        {
+          "type": "TIR-igazolvány",
+          "name": "Mirko Jovanovic",
+          "born": "",
+          "issued": "1986. 02. 11.",
+          "valid": "1986. 03. 11.",
+          "stamp": "Savezna uprava carina, Beograd",
+          "note": "A TIR-igazolvány hibátlan. A kartonok közül egy farmernadrág szára lóg ki.",
+          "fields": [
+            [
+              "Gépjármű",
+              "TAM 190, BG 418-227"
+            ],
+            [
+              "Rakomány",
+              "Vegeta ételízesítő, 400 karton"
+            ],
+            [
+              "Feladó",
+              "Podravka, Koprivnica"
+            ],
+            [
+              "Címzett",
+              "Fűszért, Budapest"
+            ],
+            [
+              "Vámzár",
+              "SFRJ-CARINA 44302, ép"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mi lóg ki a kartonok közül?",
+          "a": "Az? Az… nadrág. Mirko nadrág. Tartalék. Hosszú út, kapetane, ember kell tartalék nadrág. Négyszáz."
+        },
+        {
+          "q": "Hogy ment a múltkori fuvar?",
+          "a": "Jól! Pesten paprika elfogyott. Kalocsa nem sírt, Mirko megnézte.",
+          "if": [
+            {
+              "char": "mirko_n2",
+              "decision": "return",
+              "a": "Múltkor visszaküldtél, kapetane. Mirko nem haragszik. Mirko visszajön. Mirko mindig visszajön."
+            },
+            {
+              "char": "mirko_n2",
+              "decision": "isolate",
+              "a": "Zöld kabátos emberek. Egész éjjel kérdezték, mit hozok. Mondtam: paprika. Nem hitték. Konzul úr hitte. Mirko most óvatos. Nagyon óvatos. Látod? Vegeta."
+            }
+          ]
+        },
+        {
+          "q": "Miért mindig Röszkén jön át?",
+          "a": "Mert itt kapetan rendes ember. Kelebián vámos rossz ember, Tompán kutya rossz kutya. Itt köd van, de jó köd."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Minden papírja rendben, a vámzár ép. Négyszáz tartalék nadrág.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Érvényes útlevél, ép vámzár. A csempészgyanú a vámszerv dolga: értesíteni és jelenteni lehet, bontani nem.",
+      "outcomes": {
+        "let_in": "TISZAMENTI HÍRLAP – Piaci körkép: A szegedi Mars téri piacon megjelent a Levi's 501-es farmer, eredeti címkével. A kereskedők szerint Vegetás dobozban érkezett.",
+        "return": "Mirko megfordult, és kettőt dudált. Reggel a sorompó mellett egy üveg ajvar állt, cédulával: „Kapetanu. Sledeci put.” Legközelebb.",
+        "isolate": "TELEX: JUGOSZLÁV ÁLLAMPOLGÁR ÁTVÉTELE NEM LEHETSÉGES. MÁSODSZORI ESET. AZ ÜGYELETES FIGYELMÉT FELHÍVJUK. Mirko délben továbbment, és nem dudált."
+      },
+      "special": {
+        "button": "A raktér szaga",
+        "effect": "none",
+        "text": "Az ajtónál erős, pörkölt kávészag. A szállítólevél szerint Vegeta. Mirko szerint is Vegeta. A vámzár ép. Ha bontani akarod, a vámszervet kell hívni, és jegyzőkönyvet felvenni."
+      },
+      "asks_back": {
+        "line": "Kapetane. Ajvar. Anyám főzte. Neked. Nem vesztegetés, csak paprika. Szereted?",
+        "choices": [
+          {
+            "text": "Elfogadod.",
+            "reply": "Na! Mirko tudta. Jövő héten hozok kettőt.",
+            "sets": "mirko_ajvar"
+          },
+          {
+            "text": "Nem fogadhatok el semmit.",
+            "reply": "Szabály. Mirko érti. Mirko odaadja Kovácsnak, neki nem szabály.",
+            "sets": "mirko_ajvar_kovacs"
+          }
+        ]
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Mirko Jovanovic, második fuvar. Vámzár ép. Beléptetve. A vámnak szóltam, hogy szagoljon.",
+      "notebook": {
+        "any": "Mirko, második fuvar: „Vegeta”. Kávészag, kilógó farmer. A papírjai jobbak, mint az enyéim."
+      },
+      "repeat": {
+        "2": "Mirko mondta már, kapetane. {a}",
+        "3": "Kapetane, te kérdezel, mint vámos. Te nem vámos. Te jobb."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "sipos_ferenc",
+      "night": 4,
+      "name": "Sipos Ferenc",
+      "title": "Hungarocamion-gépkocsivezető",
+      "human": true,
+      "anim": "sway",
+      "prompt": "waist-up portrait of a weary Hungarian truck driver in his late forties, 1986, faded Hungarocamion company jacket, grey stubble, reading glasses on a cord, a thermos in his hand, visible breath vapour, rain, sodium light, Volvo truck behind",
+      "greeting": "Jó estét, százados úr. Sipos Ferenc, Hungarocamion. Szaloniki – Budapest. Narancs, paradicsom meg én. Mind a hárman fáradtak vagyunk.",
+      "documents": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Sipos Ferenc",
+          "born": "1938. 10. 02.",
+          "issued": "1979. 03. 14.",
+          "valid": "1989. 03. 14.",
+          "stamp": "Kiskunhalas Városi Tanács V. B.",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Bárány Julianna"
+            ],
+            [
+              "Lakóhely",
+              "Kiskunhalas, Kossuth u. 30."
+            ],
+            [
+              "Foglalkozás",
+              "gépkocsivezető, Hungarocamion"
+            ],
+            [
+              "Irat száma",
+              "AK 211954"
+            ]
+          ]
+        },
+        {
+          "type": "Menetlevél (Hungarocamion)",
+          "name": "Sipos Ferenc",
+          "born": "",
+          "issued": "1986. 02. 09.",
+          "valid": "1986. 02. 15.",
+          "stamp": "Hungarocamion Nemzetközi Autóközlekedési Vállalat",
+          "note": "A váltótárs rovata üres. Mellette ceruzával, áthúzva: Varga I.",
+          "fields": [
+            [
+              "Járat",
+              "Szaloniki – Budapest"
+            ],
+            [
+              "Gépjármű",
+              "Volvo F12, HC 31-08"
+            ],
+            [
+              "Rakomány",
+              "narancs, 19 t"
+            ],
+            [
+              "Váltótárs",
+              "—"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Miért nincs váltótársa?",
+          "a": "Volt egy. Varga Imre. Nyolcvanháromban eltűnt, itt, a röszkei leállósávban. A kamiont járó motorral találták meg, égő lámpákkal. Azóta egyedül járok. A vállalat szerint ez takarékosság.",
+          "if": [
+            {
+              "char": "varga_imre",
+              "decision": "let_in",
+              "a": "Volt egy. Varga Imre. Nyolcvanháromban eltűnt. Most azt mondják, hazajött Halasra. A felesége szerint ugyanolyan, mint volt. Nem mentem el hozzá. Nem tudom, miért nem."
+            },
+            {
+              "char": "varga_imre",
+              "decision": "isolate",
+              "a": "Volt egy. Varga Imre. Nyolcvanháromban eltűnt. A vállalatnál most azt mondták, hogy előkerült, és átvették. Mit jelent az, százados úr, hogy átvették?",
+              "sets": "sipos_kerdez"
+            }
+          ]
+        },
+        {
+          "q": "Mit visz?",
+          "a": "Narancsot. Görögöt. A Közért karácsonyra várta, most farsangra kapja. Így megy ez."
+        },
+        {
+          "q": "Mi van a termoszban?",
+          "a": "Kávé. Görög kávé, sűrű, mint a Tisza. Kér? Nem? Jobb is. Ettől tizennégy órát vezettem."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Ember. Varga Imre váltótársa volt.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Magyar állampolgár, érvényes igazolvány, egyetlen jel sincs.",
+      "outcomes": {
+        "let_in": "Hajnalban beért Budapestre. A narancs a Közértekbe került; Szegedre egy láda sem jutott.",
+        "return": "Visszafordult Szabadka felé. A jugoszláv határőrség reggel visszakísérte. A narancs megfagyott. A szegedi parancsnokság magyarázatot kér.",
+        "isolate": "TELEX: SIPOS FERENC ÁTVÉVE. A Volvo reggel a parkolóban állt, égő lámpákkal."
+      },
+      "special": {
+        "button": "A menetlevél régi lapjai",
+        "effect": "none",
+        "text": "Hátralapozol. 1983 novemberéig minden lapon két aláírás: Sipos F. és Varga I. Utána csak egy. Az egyik lapon Varga neve helyén egy kávéfolt, kerek, mint egy pecsét."
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Sipos Ferenc, Hungarocamion, menetlevél rendben. Beléptetve.",
+      "notebook": {
+        "any": "Sipos Ferenc: Varga Imre a váltótársa volt. Varga 1983 novemberében tűnt el, itt, a leállósávban."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "fazekas_zoltan",
+      "night": 4,
+      "name": "Fazekas Zoltán",
+      "title": "egyetemi hallgató, JATE",
+      "human": false,
+      "anim": "still",
+      "prompt": "waist-up portrait of a skinny Hungarian university student of nineteen, 1981 fashion, long hair, denim jacket with band patches over a hooded sweatshirt, small backpack, cassette walkman with headphones round his neck, hair and clothes completely dry in the pouring rain, no breath vapour, faint dreamy smile, sodium light",
+      "greeting": "Szia… Jó estét, bocsánat. Fazekas Zoli, Szeged. Újvidéken voltunk a Riblja Corba-koncerten. Lekéstem a buszt, stoppal jöttem. Ugye nem baj?",
+      "documents": [
+        {
+          "type": "Személyi igazolvány",
+          "name": "Fazekas Zoltán",
+          "born": "1962. 05. 06.",
+          "issued": "1980. 06. 10.",
+          "valid": "1990. 06. 10.",
+          "stamp": "Szeged Városi Tanács V. B.",
+          "note": "",
+          "fields": [
+            [
+              "Anyja neve",
+              "Kerekes Margit"
+            ],
+            [
+              "Születési hely",
+              "Szeged"
+            ],
+            [
+              "Lakóhely",
+              "Szeged, Mérey u. 6/B."
+            ],
+            [
+              "Foglalkozás",
+              "egyetemi hallgató, JATE TTK"
+            ],
+            [
+              "Irat száma",
+              "BD 551209"
+            ]
+          ]
+        },
+        {
+          "type": "Útlevél (Magyar Népköztársaság)",
+          "name": "Fazekas Zoltán",
+          "born": "1962. 05. 06.",
+          "issued": "1981. 09. 02.",
+          "valid": "1986. 09. 02.",
+          "stamp": "Csongrád Megyei Rendőr-főkapitányság, Útlevélosztály",
+          "note": "Az utolsó kilépő bélyegző 1981. október 16-i. Belépő bélyegző azóta nincs.",
+          "fields": [
+            [
+              "Utazás célja",
+              "magánút, Jugoszlávia"
+            ],
+            [
+              "Kilépés",
+              "1981. 10. 16., Röszke"
+            ],
+            [
+              "Útlevélszám",
+              "BA 090233"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Anyja neve?",
+          "a": "Kerekes… Ilona. Kerekes Ilona."
+        },
+        {
+          "q": "Milyen volt a koncert?",
+          "a": "Tegnapelőtt? Állati. Bora leköpte az első sort, mi meg pont ott álltunk. Azóta is cseng a fülem. Mindig cseng."
+        },
+        {
+          "q": "Mi a mai dátum?",
+          "a": "Október tizennyolcadika? Tizenkilencedike. Nem tudom, a koncert után minden összefolyik."
+        }
+      ],
+      "tells": {
+        "breath": false,
+        "shadow": "late",
+        "uv": "runs",
+        "cat": "hiss",
+        "photo": "blur",
+        "reflection": "late"
+      },
+      "hint": "Esőben stoppolt, és száraz a haja. 1981-es kilépő bélyegző. Az anyja nevét rosszul mondja.",
+      "correct": [
+        "return",
+        "isolate"
+      ],
+      "correct_reason": "Öt hasonmás-jel. A hasonmás-gyanú megelőzi az érvényes személyit.",
+      "outcomes": {
+        "let_in": "TISZAMENTI HÍRLAP – Szeged: A Mérey utcában egy asszony reggel két tányért tett az asztalra. A fia, aki öt éve tűnt el egy jugoszláviai koncert után, hazatért. Az asszony szerint ugyanaz a fiú, csak nem eszik.",
+        "return": "A köd felé indult, a walkman szólt a nyakában. Sokáig hallottad a dalt, tisztán, egyetlen recsegés nélkül.",
+        "isolate": "TELEX: FAZEKAS ZOLTÁN ÁTVÉVE. LÁSD 1981 ÉVI IKTATÁS."
+      },
+      "special": {
+        "button": "A walkman",
+        "effect": "glitch",
+        "text": "Odaadja a fülhallgatót. Riblja Corba, élő felvétel. Nincs benne sistergés, nincs közönségzaj, egyetlen recsegés sincs. A kazettán ceruzával: 1981. X. 16. A walkman elemtartója üres."
+      },
+      "asks_back": {
+        "line": "Mondja… a Riblja Corba még együtt van?",
+        "choices": [
+          {
+            "text": "Igen.",
+            "reply": "Az jó. Akkor megyek a következőre is."
+          },
+          {
+            "text": "Nem tudom.",
+            "reply": "Én se tudok semmit. Furcsa, nem?"
+          }
+        ]
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Fazekas Zoltán, magyar állampolgár, személyi igazolvány érvényes. Beléptetve.",
+      "notebook": {
+        "any": "Fazekas Zoltán, egyetemista. 1981 októberében lépett ki Röszkén. Belépés azóta nincs. Most belépne."
+      },
+      "no_complication": true
+    },
+    {
+      "id": "halmos_bela",
+      "night": 4,
+      "name": "Halmos Béla",
+      "title": "nyugdíjas traktoros, Röszke",
+      "human": true,
+      "anim": "sway",
+      "prompt": "waist-up portrait of a sturdy old Hungarian ex-tractor driver around seventy-two, 1986, flat cap, padded work coat, big rough hands, one front tooth missing, cheerful grin, visible breath vapour, rain, sodium light",
+      "greeting": "Jó estét, kapitány elvtárs. Halmos Béla, Röszke, Ady utca. Horgoson voltam a cimborámnál, kártyáztunk. Nyertem. Ne mondja meg az asszonynak.",
+      "documents": [
+        {
+          "type": "Kishatárforgalmi igazolvány",
+          "name": "Halmos Béla",
+          "born": "1914. 01. 22.",
+          "issued": "1985. 06. 03.",
+          "valid": "1988. 06. 03.",
+          "stamp": "Csongrád Megyei Rendőr-főkapitányság, Útlevélosztály",
+          "note": "",
+          "fields": [
+            [
+              "Lakóhely",
+              "Röszke, Ady E. u. 31."
+            ],
+            [
+              "Úti cél",
+              "Horgos (SZFRJ), ismerőslátogatás"
+            ],
+            [
+              "Érvényességi terület",
+              "Horgos község"
+            ],
+            [
+              "Igazolvány száma",
+              "KH 20417"
+            ]
+          ]
+        }
+      ],
+      "kartotek": {
+        "name": "Halmos Béla",
+        "born": "1941. 01. 22.",
+        "fields": [
+          [
+            "Anyja neve",
+            "Pap Rozália"
+          ],
+          [
+            "Lakóhely",
+            "Röszke, Ady E. u. 31."
+          ],
+          [
+            "Foglalkozás",
+            "nyugdíjas (Új Élet Mgtsz, traktoros)"
+          ]
+        ],
+        "stamp": ""
+      },
+      "questions": [
+        {
+          "q": "Mikor született?",
+          "a": "Tizennégyben, januárban. Az öreg Ferenc József még élt. A tanácson egyszer negyvenegyet írtak, azóta hivatalosan fiatalabb vagyok a fiamnál. Szóltam nekik, de nem javították ki."
+        },
+        {
+          "q": "Mit nyert?",
+          "a": "Harminc dinárt meg egy üveg szilvát. A szilvát útközben megittam. A dinárt nem, azzal itt nem lehet mit kezdeni."
+        },
+        {
+          "q": "Ki az a cimbora?",
+          "a": "Sándor. Hatvan éve kártyázunk. Mikor meghúzták a határt, ő odaát maradt, én itt. Azóta ő kever, én osztok."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "A kartoték 1941-et ír, az igazolvány 1914-et. Elírás. Minden más jel tiszta.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Magyar állampolgár, érvényes igazolvány. Egyetlen jel (kartotékeltérés), amit maga megmagyaráz; egy jel nem bizonyít.",
+      "outcomes": {
+        "let_in": "Reggel a röszkei kocsmában Halmos Béla elmesélte, hogy a határon az új kapitány megkérdezte, mikor született. „Életemben először elhitte valaki, hogy tizennégyes vagyok.”",
+        "return": "Visszaindult Horgos felé a cimborájához. A jugoszláv határőrség reggel visszakísérte. A szegedi parancsnokság magyarázatot kér.",
+        "isolate": "TELEX: HALMOS BÉLA ÁTVÉVE. Horgoson egy öregember este hiába keverte a kártyát."
+      },
+      "special": {
+        "button": "A kártyapakli",
+        "effect": "none",
+        "text": "Elővesz a zsebéből egy kopott magyar kártyát. „Ez az övé. Mindig elhozom, hogy jövő héten is legyen miért átmenni.” A makk ász sarka le van tépve. „Ő csalt vele. Negyvenkilencben.”"
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Halmos Béla, Ady utca. A kartotékban elírt évszám, régi hiba. Ismerem. Beléptetve.",
+      "no_complication": true
+    },
+    {
+      "id": "bodnar_lajos",
+      "night": 4,
+      "name": "Bodnár Lajos és Kati",
+      "title": "apa és lánya, Szabadka",
+      "human": true,
+      "anim": "sway",
+      "foreign": true,
+      "prompt": "waist-up portrait of a talkative Vojvodina Hungarian father in his forties, 1986, checked flat cap, moustache, sheepskin-collared coat, mid-gesture, beside him his embarrassed fourteen-year-old daughter holding her swollen cheek, knitted scarf, both with visible breath vapour, rain, sodium light, a Zastava 750 behind them",
+      "greeting": "Jó estét, tiszt úr! Bodnár Lajos, Szabadka, ez itt a Kati, a lányom, fáj a foga. Szegedre megyünk, Szűcs doktorhoz, mert ő a legjobb, mindenki mondja, a sógorom is nála volt, igaz, neki már csak egy foga maradt, de az az egy nagyon szép…",
+      "documents": [
+        {
+          "type": "Útlevél (SZFRJ)",
+          "name": "Bodnár Lajos",
+          "born": "1944. 02. 25.",
+          "issued": "1983. 11. 30.",
+          "valid": "1993. 11. 30.",
+          "stamp": "SUP Subotica",
+          "note": "",
+          "fields": [
+            [
+              "Születési hely",
+              "Szabadka (Subotica)"
+            ],
+            [
+              "Lakóhely",
+              "Subotica, Petefi Sandora 7."
+            ],
+            [
+              "Foglalkozás",
+              "lakatos, Fabrika Sever"
+            ],
+            [
+              "Állampolgárság",
+              "jugoszláv"
+            ],
+            [
+              "Gyermek beírva",
+              "Bodnár Katalin (1971. 11. 06.)"
+            ],
+            [
+              "Útlevélszám",
+              "1608873"
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mi baja a lánynak?",
+          "a": "(Kati, összeszorított foggal:) Semmi. (Lajos:) Bölcsességfog. Tizennégy évesen! Okos lány, korán jött rá a bölcsesség."
+        },
+        {
+          "q": "Miért nem Szabadkán mennek fogorvoshoz?",
+          "a": "Szabadkán? Ott a fogorvos úgy fúr, mint a vasutas. Szegeden Szűcs doktor énekel közben, és nem fáj. Na jó, fáj, de énekel."
+        },
+        {
+          "q": "Kati, igaz ez?",
+          "a": "(Kati:) Apu, kérlek. (Lajos:) Látja? Igaz."
+        }
+      ],
+      "tells": {
+        "breath": true,
+        "shadow": "normal",
+        "uv": "dry",
+        "cat": "purr",
+        "photo": "clear",
+        "reflection": "normal"
+      },
+      "hint": "Ember, mindketten. A lány az apja útlevelébe van beírva.",
+      "correct": [
+        "let_in"
+      ],
+      "correct_reason": "Érvényes útlevél, a gyermek beírva, egyetlen jel sincs.",
+      "outcomes": {
+        "let_in": "Szegeden, a Kárász utcában Szűcs doktor reggel kihúzott egy bölcsességfogat. A beteg apja végig beszélt a váróban; a többi beteg hazament.",
+        "return": "Visszafordultak Szabadka felé. Kati a Zastavában sírt, Lajos énekelt neki, hamisan.",
+        "isolate": "TELEX: JUGOSZLÁV ÁLLAMPOLGÁR ÁTVÉTELE NEM LEHETSÉGES. Bodnárék délben visszaindultak Szabadkára. Lajos egész úton nem szólt egy szót sem."
+      },
+      "special": {
+        "button": "Kati foga",
+        "effect": "none",
+        "text": "Kati nagy nehezen kinyitja a száját. Az ínye duzzadt, az arca forró. „Látja?”, mondja Lajos diadalmasan. „Igazi fog. Igazi fájdalom.”"
+      },
+      "kovacs_decision": "let_in",
+      "kovacs_log": "Bodnár Lajos, jugoszláv, gyermek az útlevélben. Rendben. Beléptetve. Sokat beszélt.",
+      "no_complication": true
+    }
+  ],
+  "threads": {
+    "r2_akta": {
+      "opened_by": "t1_osztaly_udvozles (az Osztály hadnagynak szólítja Szabót)",
+      "closure": "TERV, Fő küldetés 1–2. bizonyíték: a 7. éjjel az R2 ügyeletben megtalált akta és Szabó lezáró lapja; a finálé újrafelvételi kérelme vagy lezáró végső jelentése zárja."
+    },
+    "bizonyitek_6": {
+      "opened_by": "a 3. éjjeli telex 1978 NOV 16-ot nyomtat",
+      "closure": "TERV, 6. bizonyíték: a 12. éjjel a régi telex kiadja az 1978. november 16-i szalagot (6. következtetés: Lukácsot aznap vették át)."
+    },
+    "lukacs_uzenetek": {
+      "opened_by": "cetli_01 (Bognár útlevele, 1. bizonyítékra mutat), cetli_02 (Petrov CMR-je, 3. bizonyítékra mutat)",
+      "closure": "TERV, Lukács üzenetei: a cetliket Lukács küldi a Ködből; a 3. következtetés (fegyverkönyv-lap + cetli) azonosítja a kézírást; a cetli_01 nyoma a 7. éjjel (napló), a cetli_02 nyoma a toronyban (negatívok) zárul."
+    },
+    "mirko": {
+      "opened_by": "mirko_n2, mirko_n4",
+      "closure": "TERV, Mirko mellékszál: a 12. éjjel plombafeltörés és letartóztatás, vagy búcsú és egy zacskó paprikamag Kovácsnak."
+    },
+    "nem_oregedo_falusiak": {
+      "opened_by": "kardos_ilona_86",
+      "closure": "TERV, Lezárt szálak – A nem öregedő falusiak: A Köd elzárása után a hasonmások elveszítik az alakot, az igaziak öregedetlenül térnek vissza a 2-es átkelőn; a Röszke kicserélve befejezésben ők maradnak. Az ember-kánonban hazatérő Kardos sorsát a reggeli lap zárja."
+    },
+    "bodone_torony": {
+      "opened_by": "Csizmadia Lajos (3. éj), a torony integető alakja, Kovács 3. éji teája",
+      "closure": "TERV, Őrtorony: az integető alak Bodóné; a visszaintegetés a titkos befejezés feltétele; a Köd elzárásakor ő tér vissza elsőként a 2-es átkelőn, ha ügyet teremtettek neki."
+    },
+    "lukacs_erzsebet_levelei": {
+      "opened_by": "Pálinkás Mária (4. éj): a 2-es átkelőre címzett éves leveleket „címzett ismeretlen” jelzéssel visszaküldik",
+      "closure": "TERV, Lezárt szálak – Lukács anyjának levele: Postás Kálmán a 11. éjjel kézbesíti az 1978-as első levelet (10. bizonyíték); Lukács Erzsébet felhívható, és az epilógusban szerepel."
+    },
+    "osztaly": {
+      "opened_by": "t4_atvetel (első ÁTVÉVE-kérés)",
+      "closure": "TERV, Főszál 2 és Az Osztály és az Ellenőr: a 9. éjjel kvótaemelés, a 13. éjjel tagság-ajánlat, a finálé befejezései zárják."
+    }
+  }
+}

@@ -25,6 +25,7 @@ var cigs := CIGS_PER_PACK
 var evidence := {}              ## evidence_id -> "wall" | "hidden" | "seized"
 var deductions: Array = []      ## elért következtetések (evidence_links.json id-k)
 var notebook: Array = []        ## Szabó jegyzetfüzete: [{night, text}]
+var discipline := {}            ## a fegyelmi skála állapota (scripts/rp/procedures.gd kezeli)
 var lies := 0                   ## hamis jelentés-mezők és tagadások (rejtett)
 var lies_caught := 0
 
@@ -44,6 +45,7 @@ func reset() -> void:
 	evidence = {}
 	deductions = []
 	notebook = []
+	discipline = {}
 	lies = 0
 	lies_caught = 0
 	changed.emit()
@@ -117,7 +119,7 @@ func to_dict() -> Dictionary:
 	return {"canon": canon, "meters": meters, "dread": dread, "incident_log": incident_log,
 		"ammo_issued": ammo_issued, "ammo_in_mag": ammo_in_mag, "cigs": cigs,
 		"evidence": evidence, "deductions": deductions, "notebook": notebook,
-		"lies": lies, "lies_caught": lies_caught}
+		"discipline": discipline, "lies": lies, "lies_caught": lies_caught}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -137,6 +139,7 @@ func from_dict(d: Dictionary) -> void:
 	notebook = d.get("notebook", [])
 	for n in notebook:
 		n.night = int(n.get("night", 1))
+	discipline = d.get("discipline", {})
 	lies = int(d.get("lies", 0))
 	lies_caught = int(d.get("lies_caught", 0))
 	changed.emit()

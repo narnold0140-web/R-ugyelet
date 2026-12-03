@@ -55,8 +55,14 @@ jobs:
       - name: Füstteszt
         run: ~/godot/godot --headless --path . res://tests/smoke_test.tscn
 
-      - name: Rautópálya alapállapot-teszt
-        run: ~/godot/godot --headless --path . res://tests/duty_test.tscn
+      - name: Rautópálya adat-ellenőrzés
+        run: python3 tools/validate_rp.py
+
+      - name: Rautópálya tesztek
+        run: |
+          for t in duty_test rp_report_test rp_armory_test rp_router_test rp_motion_test rp_dread_test; do
+            ~/godot/godot --headless --path . res://tests/$t.tscn || exit 1
+          done
 
       - name: Befejezés-szimuláció (mind az 5 elérhető)
         run: ~/godot/godot --headless --path . res://tests/ending_sim.tscn

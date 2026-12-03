@@ -1,0 +1,179 @@
+{
+  "_comment": "Feszültség (dread): források (+), enyhítők (-) az áraikkal, a rekedtek csendes jelei (anomáliák) és minden hangjel felirata. Logika: scripts/rp/dread.gd. Ellenőrzés: tools/validate_rp.py. Nincs időkorlát, nincs büntető anomália.",
+  "dread_max": 10,
+  "lowpass": {
+    "_comment": "A Köd sűrűsége (0..1) tompítja a környezeti hangot: mélyáteresztő szűrő az Ambience buszon, logaritmikus átmenettel.",
+    "bus": "Ambience",
+    "max_hz": 12000,
+    "min_hz": 3000
+  },
+  "anomaly_chance": {
+    "_comment": "Egy lehetőségnél (eseményváltás, helyszínváltás) ennyi az esély: (dread - from_dread + 1) * per_step, legfeljebb max. Egyszerre csak egy jel él.",
+    "from_dread": 3,
+    "per_step": 0.08,
+    "max": 0.6
+  },
+  "sources": [
+    {"id": "kod_erkezik", "delta": 1, "label": "A Köd megérkezik a holtág felől.", "cue": "rp_kod_erkezik"},
+    {"id": "eljaras_elteres", "delta": 1, "label": "Eltérés az eljárástól."},
+    {"id": "riasztas", "delta": 2, "label": "Riasztás a jelzőpulton.", "cue": "rp_jelzopult"},
+    {"id": "hasonmas_gyanu", "delta": 1, "label": "Valami nem stimmel az átkelővel."},
+    {"id": "loves", "delta": 3, "label": "Lövés."},
+    {"id": "lukacs_uzenet", "delta": 1, "label": "Üzenet a Kettestől.", "cue": "rp_telex"},
+    {"id": "ellenor", "delta": 2, "label": "Az ellenőr a fülkében."},
+    {"id": "kolyok_nem_jon", "delta": 1, "label": "A kölyök nem jön oda."}
+  ],
+  "relievers": [
+    {
+      "id": "cigi", "label": "Cigi", "strength": "közepes", "relief": 2,
+      "unlock_night": 1, "per_night_max": 0,
+      "requires": {"cigs_min": 1},
+      "cost": {"cigs": 1, "kovacs_takes_booth": true},
+      "cost_text": "Véges a doboz; a pultot közben Kovács viszi.",
+      "cue": "rp_cigi",
+      "fail_text": {"cigs_min": "Üres a doboz."}
+    },
+    {
+      "id": "radio", "label": "Kossuth rádió / tánczene", "strength": "közepes", "relief": 2,
+      "unlock_night": 5, "per_night_max": 1,
+      "requires": {"flag_off": "radio_on"},
+      "cost": {"flags": {"radio_on": true}, "masks": ["quiet", "jelzopult"]},
+      "cost_text": "Elnyomja a halk hangokat és a jelzőpult csipogását.",
+      "cue": "rp_radio_tanczene",
+      "fail_text": {"flag_off": "A rádió már szól."}
+    },
+    {
+      "id": "telefon_haza", "label": "Telefon haza", "strength": "erős", "relief": 3,
+      "unlock_night": 8, "per_night_max": 1,
+      "requires": {},
+      "cost": {"meters": {"osztaly": 1}},
+      "cost_text": "Az Osztály lehallgatja; néha nem Erika veszi fel, hanem a Kettes.",
+      "special": "kettes",
+      "kettes": {"from_night": 6, "chance": 0.2, "relief": 1, "cue": "rp_telefon_kettes"},
+      "cue": "rp_telefon_erika"
+    },
+    {
+      "id": "dundi_dagi", "label": "Dundi Dagi kölyke", "strength": "kicsi", "relief": 1,
+      "unlock_night": 1, "per_night_max": 3,
+      "requires": {},
+      "cost": {},
+      "cost_text": "Ha nem jön oda, hasonmás van a közelben.",
+      "special": "kolyok",
+      "refuses": {"source": "kolyok_nem_jon", "cue": "rp_kolyok_nem_jon"},
+      "cue": "rp_kolyok_dorombol"
+    },
+    {
+      "id": "pontos_eljaras", "label": "Pontos eljárás", "strength": "folyamatos", "relief": 1,
+      "unlock_night": 1, "per_night_max": 0,
+      "requires": {},
+      "cost": {},
+      "cost_text": "Minden eltérés növeli a feszültséget (eljaras_elteres).",
+      "cue": "rp_pecset"
+    },
+    {
+      "id": "kovacs_beszelgetes", "label": "Beszélgetés Kovács Bélával", "strength": "közepes", "relief": 2,
+      "unlock_night": 2, "per_night_max": 3,
+      "requires": {"kovacs_away": true},
+      "cost": {},
+      "cost_text": "Csak ha éppen nem a pultnál van; a bizalomtól függ, mennyit mesél.",
+      "special": "bizalom",
+      "trust_tiers": [4, 7],
+      "cue": "rp_kovacs_kavar",
+      "fail_text": {"kovacs_away": "Kovács a pultnál van, most nem lehet beszélgetni."}
+    },
+    {
+      "id": "tea", "label": "Tea a hősugárzónál", "strength": "kicsi", "relief": 1,
+      "unlock_night": 1, "per_night_max": 2,
+      "requires": {"heater_on": true},
+      "cost": {},
+      "cost_text": "A fűtésnek égnie kell; a hősugárzó éjjelente kialszik, újra kell gyújtani.",
+      "cue": "rp_tea",
+      "fail_text": {"heater_on": "A hősugárzó kialudt. Előbb újra kell gyújtani."}
+    },
+    {
+      "id": "villanylampa", "label": "Villanylámpa", "strength": "közepes", "relief": 2,
+      "unlock_night": 1, "per_night_max": 1,
+      "requires": {"flag_off": "light_on"},
+      "cost": {"flags": {"light_on": true, "window_reflects": true}},
+      "cost_text": "Az ablak tükröződik: te nem látsz ki, téged látnak.",
+      "cue": "rp_villany",
+      "fail_text": {"flag_off": "Már ég a villany."}
+    },
+    {
+      "id": "lehelet", "label": "Lehelet a hidegben", "strength": "közepes", "relief": 2,
+      "unlock_night": 1, "per_night_max": 3,
+      "requires": {},
+      "cost": {"kovacs_takes_booth": true},
+      "cost_text": "Kimész megnézni, hogy még ember vagy; a pultot közben Kovács viszi.",
+      "cue": "rp_ajto_hideg"
+    }
+  ],
+  "anomalies": [
+    {
+      "id": "foto_alak", "min_dread": 3, "min_kod": 2, "min_night": 3, "weight": 2,
+      "intensity": "csendes", "audible": "quiet", "location": "fulke",
+      "text": "A fénykép hátterében halványan áll valaki. Amikor exponáltál, nem volt ott senki.",
+      "cue": "rp_anom_foto"
+    },
+    {
+      "id": "radio_dal", "min_dread": 4, "min_kod": 2, "min_night": 5, "weight": 2,
+      "intensity": "csendes", "audible": "normal", "location": "fulke",
+      "text": "A rádióban egy pillanatra egy régi táncdal szól, valakinek a kedvence volt. Aztán újra csak a zúgás.",
+      "cue": "rp_anom_radio_dal"
+    },
+    {
+      "id": "meleg_tea", "min_dread": 3, "min_kod": 1, "min_night": 1, "weight": 3,
+      "intensity": "csendes", "audible": "quiet", "location": "fulke",
+      "text": "A pulton gőzölgő bögre tea áll. Senki nem főzte.",
+      "cue": "rp_anom_tea"
+    },
+    {
+      "id": "telefon_lelegzet", "min_dread": 5, "min_kod": 3, "min_night": 2, "weight": 2,
+      "intensity": "csendes", "audible": "normal", "location": "fulke",
+      "text": "A telefon egyszer kicsörög. A vonalban csend van, és valaki lélegzik. Aztán leteszik.",
+      "cue": "rp_anom_telefon"
+    },
+    {
+      "id": "hosugarzo", "min_dread": 4, "min_kod": 2, "min_night": 1, "weight": 2,
+      "intensity": "csendes", "audible": "quiet", "location": "fulke",
+      "text": "A hősugárzó magától felizzik, mintha valaki fázna.",
+      "cue": "rp_anom_hosugarzo"
+    },
+    {
+      "id": "lapozas", "min_dread": 3, "min_kod": 1, "min_night": 1, "weight": 3,
+      "intensity": "csendes", "audible": "quiet", "location": "barhol",
+      "text": "Valahol halkan lapoznak. Az iratok a helyükön vannak.",
+      "cue": "rp_anom_lapozas"
+    },
+    {
+      "id": "nedves_kabat", "min_dread": 6, "min_kod": 4, "min_night": 2, "weight": 1,
+      "intensity": "csendes", "audible": "quiet", "location": "fulke",
+      "text": "A fogason egy idegen, átázott kabát lóg. Iszap- és papírszaga van.",
+      "cue": "rp_anom_kabat"
+    }
+  ],
+  "cues": {
+    "_comment": "Minden hangjel felirata (akadálymentesség: ami szól, az látszik is). audible: quiet = a rádió elnyomja.",
+    "rp_kod_erkezik": {"subtitle": "[Kovács] Itt van, százados elvtárs.", "audible": "normal"},
+    "rp_jelzopult": {"subtitle": "[Jelzőpult] Csipogás.", "audible": "jelzopult"},
+    "rp_telex": {"subtitle": "[Telex] Kattogás, a szalag kitolódik.", "audible": "normal"},
+    "rp_cigi": {"subtitle": "[Gyufa] Sercenés, aztán egy mély szippantás.", "audible": "quiet"},
+    "rp_radio_tanczene": {"subtitle": "[Rádió] Tánczene a Kossuthon.", "audible": "normal"},
+    "rp_telefon_erika": {"subtitle": "[Telefon] Kicseng. Erika hangja: „Gergő?”", "audible": "normal"},
+    "rp_telefon_kettes": {"subtitle": "[Telefon] Kicseng. Recsegés, aztán egy fiatal hang: „Itt a Kettes.”", "audible": "normal"},
+    "rp_kolyok_dorombol": {"subtitle": "[Macska] A kölyök odajön és dorombol.", "audible": "quiet"},
+    "rp_kolyok_nem_jon": {"subtitle": "[Macska] A kölyök nem jön oda. Az ajtó felé fúj.", "audible": "quiet"},
+    "rp_pecset": {"subtitle": "[Pecsét] Tompa koppanás.", "audible": "normal"},
+    "rp_kovacs_kavar": {"subtitle": "[Kovács] Kanál koccan a bögrében.", "audible": "quiet"},
+    "rp_tea": {"subtitle": "[Tea] Forró víz csobog a bögrébe.", "audible": "quiet"},
+    "rp_villany": {"subtitle": "[Villany] Kattan a kapcsoló, zümmög a fénycső.", "audible": "normal"},
+    "rp_ajto_hideg": {"subtitle": "[Ajtó] Nyikordul. Hideg levegő.", "audible": "normal"},
+    "rp_anom_foto": {"subtitle": "[Papír] Halk zizegés a fénykép felől.", "audible": "quiet"},
+    "rp_anom_radio_dal": {"subtitle": "[Rádió] Egy régi dal néhány üteme, aztán zúgás.", "audible": "normal"},
+    "rp_anom_tea": {"subtitle": "[Bögre] Halk koccanás a pulton.", "audible": "quiet"},
+    "rp_anom_telefon": {"subtitle": "[Telefon] Egy csengés. Csend és lélegzet a vonalban.", "audible": "normal"},
+    "rp_anom_hosugarzo": {"subtitle": "[Hősugárzó] Kattanás, a spirál felizzik.", "audible": "quiet"},
+    "rp_anom_lapozas": {"subtitle": "[Zizegés] Valahol lapoznak.", "audible": "quiet"},
+    "rp_anom_kabat": {"subtitle": "[Csöpögés] Víz csöpög a fogas alá.", "audible": "quiet"}
+  }
+}

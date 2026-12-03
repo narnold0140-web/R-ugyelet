@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "_doc": "Fegyelmi skála. A pontok a fokozatok küszöbei szerint emelnek; az ÁTVÉVE nem pontból jön, csak a felfüggesztés fokozatán, lebukott hamis jelentések ismétlődő mintázatára. 2 hibátlan éjszaka után egy fokozat visszalépés (a pont a fokozat küszöbére áll). Önbevallás: a súly feleződik, kis hibánál megszűnik. Enyhítő körülmény: szorzó. A szövegek (texts) alapértelmezések, az 1. ágens felülírhatja.",
+  "levels": [
+    {"id": "nincs", "label": "nincs fegyelmi", "min_points": 0},
+    {"id": "szobeli", "label": "szóbeli figyelmeztetés", "min_points": 1},
+    {"id": "irasbeli", "label": "írásbeli megrovás", "min_points": 3},
+    {"id": "fegyelmi_eljaras", "label": "fegyelmi eljárás", "min_points": 6},
+    {"id": "felfuggesztes", "label": "felfüggesztés", "min_points": 10},
+    {"id": "atveve", "label": "ÁTVÉVE", "min_points": -1, "terminal": true}
+  ],
+  "weights": {"kis": 1, "kozepes": 2, "sulyos": 4},
+  "self_report": {"factor": 0.5, "cancels": ["kis"]},
+  "caught_multiplier": 2,
+  "mitigations": {
+    "high_dread": {"factor": 0.75, "dread_min": 7},
+    "conflicting_order": {"factor": 0.0},
+    "command_error": {"factor": 0.5}
+  },
+  "decay_clean_nights": 2,
+  "atveve": {"requires_level": "felfuggesztes", "min_lies_caught": 3, "trigger": "hamis_jelentes"},
+  "violations": {
+    "rossz_pecset": {"weight": "kis", "label": "szabálytalan pecsételés"},
+    "jelszo_hiba": {"weight": "kis", "label": "a jelszó elmulasztott ellenőrzése"},
+    "okmany_hiba": {"weight": "kozepes", "label": "szabálytalan okmányeljárás"},
+    "el_nem_szamolt_tolteny": {"weight": "kozepes", "label": "el nem számolt töltény"},
+    "fegyverkonyv_hiba": {"weight": "kozepes", "label": "a fegyverkönyv szabálytalan vezetése"},
+    "hianyos_jelentes": {"weight": "kis", "label": "hiányos ügyeleti jelentés"},
+    "hamis_jelentes": {"weight": "sulyos", "label": "valótlan ügyeleti jelentés"},
+    "szabotazs": {"weight": "sulyos", "label": "szolgálati eszköz szándékos rongálása"},
+    "jogtalan_fegyverhasznalat": {"weight": "sulyos", "label": "jogszerűtlen fegyverhasználat"},
+    "ellenorzesi_elteres": {"weight": "kozepes", "label": "az ellenőrzés által megállapított eltérés"}
+  },
+  "texts": {
+    "eval.clean": "Az ügyeleti szolgálat szabályszerűen zajlott. Észrevétel nincs.",
+    "eval.decay": "Két szabályszerű szolgálat után a fegyelmi fokozat enyhül: {level}.",
+    "eval.violation": "Szabálytalanság: {label}.",
+    "eval.self_reported": "Az ügyeletes a mulasztást maga rögzítette a jelentésben; ez a súlyt csökkenti.",
+    "eval.self_reported_cancelled": "Az ügyeletes a mulasztást maga rögzítette; további intézkedést nem igényel.",
+    "eval.mitigated.high_dread": "Enyhítő körülmény: a szolgálat rendkívüli megterheléssel járt.",
+    "eval.mitigated.conflicting_order": "A kapott parancs a szabálylappal ütközött; az indokolt döntés nem minősül hibának.",
+    "eval.mitigated.command_error": "Enyhítő körülmény: a parancsnokság utasítása hibás volt.",
+    "eval.caught": "Az ellenőrzés a jelentés és a tények eltérését állapította meg; a súly kétszeres.",
+    "eval.level": "Fegyelmi fokozat: {level}.",
+    "eval.atveve": "Az ügyeletest a Belügyminisztérium Osztálya ÁTVETTE."
+  }
+}

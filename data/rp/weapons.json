@@ -1,0 +1,72 @@
+{
+  "_comment": "Fegyverszoba és lőfegyver (3. ágens). A fegyverkönyv bejegyzései futás közben a Duty.incident_log-ba kerülnek (armory_issue / armory_return), ez a fájl a formátumot és a régi lapokat adja.",
+  "unlock_night": 2,
+  "weapons": {
+    "pa63": {
+      "name": "PA-63 öntöltő pisztoly",
+      "caliber": "9x18 mm",
+      "serial": "FÉG 63-447112",
+      "rounds": 7,
+      "issued_at": "fegyverszoba",
+      "issued_from_night": 2,
+      "fire_locations": ["fulke", "kint", "torony"]
+    },
+    "amd65": {
+      "name": "AMD-65 gépkarabély",
+      "caliber": "7,62x39 mm",
+      "serial": "AMD 65-110824",
+      "rounds": 30,
+      "issued_at": "torony",
+      "tower_only": true,
+      "issued_from_night": 5,
+      "act1_reference_only": true,
+      "fire_locations": ["torony"],
+      "book_note": "A toronyban, lezárt állványon. Külön bejegyzés, az ügyeletes kulcsával."
+    }
+  },
+  "lawful_situations": {
+    "armed_threat": "Fegyveres fenyegetés",
+    "border_violation": "Határsértés, felszólítás után"
+  },
+  "fog_creature_effective_situations": ["border_violation"],
+  "book_entry_format": {
+    "fields": ["night", "date", "weapon", "serial", "serial_checked", "issued", "returned", "shots_logged", "issuer_signed", "receiver_signed", "note"],
+    "columns_hu": ["Éj", "Kelt", "Fegyver", "Gyári szám", "Szám egyeztetve", "Kiadott tölt.", "Visszavett tölt.", "Lövésjelentés", "Kiadó", "Átvevő", "Megjegyzés"],
+    "signature_issuer": "Szabó G. szds. (kiadó)",
+    "signature_receiver": "Szabó G. szds. (átvevő)"
+  },
+  "book_old_pages": [
+    {"date": "1978. XI. 14.", "weapon": "pa63", "serial": "FÉG 63-447112", "issued": 7, "returned": 7, "issuer": "Vida F. törzsőrm.", "receiver": "Lukács A. őrv.", "note": ""},
+    {"date": "1978. XI. 16.", "weapon": "pa63", "serial": "FÉG 63-447112", "issued": 7, "returned": 6, "issuer": "Vida F. törzsőrm.", "receiver": "Lukács A. őrv.", "note": "1 db lövésjelentés csatolva"},
+    {"date": "1978. XI. 18.", "weapon": "pa63", "serial": "FÉG 63-447112", "issued": 7, "returned": 7, "issuer": "—", "receiver": "Lukács A. őrv.", "note": "", "uncanny": "Lukács aláírása egy nappal az eltűnése utánról."},
+    {"date": "1986. II. 02.", "weapon": "amd65", "serial": "AMD 65-110824", "issued": 30, "returned": 30, "issuer": "Kovács B. tzls.", "receiver": "Kovács B. tzls.", "note": "Torony, állványon"}
+  ],
+  "anomalies": {
+    "extra_round": {
+      "_comment": "Visszavételkor eggyel több töltény a tárban. Méltányosság: önmagában soha nem büntet; ha őszintén jelented, mindig pontos.",
+      "nights": [3],
+      "chance_other_nights": 0.0,
+      "found_at_inspection_chance": 0.6
+    },
+    "foreign_entry": {
+      "_comment": "Idegen bejegyzés a könyvben (Lukács üzenete). Szövegét az 1. ágens adja; itt csak az éj.",
+      "nights": [4]
+    }
+  },
+  "texts": {
+    "open_locker": "Fegyverszekrény kinyitása",
+    "check_serial": "Gyári szám egyeztetése",
+    "serial_ok": "Egyezik",
+    "load_round": "Töltény a tárba",
+    "sign_issuer": "Aláírás (kiadó)",
+    "sign_receiver": "Aláírás (átvevő)",
+    "unload": "Tár kivétele",
+    "count_round": "Töltény megszámolva",
+    "sign_return": "Visszavétel aláírása",
+    "skip": "Átugrás",
+    "close": "Vissza",
+    "extra_report": "Bejegyzem és borítékolom",
+    "extra_keep": "Nem jegyzem be",
+    "withheld": "A fegyvert az Osztály ellenőre erre az éjszakára visszatartotta."
+  }
+}

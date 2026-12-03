@@ -1,0 +1,1074 @@
+{
+  "_schema": "Elágazó párbeszédfák. trees.<fa_id>: {night, when (shift_start|midnight|shift_close|morning_inspection), place (fegyverszoba|fulke|ugyeleti_szoba|torony), start (kezdő csomópont), nodes}. nodes.<id>: {lines: [{who, text}], choices?: [{text, if?, sets?, meters?, note?, next | end:true}], next? (feltétel nélküli továbblépés), branches? ([{if?, next}] – az első teljesülő viszi tovább; az utolsó elem feltétel nélküli), end? (true = a beszélgetés vége), sets?, meters?, note? (a csomópontba lépéskor futnak)}. who: narr | szabo | kovacs | ellenor | fokos_dezso | fokos_peter | radio. if: az R2 _cond_ok nyelve ({char, decision} | {flag, is} | {hasonmas, is} | {all: [...]}), két új formával: {meter: név, min?, max?} (Duty.meter) és {canon: [kánonok]} (Duty.canon). sets: jelzőnév vagy jelzőnevek tömbje (true). meters: {mérő: delta} a Duty.add_meter-nek (kod, osztaly, fegyelmi, kovacs_trust). note: Duty.note. Időkorlát nincs. inspection: az Osztály-ellenőrzés kérdéseinek végleges szövegei, az inspections.json kinds kulcsai szerint (question, valamint answers: magyarazat | beismeres | tagadas válaszai az ellenőr szájából).",
+  "trees": {
+    "kovacs_n2_bemutatkozas": {
+      "night": 2,
+      "when": "shift_start",
+      "place": "fegyverszoba",
+      "start": "k2_a",
+      "nodes": {
+        "k2_a": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "A fegyverszoba ajtaja nyitva. Egy ötven körüli törzszászlós áll a szekrény mellett, csavarhúzóval a kezében. A szekrény tetején egy szürke kölyökmacska alszik, összegömbölyödve."
+            },
+            {
+              "who": "kovacs",
+              "text": "Kovács Béla törzszászlós. Helyettes."
+            },
+            {
+              "who": "kovacs",
+              "text": "A kulcs a százados elvtársnál van. A fegyverkönyvet kétszer kell aláírni, kiadóként és átvevőként. Más nincs itt, aki aláírná."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Kezet nyújtasz.",
+              "next": "k2_kez"
+            },
+            {
+              "text": "„Szabó Gergely. Sokat hallottam magáról, törzszászlós.”",
+              "next": "k2_hallott"
+            },
+            {
+              "text": "„Kié a macska?”",
+              "next": "k2_macska"
+            }
+          ]
+        },
+        "k2_kez": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Kovács ránéz a kezedre. Leteszi a csavarhúzót, és kezet fog veled, röviden, ahogy egy papírt ír alá az ember."
+            },
+            {
+              "who": "kovacs",
+              "text": "Hideg a keze, százados elvtárs. A hősugárzó a pult alatt van. Kétszer kell megrúgni, a bal oldalán."
+            }
+          ],
+          "next": "k2_kerdes"
+        },
+        "k2_hallott": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Én is a százados elvtársról."
+            },
+            {
+              "who": "narr",
+              "text": "Többet nem mond. Visszafordul a szekrényhez, és meghúz egy csavart, ami nem volt laza."
+            }
+          ],
+          "next": "k2_kerdes"
+        },
+        "k2_macska": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Nem macska. Kölyök."
+            },
+            {
+              "who": "kovacs",
+              "text": "A régi kettesnél találtam, a gát alatt. Ott, ahol a 2-es átkelő volt. Most nincs ott semmi, csak a fülke, meg a köd."
+            },
+            {
+              "who": "kovacs",
+              "text": "Az anyját Dundi Daginak hívták. Vida Ferenc nevezte el."
+            }
+          ],
+          "sets": "kolyok_eredete",
+          "note": "Kovács a kölyköt a régi 2-es átkelőnél találta. Az anyja Dundi Dagi volt, Vida Ferenc macskája.",
+          "next": "k2_kerdes"
+        },
+        "k2_kerdes": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Járt már Röszkén, százados elvtárs?"
+            }
+          ],
+          "choices": [
+            {
+              "text": "„Egyszer. Hetvennyolcban.”",
+              "sets": "kovacs_1978_igazat",
+              "meters": {
+                "kovacs_trust": 1
+              },
+              "next": "k2_igaz"
+            },
+            {
+              "text": "„Nem. Ez az első.”",
+              "sets": "kovacs_hazugsag_1",
+              "meters": {
+                "kovacs_trust": -1
+              },
+              "next": "k2_hazug"
+            },
+            {
+              "text": "„Ezt nem mondhatom el, törzszászlós.”",
+              "sets": "szabo_hallgat",
+              "next": "k2_hallgat"
+            }
+          ]
+        },
+        "k2_igaz": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Kovács sokáig nem szól. A kölyök felébred a szekrény tetején, és lenéz rátok."
+            },
+            {
+              "who": "kovacs",
+              "text": "Tudom."
+            }
+          ],
+          "note": "Kovács tudja, hogy 1978-ban itt jártam. Mit tud még?",
+          "next": "k2_vege"
+        },
+        "k2_hazug": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Értem."
+            },
+            {
+              "who": "narr",
+              "text": "Elővesz a zubbonya zsebéből egy kis kockás füzetet, és beleír valamit. Nem rendszámot."
+            }
+          ],
+          "next": "k2_vege"
+        },
+        "k2_hallgat": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Kovács felhúzza a szemöldökét."
+            },
+            {
+              "who": "kovacs",
+              "text": "Ezt itt én szoktam mondani, százados elvtárs."
+            },
+            {
+              "who": "narr",
+              "text": "Mintha a szája sarka megmozdult volna. Aztán már nem."
+            }
+          ],
+          "next": "k2_vege"
+        },
+        "k2_vege": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "A Köd fél nyolc körül jön. Szólok, ha itt van."
+            },
+            {
+              "who": "kovacs",
+              "text": "Amíg a százados elvtárs nincs a pultnál, én viszem. A szabálylap szerint. Betű szerint."
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    "kovacs_n2_tea": {
+      "night": 2,
+      "when": "midnight",
+      "place": "fulke",
+      "start": "k2t_a",
+      "nodes": {
+        "k2t_a": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Éjfél. Kovács szó nélkül leteszi melléd a pultra a bögrét. Zöld zománc, a pereme lepattant. Az oldalán fehér festékkel: AZ EMBER LEHELETE LÁTSZIK A HIDEGBEN."
+            }
+          ],
+          "choices": [
+            {
+              "text": "„Köszönöm, törzszászlós.”",
+              "sets": "kovacs_tea_koszonet",
+              "next": "k2t_koszon"
+            },
+            {
+              "text": "„Ki írta rá ezt?”",
+              "next": "k2t_bogre"
+            },
+            {
+              "text": "Nem szólsz. Iszol.",
+              "next": "k2t_csend"
+            }
+          ]
+        },
+        "k2t_koszon": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Kovács bólint, és visszamegy a hősugárzóhoz. Leguggol mellé, és a csavarhúzóval piszkálni kezdi."
+            }
+          ],
+          "end": true
+        },
+        "k2t_bogre": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Egy régi kolléga."
+            },
+            {
+              "who": "narr",
+              "text": "Kis szünet."
+            },
+            {
+              "who": "kovacs",
+              "text": "Vida Ferenc. A bögre az övé volt."
+            }
+          ],
+          "sets": "kovacs_vida_bogre",
+          "note": "Kovács bögréje Vida Ferencé volt. Vida neve benne van az aktában.",
+          "end": true
+        },
+        "k2t_csend": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "A tea erős, cukor nélkül. Kovács a hősugárzót piszkálja. Egyikőtök sem szól. Ez is valami."
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    "kovacs_n3_tea": {
+      "night": 3,
+      "when": "midnight",
+      "place": "fulke",
+      "start": "k3_a",
+      "nodes": {
+        "k3_a": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Kovács két bögrét tölt. A másodikat ezúttal nem teszi le. A kezében tartja, mintha azt várná, mit csinálsz."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Leülsz mellé a hősugárzóhoz.",
+              "sets": "kovacs_tea_kozos",
+              "meters": {
+                "kovacs_trust": 1
+              },
+              "next": "k3_menu"
+            },
+            {
+              "text": "Elveszed a bögrét, és visszamész a pulthoz.",
+              "next": "k3_pult"
+            }
+          ]
+        },
+        "k3_pult": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Kovács bólint. Nem sértődött meg. Az ablakban álló cserépre néz."
+            },
+            {
+              "who": "kovacs",
+              "text": "A paprikát ne locsolja, százados elvtárs. Azt én locsolom."
+            }
+          ],
+          "end": true
+        },
+        "k3_menu": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "A hősugárzó kattog. Az ablakban, egy cserépben, három zöld paprika lóg. Egyik sem érett."
+            }
+          ],
+          "choices": [
+            {
+              "text": "„Mi nő az ablakban?”",
+              "if": {
+                "flag": "k3_paprika",
+                "is": false
+              },
+              "next": "k3_paprika"
+            },
+            {
+              "text": "„Látta, mi van ma a holtágnál?”",
+              "if": {
+                "flag": "k3_holtag",
+                "is": false
+              },
+              "next": "k3_holtag"
+            },
+            {
+              "text": "„Van családja, törzszászlós?”",
+              "if": {
+                "flag": "k3_csalad",
+                "is": false
+              },
+              "next": "k3_csalad"
+            },
+            {
+              "text": "Megköszönöd a teát, és visszamész a pulthoz.",
+              "next": "k3_vege"
+            }
+          ]
+        },
+        "k3_paprika": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Paprika. Gyulai mag. Itt nem érik be, kevés a fény."
+            },
+            {
+              "who": "kovacs",
+              "text": "Tizennégy éve próbálom. Egyszer beérik."
+            }
+          ],
+          "sets": [
+            "k3_paprika",
+            "kovacs_paprika"
+          ],
+          "next": "k3_menu"
+        },
+        "k3_holtag": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Az asszonyt?"
+            }
+          ],
+          "sets": "k3_holtag",
+          "choices": [
+            {
+              "text": "„Láttam. Integetett.”",
+              "if": {
+                "flag": "torony_alak_latta"
+              },
+              "meters": {
+                "kovacs_trust": 1
+              },
+              "next": "k3_asszony"
+            },
+            {
+              "text": "„Nem néztem arra.”",
+              "next": "k3_nem_nezte"
+            }
+          ]
+        },
+        "k3_asszony": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Ködös estéken ott szokott állni."
+            },
+            {
+              "who": "kovacs",
+              "text": "Integetni nem tilos. Visszaintegetni sem."
+            }
+          ],
+          "sets": "kovacs_integet_tipp",
+          "choices": [
+            {
+              "text": "„Ki ő?”",
+              "next": "k3_ki_o"
+            },
+            {
+              "text": "Bólintasz.",
+              "next": "k3_menu"
+            }
+          ]
+        },
+        "k3_ki_o": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Ezt nem mondhatom el, százados elvtárs."
+            }
+          ],
+          "note": "Kovács tudja, ki áll a holtágnál. Nem mondja meg. Ha nem mondhatja el, akkor tudja.",
+          "next": "k3_menu"
+        },
+        "k3_nem_nezte": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Majd fog."
+            }
+          ],
+          "next": "k3_menu"
+        },
+        "k3_csalad": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Egy lányom van. Szegeden ápolónő, a klinikán."
+            },
+            {
+              "who": "kovacs",
+              "text": "Vasárnap telefonál. Ő telefonál, nem én. Nem szeretem a telefont. Abban sem mondanak igazat, csak hangosabban."
+            },
+            {
+              "who": "kovacs",
+              "text": "És a százados elvtárs?"
+            }
+          ],
+          "sets": [
+            "k3_csalad",
+            "kovacs_lanya"
+          ],
+          "choices": [
+            {
+              "text": "„A feleségem, Erika. Meg egy hatéves fiam, Gyurika.”",
+              "meters": {
+                "kovacs_trust": 1
+              },
+              "next": "k3_csalad_igen"
+            },
+            {
+              "text": "„Ez nem tartozik ide.”",
+              "next": "k3_csalad_nem"
+            }
+          ]
+        },
+        "k3_csalad_igen": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Hatéves. Akkor még kérdez."
+            },
+            {
+              "who": "narr",
+              "text": "Kovács a bögréjébe néz."
+            },
+            {
+              "who": "kovacs",
+              "text": "Válaszoljon neki. Amíg kérdez."
+            }
+          ],
+          "next": "k3_menu"
+        },
+        "k3_csalad_nem": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Igaza van."
+            }
+          ],
+          "next": "k3_menu"
+        },
+        "k3_vege": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Kovács elveszi az üres bögrét, és kiöblíti a mosdóban. A sajátját nem."
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    "kovacs_n4_kettes": {
+      "night": 4,
+      "when": "shift_close",
+      "place": "ugyeleti_szoba",
+      "start": "k4_a",
+      "nodes": {
+        "k4_a": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Öt óra. Az eső elállt. Kovács az ügyeleti szoba ajtajában áll, a fülkenaplóval a hóna alatt."
+            }
+          ],
+          "branches": [
+            {
+              "if": {
+                "char": "palinkas_maria",
+                "decision": "isolate"
+              },
+              "next": "k4_atadta"
+            },
+            {
+              "if": {
+                "char": "palinkas_maria",
+                "decision": "let_in"
+              },
+              "next": "k4_beengedte"
+            },
+            {
+              "if": {
+                "char": "palinkas_maria",
+                "decision": "return"
+              },
+              "next": "k4_visszakuldte"
+            },
+            {
+              "next": "k4_kettes"
+            }
+          ]
+        },
+        "k4_atadta": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Pálinkás Mária. A postáról. Harminchét éves."
+            },
+            {
+              "who": "kovacs",
+              "text": "Beírtam a fülkenaplóba, hogy a százados elvtárs telexparancsra járt el. Ez igaz, úgyhogy beírtam."
+            }
+          ],
+          "choices": [
+            {
+              "text": "„Parancs volt.”",
+              "next": "k4_parancs"
+            },
+            {
+              "text": "„Nem kellett volna.”",
+              "sets": "szabo_banja_palinkas",
+              "meters": {
+                "kovacs_trust": 1
+              },
+              "next": "k4_banja"
+            },
+            {
+              "text": "„Ez nem a maga dolga, törzszászlós.”",
+              "meters": {
+                "kovacs_trust": -1
+              },
+              "next": "k4_nem_dolga"
+            }
+          ]
+        },
+        "k4_parancs": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Az volt."
+            }
+          ],
+          "next": "k4_kettes"
+        },
+        "k4_banja": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Nem. Nem kellett volna."
+            },
+            {
+              "who": "narr",
+              "text": "Kis szünet."
+            },
+            {
+              "who": "kovacs",
+              "text": "De parancs volt. Ezt is beírtam."
+            }
+          ],
+          "next": "k4_kettes"
+        },
+        "k4_nem_dolga": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Nem. A naplóé."
+            }
+          ],
+          "next": "k4_kettes"
+        },
+        "k4_beengedte": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "A telexre nem ment nyugta. Láttam."
+            },
+            {
+              "who": "kovacs",
+              "text": "Reggel jönnek. Negyedik reggelen mindig jönnek. Most ezért is."
+            }
+          ],
+          "choices": [
+            {
+              "text": "„Tudom.”",
+              "next": "k4_tudom"
+            },
+            {
+              "text": "„Fedezne, ha kérdeznek?”",
+              "next": "k4_fedez"
+            }
+          ]
+        },
+        "k4_tudom": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Akkor jó."
+            }
+          ],
+          "next": "k4_kettes"
+        },
+        "k4_fedez": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Hazudni nem fogok, százados elvtárs."
+            },
+            {
+              "who": "kovacs",
+              "text": "Ha kérdeznek, azt mondom, amit láttam. Amit nem láttam, arra azt mondom, hogy nem mondhatom el."
+            }
+          ],
+          "sets": "kovacs_fedezes_ismert",
+          "meters": {
+            "kovacs_trust": 1
+          },
+          "note": "Kovács nem hazudik az Osztálynak. De hallgatni tud.",
+          "next": "k4_kettes"
+        },
+        "k4_visszakuldte": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Magyar állampolgárt visszaküldeni nem lehet, százados elvtárs. Ezt reggel kérdezni fogják."
+            },
+            {
+              "who": "kovacs",
+              "text": "De az Osztálynak se adta oda."
+            },
+            {
+              "who": "kovacs",
+              "text": "Ez is egy megoldás. Nem jó, de megoldás."
+            }
+          ],
+          "next": "k4_kettes"
+        },
+        "k4_kettes": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Kovács kinéz az ablakon, a gát felé. A ködben, messze, egy lámpaoszlop fénye pislákol."
+            },
+            {
+              "who": "kovacs",
+              "text": "Az Osztály kocsija nem az autópályán jár. A gáton megy, a régi kettes felé."
+            },
+            {
+              "who": "kovacs",
+              "text": "Ott van a régi ügyelet. Hetvennyolc novemberében lepecsételték. Azóta senki nem nyitotta ki."
+            },
+            {
+              "who": "kovacs",
+              "text": "A Lukács fiú naplója az asztalon maradt. Láttam az ablakon át. Senki nem vitte el, mert senki nem ment be."
+            }
+          ],
+          "sets": "kovacs_kettes_naplo",
+          "note": "Kovács: a régi 2-es ügyelet 1978 novembere óta lepecsételve. Lukács naplója ott van az asztalon. (A cetli is ezt írta: az asztalon maradt.)",
+          "choices": [
+            {
+              "text": "„Ki pecsételte le?”",
+              "next": "k4_pecset"
+            },
+            {
+              "text": "„Miért nem ment be soha?”",
+              "next": "k4_miert"
+            },
+            {
+              "text": "„Megnézném egyszer.”",
+              "sets": "kettes_szandek",
+              "next": "k4_megnez"
+            }
+          ]
+        },
+        "k4_pecset": {
+          "lines": [],
+          "branches": [
+            {
+              "if": {
+                "meter": "kovacs_trust",
+                "min": 5
+              },
+              "next": "k4_pecset_bizalom"
+            },
+            {
+              "next": "k4_pecset_hallgat"
+            }
+          ]
+        },
+        "k4_pecset_bizalom": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "A pecsét alatt a százados elvtárs neve van."
+            },
+            {
+              "who": "kovacs",
+              "text": "Gondoltam, tudja."
+            }
+          ],
+          "sets": "kovacs_pecset_kimondta",
+          "next": "k4_vege"
+        },
+        "k4_pecset_hallgat": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Ezt nem mondhatom el, százados elvtárs."
+            }
+          ],
+          "next": "k4_vege"
+        },
+        "k4_miert": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Mert nem az én aktám."
+            },
+            {
+              "who": "narr",
+              "text": "Sokáig hallgat."
+            },
+            {
+              "who": "kovacs",
+              "text": "Lukácsot én tanítottam be, hetvennyolc őszén. Aztán szabadságra mentem."
+            }
+          ],
+          "sets": "kovacs_lukacs_tanitotta",
+          "note": "Kovács tanította be Lukácsot 1978 őszén. Az R2 éjszakáin szabadságon volt.",
+          "next": "k4_vege"
+        },
+        "k4_megnez": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Ahhoz kulcs kell. Meg ok."
+            },
+            {
+              "who": "kovacs",
+              "text": "Ok majd lesz."
+            }
+          ],
+          "next": "k4_vege"
+        },
+        "k4_vege": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Kovács leteszi a fülkenaplót az asztalra, aláírásra nyitva. Az utolsó sor alatt hely van a nevednek."
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    "fokos_n4_elozetes": {
+      "night": 4,
+      "when": "shift_close",
+      "place": "ugyeleti_szoba",
+      "start": "f4_a",
+      "nodes": {
+        "f4_a": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "A polcon a rádió recsegni kezd. Két hang, egymás szavába vágva."
+            },
+            {
+              "who": "fokos_dezso",
+              "text": "…mondom, Péter, a szektorhatár a nyárfánál van. Ötvenhat óta ott van."
+            },
+            {
+              "who": "fokos_peter",
+              "text": "Nincs ott nyárfa, Dezső, kivágták nyolcvankettőben, ott voltam, amikor…"
+            },
+            {
+              "who": "fokos_dezso",
+              "text": "A fa nincs ott. A határ ott van. A határ nem fa."
+            },
+            {
+              "who": "narr",
+              "text": "Kovács lehalkítja."
+            },
+            {
+              "who": "kovacs",
+              "text": "Fokos 2511. A járőr. Holnaptól a százados elvtársé."
+            },
+            {
+              "who": "kovacs",
+              "text": "Részvétem."
+            }
+          ],
+          "choices": [
+            {
+              "text": "„Mindig ilyenek?”",
+              "next": "f4_mindig"
+            },
+            {
+              "text": "Visszahangosítod.",
+              "next": "f4_hangos"
+            }
+          ]
+        },
+        "f4_mindig": {
+          "lines": [
+            {
+              "who": "kovacs",
+              "text": "Nem. Néha rosszabbak."
+            }
+          ],
+          "end": true
+        },
+        "f4_hangos": {
+          "lines": [
+            {
+              "who": "fokos_peter",
+              "text": "…és a nyúl is ott volt, Dezső, ugyanott, mint tegnap."
+            },
+            {
+              "who": "fokos_dezso",
+              "text": "Az másik nyúl volt."
+            },
+            {
+              "who": "narr",
+              "text": "Kovács ránéz a rádióra, aztán rád. Nem szól semmit. Nem is kell."
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    "ellenor_n4_nyitas": {
+      "night": 4,
+      "when": "morning_inspection",
+      "place": "ugyeleti_szoba",
+      "start": "e4_a",
+      "nodes": {
+        "e4_a": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Reggel hét. Az ügyeleti szoba ajtajában egy zöld bőrkabátos férfi áll, irattartóval. Nem köszön. Leül a székedre, mintha az övé volna."
+            },
+            {
+              "who": "ellenor",
+              "text": "Az Elkülönített Osztály ügyrendjének 4. paragrafusa alapján rendkívüli szemlét tartok."
+            },
+            {
+              "who": "ellenor",
+              "text": "Az ügyeletes tiszt a szemle idején a helyiséget nem hagyhatja el. Kérdésekre válaszol. Kérdést nem tesz fel. 4. paragrafus (2) bekezdés."
+            },
+            {
+              "who": "narr",
+              "text": "Kinyitja az irattartót. Egy gépelt lapot vesz elő, és felolvassa, egyenletes hangon, mint egy menetrendet."
+            },
+            {
+              "who": "ellenor",
+              "text": "„A rendelkezésre álló adatok alapján az eljárás megindításának feltételei nem állnak fenn. Eljárás hiányában megszüntetve.” Röszke, 1978. november 17. Szabó Gergely hadnagy."
+            },
+            {
+              "who": "ellenor",
+              "text": "A szöveg az ügyirat része. Felolvasása tájékoztató jellegű. 9. paragrafus."
+            }
+          ],
+          "choices": [
+            {
+              "text": "„Miért olvassa ezt fel?”",
+              "next": "e4_kerdes"
+            },
+            {
+              "text": "Hallgatsz.",
+              "next": "e4_kezd"
+            },
+            {
+              "text": "„Az az én aláírásom.”",
+              "sets": "szabo_alairas_elismerve",
+              "next": "e4_elismer"
+            }
+          ]
+        },
+        "e4_kerdes": {
+          "lines": [
+            {
+              "who": "ellenor",
+              "text": "Kérdést nem tesz fel. 4. paragrafus (2) bekezdés."
+            }
+          ],
+          "next": "e4_kezd"
+        },
+        "e4_elismer": {
+          "lines": [
+            {
+              "who": "ellenor",
+              "text": "Rögzítve."
+            }
+          ],
+          "next": "e4_kezd"
+        },
+        "e4_kezd": {
+          "lines": [
+            {
+              "who": "ellenor",
+              "text": "A szemle tárgya: a fegyverkönyv, az ügyeleti napló, a jelentések, a fülkenapló. Eltérésenként egy kérdés. 6. paragrafus."
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    "ellenor_n4_zaras": {
+      "night": 4,
+      "when": "morning_inspection",
+      "place": "ugyeleti_szoba",
+      "start": "e4z_a",
+      "nodes": {
+        "e4z_a": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Az ellenőr becsukja az irattartót."
+            }
+          ],
+          "branches": [
+            {
+              "if": {
+                "char": "palinkas_maria",
+                "decision": "isolate"
+              },
+              "next": "e4z_teljesitve"
+            },
+            {
+              "next": "e4z_megtagadva"
+            }
+          ]
+        },
+        "e4z_teljesitve": {
+          "lines": [
+            {
+              "who": "ellenor",
+              "text": "Az átvételi kérés végrehajtva. A fegyelmezett végrehajtás a személyi anyagban rögzítve. 12. paragrafus."
+            },
+            {
+              "who": "ellenor",
+              "text": "Az Osztály számít az ügyeletes tiszt további együttműködésére. Ez nem kérés. 3. paragrafus (1) bekezdés."
+            }
+          ],
+          "next": "e4z_vege"
+        },
+        "e4z_megtagadva": {
+          "lines": [
+            {
+              "who": "ellenor",
+              "text": "Az átvételi kérés nem került végrehajtásra. A körülmények a személyi anyagban rögzítve. 12. paragrafus (3) bekezdés."
+            },
+            {
+              "who": "ellenor",
+              "text": "Felhívom az ügyeletes tiszt figyelmét a 3. paragrafus (1) bekezdésére: az Osztály kérése nem kérés."
+            }
+          ],
+          "next": "e4z_vege"
+        },
+        "e4z_vege": {
+          "lines": [
+            {
+              "who": "narr",
+              "text": "Feláll. A szék még sokáig meleg marad utána, pedig csak tíz percig ült rajta. Az ajtóból nem köszön vissza."
+            }
+          ],
+          "end": true
+        }
+      }
+    }
+  },
+  "inspection": {
+    "intro_tree": "ellenor_n4_nyitas",
+    "closing_tree": "ellenor_n4_zaras",
+    "kinds": {
+      "ammo_shortfall": {
+        "question": "A fegyverkönyv szerint {missing} töltény hiányzik. Lövésjelentés nincs. Az ügyrend 7. paragrafusa szerint minden töltényről számot kell adni. Hová lett?",
+        "answers": {
+          "magyarazat": "Az indokolást rögzítem. Ellenőrizni fogjuk.",
+          "beismeres": "Beismerés rögzítve. A súlyát az önbevallás csökkenti.",
+          "tagadas": "A könyv mást mond. A könyvnek nincs oka tévedni."
+        }
+      },
+      "extra_round": {
+        "question": "A szekrényben egy töltény van, amelyről a könyv nem tud. Több, nem kevesebb. Honnan van?",
+        "answers": {
+          "magyarazat": "Megmagyarázhatatlan rendellenesség. Rögzítve. Ez nem az ügyeletes hibája.",
+          "beismeres": "Nincs mit beismerni. Rögzítve.",
+          "tagadas": "A töltény itt van. Rögzítve."
+        }
+      },
+      "report_mismatch": {
+        "question": "A jelentése és az ügyeleti napló nem egyezik ({type}, {night}. éjszaka). A kettő közül az egyik nem igaz. Melyik?",
+        "answers": {
+          "magyarazat": "Az indokolást csatolom a jelentéshez.",
+          "beismeres": "Rögzítve. A valótlan rész helyesbítve.",
+          "tagadas": "Rögzítve. Az ügyirat mindkét változatot megőrzi."
+        }
+      },
+      "unreported": {
+        "question": "Erről az eseményről ({type}, {night}. éjszaka) nem érkezett jelentés. Az ügyrend szerint minden jelentésköteles eseményről jelentés jár.",
+        "answers": {
+          "magyarazat": "Rögzítve. Hiányos jelentés.",
+          "beismeres": "Rögzítve. A mulasztás önbevallással csökkentett súlyú.",
+          "tagadas": "Rögzítve, hogy az ügyeletes szerint nem történt meg."
+        }
+      },
+      "kovacs_unsigned": {
+        "question": "Kovács Béla törzszászlós fülkenaplójában aláíratlan bejegyzés áll ({night}. éjszaka). A helyettes intézkedését az ügyeletes aláírásával veszi át.",
+        "answers": {
+          "magyarazat": "Rögzítve. A helyettes intézkedése az ügyeletes felelőssége.",
+          "beismeres": "Rögzítve.",
+          "tagadas": "A bejegyzés itt van, aláírás nélkül. Rögzítve."
+        }
+      },
+      "evidence_wall": {
+        "question": "Mik ezek a lapok a falon, százados elvtárs? Az ügyeleti szobában csak nyilvántartásba vett irat tartható.",
+        "answers": {
+          "magyarazat": "A lapokat nyilvántartásba vesszük. Az Osztálynál.",
+          "beismeres": "Rögzítve. A lapokat lefoglalom.",
+          "tagadas": "A lapok a falon vannak. Lefoglalom őket."
+        }
+      },
+      "phantom": {
+        "question": "{text}",
+        "answers": {
+          "magyarazat": "Rögzítve.",
+          "beismeres": "Rögzítve. Az Osztály köszöni az együttműködést.",
+          "tagadas": "Rögzítve, hogy nem történt meg."
+        }
+      },
+      "reask": {
+        "question": "Visszatérnék egy korábbi válaszára ({night}. éjszaka). Az ügyirat szerint akkor ezt mondta. Fenntartja?",
+        "answers": {
+          "magyarazat": "Rögzítve. Az eltérést összevetjük.",
+          "beismeres": "Rögzítve. A korábbi válasz helyesbítve.",
+          "tagadas": "Rögzítve. A korábbi válasz is az ügyirat része marad."
+        }
+      }
+    },
+    "phantom_events": [
+      {
+        "id": "ph_kamion",
+        "text": "Hajnali három óra tíz perckor egy kamion állt a leállósávban, égő lámpákkal, vezető nélkül. Miért nem jelentette?"
+      },
+      {
+        "id": "ph_hivas",
+        "text": "Éjjel két órakor a fülkéből hívást kezdeményeztek egy szegedi számra. Kit hívott?"
+      },
+      {
+        "id": "ph_kapu",
+        "text": "A régi 2-es átkelő sorompója hajnalban nyitva állt. Ki nyitotta ki?"
+      }
+    ],
+    "quotes_1978": [
+      "„Eljárás hiányában megszüntetve.” Az ön aláírása, 1978. november 17. Ismerős megfogalmazás, százados elvtárs?",
+      "„A 2-es átkelő szolgálati helyén rendellenesség nem volt megállapítható.” Ön írta. Most is így látja?"
+    ]
+  }
+}

@@ -1,0 +1,362 @@
+{
+  "_schema": "Az R2 nights.json sémája, bővítve. n, day (a date_prefix hónap napja), weather (drizzle|rain|snow|still), quota (elkülöníthető fő), tools (ellenőrző eszközök: documents, questions, uv, breath, lamp = villanyfény/tükörkép, flashlight = árnyék, cat = Dundi Dagi kölyke, camera = fényképező, kartotek), telex (a szolgálatátvételi telex szövege; a teljes éjszakai telexforgalom: data/rp/telex.json), rules (az ezen az éjjelen ÚJ vagy MÓDOSÍTOTT szabályok, R2-kompatibilis), rules_active (a szabálylap teljes, aznapi tartalma sorrendben, legfeljebb 5; ezt kell kiírni), rules_retired (a lapról lekerült vagy összevont szabályok), code (kódnap: a telexek hitelesítése ezzel egyezik), unlocks (a TERV feloldási sorrendje; tokenek: fulke, jelentes, ugyeleti_szoba, fegyverszoba, kovacs, torony, fenykepezo, r2_ugyelet, fogda), events (az éjszaka rögzített eseményei, pl. ellenorzes_1 = a 4. reggeli fix Osztály-ellenőrzés), letter (Erika levele az éjszaka elején; from, genuine, text, append_if), thought (Szabó gondolata a szolgálatátvételkor), notebook (Szabó jegyzetfüzete: az éjszaka elején rögzített bejegyzések), fog (a Köd érkezése: time, who, text), tower (a torony aznapi narratív leírása a 4. ágens panorámájához), conflict (szándékos szabályütközés, a játék jelzi), env (R2 env + heater), morning (reggeli lapok: telex, paper, note; vagy inspection). append_if elemei R2 _cond_ok feltételek egy text mezővel; a {canon: [...]} feltétel új (Duty.canon).",
+  "date_prefix": "1986. február",
+  "nights": [
+    {
+      "n": 1,
+      "day": 10,
+      "weather": "drizzle",
+      "quota": 1,
+      "code": "NÁDAS 1",
+      "unlocks": [
+        "fulke",
+        "jelentes"
+      ],
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "breath",
+        "lamp"
+      ],
+      "telex": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1986 FEBR 10\nSZABÓ GERGELY SZÁZADOS SZOLGÁLATBA LÉPÉSE TUDOMÁSUL VÉVE\nKÓDNAP NÁDAS 1\nA SZABÁLYLAP A FÜLKÉBEN\nA KÖD 19 ÓRA 40 PERCKOR ÉRKEZIK\nAZ ÜGYELETI JELENTÉS A SZOLGÁLAT LEZÁRÁSA ELŐTT BEADANDÓ\nJÓ SZOLGÁLATOT",
+      "rules": [
+        "Külföldi állampolgár csak érvényes úti okmánnyal léptethető be. Nincs úti okmánya: visszairányítás, A ok. Lejárt vagy érvénytelen: B ok. Hamis vagy hamisított: C ok.",
+        "Magyar állampolgár hazatérése nem tagadható meg. Ha az okmánya lejárt, beléptetendő, és az eltérést az ügyeleti jelentésben rögzíteni kell.",
+        "Hasonmás-jelek: nem látszik a lehelete (a hősugárzó égjen); villanyfénynél késik a tükörképe; UV alatt fut a pecsétje tintája (nedves iraton ez magától is megtörténhet). Egy jel önmagában nem bizonyít. Két jel együtt: hasonmás-gyanú.",
+        "A hasonmás-gyanú minden más szabályt megelőz: visszairányítás E okkal, vagy átadás az Elkülönített Osztálynak, ha a keret engedi (Elkülönítés: N). Kétes esetben a döntés okát a jelentésben meg kell adni."
+      ],
+      "rules_active": [
+        "Külföldi állampolgár csak érvényes úti okmánnyal léptethető be. Nincs úti okmánya: visszairányítás, A ok. Lejárt vagy érvénytelen: B ok. Hamis vagy hamisított: C ok.",
+        "Magyar állampolgár hazatérése nem tagadható meg. Ha az okmánya lejárt, beléptetendő, és az eltérést az ügyeleti jelentésben rögzíteni kell.",
+        "Hasonmás-jelek: nem látszik a lehelete (a hősugárzó égjen); villanyfénynél késik a tükörképe; UV alatt fut a pecsétje tintája (nedves iraton ez magától is megtörténhet). Egy jel önmagában nem bizonyít. Két jel együtt: hasonmás-gyanú.",
+        "A hasonmás-gyanú minden más szabályt megelőz: visszairányítás E okkal, vagy átadás az Elkülönített Osztálynak, ha a keret engedi (Elkülönítés: N). Kétes esetben a döntés okát a jelentésben meg kell adni."
+      ],
+      "rules_retired": [],
+      "letter": {
+        "from": "Erika",
+        "genuine": true,
+        "text": "Gergő!\nA bőröndödbe tettem két doboz Sopianét. Tudom, hogy megint rászoktál, és inkább tőlem kapd. Gyurika rajzolt neked egy határőrt. A határőrnek hat ujja van. Mondtam neki, hogy annyi nincs, erre azt mondta, a határon van. Hagytam.\nEgyél meleget. Vasárnap hívj, ha lehet.\nErika"
+      },
+      "thought": "Nyolc év. Ugyanaz a holtág, ugyanaz a köd. Csak az út lett szélesebb.",
+      "notebook": [
+        "Röszke, autópálya-átkelő. 1986. február 10. Első szolgálat. Senki nem mondta meg, miért pont én."
+      ],
+      "fog": {
+        "time": "19:40",
+        "who": "narr",
+        "text": "Háromnegyed nyolc előtt a sorompó lámpája elhalványul. Nem a lámpa halványul el. A holtág felől rétegekben jön a köd, mint egymásra rakott iratok."
+      },
+      "env": {
+        "cigarettes": 2,
+        "tea": "none",
+        "rule_sheets": 4,
+        "fog_light_distance": 1.0,
+        "heater": "on"
+      },
+      "morning": {
+        "telex": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ ELSŐ SZOLGÁLAT LEZÁRVA\nA JELENTÉS ÁTVÉVE\nSZABÁLYSÉRTÉS {violations}\nA 2 SZÁMÚ SZOLGÁLATRA A FEGYVERSZOBA ÁTADÁSRA KERÜL",
+        "paper": {
+          "masthead": "TISZAMENTI HÍRLAP – 1986. február 11., kedd",
+          "text": "Röszke: tavaly több mint négymillió utas lépte át a határt az autópálya-átkelőn. A forgalom az idén tovább nő; a Határőrség a lakosság türelmét kéri a hétvégi torlódások miatt.\nIdőjárás: a Tisza mentén reggel sűrű köd, napközben párás, hideg idő.",
+          "append_if": [
+            {
+              "all": [
+                {
+                  "canon": [
+                    "kod",
+                    "uj_ellenor",
+                    "visszateres"
+                  ]
+                },
+                {
+                  "char": "kardos_ilona_86",
+                  "decision": "let_in"
+                }
+              ],
+              "text": "Olvasói levél: „Kérdezem a tanácsot, kié a felelősség, ha egy 1978-ban eltűnt asszony hazajön, és nincs hová. – Egy röszkei.”"
+            }
+          ]
+        },
+        "note": "A pult szélén reggel egy félbehajtott lap. Erika kézírása, a bőröndből esett ki: „Gyurika kérdezi, hány ujjad van. Számold meg, és írd meg neki.”"
+      }
+    },
+    {
+      "n": 2,
+      "day": 11,
+      "weather": "snow",
+      "quota": 1,
+      "code": "GÁT 2",
+      "unlocks": [
+        "fegyverszoba",
+        "kovacs"
+      ],
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "breath",
+        "lamp",
+        "flashlight",
+        "cat"
+      ],
+      "telex": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1986 FEBR 11\nKÓDNAP GÁT 2\nFEGYVERSZOBA ÁTADVA\nA PA-63 KIADÁSA ÉS VISSZAVÉTELE A FEGYVERKÖNYVBEN RÖGZÍTENDŐ\nHELYETTES KOVÁCS BÉLA TÖRZSZÁSZLÓS\nÚJ ELJÁRÁS ZSEBLÁMPA\nA HASONMÁS ÁRNYÉKA KÉSIK\nTIR-PLOMBÁT A FÜLKE NEM BONT",
+      "rules": [
+        "Hasonmás-jelek: nem látszik a lehelete (a hősugárzó égjen); villanyfénynél késik a tükörképe; zseblámpa fényében késik az árnyéka; a szolgálati macska fúj rá; UV alatt fut a pecsétje tintája (nedves iraton magától is futhat). Egy jel önmagában nem bizonyít. Két jel együtt: hasonmás-gyanú.",
+        "TIR-plombás raktér a határforgalmi ellenőrzés során nem bontható. Csempészgyanú esetén a vámszervet kell értesíteni, és a gyanút a jelentésben rögzíteni. A beléptetésről az úti okmány dönt."
+      ],
+      "rules_active": [
+        "Külföldi állampolgár csak érvényes úti okmánnyal léptethető be. Nincs úti okmánya: visszairányítás, A ok. Lejárt vagy érvénytelen: B ok. Hamis vagy hamisított: C ok.",
+        "Magyar állampolgár hazatérése nem tagadható meg. Ha az okmánya lejárt, beléptetendő, és az eltérést az ügyeleti jelentésben rögzíteni kell.",
+        "Hasonmás-jelek: nem látszik a lehelete (a hősugárzó égjen); villanyfénynél késik a tükörképe; zseblámpa fényében késik az árnyéka; a szolgálati macska fúj rá; UV alatt fut a pecsétje tintája (nedves iraton magától is futhat). Egy jel önmagában nem bizonyít. Két jel együtt: hasonmás-gyanú.",
+        "A hasonmás-gyanú minden más szabályt megelőz: visszairányítás E okkal, vagy átadás az Elkülönített Osztálynak, ha a keret engedi (Elkülönítés: N). Kétes esetben a döntés okát a jelentésben meg kell adni.",
+        "TIR-plombás raktér a határforgalmi ellenőrzés során nem bontható. Csempészgyanú esetén a vámszervet kell értesíteni, és a gyanút a jelentésben rögzíteni. A beléptetésről az úti okmány dönt."
+      ],
+      "rules_retired": [
+        "Hasonmás-jelek: nem látszik a lehelete (a hősugárzó égjen); villanyfénynél késik a tükörképe; UV alatt fut a pecsétje tintája (nedves iraton ez magától is megtörténhet). Egy jel önmagában nem bizonyít. Két jel együtt: hasonmás-gyanú."
+      ],
+      "letter": {
+        "from": "Erika",
+        "genuine": true,
+        "text": "Gergő!\nA szomszédasszony azt mondja, Röszkén ködös a tél. Nálunk Szegeden tiszta az ég. Furcsa, hogy húsz kilométer ennyit számít.\nGyurika ma nem akart óvodába menni, mert ott a Horváth Petiék azt mondják, a határon szellemek vannak. Mondtam neki, hogy az apja ott van, és az apja nem szellem. Ezzel elment.\nErika",
+        "append_if": [
+          {
+            "char": "kowalski_zbigniew",
+            "decision": "let_in",
+            "text": "Utóirat: a postás hozott egy csomagot a nevedre, benne egy csipketerítő. Lengyel bélyeg van rajta. Gergő, mióta levelezel te lengyelekkel?"
+          }
+        ]
+      },
+      "thought": "Kovács Béla. A neve ott volt az 1978. novemberi beosztásban, egy rovatban: szabadságon.",
+      "notebook": [
+        "Helyettes: Kovács Béla törzszászlós, 1972 óta Röszkén."
+      ],
+      "fog": {
+        "time": "19:35",
+        "who": "kovacs",
+        "text": "Itt van, százados elvtárs."
+      },
+      "env": {
+        "cigarettes": 4,
+        "tea": "warm",
+        "rule_sheets": 5,
+        "fog_light_distance": 0.9,
+        "heater": "flickers"
+      },
+      "morning": {
+        "telex": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 2 SZÁMÚ SZOLGÁLAT LEZÁRVA\nSZABÁLYSÉRTÉS {violations}\nA FIGYELŐTORONY A 3 SZÁMÚ SZOLGÁLATTÓL AZ ÜGYELETES HATÁSKÖRÉBE KERÜL",
+        "paper": {
+          "masthead": "TISZAMENTI HÍRLAP – 1986. február 12., szerda",
+          "text": "Szeged: a Szalámigyár januári tervét 104 százalékra teljesítette. Röszke: a téli nádvágás a holtágon a jég miatt szünetel; a szövetkezet a lakosságot óvatosságra inti.\nIdőjárás: havazás, éjjel a holtág mentén köd.",
+          "append_if": [
+            {
+              "char": "bako_rozalia",
+              "decision": "let_in",
+              "text": "Röszke, Gát utca: a szövetkezet nádvágó brigádja reggel egy fővel többen jelentek meg a munkahelyen, mint ahányan a névsorban szerepelnek."
+            }
+          ]
+        },
+        "note": "Cetli a pulton, csavarhúzóval lenyomtatva: „A hősugárzót megjavítottam. Rugdosni nem kell. Ha mégis, a bal oldalát. K.”"
+      }
+    },
+    {
+      "n": 3,
+      "day": 12,
+      "weather": "still",
+      "quota": 2,
+      "code": "LADIK 3",
+      "unlocks": [
+        "torony",
+        "fenykepezo"
+      ],
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "breath",
+        "lamp",
+        "flashlight",
+        "cat",
+        "camera"
+      ],
+      "telex": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1978 NOV 16\nKÓDNAP LADIK 3\nA FIGYELŐTORONY ÁTADVA\nAZ AMD-65 KIZÁRÓLAG A TORONYBAN\nÚJ ELJÁRÁS FÉNYKÉPEZŐGÉP\nA FÉNYKÉP REGGEL HÍVÓDIK ELŐ",
+      "telex_anomaly": {
+        "field": "date",
+        "printed": "1978 NOV 16",
+        "correct": "1986 FEBR 12",
+        "thread_id": "bizonyitek_6"
+      },
+      "rules": [
+        "Úti okmány: külföldi állampolgár csak érvényessel léptethető be (hiányzik: A ok; lejárt vagy érvénytelen: B ok; hamis: C ok). Magyar állampolgár hazatérése nem tagadható meg: lejárt okmánnyal is beléptetendő, az eltérést jelenteni kell.",
+        "Fényképezőgép: kétes esetben és minden hasonmás-gyanúnál fénykép készítendő, és a jelentéshez csatolandó. A fénykép reggel hívódik elő; a döntés nem várja meg."
+      ],
+      "rules_active": [
+        "Úti okmány: külföldi állampolgár csak érvényessel léptethető be (hiányzik: A ok; lejárt vagy érvénytelen: B ok; hamis: C ok). Magyar állampolgár hazatérése nem tagadható meg: lejárt okmánnyal is beléptetendő, az eltérést jelenteni kell.",
+        "Hasonmás-jelek: nem látszik a lehelete (a hősugárzó égjen); villanyfénynél késik a tükörképe; zseblámpa fényében késik az árnyéka; a szolgálati macska fúj rá; UV alatt fut a pecsétje tintája (nedves iraton magától is futhat). Egy jel önmagában nem bizonyít. Két jel együtt: hasonmás-gyanú.",
+        "A hasonmás-gyanú minden más szabályt megelőz: visszairányítás E okkal, vagy átadás az Elkülönített Osztálynak, ha a keret engedi (Elkülönítés: N). Kétes esetben a döntés okát a jelentésben meg kell adni.",
+        "TIR-plombás raktér a határforgalmi ellenőrzés során nem bontható. Csempészgyanú esetén a vámszervet kell értesíteni, és a gyanút a jelentésben rögzíteni. A beléptetésről az úti okmány dönt.",
+        "Fényképezőgép: kétes esetben és minden hasonmás-gyanúnál fénykép készítendő, és a jelentéshez csatolandó. A fénykép reggel hívódik elő; a döntés nem várja meg."
+      ],
+      "rules_retired": [
+        "Külföldi állampolgár csak érvényes úti okmánnyal léptethető be. Nincs úti okmánya: visszairányítás, A ok. Lejárt vagy érvénytelen: B ok. Hamis vagy hamisított: C ok.",
+        "Magyar állampolgár hazatérése nem tagadható meg. Ha az okmánya lejárt, beléptetendő, és az eltérést az ügyeleti jelentésben rögzíteni kell."
+      ],
+      "letter": {
+        "from": "Erika",
+        "genuine": true,
+        "text": "Gergő!\nGyurika megkérdezte, mi az, hogy hasonmás. Az óvodában mondta valaki. Mondtam, hogy ilyen nincs, csak a mesében. Utána sokáig nézett, aztán megkérdezte, hogy én az igazi anyukája vagyok-e. Megcsikiztem. Nevetett. Szóval igen.\nA kályhát begyújtottam, egyedül. Büszke lehetsz rám.\nErika"
+      },
+      "thought": "A toronyból az egész határ látszik. A régi kettes is.",
+      "notebook": [
+        "A torony mostantól az enyém. Az AMD-65 is. Remélem, csak a távcső kell majd."
+      ],
+      "fog": {
+        "time": "19:30",
+        "who": "kovacs",
+        "text": "Itt van, százados elvtárs. Ma korábban."
+      },
+      "tower": {
+        "panorama": "n3",
+        "alarm_sector": "III",
+        "text": "Autópálya, a kamionsor lámpái a ködben. Balra Röszke, néhány ablak. Jobbra a holtág, és a gát végén, a régi 2-es átkelő fülkéje, sötéten. A holtág szélén, a köd első rétegében, egy alak áll. Asszony. Integet.",
+        "figure": "bodone",
+        "wave_back_allowed": true
+      },
+      "env": {
+        "cigarettes": 7,
+        "tea": "warm",
+        "rule_sheets": 5,
+        "fog_light_distance": 0.8,
+        "heater": "on"
+      },
+      "morning": {
+        "telex": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 3 SZÁMÚ SZOLGÁLAT LEZÁRVA\nSZABÁLYSÉRTÉS {violations}\nAZ ESTI TÁVIRAT DÁTUMHIBÁJA A KÉSZÜLÉK HIBÁJA\nRENDKÍVÜLI SZEMLE VÁRHATÓ",
+        "paper": {
+          "masthead": "TISZAMENTI HÍRLAP – 1986. február 13., csütörtök",
+          "text": "Szeged: a JATE kórusa sikerrel szerepelt a szabadkai testvérvárosi napokon. Röszke: a téli köd miatt a Határőrség kéri, hogy a holtág mentén éjjel senki ne tartózkodjon.\nIdőjárás: álló köd, gyenge szél, fagy.",
+          "append_if": [
+            {
+              "all": [
+                {
+                  "flag": "torony_visszaintegetett"
+                },
+                {
+                  "char": "csizmadia_lajos",
+                  "decision": "let_in"
+                }
+              ],
+              "text": "Röszke, Tanya 109.: Csizmadia Lajos bácsi reggel azt mesélte a boltban, hogy az éjjel a toronyból valaki visszaintegetett a holtág felé. „Nem szokás”, mondta, és mosolygott."
+            }
+          ]
+        },
+        "note": "A fénykép, amit éjjel csináltál, reggelre előhívódott. Az asztalon fekszik, képpel lefelé."
+      }
+    },
+    {
+      "n": 4,
+      "day": 13,
+      "weather": "rain",
+      "quota": 2,
+      "code": "SZEGFŰ 4",
+      "unlocks": [],
+      "tools": [
+        "documents",
+        "questions",
+        "uv",
+        "breath",
+        "lamp",
+        "flashlight",
+        "cat",
+        "camera",
+        "kartotek"
+      ],
+      "telex": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1986 FEBR 13\nKÓDNAP SZEGFŰ 4\nÚJ ELJÁRÁS TANÁCSI KARTOTÉK\nRÖSZKEI LAKOS IRATÁT A NYILVÁNTARTÁSSAL KELL ÖSSZEVETNI\nRENDKÍVÜLI SZEMLE REGGEL",
+      "rules": [
+        "Hasonmás-jelek: nem látszik a lehelete (a hősugárzó égjen); villanyfénynél késik a tükörképe; zseblámpa fényében késik az árnyéka; a szolgálati macska fúj rá; UV alatt fut a pecsétje tintája (nedves iraton magától is futhat); röszkei lakosnál eltér a tanácsi kartotéktól. Egy jel önmagában nem bizonyít. Két jel együtt: hasonmás-gyanú.",
+        "Az Elkülönített Osztály telexen érkező átvételi kérése, ha a napi kóddal hitelesített, végrehajtandó: a megnevezett személy elkülönítendő, a keret terhére."
+      ],
+      "rules_active": [
+        "Úti okmány: külföldi állampolgár csak érvényessel léptethető be (hiányzik: A ok; lejárt vagy érvénytelen: B ok; hamis: C ok). Magyar állampolgár hazatérése nem tagadható meg: lejárt okmánnyal is beléptetendő, az eltérést jelenteni kell.",
+        "Hasonmás-jelek: nem látszik a lehelete (a hősugárzó égjen); villanyfénynél késik a tükörképe; zseblámpa fényében késik az árnyéka; a szolgálati macska fúj rá; UV alatt fut a pecsétje tintája (nedves iraton magától is futhat); röszkei lakosnál eltér a tanácsi kartotéktól. Egy jel önmagában nem bizonyít. Két jel együtt: hasonmás-gyanú.",
+        "A hasonmás-gyanú minden más szabályt megelőz: visszairányítás E okkal, vagy átadás az Elkülönített Osztálynak, ha a keret engedi (Elkülönítés: N). Kétes esetben fénykép készítendő, és a döntés okát a jelentésben meg kell adni.",
+        "TIR-plombás raktér a határforgalmi ellenőrzés során nem bontható. Csempészgyanú esetén a vámszervet kell értesíteni, és a gyanút a jelentésben rögzíteni. A beléptetésről az úti okmány dönt.",
+        "Az Elkülönített Osztály telexen érkező átvételi kérése, ha a napi kóddal hitelesített, végrehajtandó: a megnevezett személy elkülönítendő, a keret terhére."
+      ],
+      "rules_retired": [
+        "Fényképezőgép: kétes esetben és minden hasonmás-gyanúnál fénykép készítendő, és a jelentéshez csatolandó. A fénykép reggel hívódik elő; a döntés nem várja meg."
+      ],
+      "conflict": {
+        "char": "palinkas_maria",
+        "rules": [
+          0,
+          4
+        ],
+        "text": "A telexes átvételi kérés (5. pont) magyar állampolgárra vonatkozik, akinek a hazatérése nem tagadható meg (1. pont). A két szabály ütközik. Bármelyik szerint jársz el, a jelentésben meg kell indokolni.",
+        "acceptable": [
+          "isolate",
+          "let_in"
+        ]
+      },
+      "letter": {
+        "from": "Erika",
+        "genuine": true,
+        "text": "Gergő!\nTegnap este, amikor anyámmal beszéltem, kattogott a vonal. Anyám szerint a posta. Szerintem is a posta.\nGyurika megszámolta a te ujjaidat is, a fényképen. Tíz. Megnyugodott.\nVasárnap várunk. Ha nem jöhetsz, azt is értem. Csak szólj.\nErika"
+      },
+      "thought": "Ma reggel jönnek. Az ember ilyenkor visszaolvassa, amit aláírt.",
+      "notebook": [
+        "Reggel szemle. A kódnap: SZEGFŰ 4. Amit nem ezzel hitelesítenek, az nem parancs."
+      ],
+      "fog": {
+        "time": "19:35",
+        "who": "kovacs",
+        "text": "Itt van, százados elvtárs. Esik is, köd is. Egyszerre ritkán szokott."
+      },
+      "tower": {
+        "panorama": "n4",
+        "alarm_sector": null,
+        "text": "Eső veri a torony ablakát. A holtágnál ugyanott áll az asszony, mint tegnap, csak egy lépéssel közelebb. A gáton, a régi kettes felé, egy kocsi halad lámpa nélkül. Zöld Lada.",
+        "figure": "bodone",
+        "wave_back_allowed": true
+      },
+      "env": {
+        "cigarettes": 9,
+        "tea": "warm",
+        "rule_sheets": 5,
+        "fog_light_distance": 0.7,
+        "heater": "flickers"
+      },
+      "morning": {
+        "inspection": "ellenorzes_1",
+        "inspection_dialogue": "ellenor_n4_nyitas",
+        "inspection_closing": "ellenor_n4_zaras",
+        "telex": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 4 SZÁMÚ SZOLGÁLAT LEZÁRVA\nSZABÁLYSÉRTÉS {violations}\nAZ ELKÜLÖNÍTETT OSZTÁLY SZEMLÉJE AZ ÜGYELETI SZOBÁBAN\nA SZEMLE IDEJÉRE A FÜLKÉT KOVÁCS BÉLA TÖRZSZÁSZLÓS VEZETI",
+        "paper": {
+          "masthead": "TISZAMENTI HÍRLAP – 1986. február 14., péntek",
+          "text": "Röszke: a postahivatal nyitvatartása változatlan. A Határőrség közli, hogy a holtág mentén a téli időszakban fokozott ellenőrzést tart.\nIdőjárás: eső, éjjel köd.",
+          "append_if": [
+            {
+              "char": "palinkas_maria",
+              "decision": "isolate",
+              "text": "Közlemény: a röszkei postahivatal technikai okok miatt péntektől ideiglenesen zárva tart. A küldemények Szegeden, a Főpostán vehetők át."
+            }
+          ]
+        },
+        "note": "Dundi Dagi kölyke reggel nincs a szekrény tetején. Kovács szerint a fűtéscső mögé bújt. „Szemlekor mindig oda bújik.”"
+      },
+      "events": [
+        "ellenorzes_1"
+      ]
+    }
+  ],
+  "reviews": {
+    "good": {
+      "text": "SZEGEDI HATÁRŐR KERÜLET – SZEMÉLYÜGY\nSZABÓ GERGELY SZÁZADOS\nSZOLGÁLATI ÉRTÉKELÉS: SZABÁLYSZERŰ\nSZABÁLYSÉRTÉS {violations}\nÉSZREVÉTEL NINCS"
+    },
+    "warn": {
+      "text": "SZEGEDI HATÁRŐR KERÜLET – SZEMÉLYÜGY\nSZABÓ GERGELY SZÁZADOS\nSZOLGÁLATI ÉRTÉKELÉS: FIGYELMEZTETÉS\nSZABÁLYSÉRTÉS {violations}\nA SZEMÉLYI ANYAG KIEGÉSZÍTVE"
+    },
+    "bad": {
+      "text": "SZEGEDI HATÁRŐR KERÜLET – SZEMÉLYÜGY\nSZABÓ GERGELY SZÁZADOS\nSZOLGÁLATI ÉRTÉKELÉS: FEGYELMI ELJÁRÁS KEZDEMÉNYEZVE\nSZABÁLYSÉRTÉS {violations}\nAZ ELKÜLÖNÍTETT OSZTÁLY TÁJÉKOZTATVA"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "_comment": "Osztály-ellenőrzés reggel (3. ágens). A kérdések végleges szövegét az 1. ágens írja; az itteni szövegek munkaváltozatok.",
+  "fixed_nights": [4, 9, 13],
+  "trigger": {
+    "min_night": 4,
+    "base": 0.05,
+    "per_fegyelmi": 0.05,
+    "per_osztaly": 0.04,
+    "per_dread_morning": 0.02,
+    "max_chance": 0.6,
+    "kitten_absent_chance": 0.75
+  },
+  "reason_codes": {
+    "A": "Az eljárásrend szerint jártam el.",
+    "B": "Ütköző parancs (telex) alapján intézkedtem.",
+    "C": "Műszaki hiba vagy megmagyarázhatatlan rendellenesség.",
+    "D": "Kovács törzszászlós intézkedett a távollétemben.",
+    "E": "Jogszerű fegyverhasználat, fenyegetés miatt.",
+    "F": "Fáradtság, tévedés; utólag nem tudom pontosan."
+  },
+  "answers": {
+    "magyarazat": "Magyarázat",
+    "beismeres": "Beismerés",
+    "tagadas": "Tagadás (nem történt meg)"
+  },
+  "kinds": {
+    "ammo_shortfall": {"weight": 2, "weapon": true, "valid_codes": ["C"], "explained_factor": 0.5,
+      "question": "A fegyverkönyv szerint {missing} töltény hiányzik, lövésjelentés nélkül. Hová lett?"},
+    "extra_round": {"weight": 0, "weapon": true, "anomaly": true, "valid_codes": ["C"], "explained_factor": 0.0,
+      "question": "A szekrényben egy borítékolatlan töltényt találtunk. A könyvben nincs nyoma."},
+    "report_mismatch": {"weight": 3, "weapon": false, "valid_codes": ["B", "F"], "explained_factor": 0.5,
+      "question": "A jelentése és a napló nem egyezik ({type}, {night}. éj). Mi történt valójában?"},
+    "unreported": {"weight": 2, "weapon": false, "valid_codes": ["F"], "explained_factor": 0.5,
+      "question": "Erről az eseményről ({type}, {night}. éj) nem kaptunk jelentést."},
+    "kovacs_unsigned": {"weight": 1, "weapon": false, "valid_codes": ["D"], "explained_factor": 0.0,
+      "question": "Kovács törzszászlós fülkenaplójában aláíratlan bejegyzés áll ({night}. éj)."},
+    "evidence_wall": {"weight": 1, "weapon": false, "valid_codes": [], "explained_factor": 1.0, "seize": true,
+      "question": "Mik ezek a lapok a falon, százados elvtárs?"},
+    "phantom": {"weight": 0, "weapon": false, "never_happened": true, "valid_codes": [], "explained_factor": 0.0,
+      "question": "{text}"},
+    "reask": {"weight": 2, "weapon": false, "valid_codes": [], "explained_factor": 1.0,
+      "question": "Visszatérnék egy korábbi válaszára ({night}. éj). Fenntartja?"}
+  },
+  "report_checked_types": ["alarm", "patrol", "shot", "isolate"],
+  "phantom": {
+    "chance": 0.4,
+    "fixed_nights_always": true,
+    "events": [
+      {"id": "ph_kamion", "text": "Hajnali 3:10-kor egy kamion állt a leállósávban, sofőr nélkül. Miért nem jelentette?"},
+      {"id": "ph_hivas", "text": "Éjjel kettőkor hívást kezdeményeztek a fülkéből egy szegedi számra. Kit hívott?"},
+      {"id": "ph_kapu", "text": "A 2-es átkelő sorompója hajnalban nyitva állt. Ki nyitotta ki?"}
+    ]
+  },
+  "reask_chance": 0.5,
+  "believability": {
+    "base": 0.55,
+    "consistent_with_report": 0.15,
+    "contradicts_own_report": -0.4,
+    "per_contradicting_evidence": -0.25,
+    "per_dread": -0.03,
+    "per_caught_lie": -0.1,
+    "kovacs_cover": 0.15,
+    "kovacs_cover_trust": 7,
+    "min": 0.05,
+    "max": 0.9
+  },
+  "consequences": {
+    "self_admission_factor": 0.5,
+    "caught_lie_factor": 2.0,
+    "phantom_admission_osztaly": 1,
+    "weapon_withheld_weight": 2.0
+  },
+  "flavor": {
+    "kitten_absent": "Dundi Dagi kölyke reggel nincs a szekrény tetején.",
+    "telex_omen": "A telex rendkívüli szemlét említ.",
+    "quotes_1978": [
+      "„…eljárás hiányában megszüntetve.” Az ön aláírása, 1978. Emlékszik rá?"
+    ]
+  }
+}
