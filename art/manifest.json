@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 30,
-  "missing": 11,
+  "ok": 31,
+  "missing": 10,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -536,10 +536,20 @@
    "aspect": "3:2",
    "bg": "key",
    "group": "torony",
-   "status": "missing",
-   "size": null,
-   "region": null,
-   "issues": []
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
+   "region": [
+    0,
+    80,
+    1536,
+    864
+   ],
+   "issues": [],
+   "sha1": "6c4e6075235dc7fca598105a7d224a6b32383145",
+   "imported": "2026-12-03"
   },
   "torony_alap_kozep": {
    "id": "C11",
