@@ -99,6 +99,13 @@ CHARS = {
            "meleg nevetőráncok, széles, könnyed vigyor; kifakult farmerdzseki báránybunda gallérral kockás "
            "flanelling fölött, egy szál cigaretta a füle mögé tűzve, a mellzsebéből egy magnókazetta kandikál ki",
     ),
+    "bodone": dict(
+        name="Bodóné (Ferike anyja, 1977 óta a Ködben)",
+        en="Mrs Bodó, a village woman in her thirties from the 1970s Hungarian countryside: a dark headscarf, a "
+           "long dark wool coat over a work apron, rubber boots",
+        hu="Bodóné, harmincas éveiben járó falusi asszony az 1970-es évek magyar vidékéről: sötét fejkendő, "
+           "hosszú sötét gyapjúkabát munkaköpeny fölött, gumicsizma",
+    ),
     "dezso": dict(
         name="Dezső (Fokos 2511, az idősebb)",
         en="Dezső, the older half of the border guard patrol 'Fokos 2511': mid-forties, heavy-set, slow and calm, "
@@ -141,6 +148,35 @@ def _i(id, title, use, file, dest, aspect, bg, en, hu, char=None, attach=(), edg
 
 
 R2 = "az R2-portré"
+
+# Torony panoráma-állapotok panelenként (bal: autópálya, közép: falu, jobb: holtág és a 2-es átkelő).
+# Alakok soha nincsenek rajta: Bodóné és a többiek külön sprite-ként kerülnek rá (tower.gd).
+PANO_STATE = {
+    "alap": {
+        "bal": ("Normal night traffic: a few trucks waiting, the canopy brightly lit.",
+                "Szokásos éjszakai forgalom: néhány várakozó kamion, az előtető fényesen kivilágítva."),
+        "kozep": ("Scattered lit windows in the village.", "A faluban néhány ablak világít."),
+        "jobb": ("The reeds still, the water black, the old booth dark.",
+                 "A nádas mozdulatlan, a víz fekete, a régi fülke sötét."),
+    },
+    "tiszta": {
+        "bal": ("A clear, quiet night: the motorway almost deserted, one lone truck.",
+                "Tiszta, csendes éjszaka: az autópálya szinte néptelen, egyetlen kamion."),
+        "kozep": ("A clear, quiet night: the village dark and asleep, stars above the spire.",
+                  "Tiszta, csendes éjszaka: a falu sötét és alszik, csillagok a templomtorony fölött."),
+        "jobb": ("A clear, quiet night: the oxbow empty and calm, starlight on the water.",
+                 "Tiszta, csendes éjszaka: a holtág üres és nyugodt, csillagfény a vízen."),
+    },
+    "eszkalalt": {
+        "bal": ("A TIR truck stands on the hard shoulder with its lights on, its cab door open and no driver.",
+                "Egy TIR-kamion áll a leállósávban égő lámpákkal, nyitott fülkeajtóval, sofőr nélkül."),
+        "kozep": ("Every single window in the village is lit at once, in the middle of the night.",
+                  "A faluban az éjszaka közepén egyszerre ég minden egyes ablak."),
+        "jobb": ("A single light burns inside the abandoned old booth that should be dark.",
+                 "Az elhagyott régi fülkében, ahol sötétnek kellene lennie, egyetlen lámpa ég."),
+    },
+}
+
 ITEMS = [
     # --- A: referencialapok ------------------------------------------------------------------
     _i("A01", "Szabó keze – referencialap", "A kéz minden első személyű képének referenciája.",
@@ -346,6 +382,14 @@ ITEMS = [
        "Teljes alak, elölnézet, tökéletesen mozdulatlanul, egyenesen áll, az írótáblát a mellkasához tartja. "
        "Az arc csak árnyék. Hideg, szürke reggeli fény balról egy ablakból, nátriumfény nélkül.",
        char="ellenor", attach=["ellenor_lap.png (A08)"]),
+    _i("B17", "Bodóné – az integető alak (távoli)", "Őrtorony: a holtágnál álló alak; a torony éjjelente máshová teszi.",
+       "bodone_alak.png", "char", "2:3", "transparent",
+       "Seen from far away at night, full figure: she stands perfectly still and upright, her right arm half "
+       "raised as if waving or calling someone. Almost a silhouette, faintly rim-lit in sodium orange from "
+       "behind; her face is not readable at this distance. Standing on nothing.",
+       "Messziről nézve éjjel, teljes alak: tökéletesen mozdulatlanul, egyenesen áll, jobb karját félig "
+       "felemeli, mintha integetne vagy hívna valakit. Szinte sziluett, hátulról halvány nátriumnarancs "
+       "peremfény; az arca ekkora távolságból nem olvasható. Nem áll semmin.", char="bodone"),
 
     # --- C: hátterek – parallax-rétegek, köd nélkül --------------------------------------------
     _i("C01", "Fülke – L0: kint (autópálya-átkelő)", "A fülke ablakán át látszó külső tér; mögötte és előtte a Köd-rétegek.",
@@ -449,24 +493,17 @@ ITEMS = [
        f"A torony panorámája ({state_use}); a Köd-szint választja ki az állapotot. "
        f"A három panel egymás mellé kerül, kb. 15% átfedéssel.",
        f"torony_{state}_{panel}.png", "torony", "3:2", "scene",
-       f"Night view from a watchtower over the flat border landscape near Röszke, {panel_en}. {state_en} "
-       f"Same horizon height across all panels; leave about 15% overlap at the side edges for joining.",
-       f"Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, {panel_hu_desc}. {state_hu_desc} "
+       f"Night view from a watchtower over the flat border landscape near Röszke, {panel_en}. "
+       f"{PANO_STATE[state][panel][0]} No people or figures anywhere in the image (the game places them "
+       f"separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.",
+       f"Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, {panel_hu_desc}. "
+       f"{PANO_STATE[state][panel][1]} Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). "
        f"A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.",
        attach=attach, crop=None)
-    for si, (state, state_hu, state_use, state_en, state_hu_desc) in enumerate([
-        ("alap", "alap", "3. éj, a megnyitás", "A single small figure stands motionless at the edge of the oxbow "
-         "reeds, one arm half raised as if waving. Scattered lit windows in the village.",
-         "A holtág nádasának szélén egyetlen kis alak áll mozdulatlanul, egyik karját félig felemeli, "
-         "mintha integetne. A faluban néhány ablak világít."),
-        ("tiszta", "tiszta", "deszkaláció, jó döntések után", "A clear, quiet night: the village is dark and "
-         "asleep, the oxbow is empty, the motorway almost deserted.",
-         "Tiszta, csendes éjszaka: a falu sötét és alszik, a holtág üres, az autópálya szinte néptelen."),
-        ("eszkalalt", "eszkalált", "eszkaláció, magas Köd-szint", "Two small figures stand at the edge of the "
-         "oxbow reeds; a TIR truck stands on the hard shoulder with its lights on and no driver; every window "
-         "in the village is lit at once.",
-         "A holtág nádasának szélén két kis alak áll; egy TIR-kamion áll a leállósávban égő lámpákkal, sofőr "
-         "nélkül; a faluban egyszerre ég minden ablak."),
+    for si, (state, state_hu, state_use) in enumerate([
+        ("alap", "alap", "3. éj, a megnyitás"),
+        ("tiszta", "tiszta", "deszkaláció, jó döntések után"),
+        ("eszkalalt", "eszkalált", "eszkaláció, magas Köd-szint"),
     ])
     for pi, (panel, panel_hu, panel_en, panel_hu_desc, attach) in enumerate([
         ("bal", "bal panel", "left panel: the E5 motorway and the border crossing canopy with its sodium lamps "
@@ -546,9 +583,14 @@ def format_en(it: dict) -> str:
     if it["crop"] == "16:9":
         lines.append("Composition: the image will be cropped to 16:9 from the centre, so keep everything "
                      "important out of the top and bottom 8%.")
-    if it["attach"]:
-        lines.append("Match the attached reference image(s) exactly: same face, build, clothing, props, colours "
-                     "and painting style.")
+    # A „same face” megfogalmazást a ChatGPT valódi ember másolásának veheti és elutasítja.
+    if it["attach"] and it["dest"] in ("ref", "hands", "char"):
+        lines.append("This is an original fictional character from my own video game; the attached image is a "
+                     "character sheet I generated earlier. Keep the same character design as the attached sheet: "
+                     "same costume, props, hairstyle, colours and painting style.")
+    elif it["attach"]:
+        lines.append("Keep the same location, viewpoint, horizon, lighting and painting style as the attached "
+                     "image.")
     return " ".join(lines)
 
 
@@ -580,9 +622,12 @@ def format_hu(it: dict) -> str:
                      "Ember csak akkor, ha a leírás kéri.")
     if it["crop"] == "16:9":
         lines.append("Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba.")
-    if it["attach"]:
-        lines.append("Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek "
-                     "és festésmód.")
+    if it["attach"] and it["dest"] in ("ref", "hands", "char"):
+        lines.append("Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált "
+                     "karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, "
+                     "frizura, színek és festésmód.")
+    elif it["attach"]:
+        lines.append("Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.")
     return " ".join(lines)
 
 

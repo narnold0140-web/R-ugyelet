@@ -4,7 +4,7 @@
  "act": 1,
  "counts": {
   "ok": 24,
-  "missing": 19,
+  "missing": 20,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -392,6 +392,17 @@
    "issues": [],
    "sha1": "f2912382425c7fee5f8b0d2e96cba1fd81e55b9e",
    "imported": "2026-12-03"
+  },
+  "bodone_alak": {
+   "id": "B17",
+   "path": "res://art/rp/characters/bodone_alak.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
   },
   "fulke_l0_kint": {
    "id": "C01",

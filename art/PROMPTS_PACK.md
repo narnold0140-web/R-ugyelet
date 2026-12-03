@@ -4,7 +4,7 @@
 
 **Menet:** blokkonként bemásolod a promptot (angol VAGY magyar, mindkettő teljes) a ChatGPT-be, csatolod a megadott referenciát, a képet **pontosan a megadott fájlnéven** az `art/inbox/` mappába mented, majd: `python tools/import_art.py`. Az import a helyére teszi, ellenőrzi (arány, levágott szél, sakktábla-hamis átlátszóság), és frissíti az `art/manifest.json`-t. Amíg egy kép hiányzik, a játék helyőrzőt mutat.
 
-Összesen **43 kép**: A: 8, B: 16, C: 19.
+Összesen **44 kép**: A: 8, B: 17, C: 19.
 
 ## Áttekintő
 
@@ -34,6 +34,7 @@
 | B13 | `fokos_dezso.png` | `art/rp/characters/` | 1:1 | scene |
 | B14 | `fokos_peter.png` | `art/rp/characters/` | 1:1 | scene |
 | B15 | `ellenor.png` | `art/rp/characters/` | 2:3 | transparent |
+| B17 | `bodone_alak.png` | `art/rp/characters/` | 2:3 | transparent |
 | C01 | `fulke_l0_kint.png` | `art/rp/env/fulke/` | 3:2 | scene |
 | C02 | `fulke_l1_belso.png` | `art/rp/env/fulke/` | 3:2 | key |
 | C03 | `fulke_l2_pult.png` | `art/rp/env/fulke/` | 3:2 | transparent |
@@ -139,7 +140,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Expression sheet of the same man: five head-and-shoulders studies in a row, same lighting: (1) dry, deadpan, one eyebrow slightly raised; (2) tired, eyes half closed, shoulders sunk; (3) angry but contained, jaw set, looking straight ahead; (4) laughing, a rare open laugh, eyes creased; (5) grieving, looking down, very still.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Reference sheet on a plain, flat, neutral mid-grey background, every view lit identically by the same sodium-orange key light from the upper left and a cold green-grey fill. No text labels, no numbers, no grid lines. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Reference sheet on a plain, flat, neutral mid-grey background, every view lit identically by the same sodium-orange key light from the upper left and a cold green-grey fill. No text labels, no numbers, no grid lines. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -151,7 +152,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Arckifejezés-lap ugyanarról a férfiról: öt fej-váll tanulmány egy sorban, azonos fénnyel: (1) száraz, rezzenéstelen, egyik szemöldöke kissé felhúzva; (2) fáradt, félig lehunyt szem, beesett váll; (3) dühös, de visszafogott, összeszorított állkapocs, egyenesen előre néz; (4) nevet, ritka, nyílt nevetés, ráncba szaladt szem; (5) gyászol, lefelé néz, egészen mozdulatlan.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Referencialap sima, egyszínű, semleges középszürke háttéren; minden nézetet ugyanaz a balról felülről jövő nátriumnarancs fő fény és hideg zöldesszürke derítés világít meg. Nincs felirat, szám, rácsvonal. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Referencialap sima, egyszínű, semleges középszürke háttéren; minden nézetet ugyanaz a balról felülről jövő nátriumnarancs fő fény és hideg zöldesszürke derítés világít meg. Nincs felirat, szám, rácsvonal. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### A04 · Kardos Ilona – karakterlap
@@ -171,7 +172,7 @@ Subject: Ilona Kardos, a stern village schoolteacher who looks exactly as she di
 
 Character sheet of the same woman: on the left full body front view and three-quarter view; on the right three head-and-shoulders expressions: a polite, slightly frozen smile; stern and impatient; a blank stare held a moment too long.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Reference sheet on a plain, flat, neutral mid-grey background, every view lit identically by the same sodium-orange key light from the upper left and a cold green-grey fill. No text labels, no numbers, no grid lines. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Reference sheet on a plain, flat, neutral mid-grey background, every view lit identically by the same sodium-orange key light from the upper left and a cold green-grey fill. No text labels, no numbers, no grid lines. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -183,7 +184,7 @@ Szereplő: Kardos Ilona, szigorú falusi tanítónő, aki pontosan úgy néz ki,
 
 Karakterlap ugyanarról a nőről: balra teljes alak elölnézetben és félprofilban; jobbra három fej-váll arckifejezés: udvarias, kissé megfagyott mosoly; szigorú, türelmetlen; egy pillanattal túl hosszan kitartott üres tekintet.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Referencialap sima, egyszínű, semleges középszürke háttéren; minden nézetet ugyanaz a balról felülről jövő nátriumnarancs fő fény és hideg zöldesszürke derítés világít meg. Nincs felirat, szám, rácsvonal. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Referencialap sima, egyszínű, semleges középszürke háttéren; minden nézetet ugyanaz a balról felülről jövő nátriumnarancs fő fény és hideg zöldesszürke derítés világít meg. Nincs felirat, szám, rácsvonal. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### A05 · Mirko – karakterlap
@@ -299,7 +300,7 @@ Subject: the Inspector of the Isolated Department: a tall, perfectly still figur
 
 Character sheet of the same figure: full body front view and three-quarter view, plus three head studies from slightly different angles (front, three-quarter, low angle). In every view the face is only shadow: it never resolves into features, whatever the angle.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Reference sheet on a plain, flat, neutral mid-grey background, every view lit identically by the same sodium-orange key light from the upper left and a cold green-grey fill. No text labels, no numbers, no grid lines. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Reference sheet on a plain, flat, neutral mid-grey background, every view lit identically by the same sodium-orange key light from the upper left and a cold green-grey fill. No text labels, no numbers, no grid lines. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -311,7 +312,7 @@ Szereplő: az Elkülönített Osztály ellenőre: magas, tökéletesen mozdulatl
 
 Karakterlap ugyanarról az alakról: teljes alak elölnézetben és félprofilban, plusz három fejtanulmány kissé eltérő szögből (elöl, félprofil, alulról). Minden nézetben az arc csak árnyék: semmilyen szögből nem áll össze vonásokká.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Referencialap sima, egyszínű, semleges középszürke háttéren; minden nézetet ugyanaz a balról felülről jövő nátriumnarancs fő fény és hideg zöldesszürke derítés világít meg. Nincs felirat, szám, rácsvonal. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Referencialap sima, egyszínű, semleges középszürke háttéren; minden nézetet ugyanaz a balról felülről jövő nátriumnarancs fő fény és hideg zöldesszürke derítés világít meg. Nincs felirat, szám, rácsvonal. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ## B) Szereplők a játékba
@@ -335,7 +336,7 @@ Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer i
 
 First-person view looking down: both hands resting on an unseen desk edge, entering the image from the bottom, relaxed, slightly cold. Warm desk-lamp light from the upper left, cold green bounce from below.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -347,7 +348,7 @@ Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó mag
 
 Első személyű nézet lefelé: a két kéz egy nem látszó asztal szélén pihen, a kép aljáról nyúlik be, lazán, kissé fázósan. Meleg asztali lámpafény balról felülről, hideg zöldes derítés alulról.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B02 · Szabó keze – toll
@@ -367,7 +368,7 @@ Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer i
 
 First-person view: the right hand holding a plain dark ballpoint pen as if about to sign, the left hand flat holding down an unseen sheet; both enter from the bottom edge. Warm desk-lamp light from the upper left.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -379,7 +380,7 @@ Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó mag
 
 Első személyű nézet: a jobb kéz egyszerű sötét golyóstollat tart, mintha épp aláírna, a bal kéz laposan leszorít egy nem látszó lapot; mindkettő a kép aljáról nyúlik be. Meleg asztali lámpafény balról felülről.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B03 · Szabó keze – cigaretta
@@ -399,7 +400,7 @@ Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer i
 
 First-person view: the right hand holding a lit filterless cigarette between index and middle finger, a thin thread of smoke rising, the left hand resting; both enter from the bottom edge. Cold night light with a small warm glow from the ember.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -411,7 +412,7 @@ Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó mag
 
 Első személyű nézet: a jobb kéz mutató- és középujja között égő, filter nélküli cigaretta, vékony füstszál száll fel belőle, a bal kéz pihen; mindkettő a kép aljáról nyúlik be. Hideg éjszakai fény, a parázs kis meleg fényével.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B04 · Szabó keze – pecsét
@@ -431,7 +432,7 @@ Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer i
 
 First-person view: the right hand gripping the turned wooden handle of an office rubber stamp, held upright just above an unseen paper, the rubber face pointing down and not visible; the left hand steadying the paper. Both enter from the bottom edge. Warm desk-lamp light from the upper left.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -443,7 +444,7 @@ Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó mag
 
 Első személyű nézet: a jobb kéz egy hivatali gumibélyegző esztergált fa nyelét markolja, függőlegesen egy nem látszó papír fölött tartja, a gumilap lefelé néz, nem látszik; a bal kéz a papírt tartja. Mindkettő a kép aljáról nyúlik be. Meleg asztali lámpafény balról felülről.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B05 · Szabó keze – pisztoly
@@ -463,7 +464,7 @@ Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer i
 
 First-person view: both hands holding a Hungarian PA-63 semi-automatic pistol (compact, aluminium frame, black grips) pointing up and to the side at a safe angle, finger straight along the frame, off the trigger; the empty magazine is out and held in the left hand. Both enter from the bottom edge. Restrained, procedural, no drama. Cold fluorescent light.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -475,7 +476,7 @@ Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó mag
 
 Első személyű nézet: a két kéz egy magyar PA-63 félautomata pisztolyt tart (kompakt, alumínium tok, fekete markolat), felfelé és oldalra, biztonságos szögben, a mutatóujj kinyújtva a tokon, nem a ravaszon; az üres tár kivéve, a bal kézben. Mindkettő a kép aljáról nyúlik be. Visszafogott, eljárásszerű, nincs dráma. Hideg neonfény.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B16 · Szabó keze – fegyverkönyv
@@ -495,7 +496,7 @@ Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer i
 
 First-person view of an armory counter, like a quiet still life: an unloaded, holstered service pistol in a brown leather holster lies flat on the counter next to an open weapons logbook and a few loose cartridges standing upright in a row. The right hand signs the logbook with a plain dark ballpoint pen, the left hand rests flat beside the book. The hands do not touch the pistol. Both hands enter from the bottom edge. Restrained, procedural, bureaucratic. Cold fluorescent light.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -507,7 +508,7 @@ Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó mag
 
 Első személyű nézet egy fegyverszobai pultra, mint egy csendes csendélet: egy üres, bőrtokba tett szolgálati pisztoly fekszik laposan a pulton egy nyitott fegyverkönyv mellett, előtte néhány töltény állva, sorban. A jobb kéz egy egyszerű sötét golyóstollal aláírja a fegyverkönyvet, a bal kéz laposan pihen a könyv mellett. A kezek nem érnek a pisztolyhoz. Mindkét kéz a kép aljáról nyúlik be. Visszafogott, eljárásszerű, hivatali. Hideg neonfény.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B06 · Kovács – száraz
@@ -527,7 +528,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, three-quarter view, dry deadpan expression, one eyebrow slightly raised, turning the red-handled screwdriver in his fingers. Lit like the booth: sodium orange from the upper left, cold green-grey fill.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -539,7 +540,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, félprofil, száraz, rezzenéstelen arc, egyik szemöldöke kissé felhúzva, a piros nyelű csavarhúzót forgatja az ujjai között. Fény, mint a fülkében: nátriumnarancs balról felülről, hideg zöldesszürke derítés.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B07 · Kovács – fáradt
@@ -559,7 +560,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, front view, tired: eyes half closed, shoulders sunk, holding a chipped enamel tea mug in both hands. Same lighting as the booth.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -571,7 +572,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, elölnézet, fáradt: félig lehunyt szem, beesett váll, két kézben csorba zománcos teásbögre. A fülke fénye.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B08 · Kovács – dühös
@@ -591,7 +592,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, front view, angry but contained: jaw set, looking straight at the viewer, the screwdriver gripped still in one fist. Same lighting as the booth.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -603,7 +604,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, elölnézet, dühös, de visszafogott: összeszorított állkapocs, egyenesen a nézőre néz, a csavarhúzó mozdulatlanul az öklében. A fülke fénye.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B09 · Kovács – nevet
@@ -623,7 +624,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, three-quarter view, laughing: a rare, open laugh, eyes creased, head tilted back a little. Same lighting as the booth.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -635,7 +636,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, félprofil, nevet: ritka, nyílt nevetés, ráncba szaladt szem, a fej kissé hátrabillen. A fülke fénye.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B10 · Kovács – gyászol
@@ -655,7 +656,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, three-quarter view, grieving: looking down, very still, the screwdriver lying forgotten in his open palm. Same lighting as the booth, a little darker.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -667,7 +668,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, félprofil, gyászol: lefelé néz, egészen mozdulatlan, a csavarhúzó elfeledve fekszik a nyitott tenyerében. A fülke fénye, kissé sötétebben.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B11 · Kardos Ilona (átkelő, 1. éj)
@@ -687,7 +688,7 @@ Subject: Ilona Kardos, a stern village schoolteacher who looks exactly as she di
 
 Waist-up portrait, front view, standing at a border booth window at night, holding her papers out with both hands, a polite, slightly frozen smile. No breath vapour is visible in the cold air. Sodium orange light from the upper left, cold green-grey fill.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -699,7 +700,7 @@ Szereplő: Kardos Ilona, szigorú falusi tanítónő, aki pontosan úgy néz ki,
 
 Derékig érő portré, elölnézet, éjszaka egy határfülke ablakánál áll, két kézzel nyújtja az iratait, udvarias, kissé megfagyott mosoly. A hideg levegőben nem látszik a lehelete. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B12 · Mirko (átkelő, 2. éjtől)
@@ -719,7 +720,7 @@ Subject: Mirko, a cheerful Yugoslav long-haul truck driver around forty: thick d
 
 Waist-up portrait, three-quarter view, leaning toward a border booth window at night with an innocent grin, papers in one hand, visible breath vapour in the cold. Sodium orange light from the upper left, cold green-grey fill.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -731,7 +732,7 @@ Szereplő: Mirko, jókedvű jugoszláv kamionsofőr, negyven körül: sűrű, s�
 
 Derékig érő portré, félprofil, éjszaka a határfülke ablakához hajol ártatlan vigyorral, egyik kezében az iratok, a hidegben látszik a lehelete. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B13 · Fokos 2511 – Dezső (rádiós keret)
@@ -751,7 +752,7 @@ Subject: Dezső, the older half of the border guard patrol 'Fokos 2511': mid-for
 
 Head-and-shoulders portrait inside the dark cab of a UAZ patrol jeep at night, holding a radio handset to his mouth, calm, mid-sentence. Only the green glow of the radio set and a little sodium light through the wet windscreen.
 
-Format: square, aspect ratio 1:1 (1024x1024). Full-bleed scene painted to every edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: square, aspect ratio 1:1 (1024x1024). Full-bleed scene painted to every edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -763,7 +764,7 @@ Szereplő: Dezső, a „Fokos 2511” határőr-járőr idősebb fele: negyvenes
 
 Fej-váll portré egy UAZ járőrterepjáró sötét fülkéjében, éjjel, a rádió kézibeszélőjét a szájához tartja, nyugodt, épp beszél. Csak a rádió zöldes fénye és egy kevés nátriumfény a vizes szélvédőn át.
 
-Formátum: négyzet, 1:1 képarány (1024×1024). Teljes jelenet, minden szélig kifestve. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: négyzet, 1:1 képarány (1024×1024). Teljes jelenet, minden szélig kifestve. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B14 · Fokos 2511 – Péter (rádiós keret)
@@ -783,7 +784,7 @@ Subject: Péter, the younger half of the border guard patrol 'Fokos 2511': mid-t
 
 Head-and-shoulders portrait inside the dark cab of a UAZ patrol jeep at night, in the passenger seat, leaning toward the radio and talking fast with a raised finger. Only the green glow of the radio set and a little sodium light through the wet windscreen.
 
-Format: square, aspect ratio 1:1 (1024x1024). Full-bleed scene painted to every edge. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: square, aspect ratio 1:1 (1024x1024). Full-bleed scene painted to every edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -795,7 +796,7 @@ Szereplő: Péter, a „Fokos 2511” határőr-járőr fiatalabb fele: húszas 
 
 Fej-váll portré egy UAZ járőrterepjáró sötét fülkéjében, éjjel, az anyósülésen, a rádió felé hajol és hadar, felemelt mutatóujjal. Csak a rádió zöldes fénye és egy kevés nátriumfény a vizes szélvédőn át.
 
-Formátum: négyzet, 1:1 képarány (1024×1024). Teljes jelenet, minden szélig kifestve. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: négyzet, 1:1 képarány (1024×1024). Teljes jelenet, minden szélig kifestve. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B15 · Az Osztály-ellenőr (4. reggel)
@@ -815,7 +816,7 @@ Subject: the Inspector of the Isolated Department: a tall, perfectly still figur
 
 Full-length figure, front view, standing perfectly still and upright, clipboard held against the chest. The face is only shadow. Cold grey morning light from a window on the left, no sodium light.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -827,7 +828,39 @@ Szereplő: az Elkülönített Osztály ellenőre: magas, tökéletesen mozdulatl
 
 Teljes alak, elölnézet, tökéletesen mozdulatlanul, egyenesen áll, az írótáblát a mellkasához tartja. Az arc csak árnyék. Hideg, szürke reggeli fény balról egy ablakból, nátriumfény nélkül.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
+```
+
+### B17 · Bodóné – az integető alak (távoli)
+
+- **Cél / hely a játékban:** Őrtorony: a holtágnál álló alak; a torony éjjelente máshová teszi.
+- **Fájlnév:** `bodone_alak.png` → `art/rp/characters/bodone_alak.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: Mrs Bodó, a village woman in her thirties from the 1970s Hungarian countryside: a dark headscarf, a long dark wool coat over a work apron, rubber boots.
+
+Seen from far away at night, full figure: she stands perfectly still and upright, her right arm half raised as if waving or calling someone. Almost a silhouette, faintly rim-lit in sodium orange from behind; her face is not readable at this distance. Standing on nothing.
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: Bodóné, harmincas éveiben járó falusi asszony az 1970-es évek magyar vidékéről: sötét fejkendő, hosszú sötét gyapjúkabát munkaköpeny fölött, gumicsizma.
+
+Messziről nézve éjjel, teljes alak: tökéletesen mozdulatlanul, egyenesen áll, jobb karját félig felemeli, mintha integetne vagy hívna valakit. Szinte sziluett, hátulról halvány nátriumnarancs peremfény; az arca ekkora távolságból nem olvasható. Nem áll semmin.
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki.
 ```
 
 ## C) Hátterek – parallax-rétegek, KÖD NÉLKÜL
@@ -877,7 +910,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 First-person view from the officer's chair inside a small 1980s border control booth at night: one large window straight ahead in the middle of the wall, a sliding document hatch under it, walls with pinned circulars and a wall calendar (no readable text), a black bakelite telephone, a small electric heater, a metal filing tray. Lit by a single desk lamp and the orange spill from outside.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Fill every window-glass area with a perfectly flat, pure chroma green (#00FF00): no reflections, no raindrops, no frame shadow on it. Everything else is fully painted to the edges. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Fill every window-glass area with a perfectly flat, pure chroma green (#00FF00): no reflections, no raindrops, no frame shadow on it. Everything else is fully painted to the edges. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -887,7 +920,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Első személyű nézet a tiszti székből egy kis, 1980-as évekbeli határellenőrző fülke belsejében, éjjel: egy nagy ablak szemben, a fal közepén, alatta tolóablakos iratnyílás, a falakon kitűzött körlevelek és falinaptár (olvasható szöveg nélkül), fekete bakelit telefon, kis elektromos hősugárzó, fém iratpolc. Egyetlen asztali lámpa és a kintről beömlő narancs fény világítja.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Minden ablaküveg-felület legyen tökéletesen egyszínű, tiszta zöld (#00FF00): tükröződés, esőcsepp, keretárnyék nélkül. Minden más a szélekig ki van festve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Minden ablaküveg-felület legyen tökéletesen egyszínű, tiszta zöld (#00FF00): tükröződés, esőcsepp, keretárnyék nélkül. Minden más a szélekig ki van festve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C03 · Fülke – L2: pult (előtér)
@@ -905,7 +938,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Foreground element only: the front edge of a worn wooden document counter seen from the seated officer, running across the full width of the bottom third, with an ink pad, a wooden rubber stamp lying on its side, a pencil and a ceramic ashtray. Everything above the counter is empty.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -915,7 +948,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Csak előtér-elem: egy kopott fa iratpult első széle, az ülő tiszt szemszögéből, a kép alsó harmadában teljes szélességben, rajta bélyegzőpárna, egy oldalára fektetett fa bélyegző, ceruza és kerámia hamutál. A pult fölött minden üres.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C04 · Ügyeleti szoba – L0: kint
@@ -961,7 +994,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Interior of a small 1980s border guard duty room at night, seen from behind the duty desk: a telex machine with paper tape on a stand to the left, a large military radio set with dials to the right, a wall map of sectors with pins, a window in the back wall with three potted pepper plants on the sill, a wall clock (no readable numbers), a coat rack with a greatcoat. Lit by a green-shaded desk lamp and a cold fluorescent tube.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Fill every window-glass area with a perfectly flat, pure chroma green (#00FF00): no reflections, no raindrops, no frame shadow on it. Everything else is fully painted to the edges. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Fill every window-glass area with a perfectly flat, pure chroma green (#00FF00): no reflections, no raindrops, no frame shadow on it. Everything else is fully painted to the edges. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -971,7 +1004,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Egy kis, 1980-as évekbeli határőr ügyeleti szoba belseje éjjel, az ügyeleti asztal mögül: balra állványon telexgép papírszalaggal, jobbra nagy katonai rádió tárcsákkal, a falon szektortérkép tűkkel, a hátsó falon ablak, a párkányon három cserép paprikapalánta, falióra (olvasható számok nélkül), fogas egy köpennyel. Zöld ernyős asztali lámpa és egy hideg neoncső világítja.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Minden ablaküveg-felület legyen tökéletesen egyszínű, tiszta zöld (#00FF00): tükröződés, esőcsepp, keretárnyék nélkül. Minden más a szélekig ki van festve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Minden ablaküveg-felület legyen tökéletesen egyszínű, tiszta zöld (#00FF00): tükröződés, esőcsepp, keretárnyék nélkül. Minden más a szélekig ki van festve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C06 · Ügyeleti szoba – L2: asztal (előtér)
@@ -989,7 +1022,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Foreground element only: the near edge of a worn duty desk across the full width of the bottom third, with an open logbook, a stack of blank forms, an enamel tea mug, a ballpoint pen and a heavy black desk telephone at the right. Everything above the desk is empty.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -999,7 +1032,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Csak előtér-elem: egy kopott ügyeleti asztal közeli széle a kép alsó harmadában, teljes szélességben, rajta nyitott napló, üres űrlapok kötege, zománcos teásbögre, golyóstoll, jobbra nehéz fekete asztali telefon. Az asztal fölött minden üres.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C07 · Fegyverszoba – L0: szoba (szekrény zárva)
@@ -1045,7 +1078,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 The exact same armoury image, unchanged in every detail, except that the steel cabinet's double doors now stand open: inside, a row of PA-63 pistols in numbered slots and two AMD-65 rifles upright, cardboard ammunition boxes on a shelf. The kitten still sleeps on top.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -1055,7 +1088,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Pontosan ugyanaz a fegyverszoba-kép, minden részletében változatlanul, csak az acélszekrény kétszárnyú ajtaja most nyitva áll: bent egy sor PA-63 pisztoly számozott helyeken, két AMD-65 gépkarabély függőlegesen, a polcon kartondoboz lőszer. A kiscica továbbra is a tetején alszik.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C09 · Fegyverszoba – L2: pult (előtér)
@@ -1073,7 +1106,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Foreground element only: the near edge of a wooden issue counter across the full width of the bottom third, with an open, thick, cloth-bound weapons register, a small enamel tray with seven loose 9 mm cartridges, and an empty pistol magazine. Everything above the counter is empty.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the left, right and bottom edges only; keep a clear empty margin at every other edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -1083,7 +1116,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Csak előtér-elem: egy fa kiadópult közeli széle a kép alsó harmadában, teljes szélességben, rajta nyitott, vastag, vászonkötésű fegyverkönyv, kis zománctálca hét darab, szabadon fekvő 9 mm-es tölténnyel, és egy üres pisztolytár. A pult fölött minden üres.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak a bal, a jobb és az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C10 · Torony – L2: ablakkeret (előtér, kulcsolva)
@@ -1127,7 +1160,7 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Minden ablaküveg-felület legye
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Night view from a watchtower over the flat border landscape near Röszke, centre panel: flat winter fields, the rooftops and church spire of Röszke village. A single small figure stands motionless at the edge of the oxbow reeds, one arm half raised as if waving. Scattered lit windows in the village. Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
+Night view from a watchtower over the flat border landscape near Röszke, centre panel: flat winter fields, the rooftops and church spire of Röszke village. Scattered lit windows in the village. No people or figures anywhere in the image (the game places them separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
 
 Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described.
 ```
@@ -1137,7 +1170,7 @@ Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene pa
 ```text
 Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
 
-Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, középső panel: sík téli földek, Röszke falu háztetői és templomtornya. A holtág nádasának szélén egyetlen kis alak áll mozdulatlanul, egyik karját félig felemeli, mintha integetne. A faluban néhány ablak világít. A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
+Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, középső panel: sík téli földek, Röszke falu háztetői és templomtornya. A faluban néhány ablak világít. Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
 
 Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri.
 ```
@@ -1155,9 +1188,9 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig k
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Night view from a watchtower over the flat border landscape near Röszke, left panel: the E5 motorway and the border crossing canopy with its sodium lamps and a queue of trucks. A single small figure stands motionless at the edge of the oxbow reeds, one arm half raised as if waving. Scattered lit windows in the village. Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
+Night view from a watchtower over the flat border landscape near Röszke, left panel: the E5 motorway and the border crossing canopy with its sodium lamps and a queue of trucks. Normal night traffic: a few trucks waiting, the canopy brightly lit. No people or figures anywhere in the image (the game places them separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -1165,9 +1198,9 @@ Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene pa
 ```text
 Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
 
-Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, bal panel: az E5-ös autópálya és az átkelő előtetője nátriumlámpákkal, kamionsorral. A holtág nádasának szélén egyetlen kis alak áll mozdulatlanul, egyik karját félig felemeli, mintha integetne. A faluban néhány ablak világít. A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
+Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, bal panel: az E5-ös autópálya és az átkelő előtetője nátriumlámpákkal, kamionsorral. Szokásos éjszakai forgalom: néhány várakozó kamion, az előtető fényesen kivilágítva. Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C13 · Torony panoráma – alap, jobb panel
@@ -1183,9 +1216,9 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig k
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Night view from a watchtower over the flat border landscape near Röszke, right panel: the dark Tisza oxbow with reeds and, beyond it, the ruin of the abandoned old border crossing No. 2 (a small booth and a broken barrier). A single small figure stands motionless at the edge of the oxbow reeds, one arm half raised as if waving. Scattered lit windows in the village. Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
+Night view from a watchtower over the flat border landscape near Röszke, right panel: the dark Tisza oxbow with reeds and, beyond it, the ruin of the abandoned old border crossing No. 2 (a small booth and a broken barrier). The reeds still, the water black, the old booth dark. No people or figures anywhere in the image (the game places them separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -1193,9 +1226,9 @@ Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene pa
 ```text
 Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
 
-Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, jobb panel: a sötét tiszai holtág nádassal, mögötte az elhagyott régi 2-es átkelő romja (kis fülke és törött sorompó). A holtág nádasának szélén egyetlen kis alak áll mozdulatlanul, egyik karját félig felemeli, mintha integetne. A faluban néhány ablak világít. A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
+Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, jobb panel: a sötét tiszai holtág nádassal, mögötte az elhagyott régi 2-es átkelő romja (kis fülke és törött sorompó). A nádas mozdulatlan, a víz fekete, a régi fülke sötét. Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C14 · Torony panoráma – tiszta, középső panel
@@ -1211,9 +1244,9 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig k
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Night view from a watchtower over the flat border landscape near Röszke, centre panel: flat winter fields, the rooftops and church spire of Röszke village. A clear, quiet night: the village is dark and asleep, the oxbow is empty, the motorway almost deserted. Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
+Night view from a watchtower over the flat border landscape near Röszke, centre panel: flat winter fields, the rooftops and church spire of Röszke village. A clear, quiet night: the village dark and asleep, stars above the spire. No people or figures anywhere in the image (the game places them separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -1221,9 +1254,9 @@ Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene pa
 ```text
 Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
 
-Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, középső panel: sík téli földek, Röszke falu háztetői és templomtornya. Tiszta, csendes éjszaka: a falu sötét és alszik, a holtág üres, az autópálya szinte néptelen. A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
+Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, középső panel: sík téli földek, Röszke falu háztetői és templomtornya. Tiszta, csendes éjszaka: a falu sötét és alszik, csillagok a templomtorony fölött. Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C15 · Torony panoráma – tiszta, bal panel
@@ -1239,9 +1272,9 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig k
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Night view from a watchtower over the flat border landscape near Röszke, left panel: the E5 motorway and the border crossing canopy with its sodium lamps and a queue of trucks. A clear, quiet night: the village is dark and asleep, the oxbow is empty, the motorway almost deserted. Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
+Night view from a watchtower over the flat border landscape near Röszke, left panel: the E5 motorway and the border crossing canopy with its sodium lamps and a queue of trucks. A clear, quiet night: the motorway almost deserted, one lone truck. No people or figures anywhere in the image (the game places them separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -1249,9 +1282,9 @@ Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene pa
 ```text
 Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
 
-Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, bal panel: az E5-ös autópálya és az átkelő előtetője nátriumlámpákkal, kamionsorral. Tiszta, csendes éjszaka: a falu sötét és alszik, a holtág üres, az autópálya szinte néptelen. A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
+Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, bal panel: az E5-ös autópálya és az átkelő előtetője nátriumlámpákkal, kamionsorral. Tiszta, csendes éjszaka: az autópálya szinte néptelen, egyetlen kamion. Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C16 · Torony panoráma – tiszta, jobb panel
@@ -1267,9 +1300,9 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig k
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Night view from a watchtower over the flat border landscape near Röszke, right panel: the dark Tisza oxbow with reeds and, beyond it, the ruin of the abandoned old border crossing No. 2 (a small booth and a broken barrier). A clear, quiet night: the village is dark and asleep, the oxbow is empty, the motorway almost deserted. Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
+Night view from a watchtower over the flat border landscape near Röszke, right panel: the dark Tisza oxbow with reeds and, beyond it, the ruin of the abandoned old border crossing No. 2 (a small booth and a broken barrier). A clear, quiet night: the oxbow empty and calm, starlight on the water. No people or figures anywhere in the image (the game places them separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -1277,9 +1310,9 @@ Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene pa
 ```text
 Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
 
-Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, jobb panel: a sötét tiszai holtág nádassal, mögötte az elhagyott régi 2-es átkelő romja (kis fülke és törött sorompó). Tiszta, csendes éjszaka: a falu sötét és alszik, a holtág üres, az autópálya szinte néptelen. A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
+Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, jobb panel: a sötét tiszai holtág nádassal, mögötte az elhagyott régi 2-es átkelő romja (kis fülke és törött sorompó). Tiszta, csendes éjszaka: a holtág üres és nyugodt, csillagfény a vízen. Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C17 · Torony panoráma – eszkalált, középső panel
@@ -1295,9 +1328,9 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig k
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Night view from a watchtower over the flat border landscape near Röszke, centre panel: flat winter fields, the rooftops and church spire of Röszke village. Two small figures stand at the edge of the oxbow reeds; a TIR truck stands on the hard shoulder with its lights on and no driver; every window in the village is lit at once. Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
+Night view from a watchtower over the flat border landscape near Röszke, centre panel: flat winter fields, the rooftops and church spire of Röszke village. Every single window in the village is lit at once, in the middle of the night. No people or figures anywhere in the image (the game places them separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -1305,9 +1338,9 @@ Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene pa
 ```text
 Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
 
-Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, középső panel: sík téli földek, Röszke falu háztetői és templomtornya. A holtág nádasának szélén két kis alak áll; egy TIR-kamion áll a leállósávban égő lámpákkal, sofőr nélkül; a faluban egyszerre ég minden ablak. A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
+Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, középső panel: sík téli földek, Röszke falu háztetői és templomtornya. A faluban az éjszaka közepén egyszerre ég minden egyes ablak. Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C18 · Torony panoráma – eszkalált, bal panel
@@ -1323,9 +1356,9 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig k
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Night view from a watchtower over the flat border landscape near Röszke, left panel: the E5 motorway and the border crossing canopy with its sodium lamps and a queue of trucks. Two small figures stand at the edge of the oxbow reeds; a TIR truck stands on the hard shoulder with its lights on and no driver; every window in the village is lit at once. Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
+Night view from a watchtower over the flat border landscape near Röszke, left panel: the E5 motorway and the border crossing canopy with its sodium lamps and a queue of trucks. A TIR truck stands on the hard shoulder with its lights on, its cab door open and no driver. No people or figures anywhere in the image (the game places them separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -1333,9 +1366,9 @@ Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene pa
 ```text
 Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
 
-Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, bal panel: az E5-ös autópálya és az átkelő előtetője nátriumlámpákkal, kamionsorral. A holtág nádasának szélén két kis alak áll; egy TIR-kamion áll a leállósávban égő lámpákkal, sofőr nélkül; a faluban egyszerre ég minden ablak. A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
+Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, bal panel: az E5-ös autópálya és az átkelő előtetője nátriumlámpákkal, kamionsorral. Egy TIR-kamion áll a leállósávban égő lámpákkal, nyitott fülkeajtóval, sofőr nélkül. Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
 
 ### C19 · Torony panoráma – eszkalált, jobb panel
@@ -1351,9 +1384,9 @@ Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig k
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-Night view from a watchtower over the flat border landscape near Röszke, right panel: the dark Tisza oxbow with reeds and, beyond it, the ruin of the abandoned old border crossing No. 2 (a small booth and a broken barrier). Two small figures stand at the edge of the oxbow reeds; a TIR truck stands on the hard shoulder with its lights on and no driver; every window in the village is lit at once. Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
+Night view from a watchtower over the flat border landscape near Röszke, right panel: the dark Tisza oxbow with reeds and, beyond it, the ruin of the abandoned old border crossing No. 2 (a small booth and a broken barrier). A single light burns inside the abandoned old booth that should be dark. No people or figures anywhere in the image (the game places them separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.
 
-Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Match the attached reference image(s) exactly: same face, build, clothing, props, colours and painting style.
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Keep the same location, viewpoint, horizon, lighting and painting style as the attached image.
 ```
 
 **Prompt (HU):**
@@ -1361,7 +1394,7 @@ Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene pa
 ```text
 Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
 
-Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, jobb panel: a sötét tiszai holtág nádassal, mögötte az elhagyott régi 2-es átkelő romja (kis fülke és törött sorompó). A holtág nádasának szélén két kis alak áll; egy TIR-kamion áll a leállósávban égő lámpákkal, sofőr nélkül; a faluban egyszerre ég minden ablak. A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
+Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, jobb panel: a sötét tiszai holtág nádassal, mögötte az elhagyott régi 2-es átkelő romja (kis fülke és törött sorompó). Az elhagyott régi fülkében, ahol sötétnek kellene lennie, egyetlen lámpa ég. Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
 
-Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Pontosan kövesd a csatolt referenciaképe(ke)t: ugyanaz az arc, alkat, ruha, kellék, színek és festésmód.
+Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
 ```
