@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 39,
-  "missing": 2,
+  "ok": 40,
+  "missing": 1,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -685,10 +685,15 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "torony",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "39bcefcf13fb73c5e4eac3368793f3ad5f35eab9",
+   "imported": "2026-12-04"
   }
  }
 }
