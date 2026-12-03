@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 26,
-  "missing": 15,
+  "ok": 27,
+  "missing": 14,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -452,10 +452,20 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "ugyelet",
-   "status": "missing",
-   "size": null,
-   "region": null,
-   "issues": []
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
+   "region": [
+    0,
+    80,
+    1536,
+    864
+   ],
+   "issues": [],
+   "sha1": "a32354c782c9f08fc326a4a6375ffca3e2d45a7c",
+   "imported": "2026-12-03"
   },
   "ugyelet_l1_szoba": {
    "id": "C05",
