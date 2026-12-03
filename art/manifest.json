@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 34,
-  "missing": 7,
+  "ok": 35,
+  "missing": 6,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -605,10 +605,15 @@
    "aspect": "3:2",
    "bg": "scene",
    "group": "torony",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "cc78a8ddc5e357959093704a13f2a2991ef33578",
+   "imported": "2026-12-04"
   },
   "torony_tiszta_bal": {
    "id": "C15",
