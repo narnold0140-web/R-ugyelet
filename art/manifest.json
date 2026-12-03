@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 27,
-  "missing": 14,
+  "ok": 28,
+  "missing": 13,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -443,7 +443,7 @@
     864
    ],
    "issues": [],
-   "sha1": "e324918bec4201f1bf31144bc6c69be8092f73b6",
+   "sha1": "aa822627d0419daf6a6ecd4114e73811898e9a88",
    "imported": "2026-12-03"
   },
   "ugyelet_l0_kint": {
@@ -473,10 +473,20 @@
    "aspect": "3:2",
    "bg": "key",
    "group": "ugyelet",
-   "status": "missing",
-   "size": null,
-   "region": null,
-   "issues": []
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
+   "region": [
+    0,
+    80,
+    1536,
+    864
+   ],
+   "issues": [],
+   "sha1": "3c9e4ccda5be3df8dc1e2539600fc00f44bd99b8",
+   "imported": "2026-12-03"
   },
   "fegyver_l0_szoba": {
    "id": "C07",

@@ -317,16 +317,24 @@ def looks_like_fake_checker(img: Img) -> bool:
     return True
 
 
-def key_green(img: Img) -> Img:
-    """Tiszta zöld → átlátszó, lágy átmenettel; az átmeneti pixelekről leveszi a zöld szóródást."""
+def key_green(img: Img, strict: bool = False) -> Img:
+    """Tiszta zöld → átlátszó, lágy átmenettel; az átmeneti pixelekről leveszi a zöld szóródást.
+    strict: ablaküveghez – csak a szinte tiszta #00FF00 tűnik el, a zöld növény vagy tárgy az ablak előtt marad."""
     out = Img(img.w, img.h, bytearray(img.px))
     px = out.px
+    lo, hi, gmin = 30, 90, 90
     for i in range(0, len(px), 4):
         r, g, b = px[i], px[i + 1], px[i + 2]
-        gr = g - (r if r > b else b)
-        if gr <= 30 or g < 90:
+        if strict:  # távolság a tiszta #00FF00-tól: az üveg ~5, a zöld levél 50 fölött
+            d = max(255 - g, r, b)
+            if d < 45:
+                px[i + 3] = min(px[i + 3], 0 if d <= 20 else int(255 * (d - 20) / 25.0))
+                px[i + 1] = r if r > b else b
             continue
-        a = 0 if gr >= 90 else int(255 * (1.0 - (gr - 30) / 60.0))
+        gr = g - (r if r > b else b)
+        if gr <= lo or g < gmin:
+            continue
+        a = 0 if gr >= hi else int(255 * (1.0 - (gr - lo) / float(hi - lo)))
         px[i + 3] = min(px[i + 3], a)
         px[i + 1] = r if r > b else b  # despill
     _despill_fringe(out)
@@ -519,7 +527,7 @@ def process(src: str, it: dict, use_cutout: bool = True) -> dict:
             if green_fraction(img, border_only=False) < 0.005:
                 res["issues"].append("nincs tiszta zöld (#00FF00) ablakfelület – kérd újra a zöld ablaküveggel")
             else:
-                img = key_green(img)
+                img = key_green(img, strict=True)
                 if coverage(img) < 0.4:
                     res["issues"].append("a kulcsolás után a kép nagy része átlátszó – túl sok a zöld")
         else:  # transparent
@@ -778,6 +786,10 @@ def self_test() -> int:
         kf = key_green(fr)
         ok(kf.px[4 * 4 + 1] <= (170 + 60) // 2, "a hajszál zöld szegélye eltűnik")
         ok(kf.px[16 * 4 + 1] == 75, "a széltől távoli zöld ruha érintetlen marad")
+        # Ablaküveg (szigorú): a tiszta zöld üveg eltűnik, az előtte álló zöld levél megmarad.
+        win = Img(2, 1, bytearray([5, 253, 3, 255, 59, 208, 32, 255]))
+        kw = key_green(win, strict=True)
+        ok(kw.px[3] == 0 and kw.px[7] == 255, "ablak: az üveg átlátszó, a zöld levél tömör marad")
         ok(st["fulke_l1_belso"] == "ok", "zöld ablak kulcsolva")
         b = read_png(os.path.join(tmp, "art/rp/env/fulke/fulke_l1_belso.png"))
         ok(b.get(48, 25)[3] == 0 and b.get(2, 2)[3] == 255, "az ablak átlátszó, a fal tömör")
