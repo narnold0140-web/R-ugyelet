@@ -516,10 +516,13 @@ ITEMS = [
          "kamionsorral", ["torony_alap_kozep.png (C11; „folytasd balra”)"]),
         ("kozep", "középső panel", "centre panel: flat winter fields, the rooftops and church spire of Röszke "
          "village", "középső panel: sík téli földek, Röszke falu háztetői és templomtornya", []),
-        ("jobb", "jobb panel", "right panel: the dark Tisza oxbow with reeds and, beyond it, the ruin of the "
-         "abandoned old border crossing No. 2 (a small booth and a broken barrier)",
-         "jobb panel: a sötét tiszai holtág nádassal, mögötte az elhagyott régi 2-es átkelő romja (kis fülke "
-         "és törött sorompó)", ["torony_alap_kozep.png (C11; „folytasd jobbra”)"]),
+        ("jobb", "jobb panel", "right panel: the dark Tisza oxbow with reeds; on its near bank the ruin of the "
+         "abandoned old border crossing No. 2 (a small booth and a broken barrier), and behind the barrier an old "
+         "wooden bridge over the water whose middle span is missing, the two broken ends reaching toward each "
+         "other over black water",
+         "jobb panel: a sötét tiszai holtág nádassal; az innenső parton az elhagyott régi 2-es átkelő romja (kis "
+         "fülke és törött sorompó), a sorompó mögött régi fahíd a víz fölött, amelynek hiányzik a középső része, "
+         "a két törött vége a fekete víz fölött nyúlik egymás felé", ["torony_alap_kozep.png (C11; „folytasd jobbra”)"]),
     ])
 ]
 
