@@ -496,10 +496,12 @@ ITEMS = [
        f"A torony panorámája ({state_use}); a Köd-szint választja ki az állapotot. "
        f"A három panel egymás mellé kerül, kb. 15% átfedéssel.",
        f"torony_{state}_{panel}.png", "torony", "3:2", "scene",
-       f"Night view from a watchtower over the flat border landscape near Röszke, {panel_en}. "
+       f"Night view from a 15-metre-high border watchtower, looking slightly down over the flat border "
+       f"landscape near Röszke; the horizon line sits exactly one third from the top of the image, {panel_en}. "
        f"{PANO_STATE[state][panel][0]} No people or figures anywhere in the image (the game places them "
        f"separately). Same horizon height across all panels; leave about 15% overlap at the side edges for joining.",
-       f"Éjszakai kilátás egy őrtoronyból a Röszke melletti sík határvidékre, {panel_hu_desc}. "
+       f"Éjszakai kilátás egy 15 méter magas határőrtoronyból, enyhén lefelé nézve a Röszke melletti sík "
+       f"határvidékre; a horizont pontosan a kép felső harmadánál van, {panel_hu_desc}. "
        f"{PANO_STATE[state][panel][1]} Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). "
        f"A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.",
        attach=attach, crop=None)
