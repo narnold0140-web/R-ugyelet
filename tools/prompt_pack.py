@@ -45,6 +45,7 @@ DEST = {
     "ugyelet": "art/rp/env/ugyelet",
     "fegyver": "art/rp/env/fegyver",
     "torony": "art/rp/env/torony",
+    "ui": "art/rp/ui",
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -691,9 +692,28 @@ for _n, (_id, _title, _night, _len, _lhu, _pen, _phu) in enumerate(PASSERS, 1):
         "felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).",
         edges="b"))
 
+ITEMS.append(_i(
+    "E01", "Alkalmazásikon", "Főképernyő-ikon (iPhone, Android) és böngészőfül; a betöltéskor is ez látszik.",
+    "app_icon.png", "ui", "1:1", "scene",
+    "App icon artwork, square, full-bleed, a single bold image that still reads at 60 pixels: at night, a red-"
+    "and-white striped border barrier pole crosses the frame diagonally from lower left to upper right, lit from "
+    "above by one sodium-vapour street lamp that glows deep amber in the upper right; behind and below it, flat "
+    "horizontal bands of cold green-grey fog lie in layers, like stacked sheets of paper, swallowing the light. "
+    "Deep green-black night sky. Keep everything important inside the central 80% (the phone rounds the corners). "
+    "Simple, strong shapes and high contrast; no people, no vehicles, no buildings.",
+    "Alkalmazásikon, négyzetes, a széléig kifestve, egyetlen erős kép, ami 60 pixelen is olvasható: éjszaka egy "
+    "piros-fehér csíkos határsorompó rúdja átlósan keresztezi a képet balra lentről jobbra fel, felülről egyetlen "
+    "nátriumgőz-lámpa világítja meg, ami jobbra fent mély borostyánszínben izzik; mögötte és alatta hideg "
+    "zöldesszürke köd fekszik lapos, vízszintes rétegekben, mint egymásra rakott papírlapok, és elnyeli a fényt. "
+    "Mély zöldesfekete éjszakai ég. Minden lényeges a kép középső 80%-án belül legyen (a telefon lekerekíti a "
+    "sarkokat). Egyszerű, erős formák, nagy kontraszt; ember, jármű, épület nélkül."))
+
 SECTIONS_EXTRA = {"D": ("D) Átkelők portréi – I. felvonás",
                         "Egy kép szereplőnként, referencialap nélkül (egyszeri szereplők). Új beszélgetésben "
-                        "érdemes egy korábbi portrét (pl. `mirko.png`) csak stílusmintának csatolni.")}
+                        "érdemes egy korábbi portrét (pl. `mirko.png`) csak stílusmintának csatolni."),
+                  "E": ("E) Alkalmazás",
+                        "Az ikonból készül a főképernyő-ikon (iPhone: Megosztás → Főképernyőhöz adás) és a "
+                        "böngészőfül ikonja. Itt a köd a kép része (nem shader adja).")}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -736,7 +756,7 @@ def format_en(it: dict) -> str:
                      "edges.")
     else:
         lines.append("Full-bleed scene painted to every edge.")
-    if it["dest"] not in ("ref", "hands", "char"):
+    if it["dest"] not in ("ref", "hands", "char", "ui"):  # az ikonon a köd maga a motívum
         lines.append("Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No "
                      "people unless described.")
     if it["crop"] == "16:9":
@@ -779,7 +799,7 @@ def format_hu(it: dict) -> str:
                      "esőcsepp, keretárnyék nélkül. Minden más a szélekig ki van festve.")
     else:
         lines.append("Teljes jelenet, minden szélig kifestve.")
-    if it["dest"] not in ("ref", "hands", "char"):
+    if it["dest"] not in ("ref", "hands", "char", "ui"):
         lines.append("A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). "
                      "Ember csak akkor, ha a leírás kéri.")
     if it["crop"] == "16:9":

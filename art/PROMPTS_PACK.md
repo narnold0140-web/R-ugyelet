@@ -4,7 +4,7 @@
 
 **Menet:** blokkonként bemásolod a promptot (angol VAGY magyar, mindkettő teljes) a ChatGPT-be, csatolod a megadott referenciát, a képet **pontosan a megadott fájlnéven** az `art/inbox/` mappába mented, majd: `python tools/import_art.py`. Az import a helyére teszi, ellenőrzi (arány, levágott szél, sakktábla-hamis átlátszóság), és frissíti az `art/manifest.json`-t. Amíg egy kép hiányzik, a játék helyőrzőt mutat.
 
-Összesen **58 kép**: A: 8, B: 17, C: 16, D: 17.
+Összesen **59 kép**: A: 8, B: 17, C: 16, D: 17, E: 1.
 
 ## Áttekintő
 
@@ -68,6 +68,7 @@
 | D15 | `fazekas_zoltan.png` | `art/rp/characters/` | 2:3 | transparent |
 | D16 | `halmos_bela.png` | `art/rp/characters/` | 2:3 | transparent |
 | D17 | `bodnar_lajos.png` | `art/rp/characters/` | 2:3 | transparent |
+| E01 | `app_icon.png` | `art/rp/ui/` | 1:1 | scene |
 
 ## A) Karakter-referencialapok – ELŐSZÖR ezek
 
@@ -1807,4 +1808,36 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 Szereplő: 42 éves beszédes szabadkai apa, bajusz, barna bőrdzseki; mellette 10 éves lánya, Kati piros kötött sapkában, a dagadt arcához sálat szorít, 1986 február. Derékig érő portré, félprofil, mindketten a fülkeablaknál, az apa megállás nélkül beszél, a kislány nyomorúságos. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
 Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
+```
+
+## E) Alkalmazás
+
+Az ikonból készül a főképernyő-ikon (iPhone: Megosztás → Főképernyőhöz adás) és a böngészőfül ikonja. Itt a köd a kép része (nem shader adja).
+
+### E01 · Alkalmazásikon
+
+- **Cél / hely a játékban:** Főképernyő-ikon (iPhone, Android) és böngészőfül; a betöltéskor is ez látszik.
+- **Fájlnév:** `app_icon.png` → `art/rp/ui/app_icon.png`
+- **Méretarány:** 1:1 négyzet (1024×1024)
+- **Háttér:** teljes jelenet, a szélekig festve
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+App icon artwork, square, full-bleed, a single bold image that still reads at 60 pixels: at night, a red-and-white striped border barrier pole crosses the frame diagonally from lower left to upper right, lit from above by one sodium-vapour street lamp that glows deep amber in the upper right; behind and below it, flat horizontal bands of cold green-grey fog lie in layers, like stacked sheets of paper, swallowing the light. Deep green-black night sky. Keep everything important inside the central 80% (the phone rounds the corners). Simple, strong shapes and high contrast; no people, no vehicles, no buildings.
+
+Format: square, aspect ratio 1:1 (1024x1024). Full-bleed scene painted to every edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Alkalmazásikon, négyzetes, a széléig kifestve, egyetlen erős kép, ami 60 pixelen is olvasható: éjszaka egy piros-fehér csíkos határsorompó rúdja átlósan keresztezi a képet balra lentről jobbra fel, felülről egyetlen nátriumgőz-lámpa világítja meg, ami jobbra fent mély borostyánszínben izzik; mögötte és alatta hideg zöldesszürke köd fekszik lapos, vízszintes rétegekben, mint egymásra rakott papírlapok, és elnyeli a fényt. Mély zöldesfekete éjszakai ég. Minden lényeges a kép középső 80%-án belül legyen (a telefon lekerekíti a sarkokat). Egyszerű, erős formák, nagy kontraszt; ember, jármű, épület nélkül.
+
+Formátum: négyzet, 1:1 képarány (1024×1024). Teljes jelenet, minden szélig kifestve.
 ```
