@@ -319,11 +319,18 @@ static func submit_incident(incident: Dictionary, answers: Dictionary) -> Dictio
 ## Írógépes betű: a projektben még nincs írógép-font, ezért rendszer-monospace a helyőrző.
 static func typewriter_font() -> Font:
 	if _typewriter == null:
-		var sf := SystemFont.new()
+		var sf := SystemFont.new()  # tartalék, ha a beépített betű hiányozna
 		sf.font_names = PackedStringArray(["Courier Prime", "Courier New", "Courier", "Nimbus Mono PS",
 			"Liberation Mono", "DejaVu Sans Mono", "monospace"])
 		sf.fallbacks = [ThemeDB.fallback_font]
 		_typewriter = sf
+		# Special Elite (Apache 2.0, fonts/SpecialElite-LICENSE.txt): a játékkal együtt szállítva, így weben is
+		# írógépes; a magyar ékezetek (ő, ű) benne vannak
+		const SE := "res://fonts/SpecialElite-Regular.ttf"
+		if ResourceLoader.exists(SE):
+			var f: FontFile = load(SE)
+			f.fallbacks = [sf]
+			_typewriter = f
 	return _typewriter
 
 
@@ -344,6 +351,8 @@ func _make_theme() -> Theme:
 	t.default_font = typewriter_font()
 	t.default_font_size = 20
 	t.set_color("font_color", "Label", C_INK)
+	t.set_constant("outline_size", "Label", 0)  # papíron nincs körvonal (az ügyeleti szoba feliratai örökítenék)
+	t.set_constant("outline_size", "Button", 0)
 	var flat := StyleBoxFlat.new()
 	flat.bg_color = Color(C_PAPER.darkened(0.06))
 	flat.border_color = C_INK
