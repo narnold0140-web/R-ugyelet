@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 49,
-  "missing": 9,
+  "ok": 50,
+  "missing": 8,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -834,10 +834,15 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1024,
+    1536
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "a468ff2bb4d3a3cae918896a380e210defe9e6ac",
+   "imported": "2026-12-04"
   },
   "csizmadia_lajos": {
    "id": "D10",
