@@ -4,9 +4,12 @@ extends Control
 var booth: Booth
 var menu: Control
 var postfx: CanvasLayer
+## Rautópálya-mód (data/rp/ éjszakák, kánon-intró). A füstteszt kikapcsolja: az R2-motort teszteli.
+var rp := true
 
 
 func _ready() -> void:
+	GameState.set_rp_mode(rp)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = _make_theme()
 	postfx = CanvasLayer.new()
@@ -134,7 +137,9 @@ func _show_menu() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	if ResourceLoader.exists("res://art/env/outside.jpg"):
+	if ResourceLoader.exists("res://art/rp/env/fulke/fulke_l0_kint.png"):
+		bg.texture = load("res://art/rp/env/fulke/fulke_l0_kint.png")
+	elif ResourceLoader.exists("res://art/env/outside.jpg"):
 		bg.texture = load("res://art/env/outside.jpg")
 	bg.modulate = Color(0.55, 0.6, 0.6)
 	menu.add_child(bg)
@@ -151,13 +156,13 @@ func _show_menu() -> void:
 	box.add_theme_constant_override("separation", 16)
 	center.add_child(box)
 	var title := Label.new()
-	title.text = "R2"
+	title.text = "Rautópálya"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 150)
-	title.add_theme_color_override("font_color", Color(0.85, 0.15, 0.12))
+	title.add_theme_font_size_override("font_size", 110)
+	title.add_theme_color_override("font_color", Color(0.79, 0.51, 0.17))
 	box.add_child(title)
 	var sub := Label.new()
-	sub.text = tr("Hét éjszaka a 2-es átkelőn")
+	sub.text = tr("Ügyelet a röszkei autópálya-átkelőn, 1986")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 36)
 	box.add_child(sub)
@@ -296,5 +301,11 @@ func _start(is_new := false, resume := false) -> void:
 	booth.game_over.connect(func(_id): _show_menu())
 	booth.quit_to_menu.connect(_show_menu)
 	if is_new:
-		await booth.play_intro()
+		if GameState.rp_mode:  # 1978: a lezáró jelentés, benne a kánon-választás
+			var intro := CanonIntro.new()
+			add_child(intro)
+			Duty.canon = await intro.chosen
+			intro.queue_free()
+		else:
+			await booth.play_intro()
 	booth.start_night(resume)

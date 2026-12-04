@@ -637,6 +637,7 @@ func _run() -> void:
 
 	# --- Játék indítása ---
 	main = load("res://scenes/main.tscn").instantiate()
+	main.rp = false  # az R2-motor regressziós tesztje R2-adatokkal fut
 	add_child(main)
 	await _frames(3)
 	main._start(true)

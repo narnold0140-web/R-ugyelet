@@ -131,8 +131,21 @@ func _apply_language() -> void:
 	_load_data()
 
 
+## Rautópálya-mód: az éjszakák és az átkelők a data/rp/ mappából jönnek (a main kapcsolja be);
+## a tesztek és az R2-szimuláció R2-módban futnak.
+var rp_mode := false
+const RP_FILES := ["characters.json", "nights.json"]
+
+
+func set_rp_mode(on: bool) -> void:
+	rp_mode = on
+	_load_data()
+
+
 ## Egy adatfájl az aktuális nyelven (ha nincs angol párja, a magyar).
 func data_path(file: String) -> String:
+	if rp_mode and file in RP_FILES and FileAccess.file_exists("res://data/rp/" + file):
+		return "res://data/rp/" + file
 	var en := "res://data/en/" + file
 	return en if lang == "en" and FileAccess.file_exists(en) else "res://data/" + file
 
@@ -148,7 +161,12 @@ func _load_data() -> void:
 		characters[ch.id] = ch
 	var n: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(data_path("nights.json")))
 	nights = n.nights
-	endings = n.endings
+	if rp_mode:
+		for nd in nights:  # a szabálylapon a teljes aktív lista áll, nem csak az aznapi újdonság
+			if nd.has("rules_active"):
+				nd.rules = nd.rules_active
+	# shortcut: az I. felvonásnak még nincsenek saját befejezései, az R2-éit tartjuk meg; a III. felvonásnál cseréljük
+	endings = n.get("endings", JSON.parse_string(FileAccess.get_file_as_string("res://data/nights.json")).endings)
 	fragments = n.get("ending_fragments", [])
 	reviews = n.get("reviews", {})
 	scenes = n.get("scenes", [])
@@ -342,6 +360,12 @@ func current_visitor() -> Dictionary:
 ## irat-megjegyzéssel, vízfolttal. A döntés az azonosító szerint megy.
 func visitor_view(ch: Dictionary) -> Dictionary:
 	var v: Dictionary = ch.duplicate(true)
+	if v.get("human") is String and is_hasonmas(v) == true:  # kánon szerinti hasonmás: a változat-mezők
+		for key in ["documents", "prompt", "hint", "outcomes"]:
+			if v.has(key + "_if_hasonmas"):
+				v[key] = v[key + "_if_hasonmas"]
+		if v.has("greeting_hasonmas"):
+			v.greeting = v.greeting_hasonmas
 	var docs: Array = v.get("documents", [])
 	if note_override.has(v.id) and not docs.is_empty():
 		docs[docs.size() - 1].note = note_override[v.id]
@@ -376,6 +400,8 @@ func is_hasonmas(ch: Dictionary):
 	if seeded_hasonmas.has(ch.get("id", "")):
 		return seeded_hasonmas[ch.id]
 	var h = ch.get("human")
+	if h is String and h == "depends:canon":  # Rautópálya: az R2 kánonja dönti el (Kardos Ilona)
+		return bool(ch.get("canon_hasonmas", {}).get(Duty.canon, false))
 	if h is String and h.begins_with("depends:"):
 		var dep: String = h.substr(8)
 		return decisions.get(dep, "") == "let_in"
@@ -537,6 +563,10 @@ func decide(ch: Dictionary, d: Decision, reason := "E", advance := true) -> Stri
 		Decision.ISOLATE:
 			isolated += isolate_cost(ch)
 			quota_left -= isolate_cost(ch)
+			if rp_mode:  # jelentésköteles: a szolgálat végén az ügyeleti szobában be kell adni
+				Duty.log_incident("isolate", {
+					"known": {"esemeny": "atkelo_elkulonitve", "intezkedes": "fogdaba", "erintett": ch.id},
+					"labels": {"erintett": {ch.id: String(ch.name)}}})
 	# szabálysértés; ellenőrzés alatt duplán számít
 	last_inspection = ""
 	if broke != "":
@@ -770,6 +800,8 @@ func effective_guilt() -> int:
 
 
 func next_night() -> void:
+	if rp_mode:
+		Duty.end_night()  # a feszültség nullázódik, a fegyver visszakerül
 	night += 1
 	visitor_index = 0
 	cat_fed = false

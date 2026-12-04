@@ -32,6 +32,18 @@ func _ready() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
+	const ROOM := "res://art/rp/env/ugyelet/ugyelet_l1_szoba.png"
+	const YARD := "res://art/rp/env/ugyelet/ugyelet_l0_kint.png"
+	for p in [YARD, ROOM]:  # a festett ügyeleti szoba (az ablakon át az udvar), elsötétítve az űrlap mögött
+		if ResourceLoader.exists(p):
+			var tr_ := TextureRect.new()
+			tr_.texture = BoothEnv._crop_16_9(load(p))
+			tr_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr_.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			tr_.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			tr_.modulate = Color(0.45, 0.45, 0.42)
+			tr_.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(tr_)
 	_build_layout()
 	form = ReportForm.new()
 	add_child(form)

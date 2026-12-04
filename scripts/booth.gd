@@ -685,6 +685,7 @@ func _refresh_ui() -> void:
 	tool_btns.special.visible = ch.has("special")
 	diary_btn.text = tr("Vida naplója
 (új oldal!)") if gs.diary_has_new() else tr("Vida naplója")
+	diary_btn.visible = not gs.rp_mode  # Vida naplója R2-elem; a Rautópályában Szabó jegyzetfüzete jön a helyére
 	radio_btn.text = tr("Rádiónapló
 (új hír!)") if gs.radio_has_new() else tr("Rádiónapló")
 	if ch.has("special"):
@@ -809,7 +810,7 @@ CÍMZETT LUKÁCS A. MEGBÍZOTT")
 	if nd.has("thought"):  # a határőr saját gondolata az éjszaka elején
 		_say("", String(nd.thought))
 		await _wait_read()
-	if gs.diary_has_new():
+	if gs.diary_has_new() and not gs.rp_mode:
 		_say("", tr("Vida naplójában új oldalt találtál."))
 		await _wait_read()
 	if gs.radio_has_new():
@@ -1305,6 +1306,17 @@ func is_idle() -> bool:
 func end_night() -> void:
 	var gs = GameState
 	_set_inspect_enabled(false)
+	if gs.rp_mode:
+		if not await _rp_close_shift():
+			return
+	if gs.rp_mode and gs.night >= gs.nights.size():
+		# shortcut: az I. felvonás vége; a II–III. felvonás és a saját befejezések később jönnek
+		gs.delete_save()
+		overlay.show_pages([{"style": Overlay.Style.TITLE, "title": tr("AZ I. FELVONÁS VÉGE"),
+			"text": tr("A negyedik ügyelet lezárva. Folytatás hamarosan.")}])
+		await overlay.finished
+		game_over.emit("felvonas_1")
+		return
 	if gs.night >= gs.nights.size():
 		var end_id: String = gs.compute_ending()
 		var e: Dictionary = gs.endings[end_id]
@@ -1353,6 +1365,28 @@ Felfedezett befejezések: %d / %d
 	await overlay.finished
 	gs.next_night()
 	start_night()
+
+
+## Rautópálya: a szolgálat lezárása az ügyeleti szobában (jelentések, parancsnoki értékelés).
+## Hamis ad vissza, ha a fegyelmi skála végén ÁTVÉVE lett (a játék itt véget ér).
+func _rp_close_shift() -> bool:
+	var gs = GameState
+	var room := DutyRoom.new()
+	add_child(room)
+	room.set_telex_text(gs.night_telex())
+	var ev: Dictionary = await room.shift_closed
+	room.queue_free()
+	var lines: PackedStringArray = Procedures.render(ev.get("entries", []))
+	if not lines.is_empty():
+		gs.pending_telex.append("\n".join(lines))  # reggel, a következő éjszaka telexoldalán
+	if ev.get("game_over", false):
+		gs.delete_save()
+		overlay.show_pages([{"style": Overlay.Style.TELEX, "title": tr("ÜGYELET – SZOLGÁLATI ÉRTÉKELÉS"),
+			"text": "\n".join(lines) + "\n\n" + tr("SZABÓ G. SZÁZADOS – ÁTVÉVE")}])
+		await overlay.finished
+		game_over.emit("atveve")
+		return false
+	return true
 
 
 # --- Eszközök ---------------------------------------------------------------

@@ -66,10 +66,18 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/environment.json"))
+	var rp := GameState.rp_mode and ResourceLoader.exists(RP_INTERIOR)
+	if rp:  # Rautópálya-fülke: az ablak, a tárgyak és a hátterek az új festett képhez igazítva
+		cfg = RP_ENV
+		prop_rects = RP_PROPS.duplicate()
 	window_rect = Rect2(cfg.window[0], cfg.window[1], cfg.window[2], cfg.window[3])
 	opening = Rect2(cfg.opening[0], cfg.opening[1], cfg.opening[2], cfg.opening[3])
 	_build_window()
-	_add_tex("res://art/env/interior.png", Rect2(0, 0, W, H), Color.WHITE, TextureRect.STRETCH_SCALE)
+	if rp:
+		var it := _add_tex("", Rect2(0, 0, W, H), Color.WHITE, TextureRect.STRETCH_SCALE)
+		it.texture = _crop_16_9(load(RP_INTERIOR))
+	else:
+		_add_tex("res://art/env/interior.png", Rect2(0, 0, W, H), Color.WHITE, TextureRect.STRETCH_SCALE)
 	# ha a Lámpás embernek odaadtad a lámpádat: a fülke elsötétül (a kályha és az ajtó fénye marad)
 	dark_overlay = ColorRect.new()
 	dark_overlay.position = Vector2.ZERO
@@ -84,6 +92,8 @@ func _ready() -> void:
 	envelope_tex.visible = false
 	# a kályha: az asztal jobb vége mellett, a gombsor és a felirat fölött (a festett kályhát takarja)
 	heater_tex = _add_tex("res://art/props/heater.png", prop_rects.heater, Color.WHITE)
+	if rp:
+		heater_tex.self_modulate.a = 0.0  # a kályha az új képre festve van; csak a fénye rajzolódik
 	props = Node2D.new()
 	props.draw.connect(_draw_props)
 	add_child(props)
@@ -94,8 +104,34 @@ func _ready() -> void:
 	blackout.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(blackout)
 	cat = Cat.new()
-	cat.position = Vector2(1198, 600)
+	cat.position = Vector2(1198, 600) if not rp else Vector2(330, 640)  # Rautópálya: a pult bal oldalán
 	add_child(cat)
+
+
+## Rautópálya-fülke (art/rp/env/fulke, 1536×1024 → középről 16:9, 1280×720-ra skálázva; 1 px = 0,8333).
+## Az ablak és a tárgyak helye a festett képről mérve.
+const RP_INTERIOR := "res://art/rp/env/fulke/fulke_l1_belso.png"
+const RP_OUTSIDE := "res://art/rp/env/fulke/fulke_l0_kint.png"
+const RP_ENV := {"window": [283, 0, 750, 421], "opening": [433, 0, 450, 421]}
+const RP_PROPS := {
+	"door": Rect2(-400, 0, 1, 1),           # nincs párnázott ajtó (a router ajtói viszik a helyiségek közt)
+	"radio": Rect2(17, 500, 191, 142),      # a telefon a pult bal szélén (a rádió szerepében)
+	"envelope": Rect2(872, 560, 84, 42),
+	"heater": Rect2(1117, 467, 158, 141),
+	"cat": Rect2(250, 590, 160, 90),
+}
+
+
+## A 3:2-es kép középső 16:9-es sávja (a manifest „region”-je szerint).
+static func _crop_16_9(tex: Texture2D) -> Texture2D:
+	if tex == null:
+		return null
+	var a := AtlasTexture.new()
+	a.atlas = tex
+	var w := float(tex.get_width())
+	var h := w * 9.0 / 16.0
+	a.region = Rect2(0, (tex.get_height() - h) / 2.0, w, h)
+	return a
 
 
 func _add_tex(path: String, r: Rect2, mod: Color, mode := TextureRect.STRETCH_KEEP_ASPECT_CENTERED) -> TextureRect:
@@ -132,7 +168,8 @@ func _build_window() -> void:
 	add_child(window_view)
 
 	var outside := TextureRect.new()
-	outside.texture = load("res://art/env/outside.jpg")
+	outside.texture = _crop_16_9(load(RP_OUTSIDE)) if GameState.rp_mode and ResourceLoader.exists(RP_OUTSIDE) \
+		else load("res://art/env/outside.jpg")
 	outside.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	outside.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	outside.size = window_rect.size
@@ -403,7 +440,7 @@ func radio_pulse() -> void:
 
 ## Az Ellenőr ajtaja: a fény fokozatonként eszkalálódik az átadások számával (isolated_level).
 func _draw_door_light() -> void:
-	if door_dark:
+	if door_dark or GameState.rp_mode:  # a Rautópálya fülkéjében nincs párnázott ajtó
 		return
 	var lv := isolated_level
 	var dt := get_process_delta_time()
