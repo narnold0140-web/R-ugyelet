@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 47,
-  "missing": 11,
+  "ok": 48,
+  "missing": 10,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -802,10 +802,15 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1024,
+    1536
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "1c619def7826328f79ac5ddcd76834d177cab8ff",
+   "imported": "2026-12-04"
   },
   "petrov_georgi": {
    "id": "D08",
