@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 46,
-  "missing": 12,
+  "ok": 47,
+  "missing": 11,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -786,10 +786,15 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1024,
+    1536
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "5cb5eb73043690c8111e2879c543290189954ed1",
+   "imported": "2026-12-04"
   },
   "racz_ernone": {
    "id": "D07",
