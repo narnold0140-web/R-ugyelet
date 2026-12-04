@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 51,
-  "missing": 7,
+  "ok": 52,
+  "missing": 6,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -866,10 +866,15 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1024,
+    1536
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "5ea5257a0cbadc653dd45eff262e5fa7dd97eb27",
+   "imported": "2026-12-04"
   },
   "kiss_laszlo": {
    "id": "D12",
