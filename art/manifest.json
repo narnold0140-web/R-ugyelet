@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 45,
-  "missing": 13,
+  "ok": 46,
+  "missing": 12,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -770,10 +770,15 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1024,
+    1536
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "a1912e0ecd85dd66e6542a0c6ddb8eaf49c55f80",
+   "imported": "2026-12-04"
   },
   "kowalski_zbigniew": {
    "id": "D06",
