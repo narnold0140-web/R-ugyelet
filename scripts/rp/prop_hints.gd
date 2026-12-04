@@ -21,12 +21,13 @@ const HOTSPOTS := {
 	"ask": Rect2(548, 150, 222, 270),
 	"telex": Rect2(115, 60, 110, 270),
 	"tower": Rect2(0, 60, 95, 270),
+	"ugyelet": Rect2(0, 345, 120, 150),
 	"calendar": Rect2(1135, 15, 130, 205),
 }
 const LABELS := {
 	"documents": "Iratok", "stamp": "Pecsét – döntés", "kartotek": "Kartoték", "book": "Szolgálati napló",
 	"lamp": "Lámpa", "breath": "Lehelet az üvegen", "ask": "Kérdezés", "telex": "Átirat és szabályzat",
-	"tower": "Fel a toronyba", "calendar": "", "radio": "Rádiónapló (telefon)", "heater": "Kályha",
+	"tower": "Fel a toronyba", "ugyelet": "Ajtó – ügyeleti szoba", "calendar": "", "radio": "Rádiónapló (telefon)", "heater": "Kályha",
 	"cat": "A macska", "envelope": "Levél",
 }
 

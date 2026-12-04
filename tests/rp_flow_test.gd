@@ -93,6 +93,38 @@ func _ready() -> void:
 	_check(not bo.stamps_box.visible, "a legyező bezárul, ha nincs mit dönteni")
 	bo.queue_free()
 
+	# Ajtós navigáció: a fülke a router helyisége; 1. éjjel nem hagyható el, 2. éjtől Kovács átveszi
+	var r := LocationRouter.new()
+	add_child(r)
+	r.instant_transitions = true
+	var b2 := Booth.new()
+	b2.attach_router(r)
+	gs.night = 1
+	r.start_night(1, "fulke")
+	r.set_phase(LocationRouter.Phase.FULKE)
+	_check(b2.visible and r.current_id == "fulke", "a szolgálat a fülkében indul")
+	_check(not r.go_to("ugyeleti_szoba"), "1. éjjel a fülke nem hagyható el (nincs, aki átvegye)")
+	gs.night = 2
+	r.start_night(2, "fulke")
+	r.set_phase(LocationRouter.Phase.FULKE)
+	var took := [false]
+	r.kovacs_takeover.connect(func(_to): took[0] = true)
+	b2._on_prop("ugyelet")
+	_check(r.current_id == "ugyeleti_szoba" and took[0] and not b2.visible, "2. éjjel átmész, Kovács a pultnál")
+	var drs: Array = r.view.get_children().filter(func(c): return c is DutyRoom)
+	_check(drs.size() == 1 and drs[0].browse and not drs[0]._close_btn.visible, "éjszaka közben jelenteni lehet, lezárni nem")
+	r.go_to("fulke")
+	_check(r.current_id == "fulke" and b2.visible and not r.kovacs_at_desk, "visszaérve a pult újra a tiéd")
+	gs.night = 3
+	r.start_night(3, "fulke")
+	r.set_gate("torony_hivas", true, {"sector": "II", "source": "jelzopult"})
+	r.set_phase(LocationRouter.Phase.FULKE)
+	b2._on_prop("tower")
+	_check(r.current_id == "torony" and r.view is RpTower, "a 3. éjtől a riasztás a toronyba visz")
+	(r.view as RpTower).decide_alarm(true)
+	_check(not r.gates.has("torony_hivas"), "az elbírált riasztás után a kapu bezárul")
+	r.queue_free()
+
 	gs.set_rp_mode(false)
 	_check(gs.nights.size() == 7, "R2-módban újra az R2 hét éjszakája")
 	print("\n" + ("MINDEN RENDBEN" if failed == 0 else "%d HIBA" % failed))

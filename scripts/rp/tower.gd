@@ -17,6 +17,7 @@ const VERDICT_FALSE := "teves"
 const FLAG_VISIT := "torony_n%d"
 const FLAG_WAVE := "bodone_integetes_n%d"
 const BODONE_ART := "res://art/rp/characters/bodone_alak.png"
+const BODONE_REGION := Rect2(285, 250, 445, 1060)   ## az alak befoglaló téglalapja a képen (1024×1536)
 
 var night := 1
 var kod := 0
@@ -45,6 +46,7 @@ var _btn_photo: Button
 var _btn_confirm: Button
 var _btn_false: Button
 var _dragging := false
+var _bodone_tex: Texture2D
 var _painted := false
 
 
@@ -143,6 +145,8 @@ func _build() -> void:
 		_bodone_btn.flat = true
 		_bodone_btn.focus_mode = Control.FOCUS_NONE
 		_bodone_btn.tooltip_text = "Az integető alak"
+		for s in ["normal", "hover", "pressed", "focus", "disabled"]:  # csak érintési terület, a képen semmi
+			_bodone_btn.add_theme_stylebox_override(s, StyleBoxEmpty.new())
 		_bodone_btn.pressed.connect(wave_back)
 		layer_root.add_child(_bodone_btn)
 	_mask = Control.new()
@@ -379,9 +383,11 @@ func _draw_features() -> void:
 		var bs := _bodone_size()
 		var feet := _pano_pos(bodone.pos)
 		if ResourceLoader.exists(BODONE_ART):  # a festett integető alak, a panoráma fényéhez sötétítve
-			var tex: Texture2D = load(BODONE_ART)
-			var sz := Vector2(bs.y * tex.get_width() / float(tex.get_height()), bs.y)
-			_features_view.draw_texture_rect(tex, Rect2(feet - Vector2(sz.x * 0.5, sz.y), sz), false, Color(0.55, 0.58, 0.56))
+			if _bodone_tex == null:  # tartott hivatkozás: különben a rajzolás után felszabadul, és fehér marad
+				_bodone_tex = load(BODONE_ART)
+			var sz := Vector2(bs.y * BODONE_REGION.size.x / BODONE_REGION.size.y, bs.y)
+			_features_view.draw_texture_rect_region(_bodone_tex, Rect2(feet - Vector2(sz.x * 0.5, sz.y), sz),
+				BODONE_REGION, Color(0.55, 0.58, 0.56))
 		else:
 			_draw_figure(feet, bs.y, Color(0.06, 0.07, 0.07), true)
 

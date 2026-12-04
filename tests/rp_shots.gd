@@ -47,13 +47,27 @@ func _ready() -> void:
 	for c in bo.get_children():
 		if c is RpArmory:
 			c.close()
+	var r: LocationRouter = main.router
+	r.instant_transitions = true
+	GameState.night = 2  # éjszaka közben az ügyeleti szobában: ajtók fent, lezárás nincs
+	r.start_night(2, "fulke")
+	r.set_phase(LocationRouter.Phase.FULKE)
+	r.go_to("ugyeleti_szoba")
+	await _wait(0.8)
+	await _shot("ugyelet_ejjel")
 	GameState.night = 3
-	bo._open_tower()
-	await _wait(1.0)
+	r.start_night(3, "fulke")
+	r.set_gate("torony_hivas", true, {"sector": "II", "source": "jelzopult"})
+	r.set_phase(LocationRouter.Phase.FULKE)
+	r.go_to("torony")
+	await _wait(0.6)
+	var t: RpTower = r.view
+	t.center = t._pano_pos(t.bodone.pos)  # Bodóné felé fordulva
+	t._clamp_center()
+	t._apply_sway()
+	await _wait(0.6)
 	await _shot("torony")
-	for c in bo.get_children():
-		if c is RpTower:
-			c.queue_free()
+	r.go_to("fulke")
 	GameState.night = 4
 	var iv := RpInspectionView.new()
 	main.add_child(iv)

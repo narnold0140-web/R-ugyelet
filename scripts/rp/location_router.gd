@@ -411,30 +411,19 @@ func _build_doors() -> void:
 		var to := String(d.to)
 		if bool(d.get("hidden_when_locked", false)) and not is_unlocked(to):
 			continue
+		if bool(d.get("prop", false)):  # ezt az ajtót a helyiség egy festett tárgya nyitja (pl. a fülkéé)
+			continue
 		var locked := why_locked(to) != ""
-		var b := Button.new()
+		# keret nélküli szöveglink a helyiség felső/alsó sávjában (a festett tér szabad marad)
+		var b := RpUi.link(String(d.get("label", "")), go_to.bind(to, d), 20)
 		b.name = "Door_" + String(d.id)
-		b.flat = true
-		b.focus_mode = Control.FOCUS_NONE
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var r := Scene25D.design_to_view(Scene25D.to_rect(d.rect), vs)
 		b.position = r.position
 		b.size = r.size
-		var col := Color(0.55, 0.6, 0.56, 0.22) if locked else Color(SODIUM, 0.3)
-		for st in ["normal", "hover", "pressed"]:
-			var sb := StyleBoxFlat.new()
-			sb.bg_color = Color(0, 0, 0, 0)
-			sb.border_color = col if st == "normal" else Color(col, minf(col.a * 2.0, 0.8))
-			sb.set_border_width_all(1)
-			b.add_theme_stylebox_override(st, sb)
-		b.text = String(d.get("label", ""))
-		b.add_theme_font_size_override("font_size", 14)
-		b.add_theme_color_override("font_color", Color(col, 0.85))
-		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_BOTTOM
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if locked:
+			b.add_theme_color_override("font_color", RpUi.DIM)
 		b.set_meta("door", d)
 		b.set_meta("locked", locked)
-		b.pressed.connect(go_to.bind(to, d))
 		door_root.add_child(b)
 
 

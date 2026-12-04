@@ -2,6 +2,7 @@ extends Control
 ## Főmenü + a fülke + festett utóeffekt. Telefonbarát téma (nagy gombok).
 
 var booth: Booth
+var router: LocationRouter  ## Rautópálya: a helyiségek közti ajtós navigáció (a fülke ennek a gyereke)
 var menu: Control
 var postfx: CanvasLayer
 ## Rautópálya-mód (data/rp/ éjszakák, kánon-intró). A füstteszt kikapcsolja: az R2-motort teszteli.
@@ -126,9 +127,12 @@ func _make_theme() -> Theme:
 
 func _show_menu() -> void:
 	get_tree().paused = false  # biztonsági háló: a főmenü soha ne induljon szüneteltetve
-	if booth:
+	if router:  # a fülke a router gyereke: vele együtt szabadul
+		router.queue_free()
+		router = null
+	elif booth:
 		booth.queue_free()
-		booth = null
+	booth = null
 	Music.play("menu")
 	menu = Control.new()
 	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -296,8 +300,14 @@ func _show_load(box: VBoxContainer) -> void:
 func _start(is_new := false, resume := false) -> void:
 	menu.queue_free()
 	booth = Booth.new()
-	add_child(booth)
-	move_child(booth, 0)
+	if GameState.rp_mode:  # ajtós navigáció: a fülke a router egyik helyisége
+		router = LocationRouter.new()
+		add_child(router)
+		move_child(router, 0)
+		booth.attach_router(router)
+	else:
+		add_child(booth)
+		move_child(booth, 0)
 	booth.game_over.connect(func(_id): _show_menu())
 	booth.quit_to_menu.connect(_show_menu)
 	if is_new:

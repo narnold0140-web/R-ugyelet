@@ -12,6 +12,7 @@ signal shift_closed(evaluation: Dictionary)
 const C_NIGHT := Color("#1C1D1A")
 
 var form: ReportForm
+var browse := false               ## éjszaka közbeni látogatás: jelenteni lehet, lezárni nem
 var telex_label: Label
 var radio_box: VBoxContainer       ## a rádió-modul ide tehető (fő ágens / más ágens)
 
@@ -177,6 +178,7 @@ func refresh() -> void:
 		_filed.add_child(_dim_label("• " + incident_caption(inc)))
 	var missing := missing_items()
 	_close_btn.disabled = not Duty.can_close_shift()
+	_close_btn.visible = not browse
 	_missing.text = "\n".join(missing) if not missing.is_empty() else "Minden jelentés iktatva. A szolgálat lezárható."
 
 

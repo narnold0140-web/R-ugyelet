@@ -22,6 +22,7 @@ var stamps_box: HBoxContainer
 var _hud: ColorRect   ## az alsó sáv (R2); a Rautópályában rejtett, a tárgyak a gombok
 var _left_btns: Array = []   ## a bal oldali gombok (Cigi szünet, Átirat, Rádiónapló): rp módban rejtve
 var prop_hints: RpPropHints  ## rp: a kezelhető tárgyak jelölése (rámutatáskor fény és név)
+var router: LocationRouter   ## rp: ajtós navigáció (null az R2-ben és a teszteknél, ha nincs bekötve)
 var _names_flashed := false
 var stamp_btns := {}
 var tool_btns := {}
@@ -710,7 +711,10 @@ func _refresh_ui() -> void:
 		stamp_btns.isolate.disabled = gs.quota_left < (1 if ch.has("twins") else gs.isolate_cost(ch)) or busy
 	env.update_counters(gs)
 	var guilt_v := clampf(gs.effective_guilt() / 4.0, 0.0, 1.0)
-	var post: ColorRect = get_parent().get_node_or_null("PostFX/Rect")
+	var host := get_parent()  # a főjelenet; Rautópályában a fülke a router nézet-rétegében ül, ezért felfelé keresünk
+	while host and not host.has_node("PostFX/Rect"):
+		host = host.get_parent()
+	var post: ColorRect = host.get_node("PostFX/Rect") if host else null
 	if post:
 		post.material.set_shader_parameter("guilt", guilt_v)
 		post.material.set_shader_parameter("darkness", clampf(gs.isolated / 10.0, 0.0, 0.8))
@@ -747,9 +751,26 @@ func _rp_layout() -> void:
 	add_child(prop_hints)
 
 
+## Rautópálya: ajtós navigáció. A fülke a router egyik helyisége, távollétedben Kovács viszi a pultot.
+## Az ügyeleti szobában éjszaka közben is be lehet adni a jelentéseket; lezárni csak a szolgálat végén.
+func attach_router(r: LocationRouter) -> void:
+	router = r
+	r.register_external("fulke", self)
+	r.kovacs_takeover.connect(func(_to):
+		r._notice(tr("Kovács: Menjen csak, százados elvtárs. Itt vagyok a pultnál.")))
+	r.view_ready.connect(func(id: String, v: Control):
+		if id == "ugyeleti_szoba":
+			var dr := DutyRoom.new()
+			dr.browse = true
+			v.add_child(dr)
+			dr.set_telex_text(GameState.night_telex()))
+
+
 ## Rautópálya: kezelhető-e most a tárgy. A rejtett gomb állapota dönt, így az R2 szabályai maradnak.
 func prop_enabled(n: String) -> bool:
 	match n:
+		"ugyelet":
+			return router != null
 		"documents", "breath", "kartotek":
 			return tool_btns[n].visible and not tool_btns[n].disabled
 		"lamp":
@@ -759,7 +780,7 @@ func prop_enabled(n: String) -> bool:
 		"stamp":
 			return not stamp_btns.let_in.disabled
 		"tower":
-			return GameState.night >= 3
+			return router != null and router.has_token("torony")
 		"envelope":
 			return env.envelope_visible
 		"door":
@@ -809,6 +830,10 @@ func start_night(resume := false) -> void:
 	var nd: Dictionary = gs.night_data()
 	env.apply_night(nd, gs)
 	env.heater_lit = true
+	if router:  # szolgálatátvétel a fülkében; a 3. éjtől a jelzőpult riasztása a tornyot nyitja
+		router.start_night(gs.night, "fulke")
+		if gs.night >= 3:
+			router.set_gate("torony_hivas", true, {"sector": "II", "source": "jelzopult"})
 	ch = {}
 	_say("", "")
 	_refresh_ui()
@@ -823,6 +848,8 @@ func start_night(resume := false) -> void:
 		Music.play("night_%d" % gs.night)
 		radio_say(tr("…zúgás… recsegés…"))
 		await env.light_up()
+		if router:
+			router.set_phase(LocationRouter.Phase.FULKE)
 		next_visitor()
 		return
 	if gs.night == 4 and gs.isolated >= 5:  # az Ügyelet érdeklődik: a zöld kabátos már most jön
@@ -877,6 +904,8 @@ CÍMZETT LUKÁCS A. MEGBÍZOTT")
 	await overlay.finished
 	if gs.rp_mode and RpArmory.available(gs.night) and Duty.ammo_issued == 0:
 		await _rp_armory("issue")  # szolgálatátvétel: a PA-63 kiadása magadnak (bezárható kiadás nélkül is)
+	if router:  # innentől a fülke-szolgálat: ha elmész, Kovács viszi a pultot (az 1. éjjel még nincs, aki átvegye)
+		router.set_phase(LocationRouter.Phase.FULKE)
 	gs.night_started = true
 	gs.save("auto")
 	_refresh_ui()
@@ -1384,6 +1413,8 @@ func end_night() -> void:
 	var gs = GameState
 	_set_inspect_enabled(false)
 	if gs.rp_mode:
+		if router:
+			router.set_phase(LocationRouter.Phase.LEZARAS)
 		if not await _rp_close_shift():
 			return
 	if gs.rp_mode and gs.night >= gs.nights.size():
@@ -1489,21 +1520,6 @@ func _rp_armory(p: String) -> void:
 	await a.closed
 	a.queue_free()
 	bg.queue_free()
-
-
-## Őrtorony (3. éjtől). Éjjelente az első feljutáskor a jelzőpult riasztását kell elbírálni
-## (jelentésköteles); amíg nincs elbírálva, a riasztás vár. A pultot közben Kovács viszi.
-func _open_tower() -> void:
-	var gs = GameState
-	var locs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LocationRouter.DATA_PATH)).locations
-	var key := "torony_riasztas_n%d" % gs.night
-	var alarm := {} if gs.flags.get(key, false) else {"sector": "II", "source": "jelzopult"}
-	var t := RpTower.new()
-	t.setup("torony", locs.torony, {"night": gs.night, "kod": Duty.meter("kod"), "alarm": alarm, "camera": true})
-	t.alarm_decided.connect(func(_v, _e): gs.flags[key] = true)
-	add_child(t)
-	t._ui_btn(tr("Le a fülkébe"), t.queue_free)
-	_say(tr("Kovács"), tr("Menjen csak, százados elvtárs. Itt vagyok a pultnál."))
 
 
 # --- Eszközök ---------------------------------------------------------------
@@ -1789,6 +1805,9 @@ func _on_prop(name: String) -> void:
 			_open_letters()
 		"door":
 			_behind_door()
+		"ugyelet":  # a router mondja meg, szabad-e (1. éjjel nincs, aki átvegye a pultot)
+			if router:
+				router.go_to("ugyeleti_szoba")
 		"documents", "breath", "kartotek", "lamp", "ask", "stamp", "tower":
 			if not prop_enabled(name):
 				return
@@ -1799,7 +1818,7 @@ func _on_prop(name: String) -> void:
 				"lamp": tool_btns.flashlight.button_pressed = not tool_btns.flashlight.button_pressed
 				"ask": questions_panel.visible = not questions_panel.visible
 				"stamp": stamps_box.visible = not stamps_box.visible
-				"tower": _open_tower()
+				"tower": router.go_to("torony")  # a riasztás kapuja nélkül a router szól, hogy most nincs ott dolgod
 		"book":
 			_open_menu()
 		"calendar":
