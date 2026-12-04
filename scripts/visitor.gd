@@ -8,6 +8,8 @@ signal arrived
 signal left
 
 const DISPLAY_H := 330.0  # néhány méterre az ablaktól: derékig látszik
+const RP_DISPLAY_H := 390.0  # Rautópálya: nagyobb ablak, az átkelő közvetlenül az üveg előtt áll
+var display_h := DISPLAY_H
 const SHADOW_FAST := 14.0
 const SHADOW_LATE := 1.2
 
@@ -68,7 +70,8 @@ func _ready() -> void:
 	sprite.material = mat
 	add_child(sprite)
 
-	var s := DISPLAY_H / float(tex.get_height())
+	display_h = RP_DISPLAY_H if GameState.rp_mode else DISPLAY_H
+	var s := display_h / float(tex.get_height())
 	for sp in [sprite, shadow]:
 		sp.scale = Vector2(s, s)
 		sp.offset = Vector2(0, -tex.get_height() / 2.0)  # talppont = node pozíció
@@ -107,11 +110,34 @@ func _ready() -> void:
 static func load_portrait(id: String) -> Texture2D:
 	var alias := String(GameState.characters.get(id, {}).get("portrait", id))  # pl. mirko_n2 -> mirko
 	for p in ["res://art/characters/%s.png" % id,
-			"res://art/characters/%s_7.png" % id,
-			"res://art/rp/characters/%s.png" % alias]:
+			"res://art/characters/%s_7.png" % id]:
 		if ResourceLoader.exists(p):
 			return load(p)
+	var rp := "res://art/rp/characters/%s.png" % alias
+	if ResourceLoader.exists(rp):
+		return _trimmed(rp)
 	return _placeholder(id)
+
+
+static var _trim_cache := {}
+
+## A ChatGPT-portrék körül nagy az átlátszó ráhagyás (zöld háttérről kivágva); a játék az egész képet
+## illeszti az ablakba, így az alak kicsi lenne. Az alak befoglaló téglalapjára vágjuk, kis fejtérrel.
+## Önálló textúra (nem régió), hogy a shader UV-ja 0..1 maradjon; gyorsítótárazva.
+static func _trimmed(path: String) -> Texture2D:
+	if _trim_cache.has(path):
+		return _trim_cache[path]
+	var tex: Texture2D = load(path)
+	var img := tex.get_image()
+	var r := img.get_used_rect()
+	var out: Texture2D = tex
+	if r.size.x > 0 and r.size.y > 0:
+		var head := mini(int(r.size.y * 0.06), r.position.y)
+		var side := mini(int(r.size.x * 0.04), mini(r.position.x, img.get_width() - r.end.x))
+		r = Rect2i(r.position.x - side, r.position.y - head, r.size.x + side * 2, r.size.y + head)
+		out = ImageTexture.create_from_image(img.get_region(r))
+	_trim_cache[path] = out
+	return out
 
 
 static func _placeholder(id: String) -> Texture2D:
@@ -177,13 +203,13 @@ func set_light(light_global: Variant) -> void:
 		_light_on = false
 		return
 	_light_on = true
-	var from_light: Vector2 = global_position + Vector2(0, -DISPLAY_H * 0.5) - (light_global as Vector2)
+	var from_light: Vector2 = global_position + Vector2(0, -display_h * 0.5) - (light_global as Vector2)
 	_shadow_target = from_light.normalized() * clampf(from_light.length() * 0.25, 20.0, 90.0)
 	# A „rándulás”: a fény mozgatásakor a test is picit elmozdul – az árnyéknak követnie kell.
 
 
 func mouth_global_position() -> Vector2:
-	return global_position + Vector2(0, -DISPLAY_H * 0.74)
+	return global_position + Vector2(0, -display_h * 0.74)
 
 
 func set_glitch(v: float) -> void:

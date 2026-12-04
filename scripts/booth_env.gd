@@ -237,8 +237,17 @@ func _build_window() -> void:
 ## A csúszó tábla lécei (a tábla saját koordinátáiban): keret + egy függőleges és egy vízszintes keresztléc.
 func _sash_bars() -> Array:
 	var s := opening.size
-	return [Rect2(0, 0, s.x, 16), Rect2(0, s.y - 22, s.x, 22), Rect2(0, 0, 16, s.y), Rect2(s.x - 16, 0, 16, s.y),
-		Rect2(s.x * 0.5 - 7, 0, 14, s.y), Rect2(0, s.y * 0.5 - 6, s.x, 12)]
+	var bars := [Rect2(0, 0, s.x, 16), Rect2(0, s.y - 22, s.x, 22), Rect2(0, 0, 16, s.y), Rect2(s.x - 16, 0, 16, s.y),
+		Rect2(0, _bar_y() - 6, s.x, 12)]
+	if not GameState.rp_mode:  # Rautópálya: nincs függőleges középborda, ne vágja ketté az átkelőt
+		bars.append(Rect2(s.x * 0.5 - 7, 0, 14, s.y))
+	return bars
+
+
+## A vízszintes keresztléc magassága. Rautópálya: az átkelő közelebb, nagyobb, ezért a léc mellmagasságban
+## fut (különben csukott ablaknál a száján menne át).
+func _bar_y() -> float:
+	return opening.size.y * (0.74 if GameState.rp_mode else 0.5)
 
 
 const PUFF_R := 45.0
@@ -248,7 +257,7 @@ func _glass_spot(p: Vector2) -> Vector2:
 	var s := opening.size
 	var m := PUFF_R + 10.0
 	var cx := s.x * 0.5
-	var cy := s.y * 0.5
+	var cy := _bar_y()
 	var left := p.x < cx
 	var x_lo := (16.0 + m) if left else (cx + 7.0 + m)
 	var x_hi := (cx - 7.0 - m) if left else (s.x - 16.0 - m)
@@ -267,7 +276,7 @@ func _draw_sash_frame(n: Node2D) -> void:
 	for b in bars:
 		n.draw_rect(b, dark)
 		n.draw_line(b.position + Vector2(2, 2), b.position + Vector2(b.size.x - 2, 2), edge, 1.5)
-	n.draw_rect(Rect2(s.x - 60, s.y * 0.5 - 22, 12, 32), Color(0.3, 0.27, 0.2))  # fogantyú
+	n.draw_rect(Rect2(s.x - 60, _bar_y() - 22, 12, 32), Color(0.3, 0.27, 0.2))  # fogantyú
 
 
 func open_sash() -> void:

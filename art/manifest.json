@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 41,
-  "missing": 17,
+  "ok": 42,
+  "missing": 16,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -706,10 +706,15 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1024,
+    1536
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "99d3c045da69f0996c5bed5f5ad42e48783c466a",
+   "imported": "2026-12-04"
   },
   "petrovic_dragoljub": {
    "id": "D02",
