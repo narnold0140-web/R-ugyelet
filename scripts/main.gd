@@ -242,7 +242,7 @@ func _show_language() -> void:
 	box.add_theme_constant_override("separation", 18)
 	center.add_child(box)
 	var title := Label.new()
-	title.text = "Rautópálya" if rp else "R2"  # a nyelvválasztó még a fordítás előtt jön: nem tr()
+	title.text = tr("Rautópálya") if rp else "R2"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 120)
 	title.add_theme_color_override("font_color", Color(0.85, 0.15, 0.12))
