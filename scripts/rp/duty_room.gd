@@ -26,6 +26,8 @@ func _ready() -> void:
 	var t := Theme.new()
 	t.default_font = ReportForm.typewriter_font()
 	t.default_font_size = 20
+	t.set_constant("outline_size", "Label", 6)  # a feliratok keret nélkül, a festett szobán
+	t.set_color("font_outline_color", "Label", Color(0, 0, 0, 0.9))
 	theme = t
 	var bg := ColorRect.new()
 	bg.color = C_NIGHT
@@ -41,7 +43,7 @@ func _ready() -> void:
 			tr_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			tr_.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 			tr_.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			tr_.modulate = Color(0.45, 0.45, 0.42)
+			tr_.modulate = Color(0.62, 0.62, 0.58)
 			tr_.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			add_child(tr_)
 	_build_layout()
@@ -65,7 +67,7 @@ func _build_layout() -> void:
 	var title := Label.new()
 	title.text = "ÜGYELETI SZOBA – RÖSZKE"
 	title.add_theme_font_size_override("font_size", 28)
-	title.add_theme_color_override("font_color", ReportForm.C_SODIUM)
+	title.add_theme_color_override("font_color", RpUi.TEXT)
 	col.add_child(title)
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -81,11 +83,13 @@ func _panel(title: String, ratio: float, bg: Color, fg: Color) -> VBoxContainer:
 	var p := PanelContainer.new()
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	p.size_flags_stretch_ratio = ratio
-	var sb := StyleBoxFlat.new()
+	var sb := StyleBoxFlat.new()  # csak az átirat papír; a többi panel átlátszó, a szoba látszik
 	sb.bg_color = bg
-	sb.border_color = ReportForm.C_FOG
-	sb.set_border_width_all(2)
 	sb.set_content_margin_all(14)
+	if bg.a > 0.0:
+		sb.shadow_color = Color(0, 0, 0, 0.5)
+		sb.shadow_size = 3
+		sb.shadow_offset = Vector2(3, 4)
 	p.add_theme_stylebox_override("panel", sb)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -103,18 +107,22 @@ var _last_panel: PanelContainer
 
 
 func _telex_panel() -> Control:
-	var v := _panel("TELEX", 1.0, ReportForm.C_PAPER.darkened(0.15), ReportForm.C_INK)
+	var v := _panel("TELEX", 0.8, ReportForm.C_PAPER.darkened(0.08), ReportForm.C_INK)
+	v.get_child(0).add_theme_constant_override("outline_size", 0)  # papíron nincs körvonal
+	_last_panel.rotation = deg_to_rad(-1.0)
+	_last_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN  # a szalag csak akkora, amennyi rajta áll
+	_last_panel.custom_minimum_size.y = 180
 	telex_label = Label.new()
 	telex_label.text = "— a vonal csendes —"
 	telex_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	telex_label.add_theme_color_override("font_color", ReportForm.C_INK)
-	telex_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	telex_label.add_theme_constant_override("outline_size", 0)
 	v.add_child(telex_label)
 	return _last_panel
 
 
 func _tray_panel() -> Control:
-	var v := _panel("JELENTENDŐ", 1.4, ReportForm.C_FOG.darkened(0.55), ReportForm.C_SODIUM)
+	var v := _panel("JELENTENDŐ", 1.4, Color(0, 0, 0, 0), ReportForm.C_SODIUM)
 	_tray = VBoxContainer.new()
 	_tray.add_theme_constant_override("separation", 6)
 	v.add_child(_tray)
@@ -128,11 +136,9 @@ func _tray_panel() -> Control:
 
 
 func _radio_panel() -> Control:
-	radio_box = _panel("RÁDIÓ", 0.8, ReportForm.C_FOG.darkened(0.6), ReportForm.C_PAPER)
-	var l := Label.new()
-	l.text = "— vétel nincs —"
-	l.add_theme_color_override("font_color", ReportForm.C_PAPER.darkened(0.3))
-	radio_box.add_child(l)
+	# helyőrző a rádió-modulnak: amíg nincs tartalma, nem foglal helyet és nem takar
+	radio_box = _panel("RÁDIÓ", 0.8, Color(0, 0, 0, 0), ReportForm.C_PAPER)
+	_last_panel.visible = false
 	return _last_panel
 
 
@@ -142,12 +148,9 @@ func _close_row() -> Control:
 	_missing = Label.new()
 	_missing.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_missing.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_missing.add_theme_color_override("font_color", ReportForm.C_SODIUM)
+	_missing.add_theme_color_override("font_color", RpUi.HOVER)
 	row.add_child(_missing)
-	_close_btn = Button.new()
-	_close_btn.text = "Szolgálat lezárása"
-	_close_btn.custom_minimum_size = Vector2(260, 64)
-	_close_btn.pressed.connect(close_shift)
+	_close_btn = RpUi.link("Szolgálat lezárása", close_shift, 26)
 	row.add_child(_close_btn)
 	return row
 
@@ -165,11 +168,8 @@ func refresh() -> void:
 		c.queue_free()
 	var pending := Duty.pending_reports()
 	for inc in pending:
-		var b := Button.new()
-		b.text = incident_caption(inc)
+		var b := RpUi.link("» " + incident_caption(inc), open_report.bind(inc))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size.y = 52
-		b.pressed.connect(open_report.bind(inc))
 		_tray.add_child(b)
 	if pending.is_empty():
 		_tray.add_child(_dim_label("— nincs beadandó jelentés —"))

@@ -159,13 +159,15 @@ func _build_ui() -> void:
 	_header = Label.new()
 	_header.add_theme_color_override("font_color", Color(1.0, 0.72, 0.4))
 	_header.add_theme_font_size_override("font_size", 20)
+	_header.add_theme_constant_override("outline_size", 6)
+	_header.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_header)
 	_header.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	_header.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_header.offset_top = 14
 	_bar = HBoxContainer.new()
-	_bar.add_theme_constant_override("separation", 14)
+	_bar.add_theme_constant_override("separation", 30)
 	add_child(_bar)
 	_bar.anchor_left = 0.5
 	_bar.anchor_right = 0.5
@@ -182,11 +184,7 @@ func _build_ui() -> void:
 
 
 func _ui_btn(text: String, cb: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(150, 44)
-	b.pressed.connect(cb)
+	var b := RpUi.link(text, cb)  # keret nélküli szöveglink: a panoráma szabad marad
 	_bar.add_child(b)
 	return b
 

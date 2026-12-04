@@ -15,22 +15,25 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var bg := ColorRect.new()
-	bg.color = Color(0.06, 0.08, 0.07, 0.94)
+	bg.color = Color(0.03, 0.035, 0.03)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	var paper := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = ReportForm.C_PAPER
-	sb.set_content_margin_all(28)
-	paper.add_theme_stylebox_override("panel", sb)
-	paper.custom_minimum_size = Vector2(980, 0)
-	center.add_child(paper)
-	_box = VBoxContainer.new()
-	_box.add_theme_constant_override("separation", 8)
-	paper.add_child(_box)
+	const ROOM := "res://art/rp/env/ugyelet/ugyelet_l1_szoba.png"
+	if ResourceLoader.exists(ROOM):  # a szemle az ügyeleti szobában zajlik: a festett szoba látszik
+		var room := TextureRect.new()
+		room.texture = BoothEnv._crop_16_9(load(ROOM))
+		room.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		room.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		room.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		room.modulate = Color(0.5, 0.52, 0.48)
+		room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(room)
+	add_child(RpUi.side_shade(0.7, 0.75))
+	_box = VBoxContainer.new()  # keret nélkül, a bal oldalon: a szoba közepe szabad
+	_box.add_theme_constant_override("separation", 2)
+	_box.position = Vector2(48, 40)
+	_box.size = Vector2(760, 640)
+	add_child(_box)
 	var t := Theme.new()
 	t.default_font = ReportForm.typewriter_font()
 	t.default_font_size = 19
@@ -87,18 +90,12 @@ static func summary_text(s: Dictionary) -> String:
 
 
 func _line(text: String, size: int) -> void:
-	var l := Label.new()
-	l.text = text
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", ReportForm.C_INK)
+	var l := RpUi.label(text, size)
+	l.custom_minimum_size.y = size + 14
 	_box.add_child(l)
 
 
 func _btn(text: String, cb: Callable) -> void:
-	var b := Button.new()
-	b.text = text
+	var b := RpUi.link("» " + text, cb, 20)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(0, 42)
-	b.pressed.connect(cb)
 	_box.add_child(b)

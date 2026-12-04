@@ -222,16 +222,18 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.55)
+	dim.color = Color(0, 0, 0, 0.2)  # a festett fegyverszoba (a fegyverállvánnyal) látszódjon
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
 
 	var paper := PanelContainer.new()
-	paper.anchor_left = 0.15
-	paper.anchor_right = 0.85
-	paper.anchor_top = 0.06
-	paper.anchor_bottom = 0.82
+	# a fegyverkönyv lapja a pult jobb oldalán, balra a szoba és a szekrény szabad
+	paper.anchor_left = 0.5
+	paper.anchor_right = 0.95
+	paper.anchor_top = 0.08
+	paper.anchor_bottom = 0.52
+	paper.rotation = deg_to_rad(-1.2)
 	paper.offset_left = 0
 	paper.offset_right = 0
 	paper.offset_top = 0
@@ -255,10 +257,10 @@ func _ready() -> void:
 	var bar := HBoxContainer.new()
 	bar.anchor_left = 0.05
 	bar.anchor_right = 0.95
-	bar.anchor_top = 0.85
+	bar.anchor_top = 0.84
 	bar.anchor_bottom = 0.97
-	bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	bar.add_theme_constant_override("separation", 12)
+	bar.alignment = BoxContainer.ALIGNMENT_END
+	bar.add_theme_constant_override("separation", 34)
 	add_child(bar)
 	var t: Dictionary = RpWeapon.data().get("texts", {})
 	_act_btn = _btn(bar, "", tap)
@@ -296,10 +298,7 @@ func _label(parent: Control, font_size: int) -> Label:
 
 
 func _btn(parent: Control, text: String, cb: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = Vector2(150, 76)
-	b.pressed.connect(cb)
+	var b := RpUi.link(text, cb, 24)  # keret nélküli szöveglink a festett szobán
 	parent.add_child(b)
 	return b
 
