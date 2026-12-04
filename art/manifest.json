@@ -3,7 +3,7 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 54,
+  "ok": 55,
   "missing": 4,
   "invalid": 0,
   "pending_cutout": 0
@@ -951,6 +951,22 @@
    "size": null,
    "region": null,
    "issues": []
+  },
+  "app_icon": {
+   "id": "E01",
+   "path": "res://art/rp/ui/app_icon.png",
+   "aspect": "1:1",
+   "bg": "scene",
+   "group": "ui",
+   "status": "ok",
+   "size": [
+    1254,
+    1254
+   ],
+   "region": null,
+   "issues": [],
+   "sha1": "43d5ba550dc0836d78e0ccf8721a4aa553f0cb3e",
+   "imported": "2026-12-04"
   }
  }
 }
