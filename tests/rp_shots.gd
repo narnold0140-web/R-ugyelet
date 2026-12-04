@@ -39,6 +39,27 @@ func _ready() -> void:
 	room.open_report(Duty.pending_reports()[0])
 	await _wait(0.6)
 	await _shot("jelentes")
+	room.queue_free()
+	GameState.night = 2
+	bo._rp_armory("issue")
+	await _wait(0.6)
+	await _shot("fegyverszoba")
+	for c in bo.get_children():
+		if c is RpArmory:
+			c.close()
+	GameState.night = 3
+	bo._open_tower()
+	await _wait(1.0)
+	await _shot("torony")
+	for c in bo.get_children():
+		if c is RpTower:
+			c.queue_free()
+	GameState.night = 4
+	var iv := RpInspectionView.new()
+	main.add_child(iv)
+	iv.start()
+	await _wait(0.5)
+	await _shot("szemle")
 	get_tree().quit()
 
 

@@ -165,7 +165,7 @@ func _build_ui() -> void:
 	diary_btn.position = Vector2(16, 424)
 	diary_btn.custom_minimum_size = Vector2(226, 84)
 	diary_btn.add_theme_font_size_override("font_size", 21)
-	diary_btn.pressed.connect(_open_diary)
+	diary_btn.pressed.connect(func(): _open_tower() if GameState.rp_mode else _open_diary())
 	add_child(diary_btn)
 	radio_btn = Button.new()
 	radio_btn.position = Vector2(16, 330)
@@ -686,6 +686,9 @@ func _refresh_ui() -> void:
 	diary_btn.text = tr("Vida naplója
 (új oldal!)") if gs.diary_has_new() else tr("Vida naplója")
 	diary_btn.visible = not gs.rp_mode  # Vida naplója R2-elem; a Rautópályában Szabó jegyzetfüzete jön a helyére
+	if gs.rp_mode and gs.night >= 3:  # a helyén a toronyfeljáró (a pultot közben Kovács viszi)
+		diary_btn.text = tr("Fel a toronyba")
+		diary_btn.visible = true
 	radio_btn.text = tr("Rádiónapló
 (új hír!)") if gs.radio_has_new() else tr("Rádiónapló")
 	if ch.has("special"):
@@ -803,6 +806,8 @@ CÍMZETT LUKÁCS A. MEGBÍZOTT")
 	gs.roll_inspection()
 	overlay.show_pages(pages)
 	await overlay.finished
+	if gs.rp_mode and RpArmory.available(gs.night) and Duty.ammo_issued == 0:
+		await _rp_armory("issue")  # szolgálatátvétel: a PA-63 kiadása magadnak (bezárható kiadás nélkül is)
 	gs.night_started = true
 	gs.save("auto")
 	_refresh_ui()
@@ -1371,6 +1376,8 @@ Felfedezett befejezések: %d / %d
 ## Hamis ad vissza, ha a fegyelmi skála végén ÁTVÉVE lett (a játék itt véget ér).
 func _rp_close_shift() -> bool:
 	var gs = GameState
+	while RpArmory.return_required():  # visszavétel nélkül a fegyverkönyv nyitva marad, a szolgálat nem zárható
+		await _rp_armory("return")
 	var room := DutyRoom.new()
 	add_child(room)
 	room.set_telex_text(gs.night_telex())
@@ -1386,7 +1393,45 @@ func _rp_close_shift() -> bool:
 		await overlay.finished
 		game_over.emit("atveve")
 		return false
+	if RpInspection.should_inspect_now().inspect:  # reggeli szemle (fix: 4., 9., 13.); a dread még az éjszakai
+		var iv := RpInspectionView.new()
+		add_child(iv)
+		iv.start()
+		var s: Dictionary = await iv.done
+		iv.queue_free()
+		gs.pending_telex.append(tr("REGGELI SZEMLE\n") + RpInspectionView.summary_text(s))
 	return true
+
+
+## Fegyverszoba (2. éjtől): "issue" a szolgálat elején, "return" a lezárás előtt.
+func _rp_armory(p: String) -> void:
+	var bg := TextureRect.new()  # a festett fegyverszoba (nyitott szekrénnyel) a fegyverkönyv mögött
+	bg.texture = BoothEnv._crop_16_9(load("res://art/rp/env/fegyver/fegyver_l0_szoba_nyitva.png"))
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var a := RpArmory.new()
+	add_child(a)
+	a.open_for(p)
+	await a.closed
+	a.queue_free()
+	bg.queue_free()
+
+
+## Őrtorony (3. éjtől). Éjjelente az első feljutáskor a jelzőpult riasztását kell elbírálni
+## (jelentésköteles); amíg nincs elbírálva, a riasztás vár. A pultot közben Kovács viszi.
+func _open_tower() -> void:
+	var gs = GameState
+	var locs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LocationRouter.DATA_PATH)).locations
+	var key := "torony_riasztas_n%d" % gs.night
+	var alarm := {} if gs.flags.get(key, false) else {"sector": "II", "source": "jelzopult"}
+	var t := RpTower.new()
+	t.setup("torony", locs.torony, {"night": gs.night, "kod": Duty.meter("kod"), "alarm": alarm, "camera": true})
+	t.alarm_decided.connect(func(_v, _e): gs.flags[key] = true)
+	add_child(t)
+	t._ui_btn(tr("Le a fülkébe"), t.queue_free)
+	_say(tr("Kovács"), tr("Menjen csak, százados elvtárs. Itt vagyok a pultnál."))
 
 
 # --- Eszközök ---------------------------------------------------------------
