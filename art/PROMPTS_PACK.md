@@ -542,7 +542,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, three-quarter view, dry deadpan expression, one eyebrow slightly raised, turning the red-handled screwdriver in his fingers. Lit like the booth: sodium orange from the upper left, cold green-grey fill.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -554,7 +554,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, félprofil, száraz, rezzenéstelen arc, egyik szemöldöke kissé felhúzva, a piros nyelű csavarhúzót forgatja az ujjai között. Fény, mint a fülkében: nátriumnarancs balról felülről, hideg zöldesszürke derítés.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B07 · Kovács – fáradt
@@ -574,7 +574,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, front view, tired: eyes half closed, shoulders sunk, holding a chipped enamel tea mug in both hands. Same lighting as the booth.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -586,7 +586,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, elölnézet, fáradt: félig lehunyt szem, beesett váll, két kézben csorba zománcos teásbögre. A fülke fénye.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B08 · Kovács – dühös
@@ -606,7 +606,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, front view, angry but contained: jaw set, looking straight at the viewer, the screwdriver gripped still in one fist. Same lighting as the booth.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -618,7 +618,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, elölnézet, dühös, de visszafogott: összeszorított állkapocs, egyenesen a nézőre néz, a csavarhúzó mozdulatlanul az öklében. A fülke fénye.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B09 · Kovács – nevet
@@ -638,7 +638,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, three-quarter view, laughing: a rare, open laugh, eyes creased, head tilted back a little. Same lighting as the booth.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -650,7 +650,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, félprofil, nevet: ritka, nyílt nevetés, ráncba szaladt szem, a fej kissé hátrabillen. A fülke fénye.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B10 · Kovács – gyászol
@@ -670,7 +670,7 @@ Subject: Béla Kovács, a 52-year-old Hungarian border guard warrant officer: st
 
 Waist-up portrait, three-quarter view, grieving: looking down, very still, the screwdriver lying forgotten in his open palm. Same lighting as the booth, a little darker.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -682,7 +682,7 @@ Szereplő: Kovács Béla, 52 éves magyar határőr törzszászlós: zömök, sz
 
 Derékig érő portré, félprofil, gyászol: lefelé néz, egészen mozdulatlan, a csavarhúzó elfeledve fekszik a nyitott tenyerében. A fülke fénye, kissé sötétebben.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B11 · Kardos Ilona (átkelő, 1. éj)
@@ -702,7 +702,7 @@ Subject: Ilona Kardos, a stern village schoolteacher who looks exactly as she di
 
 Waist-up portrait, front view, standing at a border booth window at night, holding her papers out with both hands, a polite, slightly frozen smile. No breath vapour is visible in the cold air. Sodium orange light from the upper left, cold green-grey fill.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -714,7 +714,7 @@ Szereplő: Kardos Ilona, szigorú falusi tanítónő, aki pontosan úgy néz ki,
 
 Derékig érő portré, elölnézet, éjszaka egy határfülke ablakánál áll, két kézzel nyújtja az iratait, udvarias, kissé megfagyott mosoly. A hideg levegőben nem látszik a lehelete. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B12 · Mirko (átkelő, 2. éjtől)
@@ -734,7 +734,7 @@ Subject: Mirko, a cheerful Yugoslav long-haul truck driver around forty: thick d
 
 Waist-up portrait, three-quarter view, leaning toward a border booth window at night with an innocent grin, papers in one hand, visible breath vapour in the cold. Sodium orange light from the upper left, cold green-grey fill.
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
 ```
 
 **Prompt (HU):**
@@ -746,7 +746,7 @@ Szereplő: Mirko, jókedvű jugoszláv kamionsofőr, negyven körül: sűrű, s�
 
 Derékig érő portré, félprofil, éjszaka a határfülke ablakához hajol ártatlan vigyorral, egyik kezében az iratok, a hidegben látszik a lehelete. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés.
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ### B13 · Fokos 2511 – Dezső (rádiós keret)
@@ -1348,7 +1348,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 38-year-old Hungarian railway fitter, broad hands with black-rimmed nails, a short brown moustache, a quilted dark blue work anorak over a checked flannel shirt, a knitted grey cap, February 1986. Waist-up portrait, three-quarter view, standing at the booth window, passport in hand, a sheepish smile, a set of car keys on a Trabant key ring in his other hand. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1358,7 +1358,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 38 éves magyar MÁV-lakatos, széles kéz, olajos szélű köröm, rövid barna bajusz, steppelt sötétkék munkásdzseki kockás flanelling fölött, kötött szürke sapka, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál áll, kezében az útlevél, kissé zavart mosollyal, a másik kezében Trabant-kulcstartós slusszkulcs. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D02 · Dragoljub Petrovic, nyugdíjas mozdonyvezető
@@ -1376,7 +1376,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 64-year-old Yugoslav retired locomotive driver, upright and dignified, white hair combed back, a neat grey moustache, a brown wool overcoat over a suit and tie, a railwayman's pin on the lapel, February 1986. Waist-up portrait, three-quarter view, standing at the booth window, holding out two passports with formal courtesy. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1386,7 +1386,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 64 éves jugoszláv nyugdíjas mozdonyvezető, egyenes tartás, hátrafésült ősz haj, ápolt szürke bajusz, barna gyapjúkabát öltöny és nyakkendő fölött, vasutasjelvény a hajtókán, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál áll, két útlevelet nyújt át ünnepélyes udvariassággal. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D03 · Varga Imre, Hungarocamion-sofőr
@@ -1404,7 +1404,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 40-year-old Hungarian long-haul truck driver, a heavy face with stubble, short dark hair, a sheepskin-lined brown leather jacket of an early-1980s cut, a crumpled logbook under his arm, February 1986. Waist-up portrait, three-quarter view, standing at the booth window, friendly and talkative, one hand resting on the sill. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1414,7 +1414,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 40 éves magyar kamionsofőr, nehéz arc borostával, rövid sötét haj, birkabundás bélésű barna bőrdzseki nyolcvanas évek eleji szabással, gyűrött menetlevél a hóna alatt, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál áll, barátságos és beszédes, egyik keze a párkányon. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D04 · Bognár Sándor, vendégmunkás
@@ -1432,7 +1432,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 42-year-old Vojvodina Hungarian guest worker returning from Stuttgart, a round cheerful face, thinning hair, a new West German quilted jacket with a fur collar, a plastic shopping bag from a German store, February 1986. Waist-up portrait, three-quarter view, at the booth window, holding his passport proudly, a little homesick smile. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1442,7 +1442,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 42 éves vajdasági magyar vendégmunkás Stuttgartból, kerek, vidám arc, ritkuló haj, új nyugatnémet steppelt dzseki szőrmegallérral, német áruházi műanyag szatyor, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, büszkén tartja az útlevelét, kis honvágyas mosollyal. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D05 · Bakó Rozália, nádvágó asszony
@@ -1460,7 +1460,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 46-year-old village woman who cuts reeds for the cooperative, a weathered face, a dark headscarf knotted under the chin, a padded work jacket, rubber boots, a reed-cutting sickle tied to her belt, February 1986. Waist-up portrait, three-quarter view, standing very still at the booth window, holding her border-zone card with both hands. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1470,7 +1470,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 46 éves falusi asszony, a szövetkezetnek vágja a nádat, viharvert arc, áll alatt megkötött sötét fejkendő, vattakabát, gumicsizma, övére kötött nádvágó sarló, 1986 február. Derékig érő portré, félprofil, nagyon mozdulatlanul áll a fülkeablaknál, két kézzel tartja a határterületi igazolványát. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D06 · Zbigniew Kowalski, lengyel utazó
@@ -1488,7 +1488,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 54-year-old Polish traveller and small-time trader, a sly kind face, a grey flat cap, horn-rimmed glasses, a long beige raincoat over a thick sweater, an unlit cigarette between his fingers, February 1986. Waist-up portrait, three-quarter view, leaning toward the booth window, asking for a light with the cigarette raised. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1498,7 +1498,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 54 éves lengyel utazó és kis kereskedő, ravasz, de kedves arc, szürke svájcisapka, szarukeretes szemüveg, hosszú drapp ballonkabát vastag pulóver fölött, meggyújtatlan cigaretta az ujjai között, 1986 február. Derékig érő portré, félprofil, a fülkeablakhoz hajol, felemelt cigarettával tüzet kér. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D07 · Rácz Ernőné (Teca néni)
@@ -1516,7 +1516,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 66-year-old village grandmother, small and round, a black headscarf, a dark wool coat, a wicker basket covered with a chequered kitchen towel on her arm, February 1986. Waist-up portrait, three-quarter view, at the booth window, warm and chatty, holding out her local border-traffic card. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1526,7 +1526,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 66 éves falusi nagymama, kicsi és gömbölyű, fekete fejkendő, sötét gyapjúkabát, a karján kockás konyharuhával letakart vesszőkosár, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, kedves és beszédes, a kishatárforgalmi igazolványát nyújtja. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D08 · Georgi Petrov, bolgár kamionsofőr
@@ -1544,7 +1544,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 51-year-old Bulgarian international truck driver, a lean tired face, a grey stubble, a dark knitted watch cap, a navy quilted jacket with a SOMAT-style blank company patch, a thick bundle of CMR papers, February 1986. Waist-up portrait, three-quarter view, at the booth window, terse, handing over the bundle of papers. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1554,7 +1554,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 51 éves bolgár nemzetközi kamionsofőr, szikár, fáradt arc, szürke borosta, sötét kötött sapka, sötétkék steppelt dzseki felirat nélküli vállalati folttal, vastag köteg fuvarlevél, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, szűkszavúan átadja a papírköteget. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D09 · Hegedűs Tamás, gépészmérnök
@@ -1572,7 +1572,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 45-year-old Budapest mechanical engineer on a work trip, neat side-parted hair, thin metal-rimmed glasses, a camel wool overcoat over a suit and tie, a leather briefcase, February 1986. Waist-up portrait, three-quarter view, at the booth window, very correct and composed, offering his service passport. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1582,7 +1582,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 45 éves budapesti gépészmérnök kiküldetésen, gondosan oldalra fésült haj, vékony fémkeretes szemüveg, teveszőr gyapjúkabát öltöny és nyakkendő fölött, bőr aktatáska, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, nagyon korrekt és összeszedett, a szolgálati útlevelét nyújtja. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D10 · Csizmadia Lajos, nyugdíjas gazda
@@ -1600,7 +1600,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: an 80-year-old farmer, thin and stooped, a deeply lined face, a black felt hat, a heavy old sheepskin coat, a wooden walking stick, a black mourning ribbon on his lapel, February 1986. Waist-up portrait, three-quarter view, standing at the booth window, shivering slightly, leaning on his stick. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1610,7 +1610,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 80 éves gazda, sovány és hajlott, mélyen barázdált arc, fekete kalap, nehéz, régi bekecs, fa sétabot, fekete gyászszalag a hajtókán, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál áll, kissé didereg, a botjára támaszkodik. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D11 · Jelena Markovic, ápolónő
@@ -1628,7 +1628,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 26-year-old nurse from Horgos who works nights at the Szeged surgical clinic, dark hair in a bun, a practical navy coat with a white nurse's collar showing at the neck, a plain shoulder bag, February 1986. Waist-up portrait, three-quarter view, at the booth window, anxious and honest, holding her work ID card. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1638,7 +1638,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 26 éves horgosi ápolónő, a szegedi sebészeten éjszakázik, kontyba fogott sötét haj, praktikus sötétkék kabát, a nyakánál kilátszik a fehér nővérgallér, egyszerű válltáska, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, idegesen és őszintén, a munkáltatói igazolványát tartja. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D12 · Kiss László és családja
@@ -1656,7 +1656,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 33-year-old Szeged father, a tired good-humoured face, a short beard, a brown corduroy jacket, a child's knitted mitten sticking out of his pocket, February 1986. Waist-up portrait, three-quarter view, standing at the booth window, holding out three passports fanned in one hand. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1666,7 +1666,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 33 éves szegedi apa, fáradt, de jókedvű arc, rövid szakáll, barna kordbársony zakó, a zsebéből kilóg egy gyerek kötött kesztyűje, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál áll, egyik kezében legyezőszerűen három útlevelet nyújt. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D13 · Pálinkás Mária, postai hivatalvezető-helyettes
@@ -1684,7 +1684,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 37-year-old village post-office deputy manager, a sensible short perm, a dark green wool coat, a string shopping bag with medicine boxes and a letter, February 1986. Waist-up portrait, three-quarter view, at the booth window, polite and a little worried, passport in hand. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1694,7 +1694,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 37 éves falusi postai hivatalvezető-helyettes, praktikus rövid dauer, sötétzöld gyapjúkabát, gyógyszeresdobozokkal és egy levéllel teli hálós szatyor, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, udvariasan és kissé aggódva, kezében az útlevél. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D14 · Sipos Ferenc, Hungarocamion-sofőr
@@ -1712,7 +1712,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 47-year-old Hungarian long-haul truck driver, a big kind tired face, greying hair, a sheepskin-lined leather jacket, an orange crate label stuck to his sleeve, February 1986. Waist-up portrait, three-quarter view, at the booth window, weary but friendly, offering his logbook. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1722,7 +1722,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 47 éves magyar kamionsofőr, nagy, kedves, fáradt arc, őszülő haj, birkabundás bélésű bőrdzseki, a kabátujjára ragadt narancsosláda-címke, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, fáradtan, de barátságosan nyújtja a menetlevelét. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D15 · Fazekas Zoltán, egyetemi hallgató
@@ -1740,7 +1740,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 23-year-old Szeged university student, longish messy hair, a denim jacket over a hooded sweatshirt, a long striped scarf, a cassette walkman with foam headphones around his neck, February 1986. Waist-up portrait, three-quarter view, at the booth window, apologetic and boyish, holding out his ID card. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1750,7 +1750,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 23 éves szegedi egyetemista, hosszabb, kócos haj, farmerdzseki kapucnis pulóver fölött, hosszú csíkos sál, a nyakában szivacsos fejhallgatós kazettás walkman, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, bocsánatkérően és kamaszosan nyújtja a személyijét. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D16 · Halmos Béla, nyugdíjas traktoros
@@ -1768,7 +1768,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 72-year-old retired tractor driver, a red-cheeked mischievous face, a flat cap, a padded quilted jacket, a worn pack of Hungarian playing cards peeking from his breast pocket, February 1986. Waist-up portrait, three-quarter view, at the booth window, grinning conspiratorially. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1778,7 +1778,7 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 72 éves nyugdíjas traktoros, piros arcú, huncut tekintetű, svájcisapka, vattakabát, a mellzsebéből kikandikál egy kopott magyar kártyapakli, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, cinkos vigyorral. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```
 
 ### D17 · Bodnár Lajos és Kati
@@ -1796,7 +1796,7 @@ Painterly cinematic realism: a still frame from a dark 1980s Eastern European ni
 
 Subject: a 42-year-old talkative father from Subotica, a moustache, a brown leather jacket; beside him his 10-year-old daughter Kati in a red knitted hat, holding a scarf against her swollen cheek, February 1986. Waist-up portrait, three-quarter view, both at the booth window, the father talking non-stop, the girl miserable. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
 
-Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge. Both shoulders, both elbows and both hands must fit inside the image, with at least 60 pixels of pure green margin on the left and on the right.
 ```
 
 **Prompt (HU):**
@@ -1806,5 +1806,5 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 
 Szereplő: 42 éves beszédes szabadkai apa, bajusz, barna bőrdzseki; mellette 10 éves lánya, Kati piros kötött sapkában, a dagadt arcához sálat szorít, 1986 február. Derékig érő portré, félprofil, mindketten a fülkeablaknál, az apa megállás nélkül beszél, a kislány nyomorúságos. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
 
-Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv. Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon legalább 60 pixel tiszta zöld sávval.
 ```

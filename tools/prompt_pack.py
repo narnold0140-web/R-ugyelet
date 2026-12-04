@@ -724,6 +724,9 @@ def format_en(it: dict) -> str:
                      "transparent, not a checkerboard.")
         if edge:
             lines.append(f"The subject may run off {edge} only; keep a clear empty margin at every other edge.")
+            if it["edges"] == "b":  # a ChatGPT különben a vállat/könyököt oldalt levágja
+                lines.append("Both shoulders, both elbows and both hands must fit inside the image, with at least "
+                             "60 pixels of pure green margin on the left and on the right.")
         else:
             lines.append("The whole figure must fit inside the image with a clear empty margin on every side: "
                          "nothing (hair, elbows, shoes, coat) may touch or cross the image edges.")
@@ -765,6 +768,9 @@ def format_hu(it: dict) -> str:
                      "átlátszó, ne sakktábla.")
         if edge:
             lines.append(f"A téma {edge} futhat ki a képből; a többi szélnél maradjon üres sáv.")
+            if it["edges"] == "b":
+                lines.append("Mindkét váll, mindkét könyök és mindkét kéz férjen bele a képbe, bal és jobb oldalon "
+                             "legalább 60 pixel tiszta zöld sávval.")
         else:
             lines.append("Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, "
                          "cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki.")
