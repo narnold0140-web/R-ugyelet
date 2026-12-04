@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 50,
-  "missing": 8,
+  "ok": 51,
+  "missing": 7,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -850,10 +850,15 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1024,
+    1536
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "a159bd7961102de46e22e0d8c5503f4276260923",
+   "imported": "2026-12-04"
   },
   "markovic_jelena": {
    "id": "D11",
