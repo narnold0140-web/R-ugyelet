@@ -563,8 +563,10 @@ PASSERS = [
      "quilted dark blue work anorak over a checked flannel shirt, a knitted grey cap",
      "38 éves magyar MÁV-lakatos, széles kéz, olajos szélű köröm, rövid barna bajusz, steppelt sötétkék "
      "munkásdzseki kockás flanelling fölött, kötött szürke sapka",
-     "leaning out of the driver's window of a pale blue Trabant 601, passport in hand, a sheepish smile",
-     "egy halványkék Trabant 601 vezetőablakából hajol ki, kezében az útlevél, kissé zavart mosollyal"),
+     "standing at the booth window, passport in hand, a sheepish smile, a set of car keys on a Trabant key ring in "
+     "his other hand",
+     "a fülkeablaknál áll, kezében az útlevél, kissé zavart mosollyal, a másik kezében Trabant-kulcstartós "
+     "slusszkulcs"),
     ("petrovic_dragoljub", "Dragoljub Petrovic, nyugdíjas mozdonyvezető", 1,
      "a 64-year-old Yugoslav retired locomotive driver, upright and dignified, white hair combed back, a neat "
      "grey moustache, a brown wool overcoat over a suit and tie, a railwayman's pin on the lapel",
@@ -598,8 +600,8 @@ PASSERS = [
      "glasses, a long beige raincoat over a thick sweater, an unlit cigarette between his fingers",
      "54 éves lengyel utazó és kis kereskedő, ravasz, de kedves arc, szürke svájcisapka, szarukeretes "
      "szemüveg, hosszú drapp ballonkabát vastag pulóver fölött, meggyújtatlan cigaretta az ujjai között",
-     "leaning toward the booth window from a small red Polski Fiat 126p, asking for a light",
-     "egy kis piros Polski Fiat 126p mellől hajol a fülkeablakhoz, tüzet kér"),
+     "leaning toward the booth window, asking for a light with the cigarette raised",
+     "a fülkeablakhoz hajol, felemelt cigarettával tüzet kér"),
     ("racz_ernone", "Rácz Ernőné (Teca néni)", 2,
      "a 66-year-old village grandmother, small and round, a black headscarf, a dark wool coat, a wicker basket "
      "covered with a chequered kitchen towel on her arm",
@@ -636,12 +638,12 @@ PASSERS = [
      "at the booth window, anxious and honest, holding her work ID card",
      "a fülkeablaknál, idegesen és őszintén, a munkáltatói igazolványát tartja"),
     ("kiss_laszlo", "Kiss László és családja", 3,
-     "a 33-year-old Szeged father, a tired good-humoured face, a short beard, a brown corduroy jacket; behind "
-     "him in the back seat of a white Trabant 601 estate a small boy presses his nose to the window",
-     "33 éves szegedi apa, fáradt, de jókedvű arc, rövid szakáll, barna kordbársony zakó; mögötte egy fehér "
-     "Trabant 601 kombi hátsó ülésén egy kisfiú az ablakhoz nyomja az orrát",
-     "leaning out of the driver's window with three passports",
-     "a vezetőablakból hajol ki három útlevéllel"),
+     "a 33-year-old Szeged father, a tired good-humoured face, a short beard, a brown corduroy jacket, a "
+     "child's knitted mitten sticking out of his pocket",
+     "33 éves szegedi apa, fáradt, de jókedvű arc, rövid szakáll, barna kordbársony zakó, a zsebéből "
+     "kilóg egy gyerek kötött kesztyűje",
+     "standing at the booth window, holding out three passports fanned in one hand",
+     "a fülkeablaknál áll, egyik kezében legyezőszerűen három útlevelet nyújt"),
     ("palinkas_maria", "Pálinkás Mária, postai hivatalvezető-helyettes", 4,
      "a 37-year-old village post-office deputy manager, a sensible short perm, a dark green wool coat, a "
      "string shopping bag with medicine boxes and a letter",
