@@ -800,7 +800,8 @@ func _run() -> void:
 	check(cigi.size() == 1, "a felső gomb: Cigi szünet")
 	booth._open_menu()
 	await get_tree().create_timer(1.2).timeout
-	check(booth.menu_panel != null and booth._menu_book.modulate.a > 0.95 and booth._menu_book.position.y == booth.BOOK.position.y, "a napló felcsúszva kinyílt")
+	# a tween vége lebegőpontosan nem mindig pontos (pl. 34,0003): fél pixel tűrés
+	check(booth.menu_panel != null and booth._menu_book.modulate.a > 0.95 and absf(booth._menu_book.position.y - booth.BOOK.position.y) < 0.5, "a napló felcsúszva kinyílt")
 	check(booth._cig.lit and (booth._cig.smoke as CPUParticles2D).emitting and float(booth._cig.flame) < 0.01, "rágyújtás: a cigaretta ég, füstöl, a láng lehúzódott")
 	var nbox: VBoxContainer = booth._menu_book.get_children().filter(func(n): return n is VBoxContainer)[0]
 	check(String((nbox.get_child(1) as Label).text).contains("Szolgálati szám: %d" % gs.seed_value), "a napló fejlécében a szolgálati szám")
