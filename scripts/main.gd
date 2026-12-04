@@ -160,7 +160,7 @@ func _show_menu() -> void:
 	box.add_theme_constant_override("separation", 16)
 	center.add_child(box)
 	var title := Label.new()
-	title.text = "Rautópálya"
+	title.text = tr("Rautópálya")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 110)
 	title.add_theme_color_override("font_color", Color(0.79, 0.51, 0.17))

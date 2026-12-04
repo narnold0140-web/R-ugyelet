@@ -60,7 +60,7 @@ jobs:
 
       - name: Rautópálya tesztek
         run: |
-          for t in duty_test rp_report_test rp_armory_test rp_router_test rp_motion_test rp_dread_test; do
+          for t in duty_test rp_report_test rp_armory_test rp_router_test rp_motion_test rp_dread_test rp_flow_test; do
             ~/godot/godot --headless --path . res://tests/$t.tscn || exit 1
           done
 

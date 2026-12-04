@@ -11,6 +11,13 @@ const DIM := Color(0.62, 0.6, 0.55)
 static func link(text: String, cb: Callable, font_size := 22) -> Button:
 	var b := Button.new()
 	b.text = text
+	style_link(b, font_size)
+	b.pressed.connect(cb)
+	return b
+
+
+## Meglévő gomb átalakítása szöveglinkké (pl. az R2-ből örökölt listák gombjai).
+static func style_link(b: Button, font_size := 22) -> void:
 	b.flat = true
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -24,8 +31,6 @@ static func link(text: String, cb: Callable, font_size := 22) -> Button:
 	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	for s in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
 		b.add_theme_stylebox_override(s, StyleBoxEmpty.new())
-	b.pressed.connect(cb)
-	return b
 
 
 ## Balról jobbra kifutó finom sötétítés a szöveg mögé (doboz nélkül, a kép jobb oldala érintetlen).

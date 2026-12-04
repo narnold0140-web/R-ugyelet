@@ -746,6 +746,10 @@ func _rp_layout() -> void:
 	sp.add_theme_color_override("font_color", Color(1.0, 0.85, 0.6))
 	sp.add_theme_constant_override("outline_size", 5)
 	sp.add_theme_color_override("font_outline_color", Color.BLACK)
+	for b in reason_panel.get_children():  # az okkód-lista is szöveglink, nem dobozos gomb
+		if b is Button:
+			RpUi.style_link(b, 24)
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	prop_hints = RpPropHints.new()
 	prop_hints.booth = self
 	add_child(prop_hints)
@@ -1007,6 +1011,9 @@ func _build_questions() -> void:
 			visitor.speak(3.0)
 			if asked.size() >= 2 and GameState.can_ask_back(ch):
 				_ask_back(ch))
+		if GameState.rp_mode:  # keret nélküli szöveglink a festett fülkén
+			RpUi.style_link(b, 24)
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		questions_panel.add_child(b)
 	questions_panel.position.y = 228.0 - maxf(shown - 3, 0) * 86.0
 
@@ -1035,6 +1042,8 @@ func _ask_reason() -> void:
 		return
 	questions_panel.visible = false
 	reason_panel.visible = not reason_panel.visible
+	if GameState.rp_mode:  # a pecsét-legyező ne takarja az okkód-listát
+		stamps_box.visible = false
 
 
 const TWIN_VERB := {"let_in": "elindul a falu felé", "return": "megfordul, és belesétál a ködbe",

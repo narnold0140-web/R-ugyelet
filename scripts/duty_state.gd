@@ -53,7 +53,7 @@ func reset() -> void:
 
 ## Mérő változtatása, mindig a 0..METER_MAX tartományban.
 func add_meter(meter: String, delta: int) -> void:
-	assert(meter in METERS, "Ismeretlen mérő: " + meter)
+	assert(meter in METERS, "Unknown meter: " + meter)  # fejlesztői hibaüzenet, nem a játékosnak szól
 	meters[meter] = clampi(int(meters.get(meter, 0)) + delta, 0, METER_MAX)
 	changed.emit()
 

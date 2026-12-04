@@ -11,6 +11,7 @@ var out := "user://"
 var ended := ""
 var shots := {}
 var log_lines: PackedStringArray = []
+var per_night := {}   ## éj -> hányadik átkelőnél tart (a 2. mindent kipróbál, a 3.-at visszaküldi)
 
 
 func _ready() -> void:
@@ -37,7 +38,11 @@ func _ready() -> void:
 		var arm: RpArmory = _child(bo, RpArmory)
 		if arm:
 			await _shot_once("fegyverszoba_n%d_%s" % [n, arm.phase])
-			if arm.step != "done":
+			if arm.step == "resolve_extra":  # anomália: eggyel több töltény a tárban – bejegyzi (őszinte út)
+				await _shot_once("tobblet_n%d" % n)
+				_log("%d. éj: többlettöltény a tárban, bejegyezve" % n)
+				arm.resolve_extra(true)
+			elif arm.step != "done":
 				arm.skip()
 			else:
 				_log("%d. éj: fegyver %s kész (kiadva: %d)" % [n, arm.phase, Duty.ammo_issued])
@@ -83,12 +88,31 @@ func _ready() -> void:
 			continue
 		if not bo.ch.is_empty() and not bo.ask_btn.disabled and not bo.busy:
 			await _shot_once("fulke_n%d" % n)
+			var who := String(bo.ch.get("name", bo.ch.get("id", "?")))
+			var idx: int = per_night.get(n, 0)
+			per_night[n] = idx + 1
+			if idx == 1:  # a második átkelőnél minden eszköz: iratok, kérdés, különleges próba (tárgyakon át)
+				await _try_tools(bo, n, who)
+				if bo.ch.is_empty() or bo.busy:
+					continue
 			var key := "let_in"
 			if n == 1 and not isolated_once and not bo.stamp_btns.isolate.disabled:
 				key = "isolate"
 				isolated_once = true
-			_log("%d. éj: %s – %s" % [n, String(bo.ch.get("name", bo.ch.get("id", "?"))), key])
-			bo._decide(key)
+			elif idx == 2:  # a harmadikat visszaküldi: pecsét → VISSZAIRÁNYÍTOM → az első okkód a listáról
+				bo._on_prop("stamp")
+				bo.stamp_btns["return"].pressed.emit()
+				await _wait(0.2)
+				var codes: Array = bo.reason_panel.get_children().filter(func(c): return c is Button)
+				_log("%d. éj: %s – visszaküldés (%s)" % [n, who, codes[0].text if not codes.is_empty() else "nincs okkód!"])
+				await _shot_once("okkod_n%d" % n)
+				codes[0].pressed.emit()
+				decisions += 1
+				await _wait(0.4)
+				continue
+			_log("%d. éj: %s – %s" % [n, who, key])
+			bo._on_prop("stamp")  # a pecsét-legyezőn át, ahogy a játékos
+			bo.stamp_btns[key].pressed.emit()
 			decisions += 1
 			await _wait(0.4)
 			continue
@@ -101,6 +125,45 @@ func _ready() -> void:
 	print("\n".join(log_lines))
 	print("\n" + ("MINDEN RENDBEN" if ok else "HIBA: a felvonás nem ért véget"))
 	get_tree().quit(0 if ok else 1)
+
+
+## Iratok (fiók), egy kérdés (az átkelőre koppintva) és a különleges próba, ha van; mindegyik után
+## kivárja, amíg a fülke újra kezelhető.
+func _try_tools(bo: Booth, n: int, who: String) -> void:
+	bo._on_prop("documents")
+	await _wait(0.6)
+	var docs_open: bool = bo.doc_view.visible
+	await _shot_once("iratok_n%d" % n)
+	bo.doc_view.close()
+	await _wait(0.4)
+	bo._on_prop("ask")
+	await _wait(0.3)
+	await _shot_once("kerdeslista_n%d" % n)
+	var qs: Array = bo.questions_panel.get_children().filter(func(c): return c is Button and not c.disabled)
+	var asked := ""
+	if not qs.is_empty():
+		asked = qs[0].text
+		qs[0].pressed.emit()
+		await _wait(0.5)
+		await _shot_once("kerdes_n%d" % n)
+	await _until_free(bo)
+	var special := ""
+	if bo.tool_btns.special.visible and not bo.tool_btns.special.disabled:
+		special = bo.tool_btns.special.text
+		bo.tool_btns.special.pressed.emit()
+		await _wait(0.6)
+		await _shot_once("proba_n%d" % n)
+		await _until_free(bo)
+	_log("%d. éj: %s – iratok %s, kérdés: %s, próba: %s" % [n, who, "nyitva" if docs_open else "NEM NYÍLT",
+		asked if asked != "" else "NINCS", special if special != "" else "nincs"])
+
+
+func _until_free(bo: Booth) -> void:
+	for i in 60:
+		if not bo.busy and not bo._radio_busy:
+			return
+		bo._input(_tap())
+		await _wait(0.2)
 
 
 func _child(parent: Node, cls: Variant) -> Node:
