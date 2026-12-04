@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 53,
-  "missing": 5,
+  "ok": 54,
+  "missing": 4,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -898,10 +898,15 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1024,
+    1536
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "dbc675d59ca57d31db6af4805516d6abe624c143",
+   "imported": "2026-12-04"
   },
   "sipos_ferenc": {
    "id": "D14",
