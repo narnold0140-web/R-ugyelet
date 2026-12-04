@@ -201,7 +201,7 @@ func _show_menu() -> void:
 	warn.add_theme_font_size_override("font_size", 28)
 	box.add_child(warn)
 	var found: Array = GameState.endings_found()
-	if found.size() > 0:
+	if found.size() > 0 and not GameState.rp_mode:  # az R2 befejezései; a Rautópályának még nincs sajátja
 		var ends := Label.new()
 		ends.text = tr("Befejezések: %d / %d") % [found.size(), GameState.endings.size()]
 		ends.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

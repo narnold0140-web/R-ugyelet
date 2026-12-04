@@ -60,8 +60,9 @@ func _process(delta: float) -> void:
 
 
 func label_for(n: String) -> String:
-	if n == "calendar":
-		return booth.top_label.text
+	if n == "calendar":  # a dátum, az éjszaka és (ha van router) a falióra ideje
+		var t := booth.top_label.text
+		return t + "  ·  " + booth.router.clock_text() if booth.router else t
 	return tr(String(LABELS.get(n, n)))
 
 

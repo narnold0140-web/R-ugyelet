@@ -1822,7 +1822,7 @@ func _on_prop(name: String) -> void:
 		"book":
 			_open_menu()
 		"calendar":
-			_say("", top_label.text)
+			_say("", prop_hints.label_for("calendar") if prop_hints else top_label.text)
 		"heater":
 			if not env.heater_lit:
 				env.heater_lit = true

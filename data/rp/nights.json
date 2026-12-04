@@ -7,7 +7,7 @@
       "day": 10,
       "weather": "drizzle",
       "quota": 1,
-      "code": "NÁDAS 1",
+      "code": "SOROMPÓ 1",
       "unlocks": [
         "fulke",
         "jelentes"
@@ -19,7 +19,7 @@
         "breath",
         "lamp"
       ],
-      "telex": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1986 FEBR 10\nSZABÓ GERGELY SZÁZADOS SZOLGÁLATBA LÉPÉSE TUDOMÁSUL VÉVE\nKÓDNAP NÁDAS 1\nA SZABÁLYLAP A FÜLKÉBEN\nA KÖD 19 ÓRA 40 PERCKOR ÉRKEZIK\nAZ ÜGYELETI JELENTÉS A SZOLGÁLAT LEZÁRÁSA ELŐTT BEADANDÓ\nJÓ SZOLGÁLATOT",
+      "telex": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1986 FEBR 10\nSZABÓ GERGELY SZÁZADOS SZOLGÁLATBA LÉPÉSE TUDOMÁSUL VÉVE\nKÓDNAP SOROMPÓ 1\nA SZABÁLYLAP A FÜLKÉBEN\nA KÖD 19 ÓRA 40 PERCKOR ÉRKEZIK\nAZ ÜGYELETI JELENTÉS A SZOLGÁLAT LEZÁRÁSA ELŐTT BEADANDÓ\nJÓ SZOLGÁLATOT",
       "rules": [
         "Külföldi állampolgár csak érvényes úti okmánnyal léptethető be. Nincs úti okmánya: visszairányítás, A ok. Lejárt vagy érvénytelen: B ok. Hamis vagy hamisított: C ok.",
         "Magyar állampolgár hazatérése nem tagadható meg. Ha az okmánya lejárt, beléptetendő, és az eltérést az ügyeleti jelentésben rögzíteni kell.",

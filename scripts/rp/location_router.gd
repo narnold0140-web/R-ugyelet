@@ -335,6 +335,7 @@ func _arrive(id: String) -> void:
 		kovacs_at_desk = false
 		kovacs_handback.emit(from)
 	_busy = false
+	_update_clock_label()
 	location_changed.emit(from, id)
 	transition_finished.emit(id)
 
@@ -601,6 +602,8 @@ static func parse_clock(s: String) -> int:
 func _update_clock_label() -> void:
 	if clock_label:
 		clock_label.text = clock_text()
+		# a fülkében a festett naptár mondja meg az időt (rámutatáskor): az óra ne takarja
+		clock_label.visible = current_id != booth_id()
 
 
 # --- Felirat ------------------------------------------------------------

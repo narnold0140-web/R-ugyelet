@@ -7,7 +7,7 @@
         "line": "szeged",
         "at": "shift_start",
         "kind": "parancs",
-        "text": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1986 FEBR 10\nSZABÓ GERGELY SZÁZADOS SZOLGÁLATBA LÉPÉSE TUDOMÁSUL VÉVE\nKÓDNAP NÁDAS 1\nA SZABÁLYLAP A FÜLKÉBEN\nA KÖD 19 ÓRA 40 PERCKOR ÉRKEZIK\nAZ ÜGYELETI JELENTÉS A SZOLGÁLAT LEZÁRÁSA ELŐTT BEADANDÓ\nJÓ SZOLGÁLATOT"
+        "text": "SZEGEDI HATÁRŐR KERÜLET – ÜGYELET\nRÖSZKE AUTÓPÁLYA-ÁTKELŐ 1986 FEBR 10\nSZABÓ GERGELY SZÁZADOS SZOLGÁLATBA LÉPÉSE TUDOMÁSUL VÉVE\nKÓDNAP SOROMPÓ 1\nA SZABÁLYLAP A FÜLKÉBEN\nA KÖD 19 ÓRA 40 PERCKOR ÉRKEZIK\nAZ ÜGYELETI JELENTÉS A SZOLGÁLAT LEZÁRÁSA ELŐTT BEADANDÓ\nJÓ SZOLGÁLATOT"
       },
       {
         "id": "t1_osztaly_udvozles",
@@ -15,7 +15,7 @@
         "at": "after_visitor:2",
         "kind": "tajekoztatas",
         "text": "ELKÜLÖNÍTETT OSZTÁLY – RÖSZKEI KIRENDELTSÉG\nSZABÓ GERGELY HADNAGY RÖSZKÉRE ÉRKEZÉSE NYILVÁNTARTVA\nAZ 1978 ÉVI ÜGYBEN TOVÁBBI INTÉZKEDÉS NEM SZÜKSÉGES\nVÁLASZT NEM VÁRUNK",
-        "code": "NÁDAS 1",
+        "code": "SOROMPÓ 1",
         "thread_id": "r2_akta",
         "note": "Az Osztály hadnagynak szólít. 1978-ban voltam hadnagy."
       },
