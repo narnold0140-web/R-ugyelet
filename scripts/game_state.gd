@@ -102,16 +102,31 @@ func _load_settings() -> void:
 		if d is Dictionary and String(d.get("lang", "")) in LANGS:
 			lang = String(d.lang)
 			lang_chosen = true
+		if d is Dictionary:
+			prop_names_always = d.get("prop_names", false) == true
 
 
 func set_language(l: String) -> void:
 	lang = l if l in LANGS else "hu"
 	lang_chosen = true
+	_write_settings()
+	_apply_language()
+
+
+## Rautópálya: a fülke tárgyainak neve mindig látszik-e (alapból csak rámutatáskor).
+var prop_names_always := false
+
+
+func set_prop_names_always(on: bool) -> void:
+	prop_names_always = on
+	_write_settings()
+
+
+func _write_settings() -> void:
 	var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"lang": lang}))
+		f.store_string(JSON.stringify({"lang": lang, "prop_names": prop_names_always}))
 		f.close()
-	_apply_language()
 
 
 func _apply_language() -> void:

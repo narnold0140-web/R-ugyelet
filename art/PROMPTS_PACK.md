@@ -4,7 +4,7 @@
 
 **Menet:** blokkonként bemásolod a promptot (angol VAGY magyar, mindkettő teljes) a ChatGPT-be, csatolod a megadott referenciát, a képet **pontosan a megadott fájlnéven** az `art/inbox/` mappába mented, majd: `python tools/import_art.py`. Az import a helyére teszi, ellenőrzi (arány, levágott szél, sakktábla-hamis átlátszóság), és frissíti az `art/manifest.json`-t. Amíg egy kép hiányzik, a játék helyőrzőt mutat.
 
-Összesen **41 kép**: A: 8, B: 17, C: 16.
+Összesen **58 kép**: A: 8, B: 17, C: 16, D: 17.
 
 ## Áttekintő
 
@@ -51,6 +51,23 @@
 | C17 | `torony_eszkalalt_kozep.png` | `art/rp/env/torony/` | 3:2 | scene |
 | C18 | `torony_eszkalalt_bal.png` | `art/rp/env/torony/` | 3:2 | scene |
 | C19 | `torony_eszkalalt_jobb.png` | `art/rp/env/torony/` | 3:2 | scene |
+| D01 | `takacs_gyula.png` | `art/rp/characters/` | 2:3 | transparent |
+| D02 | `petrovic_dragoljub.png` | `art/rp/characters/` | 2:3 | transparent |
+| D03 | `varga_imre.png` | `art/rp/characters/` | 2:3 | transparent |
+| D04 | `bognar_sandor.png` | `art/rp/characters/` | 2:3 | transparent |
+| D05 | `bako_rozalia.png` | `art/rp/characters/` | 2:3 | transparent |
+| D06 | `kowalski_zbigniew.png` | `art/rp/characters/` | 2:3 | transparent |
+| D07 | `racz_ernone.png` | `art/rp/characters/` | 2:3 | transparent |
+| D08 | `petrov_georgi.png` | `art/rp/characters/` | 2:3 | transparent |
+| D09 | `hegedus_tamas.png` | `art/rp/characters/` | 2:3 | transparent |
+| D10 | `csizmadia_lajos.png` | `art/rp/characters/` | 2:3 | transparent |
+| D11 | `markovic_jelena.png` | `art/rp/characters/` | 2:3 | transparent |
+| D12 | `kiss_laszlo.png` | `art/rp/characters/` | 2:3 | transparent |
+| D13 | `palinkas_maria.png` | `art/rp/characters/` | 2:3 | transparent |
+| D14 | `sipos_ferenc.png` | `art/rp/characters/` | 2:3 | transparent |
+| D15 | `fazekas_zoltan.png` | `art/rp/characters/` | 2:3 | transparent |
+| D16 | `halmos_bela.png` | `art/rp/characters/` | 2:3 | transparent |
+| D17 | `bodnar_lajos.png` | `art/rp/characters/` | 2:3 | transparent |
 
 ## A) Karakter-referencialapok – ELŐSZÖR ezek
 
@@ -1310,4 +1327,484 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 Éjszakai kilátás egy 15 méter magas határőrtoronyból, enyhén lefelé nézve a Röszke melletti sík határvidékre; a horizont pontosan a kép felső harmadánál van, jobb panel: a sötét tiszai holtág nádassal; az innenső parton az elhagyott régi 2-es átkelő romja (kis fülke és törött sorompó), a sorompó mögött régi fahíd a víz fölött, amelynek hiányzik a középső része, a két törött vége a fekete víz fölött nyúlik egymás felé. Az elhagyott régi fülkében, ahol sötétnek kellene lennie, egyetlen lámpa ég. Sehol nincs ember vagy alak a képen (azokat a játék külön teszi rá). A horizont minden panelen ugyanott van; az oldalsó szélekhez kb. 15% átfedést hagyj az illesztéshez.
 
 Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Tartsd meg a csatolt kép helyszínét, nézőpontját, horizontját, fényeit és festésmódját.
+```
+
+## D) Átkelők portréi – I. felvonás
+
+Egy kép szereplőnként, referencialap nélkül (egyszeri szereplők). Új beszélgetésben érdemes egy korábbi portrét (pl. `mirko.png`) csak stílusmintának csatolni.
+
+### D01 · Takács Gyula, MÁV-lakatos
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (1. éj).
+- **Fájlnév:** `takacs_gyula.png` → `art/rp/characters/takacs_gyula.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 38-year-old Hungarian railway fitter, broad hands with black-rimmed nails, a short brown moustache, a quilted dark blue work anorak over a checked flannel shirt, a knitted grey cap, February 1986. Waist-up portrait, three-quarter view, leaning out of the driver's window of a pale blue Trabant 601, passport in hand, a sheepish smile. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 38 éves magyar MÁV-lakatos, széles kéz, olajos szélű köröm, rövid barna bajusz, steppelt sötétkék munkásdzseki kockás flanelling fölött, kötött szürke sapka, 1986 február. Derékig érő portré, félprofil, egy halványkék Trabant 601 vezetőablakából hajol ki, kezében az útlevél, kissé zavart mosollyal. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D02 · Dragoljub Petrovic, nyugdíjas mozdonyvezető
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (1. éj).
+- **Fájlnév:** `petrovic_dragoljub.png` → `art/rp/characters/petrovic_dragoljub.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 64-year-old Yugoslav retired locomotive driver, upright and dignified, white hair combed back, a neat grey moustache, a brown wool overcoat over a suit and tie, a railwayman's pin on the lapel, February 1986. Waist-up portrait, three-quarter view, standing at the booth window, holding out two passports with formal courtesy. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 64 éves jugoszláv nyugdíjas mozdonyvezető, egyenes tartás, hátrafésült ősz haj, ápolt szürke bajusz, barna gyapjúkabát öltöny és nyakkendő fölött, vasutasjelvény a hajtókán, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál áll, két útlevelet nyújt át ünnepélyes udvariassággal. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D03 · Varga Imre, Hungarocamion-sofőr
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (1. éj).
+- **Fájlnév:** `varga_imre.png` → `art/rp/characters/varga_imre.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 40-year-old Hungarian long-haul truck driver, a heavy face with stubble, short dark hair, a sheepskin-lined brown leather jacket of an early-1980s cut, a crumpled logbook under his arm, February 1986. Waist-up portrait, three-quarter view, standing at the booth window, friendly and talkative, one hand resting on the sill. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 40 éves magyar kamionsofőr, nehéz arc borostával, rövid sötét haj, birkabundás bélésű barna bőrdzseki nyolcvanas évek eleji szabással, gyűrött menetlevél a hóna alatt, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál áll, barátságos és beszédes, egyik keze a párkányon. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D04 · Bognár Sándor, vendégmunkás
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (2. éj).
+- **Fájlnév:** `bognar_sandor.png` → `art/rp/characters/bognar_sandor.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 42-year-old Vojvodina Hungarian guest worker returning from Stuttgart, a round cheerful face, thinning hair, a new West German quilted jacket with a fur collar, a plastic shopping bag from a German store, February 1986. Waist-up portrait, three-quarter view, at the booth window, holding his passport proudly, a little homesick smile. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 42 éves vajdasági magyar vendégmunkás Stuttgartból, kerek, vidám arc, ritkuló haj, új nyugatnémet steppelt dzseki szőrmegallérral, német áruházi műanyag szatyor, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, büszkén tartja az útlevelét, kis honvágyas mosollyal. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D05 · Bakó Rozália, nádvágó asszony
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (2. éj).
+- **Fájlnév:** `bako_rozalia.png` → `art/rp/characters/bako_rozalia.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 46-year-old village woman who cuts reeds for the cooperative, a weathered face, a dark headscarf knotted under the chin, a padded work jacket, rubber boots, a reed-cutting sickle tied to her belt, February 1986. Waist-up portrait, three-quarter view, standing very still at the booth window, holding her border-zone card with both hands. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 46 éves falusi asszony, a szövetkezetnek vágja a nádat, viharvert arc, áll alatt megkötött sötét fejkendő, vattakabát, gumicsizma, övére kötött nádvágó sarló, 1986 február. Derékig érő portré, félprofil, nagyon mozdulatlanul áll a fülkeablaknál, két kézzel tartja a határterületi igazolványát. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D06 · Zbigniew Kowalski, lengyel utazó
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (2. éj).
+- **Fájlnév:** `kowalski_zbigniew.png` → `art/rp/characters/kowalski_zbigniew.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 54-year-old Polish traveller and small-time trader, a sly kind face, a grey flat cap, horn-rimmed glasses, a long beige raincoat over a thick sweater, an unlit cigarette between his fingers, February 1986. Waist-up portrait, three-quarter view, leaning toward the booth window from a small red Polski Fiat 126p, asking for a light. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 54 éves lengyel utazó és kis kereskedő, ravasz, de kedves arc, szürke svájcisapka, szarukeretes szemüveg, hosszú drapp ballonkabát vastag pulóver fölött, meggyújtatlan cigaretta az ujjai között, 1986 február. Derékig érő portré, félprofil, egy kis piros Polski Fiat 126p mellől hajol a fülkeablakhoz, tüzet kér. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D07 · Rácz Ernőné (Teca néni)
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (2. éj).
+- **Fájlnév:** `racz_ernone.png` → `art/rp/characters/racz_ernone.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 66-year-old village grandmother, small and round, a black headscarf, a dark wool coat, a wicker basket covered with a chequered kitchen towel on her arm, February 1986. Waist-up portrait, three-quarter view, at the booth window, warm and chatty, holding out her local border-traffic card. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 66 éves falusi nagymama, kicsi és gömbölyű, fekete fejkendő, sötét gyapjúkabát, a karján kockás konyharuhával letakart vesszőkosár, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, kedves és beszédes, a kishatárforgalmi igazolványát nyújtja. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D08 · Georgi Petrov, bolgár kamionsofőr
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (3. éj).
+- **Fájlnév:** `petrov_georgi.png` → `art/rp/characters/petrov_georgi.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 51-year-old Bulgarian international truck driver, a lean tired face, a grey stubble, a dark knitted watch cap, a navy quilted jacket with a SOMAT-style blank company patch, a thick bundle of CMR papers, February 1986. Waist-up portrait, three-quarter view, at the booth window, terse, handing over the bundle of papers. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 51 éves bolgár nemzetközi kamionsofőr, szikár, fáradt arc, szürke borosta, sötét kötött sapka, sötétkék steppelt dzseki felirat nélküli vállalati folttal, vastag köteg fuvarlevél, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, szűkszavúan átadja a papírköteget. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D09 · Hegedűs Tamás, gépészmérnök
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (3. éj).
+- **Fájlnév:** `hegedus_tamas.png` → `art/rp/characters/hegedus_tamas.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 45-year-old Budapest mechanical engineer on a work trip, neat side-parted hair, thin metal-rimmed glasses, a camel wool overcoat over a suit and tie, a leather briefcase, February 1986. Waist-up portrait, three-quarter view, at the booth window, very correct and composed, offering his service passport. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 45 éves budapesti gépészmérnök kiküldetésen, gondosan oldalra fésült haj, vékony fémkeretes szemüveg, teveszőr gyapjúkabát öltöny és nyakkendő fölött, bőr aktatáska, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, nagyon korrekt és összeszedett, a szolgálati útlevelét nyújtja. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D10 · Csizmadia Lajos, nyugdíjas gazda
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (3. éj).
+- **Fájlnév:** `csizmadia_lajos.png` → `art/rp/characters/csizmadia_lajos.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: an 80-year-old farmer, thin and stooped, a deeply lined face, a black felt hat, a heavy old sheepskin coat, a wooden walking stick, a black mourning ribbon on his lapel, February 1986. Waist-up portrait, three-quarter view, standing at the booth window, shivering slightly, leaning on his stick. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 80 éves gazda, sovány és hajlott, mélyen barázdált arc, fekete kalap, nehéz, régi bekecs, fa sétabot, fekete gyászszalag a hajtókán, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál áll, kissé didereg, a botjára támaszkodik. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D11 · Jelena Markovic, ápolónő
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (3. éj).
+- **Fájlnév:** `markovic_jelena.png` → `art/rp/characters/markovic_jelena.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 26-year-old nurse from Horgos who works nights at the Szeged surgical clinic, dark hair in a bun, a practical navy coat with a white nurse's collar showing at the neck, a plain shoulder bag, February 1986. Waist-up portrait, three-quarter view, at the booth window, anxious and honest, holding her work ID card. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 26 éves horgosi ápolónő, a szegedi sebészeten éjszakázik, kontyba fogott sötét haj, praktikus sötétkék kabát, a nyakánál kilátszik a fehér nővérgallér, egyszerű válltáska, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, idegesen és őszintén, a munkáltatói igazolványát tartja. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D12 · Kiss László és családja
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (3. éj).
+- **Fájlnév:** `kiss_laszlo.png` → `art/rp/characters/kiss_laszlo.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 33-year-old Szeged father, a tired good-humoured face, a short beard, a brown corduroy jacket; behind him in the back seat of a white Trabant 601 estate a small boy presses his nose to the window, February 1986. Waist-up portrait, three-quarter view, leaning out of the driver's window with three passports. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 33 éves szegedi apa, fáradt, de jókedvű arc, rövid szakáll, barna kordbársony zakó; mögötte egy fehér Trabant 601 kombi hátsó ülésén egy kisfiú az ablakhoz nyomja az orrát, 1986 február. Derékig érő portré, félprofil, a vezetőablakból hajol ki három útlevéllel. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D13 · Pálinkás Mária, postai hivatalvezető-helyettes
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (4. éj).
+- **Fájlnév:** `palinkas_maria.png` → `art/rp/characters/palinkas_maria.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 37-year-old village post-office deputy manager, a sensible short perm, a dark green wool coat, a string shopping bag with medicine boxes and a letter, February 1986. Waist-up portrait, three-quarter view, at the booth window, polite and a little worried, passport in hand. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 37 éves falusi postai hivatalvezető-helyettes, praktikus rövid dauer, sötétzöld gyapjúkabát, gyógyszeresdobozokkal és egy levéllel teli hálós szatyor, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, udvariasan és kissé aggódva, kezében az útlevél. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D14 · Sipos Ferenc, Hungarocamion-sofőr
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (4. éj).
+- **Fájlnév:** `sipos_ferenc.png` → `art/rp/characters/sipos_ferenc.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 47-year-old Hungarian long-haul truck driver, a big kind tired face, greying hair, a sheepskin-lined leather jacket, an orange crate label stuck to his sleeve, February 1986. Waist-up portrait, three-quarter view, at the booth window, weary but friendly, offering his logbook. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 47 éves magyar kamionsofőr, nagy, kedves, fáradt arc, őszülő haj, birkabundás bélésű bőrdzseki, a kabátujjára ragadt narancsosláda-címke, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, fáradtan, de barátságosan nyújtja a menetlevelét. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D15 · Fazekas Zoltán, egyetemi hallgató
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (4. éj).
+- **Fájlnév:** `fazekas_zoltan.png` → `art/rp/characters/fazekas_zoltan.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 23-year-old Szeged university student, longish messy hair, a denim jacket over a hooded sweatshirt, a long striped scarf, a cassette walkman with foam headphones around his neck, February 1986. Waist-up portrait, three-quarter view, at the booth window, apologetic and boyish, holding out his ID card. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 23 éves szegedi egyetemista, hosszabb, kócos haj, farmerdzseki kapucnis pulóver fölött, hosszú csíkos sál, a nyakában szivacsos fejhallgatós kazettás walkman, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, bocsánatkérően és kamaszosan nyújtja a személyijét. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D16 · Halmos Béla, nyugdíjas traktoros
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (4. éj).
+- **Fájlnév:** `halmos_bela.png` → `art/rp/characters/halmos_bela.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 72-year-old retired tractor driver, a red-cheeked mischievous face, a flat cap, a padded quilted jacket, a worn pack of Hungarian playing cards peeking from his breast pocket, February 1986. Waist-up portrait, three-quarter view, at the booth window, grinning conspiratorially. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 72 éves nyugdíjas traktoros, piros arcú, huncut tekintetű, svájcisapka, vattakabát, a mellzsebéből kikandikál egy kopott magyar kártyapakli, 1986 február. Derékig érő portré, félprofil, a fülkeablaknál, cinkos vigyorral. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
+```
+
+### D17 · Bodnár Lajos és Kati
+
+- **Cél / hely a játékban:** Fülke, az ablak mögött (4. éj).
+- **Fájlnév:** `bodnar_lajos.png` → `art/rp/characters/bodnar_lajos.png`
+- **Méretarány:** 2:3 álló (1024×1536)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja; széle: alul kifuthat
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: a 42-year-old talkative father from Subotica, a moustache, a brown leather jacket; beside him his 10-year-old daughter Kati in a red knitted hat, holding a scarf against her swollen cheek, February 1986. Waist-up portrait, three-quarter view, both at the booth window, the father talking non-stop, the girl miserable. Sodium orange light from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).
+
+Format: portrait orientation, aspect ratio 2:3 (1024x1536). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The subject may run off the bottom edge only; keep a clear empty margin at every other edge.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: 42 éves beszédes szabadkai apa, bajusz, barna bőrdzseki; mellette 10 éves lánya, Kati piros kötött sapkában, a dagadt arcához sálat szorít, 1986 február. Derékig érő portré, félprofil, mindketten a fülkeablaknál, az apa megállás nélkül beszél, a kislány nyomorúságos. Nátriumnarancs fény balról felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).
+
+Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. A téma csak az alsó szélen futhat ki a képből; a többi szélnél maradjon üres sáv.
 ```

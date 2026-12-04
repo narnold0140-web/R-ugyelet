@@ -105,8 +105,10 @@ func _ready() -> void:
 
 
 static func load_portrait(id: String) -> Texture2D:
+	var alias := String(GameState.characters.get(id, {}).get("portrait", id))  # pl. mirko_n2 -> mirko
 	for p in ["res://art/characters/%s.png" % id,
-			"res://art/characters/%s_7.png" % id]:
+			"res://art/characters/%s_7.png" % id,
+			"res://art/rp/characters/%s.png" % alias]:
 		if ResourceLoader.exists(p):
 			return load(p)
 	return _placeholder(id)

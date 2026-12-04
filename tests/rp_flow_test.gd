@@ -79,6 +79,20 @@ func _ready() -> void:
 	_check(got.size() == 1 and RpInspection.last_inspection_night() == 4, "a szemle lezárul és naplózódik")
 	iv.queue_free()
 
+	# Tárgyakkal kezelt fülke: nincs gombsor, a tárgyak a rejtett gombok állapotát követik
+	var bo := Booth.new()
+	add_child(bo)
+	_check(not bo.tools_box.visible and not bo._hud.visible and not bo.sub_bg.visible, "rp: nincs gombsor és szövegdoboz")
+	_check(bo.env.prop_rects.has("documents") and bo.env.prop_rects.has("stamp"), "a festett tárgyak kattinthatók")
+	bo._set_inspect_enabled(false)
+	_check(not bo.prop_enabled("stamp") and not bo.prop_enabled("documents"), "átkelő nélkül a pecsét és a fiók nem él")
+	bo._set_inspect_enabled(true)
+	bo._on_prop("stamp")
+	_check(bo.stamps_box.visible, "a pecsétre koppintva nyílik a pecsét-legyező")
+	bo._set_inspect_enabled(false)
+	_check(not bo.stamps_box.visible, "a legyező bezárul, ha nincs mit dönteni")
+	bo.queue_free()
+
 	gs.set_rp_mode(false)
 	_check(gs.nights.size() == 7, "R2-módban újra az R2 hét éjszakája")
 	print("\n" + ("MINDEN RENDBEN" if failed == 0 else "%d HIBA" % failed))

@@ -16,6 +16,7 @@ const VERDICT_CONFIRMED := "megerositett"
 const VERDICT_FALSE := "teves"
 const FLAG_VISIT := "torony_n%d"
 const FLAG_WAVE := "bodone_integetes_n%d"
+const BODONE_ART := "res://art/rp/characters/bodone_alak.png"
 
 var night := 1
 var kod := 0
@@ -378,7 +379,13 @@ func _draw_features() -> void:
 					_features_view.draw_circle(p + Vector2(34, -10) * k, 3.0 * k, Color(1.0, 0.75, 0.4))
 	if not bodone.is_empty():
 		var bs := _bodone_size()
-		_draw_figure(_pano_pos(bodone.pos), bs.y, Color(0.06, 0.07, 0.07), true)
+		var feet := _pano_pos(bodone.pos)
+		if ResourceLoader.exists(BODONE_ART):  # a festett integető alak, a panoráma fényéhez sötétítve
+			var tex: Texture2D = load(BODONE_ART)
+			var sz := Vector2(bs.y * tex.get_width() / float(tex.get_height()), bs.y)
+			_features_view.draw_texture_rect(tex, Rect2(feet - Vector2(sz.x * 0.5, sz.y), sz), false, Color(0.55, 0.58, 0.56))
+		else:
+			_draw_figure(feet, bs.y, Color(0.06, 0.07, 0.07), true)
 
 
 ## Egyszerű sziluett; Bodóné felemelt karral integet.

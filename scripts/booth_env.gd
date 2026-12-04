@@ -104,7 +104,8 @@ func _ready() -> void:
 	blackout.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(blackout)
 	cat = Cat.new()
-	cat.position = Vector2(1198, 600) if not rp else Vector2(330, 640)  # Rautópálya: a pult bal oldalán
+	# Rautópálya: a pult jobb szélén, a kályha alatt; a festett alvó kép levágott hátsó fele kilóg a képből
+	cat.position = Vector2(1198, 600) if not rp else Vector2(1196, 672)
 	add_child(cat)
 
 
@@ -118,7 +119,7 @@ const RP_PROPS := {
 	"radio": Rect2(17, 500, 191, 142),      # a telefon a pult bal szélén (a rádió szerepében)
 	"envelope": Rect2(872, 560, 84, 42),
 	"heater": Rect2(1117, 467, 158, 141),
-	"cat": Rect2(250, 590, 160, 90),
+	"cat": Rect2(1140, 610, 140, 95),
 }
 
 

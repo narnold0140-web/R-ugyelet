@@ -607,7 +607,8 @@
         "2": "Másodszor mondom, jegyezze fel. {a}",
         "3": "Ha a dolgozatban is ennyit kérdezne, megbuktatnám. Kérdezzen mást, vagy pecsételjen."
       },
-      "no_complication": true
+      "no_complication": true,
+      "portrait": "kardos_ilona_1986"
     },
     {
       "id": "mirko_n2",
@@ -745,7 +746,8 @@
         "2": "Mirko mondta már, kapetane. {a}",
         "3": "Mirko nem siet. Mirko tud várni. Mirko szeret itt."
       },
-      "no_complication": true
+      "no_complication": true,
+      "portrait": "mirko"
     },
     {
       "id": "bognar_sandor",
@@ -2060,7 +2062,8 @@
         "2": "Mirko mondta már, kapetane. {a}",
         "3": "Kapetane, te kérdezel, mint vámos. Te nem vámos. Te jobb."
       },
-      "no_complication": true
+      "no_complication": true,
+      "portrait": "mirko"
     },
     {
       "id": "sipos_ferenc",

@@ -4,7 +4,7 @@
  "act": 1,
  "counts": {
   "ok": 41,
-  "missing": 0,
+  "missing": 17,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -699,6 +699,193 @@
    "issues": [],
    "sha1": "39bcefcf13fb73c5e4eac3368793f3ad5f35eab9",
    "imported": "2026-12-04"
+  },
+  "takacs_gyula": {
+   "id": "D01",
+   "path": "res://art/rp/characters/takacs_gyula.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "petrovic_dragoljub": {
+   "id": "D02",
+   "path": "res://art/rp/characters/petrovic_dragoljub.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "varga_imre": {
+   "id": "D03",
+   "path": "res://art/rp/characters/varga_imre.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "bognar_sandor": {
+   "id": "D04",
+   "path": "res://art/rp/characters/bognar_sandor.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "bako_rozalia": {
+   "id": "D05",
+   "path": "res://art/rp/characters/bako_rozalia.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "kowalski_zbigniew": {
+   "id": "D06",
+   "path": "res://art/rp/characters/kowalski_zbigniew.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "racz_ernone": {
+   "id": "D07",
+   "path": "res://art/rp/characters/racz_ernone.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "petrov_georgi": {
+   "id": "D08",
+   "path": "res://art/rp/characters/petrov_georgi.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "hegedus_tamas": {
+   "id": "D09",
+   "path": "res://art/rp/characters/hegedus_tamas.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "csizmadia_lajos": {
+   "id": "D10",
+   "path": "res://art/rp/characters/csizmadia_lajos.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "markovic_jelena": {
+   "id": "D11",
+   "path": "res://art/rp/characters/markovic_jelena.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "kiss_laszlo": {
+   "id": "D12",
+   "path": "res://art/rp/characters/kiss_laszlo.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "palinkas_maria": {
+   "id": "D13",
+   "path": "res://art/rp/characters/palinkas_maria.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "sipos_ferenc": {
+   "id": "D14",
+   "path": "res://art/rp/characters/sipos_ferenc.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "fazekas_zoltan": {
+   "id": "D15",
+   "path": "res://art/rp/characters/fazekas_zoltan.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "halmos_bela": {
+   "id": "D16",
+   "path": "res://art/rp/characters/halmos_bela.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
+  },
+  "bodnar_lajos": {
+   "id": "D17",
+   "path": "res://art/rp/characters/bodnar_lajos.png",
+   "aspect": "2:3",
+   "bg": "transparent",
+   "group": "char",
+   "status": "missing",
+   "size": null,
+   "region": null,
+   "issues": []
   }
  }
 }

@@ -553,6 +553,148 @@ ITEMS[:] = [it for it in ITEMS if it["file"] not in DROPPED]
 
 
 # ---------------------------------------------------------------------------------------------
+# D) Az I. felvonás többi átkelője: egy portré szereplőnként, a fájlnév = a characters.json id-ja.
+# Lehelet sosem kerül a képre (a játék rajzolja; a kép különben elárulná a hasonmást).
+# (id, cím, éj, külső EN, külső HU, póz EN, póz HU)
+# ---------------------------------------------------------------------------------------------
+PASSERS = [
+    ("takacs_gyula", "Takács Gyula, MÁV-lakatos", 1,
+     "a 38-year-old Hungarian railway fitter, broad hands with black-rimmed nails, a short brown moustache, a "
+     "quilted dark blue work anorak over a checked flannel shirt, a knitted grey cap",
+     "38 éves magyar MÁV-lakatos, széles kéz, olajos szélű köröm, rövid barna bajusz, steppelt sötétkék "
+     "munkásdzseki kockás flanelling fölött, kötött szürke sapka",
+     "leaning out of the driver's window of a pale blue Trabant 601, passport in hand, a sheepish smile",
+     "egy halványkék Trabant 601 vezetőablakából hajol ki, kezében az útlevél, kissé zavart mosollyal"),
+    ("petrovic_dragoljub", "Dragoljub Petrovic, nyugdíjas mozdonyvezető", 1,
+     "a 64-year-old Yugoslav retired locomotive driver, upright and dignified, white hair combed back, a neat "
+     "grey moustache, a brown wool overcoat over a suit and tie, a railwayman's pin on the lapel",
+     "64 éves jugoszláv nyugdíjas mozdonyvezető, egyenes tartás, hátrafésült ősz haj, ápolt szürke bajusz, "
+     "barna gyapjúkabát öltöny és nyakkendő fölött, vasutasjelvény a hajtókán",
+     "standing at the booth window, holding out two passports with formal courtesy",
+     "a fülkeablaknál áll, két útlevelet nyújt át ünnepélyes udvariassággal"),
+    ("varga_imre", "Varga Imre, Hungarocamion-sofőr", 1,
+     "a 40-year-old Hungarian long-haul truck driver, a heavy face with stubble, short dark hair, a sheepskin-"
+     "lined brown leather jacket of an early-1980s cut, a crumpled logbook under his arm",
+     "40 éves magyar kamionsofőr, nehéz arc borostával, rövid sötét haj, birkabundás bélésű barna bőrdzseki "
+     "nyolcvanas évek eleji szabással, gyűrött menetlevél a hóna alatt",
+     "standing at the booth window, friendly and talkative, one hand resting on the sill",
+     "a fülkeablaknál áll, barátságos és beszédes, egyik keze a párkányon"),
+    ("bognar_sandor", "Bognár Sándor, vendégmunkás", 2,
+     "a 42-year-old Vojvodina Hungarian guest worker returning from Stuttgart, a round cheerful face, thinning "
+     "hair, a new West German quilted jacket with a fur collar, a plastic shopping bag from a German store",
+     "42 éves vajdasági magyar vendégmunkás Stuttgartból, kerek, vidám arc, ritkuló haj, új nyugatnémet "
+     "steppelt dzseki szőrmegallérral, német áruházi műanyag szatyor",
+     "at the booth window, holding his passport proudly, a little homesick smile",
+     "a fülkeablaknál, büszkén tartja az útlevelét, kis honvágyas mosollyal"),
+    ("bako_rozalia", "Bakó Rozália, nádvágó asszony", 2,
+     "a 46-year-old village woman who cuts reeds for the cooperative, a weathered face, a dark headscarf "
+     "knotted under the chin, a padded work jacket, rubber boots, a reed-cutting sickle tied to her belt",
+     "46 éves falusi asszony, a szövetkezetnek vágja a nádat, viharvert arc, áll alatt megkötött sötét "
+     "fejkendő, vattakabát, gumicsizma, övére kötött nádvágó sarló",
+     "standing very still at the booth window, holding her border-zone card with both hands",
+     "nagyon mozdulatlanul áll a fülkeablaknál, két kézzel tartja a határterületi igazolványát"),
+    ("kowalski_zbigniew", "Zbigniew Kowalski, lengyel utazó", 2,
+     "a 54-year-old Polish traveller and small-time trader, a sly kind face, a grey flat cap, horn-rimmed "
+     "glasses, a long beige raincoat over a thick sweater, an unlit cigarette between his fingers",
+     "54 éves lengyel utazó és kis kereskedő, ravasz, de kedves arc, szürke svájcisapka, szarukeretes "
+     "szemüveg, hosszú drapp ballonkabát vastag pulóver fölött, meggyújtatlan cigaretta az ujjai között",
+     "leaning toward the booth window from a small red Polski Fiat 126p, asking for a light",
+     "egy kis piros Polski Fiat 126p mellől hajol a fülkeablakhoz, tüzet kér"),
+    ("racz_ernone", "Rácz Ernőné (Teca néni)", 2,
+     "a 66-year-old village grandmother, small and round, a black headscarf, a dark wool coat, a wicker basket "
+     "covered with a chequered kitchen towel on her arm",
+     "66 éves falusi nagymama, kicsi és gömbölyű, fekete fejkendő, sötét gyapjúkabát, a karján kockás "
+     "konyharuhával letakart vesszőkosár",
+     "at the booth window, warm and chatty, holding out her local border-traffic card",
+     "a fülkeablaknál, kedves és beszédes, a kishatárforgalmi igazolványát nyújtja"),
+    ("petrov_georgi", "Georgi Petrov, bolgár kamionsofőr", 3,
+     "a 51-year-old Bulgarian international truck driver, a lean tired face, a grey stubble, a dark knitted "
+     "watch cap, a navy quilted jacket with a SOMAT-style blank company patch, a thick bundle of CMR papers",
+     "51 éves bolgár nemzetközi kamionsofőr, szikár, fáradt arc, szürke borosta, sötét kötött sapka, "
+     "sötétkék steppelt dzseki felirat nélküli vállalati folttal, vastag köteg fuvarlevél",
+     "at the booth window, terse, handing over the bundle of papers",
+     "a fülkeablaknál, szűkszavúan átadja a papírköteget"),
+    ("hegedus_tamas", "Hegedűs Tamás, gépészmérnök", 3,
+     "a 45-year-old Budapest mechanical engineer on a work trip, neat side-parted hair, thin metal-rimmed "
+     "glasses, a camel wool overcoat over a suit and tie, a leather briefcase",
+     "45 éves budapesti gépészmérnök kiküldetésen, gondosan oldalra fésült haj, vékony fémkeretes szemüveg, "
+     "teveszőr gyapjúkabát öltöny és nyakkendő fölött, bőr aktatáska",
+     "at the booth window, very correct and composed, offering his service passport",
+     "a fülkeablaknál, nagyon korrekt és összeszedett, a szolgálati útlevelét nyújtja"),
+    ("csizmadia_lajos", "Csizmadia Lajos, nyugdíjas gazda", 3,
+     "an 80-year-old farmer, thin and stooped, a deeply lined face, a black felt hat, a heavy old sheepskin "
+     "coat, a wooden walking stick, a black mourning ribbon on his lapel",
+     "80 éves gazda, sovány és hajlott, mélyen barázdált arc, fekete kalap, nehéz, régi bekecs, fa sétabot, "
+     "fekete gyászszalag a hajtókán",
+     "standing at the booth window, shivering slightly, leaning on his stick",
+     "a fülkeablaknál áll, kissé didereg, a botjára támaszkodik"),
+    ("markovic_jelena", "Jelena Markovic, ápolónő", 3,
+     "a 26-year-old nurse from Horgos who works nights at the Szeged surgical clinic, dark hair in a bun, a "
+     "practical navy coat with a white nurse's collar showing at the neck, a plain shoulder bag",
+     "26 éves horgosi ápolónő, a szegedi sebészeten éjszakázik, kontyba fogott sötét haj, praktikus sötétkék "
+     "kabát, a nyakánál kilátszik a fehér nővérgallér, egyszerű válltáska",
+     "at the booth window, anxious and honest, holding her work ID card",
+     "a fülkeablaknál, idegesen és őszintén, a munkáltatói igazolványát tartja"),
+    ("kiss_laszlo", "Kiss László és családja", 3,
+     "a 33-year-old Szeged father, a tired good-humoured face, a short beard, a brown corduroy jacket; behind "
+     "him in the back seat of a white Trabant 601 estate a small boy presses his nose to the window",
+     "33 éves szegedi apa, fáradt, de jókedvű arc, rövid szakáll, barna kordbársony zakó; mögötte egy fehér "
+     "Trabant 601 kombi hátsó ülésén egy kisfiú az ablakhoz nyomja az orrát",
+     "leaning out of the driver's window with three passports",
+     "a vezetőablakból hajol ki három útlevéllel"),
+    ("palinkas_maria", "Pálinkás Mária, postai hivatalvezető-helyettes", 4,
+     "a 37-year-old village post-office deputy manager, a sensible short perm, a dark green wool coat, a "
+     "string shopping bag with medicine boxes and a letter",
+     "37 éves falusi postai hivatalvezető-helyettes, praktikus rövid dauer, sötétzöld gyapjúkabát, "
+     "gyógyszeresdobozokkal és egy levéllel teli hálós szatyor",
+     "at the booth window, polite and a little worried, passport in hand",
+     "a fülkeablaknál, udvariasan és kissé aggódva, kezében az útlevél"),
+    ("sipos_ferenc", "Sipos Ferenc, Hungarocamion-sofőr", 4,
+     "a 47-year-old Hungarian long-haul truck driver, a big kind tired face, greying hair, a sheepskin-lined "
+     "leather jacket, an orange crate label stuck to his sleeve",
+     "47 éves magyar kamionsofőr, nagy, kedves, fáradt arc, őszülő haj, birkabundás bélésű bőrdzseki, a "
+     "kabátujjára ragadt narancsosláda-címke",
+     "at the booth window, weary but friendly, offering his logbook",
+     "a fülkeablaknál, fáradtan, de barátságosan nyújtja a menetlevelét"),
+    ("fazekas_zoltan", "Fazekas Zoltán, egyetemi hallgató", 4,
+     "a 23-year-old Szeged university student, longish messy hair, a denim jacket over a hooded sweatshirt, a "
+     "long striped scarf, a cassette walkman with foam headphones around his neck",
+     "23 éves szegedi egyetemista, hosszabb, kócos haj, farmerdzseki kapucnis pulóver fölött, hosszú csíkos "
+     "sál, a nyakában szivacsos fejhallgatós kazettás walkman",
+     "at the booth window, apologetic and boyish, holding out his ID card",
+     "a fülkeablaknál, bocsánatkérően és kamaszosan nyújtja a személyijét"),
+    ("halmos_bela", "Halmos Béla, nyugdíjas traktoros", 4,
+     "a 72-year-old retired tractor driver, a red-cheeked mischievous face, a flat cap, a padded quilted "
+     "jacket, a worn pack of Hungarian playing cards peeking from his breast pocket",
+     "72 éves nyugdíjas traktoros, piros arcú, huncut tekintetű, svájcisapka, vattakabát, a mellzsebéből "
+     "kikandikál egy kopott magyar kártyapakli",
+     "at the booth window, grinning conspiratorially",
+     "a fülkeablaknál, cinkos vigyorral"),
+    ("bodnar_lajos", "Bodnár Lajos és Kati", 4,
+     "a 42-year-old talkative father from Subotica, a moustache, a brown leather jacket; beside him his "
+     "10-year-old daughter Kati in a red knitted hat, holding a scarf against her swollen cheek",
+     "42 éves beszédes szabadkai apa, bajusz, barna bőrdzseki; mellette 10 éves lánya, Kati piros kötött "
+     "sapkában, a dagadt arcához sálat szorít",
+     "both at the booth window, the father talking non-stop, the girl miserable",
+     "mindketten a fülkeablaknál, az apa megállás nélkül beszél, a kislány nyomorúságos"),
+]
+
+for _n, (_id, _title, _night, _len, _lhu, _pen, _phu) in enumerate(PASSERS, 1):
+    ITEMS.append(_i(
+        f"D{_n:02d}", _title, f"Fülke, az ablak mögött ({_night}. éj).", f"{_id}.png", "char", "2:3",
+        "transparent",
+        f"Subject: {_len}, February 1986. Waist-up portrait, three-quarter view, {_pen}. Sodium orange light "
+        "from the upper left, cold green-grey fill. Do not paint any breath vapour (the game adds it).",
+        f"Szereplő: {_lhu}, 1986 február. Derékig érő portré, félprofil, {_phu}. Nátriumnarancs fény balról "
+        "felülről, hideg zöldesszürke derítés. Leheletpárát ne fess (a játék adja hozzá).",
+        edges="b"))
+
+SECTIONS_EXTRA = {"D": ("D) Átkelők portréi – I. felvonás",
+                        "Egy kép szereplőnként, referencialap nélkül (egyszeri szereplők). Új beszélgetésben "
+                        "érdemes egy korábbi portrét (pl. `mirko.png`) csak stílusmintának csatolni.")}
+
+
+# ---------------------------------------------------------------------------------------------
 # Prompt-összeállítás
 # ---------------------------------------------------------------------------------------------
 def read_base(lang: str) -> str:
@@ -681,6 +823,7 @@ SECTIONS = {
           "shaderből (`shaders/rp_fog_card.gdshader`), ezért a képekre semmilyen köd nem kerülhet. A torony "
           "panorámája Köd-állapotonként (alap, tiszta, eszkalált) három panelből áll."),
 }
+SECTIONS.update(SECTIONS_EXTRA)
 
 
 def build_markdown() -> str:

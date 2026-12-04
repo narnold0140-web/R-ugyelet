@@ -19,6 +19,10 @@ var tools_box: HBoxContainer
 var ask_btn: Button
 var questions_panel: VBoxContainer
 var stamps_box: HBoxContainer
+var _hud: ColorRect   ## az alsó sáv (R2); a Rautópályában rejtett, a tárgyak a gombok
+var _left_btns: Array = []   ## a bal oldali gombok (Cigi szünet, Átirat, Rádiónapló): rp módban rejtve
+var prop_hints: RpPropHints  ## rp: a kezelhető tárgyak jelölése (rámutatáskor fény és név)
+var _names_flashed := false
 var stamp_btns := {}
 var tool_btns := {}
 var sub_bg: Panel
@@ -92,12 +96,12 @@ func _build_ui() -> void:
 	top_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	add_child(top_label)
 
-	var hud := ColorRect.new()
-	hud.position = Vector2(0, 614)
-	hud.size = Vector2(1280, 106)
-	hud.color = Color(0.03, 0.035, 0.03, 0.9)
-	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(hud)
+	_hud = ColorRect.new()
+	_hud.position = Vector2(0, 614)
+	_hud.size = Vector2(1280, 106)
+	_hud.color = Color(0.03, 0.035, 0.03, 0.9)
+	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_hud)
 	sub_bg = Panel.new()
 	sub_bg.position = Vector2(250, 492)
 	sub_bg.size = Vector2(780, 118)
@@ -165,7 +169,7 @@ func _build_ui() -> void:
 	diary_btn.position = Vector2(16, 424)
 	diary_btn.custom_minimum_size = Vector2(226, 84)
 	diary_btn.add_theme_font_size_override("font_size", 21)
-	diary_btn.pressed.connect(func(): _open_tower() if GameState.rp_mode else _open_diary())
+	diary_btn.pressed.connect(_open_diary)
 	add_child(diary_btn)
 	radio_btn = Button.new()
 	radio_btn.position = Vector2(16, 330)
@@ -234,6 +238,9 @@ ELLENŐRZÉS"), func(): _decide("isolate"))
 	add_child(menu_btn)
 	# az Átirat gomb a Cigi szünet után: a felirat hossza nyelvenként más (Smoke Break), ne fedjék egymást
 	telex_btn.position.x = menu_btn.position.x + menu_btn.get_combined_minimum_size().x + 8.0
+	_left_btns = [menu_btn, telex_btn, radio_btn]
+	if GameState.rp_mode:
+		_rp_layout()
 	_set_inspect_enabled(false)
 
 
@@ -295,6 +302,15 @@ A mentés az aktuális utazó érkezésétől folytatódik.") % GameState.seed_v
 	box.add_child(seed_lbl)
 	for sl in ["1", "2", "3"]:
 		box.add_child(_save_row(sl))
+	if GameState.rp_mode:  # akadálymentesség / érintőképernyő: a tárgyak neve rámutatás nélkül is látszik
+		var names := _book_button("")
+		var upd := func(): names.text = tr("Tárgynevek: mindig látszanak") if GameState.prop_names_always \
+			else tr("Tárgynevek: csak rámutatáskor")
+		upd.call()
+		names.pressed.connect(func():
+			GameState.set_prop_names_always(not GameState.prop_names_always)
+			upd.call())
+		box.add_child(names)
 	var cont := _book_button(tr("Folytatás – vissza a fülkébe"))
 	cont.pressed.connect(_close_menu)
 	box.add_child(cont)
@@ -686,9 +702,6 @@ func _refresh_ui() -> void:
 	diary_btn.text = tr("Vida naplója
 (új oldal!)") if gs.diary_has_new() else tr("Vida naplója")
 	diary_btn.visible = not gs.rp_mode  # Vida naplója R2-elem; a Rautópályában Szabó jegyzetfüzete jön a helyére
-	if gs.rp_mode and gs.night >= 3:  # a helyén a toronyfeljáró (a pultot közben Kovács viszi)
-		diary_btn.text = tr("Fel a toronyba")
-		diary_btn.visible = true
 	radio_btn.text = tr("Rádiónapló
 (új hír!)") if gs.radio_has_new() else tr("Rádiónapló")
 	if ch.has("special"):
@@ -703,15 +716,71 @@ func _refresh_ui() -> void:
 		post.material.set_shader_parameter("darkness", clampf(gs.isolated / 10.0, 0.0, 0.8))
 
 
+## Rautópálya: a festett tárgyak a gombok, a szöveg filmfelirat alul. A gombsorok rejtve vannak, de a
+## gomb-objektumok maradnak: a logika (és a tesztek) az állapotukra épülnek (prop_enabled).
+func _rp_layout() -> void:
+	for c in [_hud, sub_bg, top_label, tools_box, ask_btn, diary_btn] + _left_btns:
+		c.visible = false
+	env.prop_rects.merge(RpPropHints.HOTSPOTS)
+	for l in [speaker, subtitle]:
+		l.size.x = 1100.0
+		l.position.x = 90.0
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_constant_override("outline_size", 7)
+		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	radio_sub.position = Vector2(290, 10)  # a rádió szövege fent, a mennyezet alatt: ne takarja az ablakot
+	radio_sub.size = Vector2(700, 54)
+	radio_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	radio_sub.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	stamps_box.position = Vector2(556, 404)  # pecsét-legyező: csak a pecsétre koppintva látszik
+	stamps_box.visible = false
+	var sp: Button = tool_btns.special  # az átkelőnkénti próba: kis felirat az ablakpárkányon
+	sp.position = Vector2(800, 420)
+	sp.custom_minimum_size = Vector2(0, 32)
+	sp.flat = true
+	sp.add_theme_font_size_override("font_size", 18)
+	sp.add_theme_color_override("font_color", Color(1.0, 0.85, 0.6))
+	sp.add_theme_constant_override("outline_size", 5)
+	sp.add_theme_color_override("font_outline_color", Color.BLACK)
+	prop_hints = RpPropHints.new()
+	prop_hints.booth = self
+	add_child(prop_hints)
+
+
+## Rautópálya: kezelhető-e most a tárgy. A rejtett gomb állapota dönt, így az R2 szabályai maradnak.
+func prop_enabled(n: String) -> bool:
+	match n:
+		"documents", "breath", "kartotek":
+			return tool_btns[n].visible and not tool_btns[n].disabled
+		"lamp":
+			return tool_btns.flashlight.visible and not tool_btns.flashlight.disabled
+		"ask":
+			return not ask_btn.disabled and not flashlight_mode
+		"stamp":
+			return not stamp_btns.let_in.disabled
+		"tower":
+			return GameState.night >= 3
+		"envelope":
+			return env.envelope_visible
+		"door":
+			return false
+	return true
+
+
 func _set_inspect_enabled(on: bool) -> void:
 	for b in tool_btns.values():
 		b.disabled = not on
 	ask_btn.disabled = not on
 	for b in stamp_btns.values():
 		b.disabled = not on
+	if on and prop_hints and GameState.night == 1 and not _names_flashed:
+		_names_flashed = true  # érintőképernyőn nincs rámutatás: egyszer minden tárgy neve felvillan
+		prop_hints.flash_all()
 	if not on:
 		questions_panel.visible = false
 		reason_panel.visible = false
+		if GameState.rp_mode:
+			stamps_box.visible = false
 		if tool_btns.flashlight.button_pressed:
 			tool_btns.flashlight.button_pressed = false
 	_refresh_ui()
@@ -824,7 +893,8 @@ CÍMZETT LUKÁCS A. MEGBÍZOTT")
 	if gs.violation_tier() > gs.violation_level:  # az Ügyelet egyszer, szárazon reagál a szintváltásra
 		gs.violation_level = gs.violation_tier()
 		await play_chatter(gs.radio.inspection.tier)
-	_say("", tr("A Köd megérkezett. Valaki jön a nádas felől."))
+	_say("", tr("A Köd megérkezett. Az autópálya felől egy fényszóró közeledik.") if gs.rp_mode
+		else tr("A Köd megérkezett. Valaki jön a nádas felől."))
 	await _wait_read()
 	for sc in gs.scenes_for_night(gs.night):
 		await play_scene(sc)
@@ -944,6 +1014,8 @@ const TWIN_VERB := {"let_in": "elindul a falu felé", "return": "megfordul, és 
 
 func _decide(key: String, reason := "E") -> void:
 	reason_panel.visible = false
+	if GameState.rp_mode:
+		stamps_box.visible = false
 	if busy or ch.is_empty():
 		return
 	var gs = GameState
@@ -1717,6 +1789,21 @@ func _on_prop(name: String) -> void:
 			_open_letters()
 		"door":
 			_behind_door()
+		"documents", "breath", "kartotek", "lamp", "ask", "stamp", "tower":
+			if not prop_enabled(name):
+				return
+			match name:
+				"documents": _tool_documents()
+				"breath": _tool_breath()
+				"kartotek": _tool_kartotek()
+				"lamp": tool_btns.flashlight.button_pressed = not tool_btns.flashlight.button_pressed
+				"ask": questions_panel.visible = not questions_panel.visible
+				"stamp": stamps_box.visible = not stamps_box.visible
+				"tower": _open_tower()
+		"book":
+			_open_menu()
+		"calendar":
+			_say("", top_label.text)
 		"heater":
 			if not env.heater_lit:
 				env.heater_lit = true
@@ -1754,8 +1841,14 @@ func _say(who: String, text: String, sticky := false, pace := 1.0) -> void:
 	_sub_full = text
 	_sub_shown = 0.0
 	_read_until = Time.get_ticks_msec() + int(_read_seconds(text, pace) * 1000.0)
+	if GameState.rp_mode:  # filmfelirat: az alja a kép alján, fölötte a beszélő neve
+		var fh := ThemeDB.fallback_font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, 1100, 24).y
+		subtitle.size = Vector2(1100, fh)
+		subtitle.position.y = 712.0 - fh
+		speaker.position.y = subtitle.position.y - 30.0
+		return
 	# hosszú szöveg (pl. különleges próba): a feliratsáv felfelé nő, alja helyben marad
-	var h := ThemeDB.fallback_font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, 750, 24).y
+	var h :=ThemeDB.fallback_font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, 750, 24).y
 	var grow := maxf(h - 86.0, 0.0)
 	sub_bg.position.y = 492.0 - grow
 	sub_bg.size.y = 118.0 + grow
