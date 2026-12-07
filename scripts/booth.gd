@@ -1837,6 +1837,11 @@ func _on_prop(name: String) -> void:
 				"tower": router.go_to("torony")  # a riasztás kapuja nélkül a router szól, hogy most nincs ott dolgod
 		"book":
 			_open_menu()
+		"sheets":
+			if not busy:
+				var tray := RpSheetTray.new()
+				tray.night = gs.night
+				add_child(tray)
 		"calendar":
 			_say("", prop_hints.label_for("calendar") if prop_hints else top_label.text)
 		"heater":

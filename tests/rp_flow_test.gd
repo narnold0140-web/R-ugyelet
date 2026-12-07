@@ -172,6 +172,22 @@ func _ready() -> void:
 	_check(RpStampArt.labels(old.entry.kind, old.entry.date).day == "11", "a 2. éji lap a 4. éjjel is a saját dátumát mutatja")
 	old.queue_free()
 	hands.queue_free()
+	gs.night = 2
+	var bt := Booth.new()
+	add_child(bt)
+	bt._on_prop("sheets")
+	var trays: Array = bt.get_children().filter(func(c): return c is RpSheetTray)
+	_check(trays.size() == 1 and trays[0]._list.size() == 2 and trays[0]._sheet.entry == Duty.crossings[1],
+		"a tálcán az éjszaka lapjai, a legutóbbi elöl")
+	trays[0]._turn(-1)
+	_check(trays[0]._sheet.entry == Duty.crossings[0] and not trays[0]._prev.visible, "a tálcán lapozni lehet")
+	gs.night = 3
+	var t3 := RpSheetTray.new()
+	t3.night = 3
+	add_child(t3)
+	_check(t3._list.is_empty() and t3._count.text != "", "új éjjel üres a tálca")
+	t3.queue_free()
+	bt.queue_free()
 
 	gs.set_rp_mode(false)
 	_check(gs.nights.size() == 7, "R2-módban újra az R2 hét éjszakája")

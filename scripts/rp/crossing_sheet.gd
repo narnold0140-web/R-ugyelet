@@ -43,6 +43,7 @@ func setup(e: Dictionary, show_stamp := true) -> void:
 	stamped = show_stamp
 	if _mark:
 		_mark.visible = stamped
+		_apply_stamp_look()
 	queue_redraw()
 
 

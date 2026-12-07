@@ -33,6 +33,13 @@ func _ready() -> void:
 	hands._hand_base = target - RpHands.HAND_GRIP * RpHands.HAND_SCALE + Vector2(0, 520)
 	hands._sheet.show_stamp(true)
 	await _shot(vp, out + "kezek_pecset.png")
+	Duty.crossings = [RpCrossingSheet.make_entry(who, "let_in", "", "22:10")]  # a tálca két lappal
+	Duty.crossings.append(entry)
+	hands._stage.visible = false
+	var tray := RpSheetTray.new()
+	tray.night = GameState.night
+	vp.add_child(tray)
+	await _shot(vp, out + "talca.png")
 	print("kész: ", out, " (", id, ")")
 	get_tree().quit()
 

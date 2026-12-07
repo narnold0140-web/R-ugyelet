@@ -14,7 +14,8 @@ const FLASH_SECONDS := 4.0
 const HOTSPOTS := {
 	"documents": Rect2(500, 452, 295, 100),
 	"stamp": Rect2(826, 500, 62, 100),
-	"kartotek": Rect2(892, 456, 186, 130),
+	"sheets": Rect2(892, 456, 186, 130),   # az irattálca: a lepecsételt átkelési lapok
+	"kartotek": Rect2(1125, 255, 105, 135),  # a jobb falra tűzött körözési lista
 	"book": Rect2(535, 576, 280, 44),
 	"lamp": Rect2(240, 268, 130, 140),
 	"breath": Rect2(372, 215, 85, 190),
@@ -25,7 +26,7 @@ const HOTSPOTS := {
 	"calendar": Rect2(1135, 15, 130, 205),
 }
 const LABELS := {
-	"documents": "Iratok", "stamp": "Pecsét – döntés", "kartotek": "Kartoték", "book": "Szolgálati napló",
+	"documents": "Iratok", "stamp": "Pecsét – döntés", "kartotek": "Kartoték", "sheets": "Átkelési lapok","book": "Szolgálati napló",
 	"lamp": "Lámpa", "breath": "Lehelet az üvegen", "ask": "Kérdezés", "telex": "Átirat és szabályzat",
 	"tower": "Fel a toronyba", "ugyelet": "Ajtó – ügyeleti szoba", "calendar": "", "radio": "Rádiónapló (telefon)", "heater": "Kályha",
 	"cat": "A macska", "envelope": "Levél",
