@@ -1,10 +1,178 @@
 {
   "_doc": "Szabó belső monológja (RpMonologue). Sáv a feszültség szerint: calm 0–3, nervous 4–6, black 7–10. Mezők: t (szöveg), band, if (GameState._cond_ok), for (átkelő id), night_min/max, trust_min/max (kovacs_trust). A csoportokat körönként a felhasználó hagyja jóvá.",
   "pools": {
-    "idle.hivatal": [],
-    "idle.erika": [],
-    "idle.1978": [],
-    "idle.atkelo": [],
+    "idle.hivatal": [
+      {
+        "t": "Három példány, kék golyóstoll, nyomtatott nagybetű. A ködre még nincs nyomtatvány. Szeged biztos dolgozik rajta.",
+        "band": "calm"
+      },
+      {
+        "t": "Szolgálati szabályzat, 14. pont: az ügyeletes éber. Hogy mitől, azt a 15. pont se mondja meg.",
+        "band": "calm"
+      },
+      {
+        "t": "Szegeden most iktatja valaki a tegnapi jelentésemet. Irigylem. Ő legalább elolvassa.",
+        "band": "calm"
+      },
+      {
+        "t": "Iktatószám, dátum, aláírás. Megvan. Iktatószám, dátum… megvan. Persze hogy megvan.",
+        "band": "nervous"
+      },
+      {
+        "t": "A jelszó a borítékban van. A boríték a fiókban. A fiók zárva, a kulcs nálam. Jó. Akkor minden jó.",
+        "band": "nervous"
+      },
+      {
+        "t": "Rendkívüli esemény nem történt. Ezt fogom írni. Gyönyörű, olvasható betűkkel.",
+        "band": "nervous"
+      },
+      {
+        "t": "Az Osztálynál biztos van egy fiók a jelentéseimnek. Meg egy hosszabb, nekem.",
+        "band": "black"
+      },
+      {
+        "t": "Ha egyszer engem is átvesznek, legalább a rendfokozatot írják jól. Századosnak. Azért megdolgoztam.",
+        "band": "black"
+      },
+      {
+        "t": "A köd senkit nem öl meg. Csak iktat. Nálunk ezt hívják előmenetelnek.",
+        "band": "black"
+      }
+    ],
+    "idle.erika": [
+      {
+        "t": "Erika most alszik. Vagy ébren van, és nem hív, mert úgyis lehallgatják. Ismerem: ébren van.",
+        "band": "calm"
+      },
+      {
+        "t": "A gyereknek Matchbox kamiont ígértem. Ide egy éjjel negyven igazi jön, és egyiket se lehet hazavinni.",
+        "band": "calm"
+      },
+      {
+        "t": "A fiam megkérdezte, mit csinál apa éjjel. Mondtam, vigyázok, hogy senki ne keljen át szabálytalanul. Azóta a zebrán is engedélyt kér.",
+        "band": "calm"
+      },
+      {
+        "t": "Haza kellene telefonálnom holnap. Ma már késő. Tegnap is késő volt.",
+        "band": "nervous"
+      },
+      {
+        "t": "Ha most felhívnám, megkérdezné, minden rendben van-e. Két jó válaszom is van rá. Egyik se igaz, de az egyik rövidebb.",
+        "band": "nervous"
+      },
+      {
+        "t": "Erika szerint a köd időjárás. Erikának szinte mindig igaza van. Szinte.",
+        "band": "nervous"
+      },
+      {
+        "t": "Ha egyszer nem érek haza, az Osztály küld majd Erikának egy levelet. Szép papíron, iktatószámmal. Legalább le tudja fűzni.",
+        "band": "black"
+      },
+      {
+        "t": "A gyerek rajzán ott állok a fülkében, és mosolygok. Ködöt nem rajzolt. Fogalma sincs, milyen színű.",
+        "band": "black"
+      },
+      {
+        "t": "Erika azt mondta egyszer, ha eltűnök, utánam jön. Ezt jobb, ha senki nem hallja. Főleg a köd.",
+        "band": "black"
+      }
+    ],
+    "idle.1978": [
+      {
+        "t": "Eljárás hiányában megszüntetve. Négy szó, egy pecsét. A főhadnagyi csillag ennél többet nyomott.",
+        "band": "calm"
+      },
+      {
+        "t": "Nyolc éve egyetlen jól sikerült aláírásból élek. Van, akinek egy regény se jön össze.",
+        "band": "calm"
+      },
+      {
+        "t": "Ugyanazzal a tollal írok ma is. Jól fog. Mindig is jól fogott.",
+        "band": "calm"
+      },
+      {
+        "t": "Megszüntetve. Megszüntetve. Ha elégszer gondolom, a végén még hivatalos is lesz.",
+        "band": "nervous"
+      },
+      {
+        "t": "Lukács András, huszonhárom éves, nőtlen. Nem. Most nem. Útlevél, pecsét, következő.",
+        "band": "nervous"
+      },
+      {
+        "t": "Akkor is ilyen csend volt. Csak a telex kattogott. Itt nincs telex. Ez jó. Ez nagyon jó.",
+        "band": "nervous"
+      },
+      {
+        "t": "Molnár őrnagy aláírása áll az enyém fölött. Neki könnyű, ő már nem olvassa vissza.",
+        "band": "black"
+      },
+      {
+        "t": "Ha a köd tényleg aláírásokon él, akkor én nyolc éve egy jó ebédet fizettem neki. Számlát nem kértem.",
+        "band": "black"
+      },
+      {
+        "t": "Egy aláírás után megy tovább az élet. Az enyém legalábbis ment.",
+        "band": "black"
+      }
+    ],
+    "idle.atkelo": [
+      {
+        "t": "Hajnali kettőkor mindenki pontosan tudja, miért utazik. Rajtam kívül.",
+        "band": "calm"
+      },
+      {
+        "t": "Az útlevélképen mindenki úgy néz, mintha már akkor tudta volna, hogy egyszer ide jut.",
+        "band": "calm"
+      },
+      {
+        "t": "Néz. Én is nézem. Valamelyikünknek abba kéne hagynia. Én vagyok a hatóság, nem ő.",
+        "band": "nervous"
+      },
+      {
+        "t": "Ő legalább tudja, hova megy. Én csak azt tudom, mikor váltanak. Meg azt, hogy nem mindig.",
+        "band": "black"
+      },
+      {
+        "t": "Trabant 601. Valaki hat évet várt erre a kocsira, hogy hajnali kettőkor itt álljon vele.",
+        "for": "takacs_gyula"
+      },
+      {
+        "t": "Nyugdíjas mozdonyvezető, autóval. Negyven év sín után az ember biztos kíváncsi, milyen a kanyar.",
+        "for": "petrovic_dragoljub"
+      },
+      {
+        "t": "Hungarocamion-sofőr. Több határt látott, mint az egész külügyminisztérium, és mindegyik átkelésnél ugyanazokat a kérdéseket tették fel neki.",
+        "for": "varga_imre"
+      },
+      {
+        "t": "Mirko. Ha a kávéja feleannyira jó, mint a magyarázatai, akkor is a legjobb kávé a megyében.",
+        "for": "mirko_n2"
+      },
+      {
+        "t": "Kis Polski, egyenesen Lengyelországból. Ha ezzel ideért, a vámvizsgálat neki már egyenesen pihenés.",
+        "for": "kowalski_zbigniew"
+      },
+      {
+        "t": "Teca néni hetente átjár. Többet tud a határról, mint én, és még fizetést se kap érte.",
+        "for": "racz_ernone"
+      },
+      {
+        "t": "Ganz-MÁVAG-os gépészmérnök, Wartburggal. Ha valaki, hát ő tudja, mi zörög benne.",
+        "for": "hegedus_tamas"
+      },
+      {
+        "t": "Trabant kombi, hátul két alvó gyerek. Reggel a határ túloldalán ébrednek, és semmire nem emlékeznek ebből. Irigylem őket.",
+        "for": "kiss_laszlo"
+      },
+      {
+        "t": "JATE-s hallgató, hajnali egykor a határon. Vizsgaidőszakban mindenki menekül valahova.",
+        "for": "fazekas_zoltan"
+      },
+      {
+        "t": "Nyugdíjas traktoros. Negyven évig szántott a határ mellett. Most egyszer megnézi, mi van a túloldalán.",
+        "for": "halmos_bela"
+      }
+    ],
     "enter.fulke": [],
     "enter.ugyeleti_szoba": [],
     "enter.fegyverszoba": [],

@@ -34,6 +34,11 @@ func _ready() -> void:
 			bo._input(_tap())
 		await _wait(0.2)
 	await _wait(1.5)
+	if args.size() > 2:  # harmadik argumentum: egy csendes gondolat csoportja (pl. idle.atkelo) is látsszon
+		bo.subtitle.modulate.a = 0.0
+		bo._sub_full = ""
+		RpThought.say(RpMonologue.pick(String(args[2]), {"ch_id": want}))
+		await _wait(4.0)
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(out + "portre_%s.png" % want)
 	print("kép: ", out + "portre_%s.png" % want, " (", bo.ch.get("id", "?"), ")")
