@@ -36,8 +36,11 @@ func _ready() -> void:
 	hands._lift = 130.0
 	await _shot(vp, out + "kezek_celzas.png")
 	hands._lift = 0.0
-	hands._sheet.show_stamp(true)
 	await _shot(vp, out + "kezek_pecset.png")
+	hands._sheet.show_stamp(true)
+	hands._tilt = -3.0
+	hands._lift = 40.0
+	await _shot(vp, out + "kezek_felemel.png")
 	hands._right.visible = false
 	hands._left_nudge = 36.0
 	await _shot(vp, out + "kezek_kupac.png")

@@ -3,7 +3,7 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 60,
+  "ok": 61,
   "missing": 0,
   "invalid": 0,
   "pending_cutout": 0
@@ -1006,7 +1006,23 @@
     864
    ],
    "issues": [],
-   "sha1": "3c72087b13c1c0e2b26c11c634ce95d8359e97c9",
+   "sha1": "3216a8a6906ecff50766c5971c3c42b35b538c89",
+   "imported": "2026-12-07"
+  },
+  "kez_pecset_jobb": {
+   "id": "B04b",
+   "path": "res://art/rp/hands/kez_pecset_jobb.png",
+   "aspect": "3:2",
+   "bg": "transparent",
+   "group": "hands",
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
+   "region": null,
+   "issues": [],
+   "sha1": "5c419a4fca3ff5aa44ccd1a3d9d358c28fbb497e",
    "imported": "2026-12-07"
   }
  }

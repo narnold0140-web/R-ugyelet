@@ -13,17 +13,17 @@ const DESK := "res://art/rp/env/fulke/pult_kozeli.png"
 const HAND_OLD := "res://art/rp/hands/kez_pecset.png"        ## mindkét kéz egy képen (a bal kéz innen)
 const HAND_RIGHT := "res://art/rp/hands/kez_pecset_jobb.png"  ## csak a jobb kéz, kerek talpú pecséttel
 const BLINK := 0.12
-const WINDOW_CUT := Rect2(567, 0, 713, 126)   ## az ablaküveg a közelképen (1280×720-ban)
+const WINDOW_CUT := Rect2(556, 0, 724, 128)   ## az ablaküveg a közelképen (1280×720-ban)
 const SHEET_AT := Vector2(720, 466)           ## a lap közepe a zöld alátéten
 const SHEET_SCALE := 0.72
 const PILE_AT := Vector2(1150, 612)           ## a lapkupac a pult jobb alsó szélén (a képszélbe lóg)
 const PILE_MAX := 6
-const INKPAD := Vector2(987, 318)             ## a nyitott tintapárna közepe
-const HAND_SCALE := 0.85
+const INKPAD := Vector2(989, 322)             ## a nyitott tintapárna közepe
+const HAND_SCALE := 0.68                      ## a két kéz egyforma léptékben
 const LEFT_SPLIT := 790.0                     ## a régi képen eddig tart a bal kéz (x, képpixel)
-const LEFT_AT := Vector2(-40, -60)            ## a régi kép bal felének helye (a bal kéz a pult szélén)
+const LEFT_AT := Vector2(14, 20)            ## a régi kép bal felének helye (a bal kéz a pult szélén)
 const OLD_GRIP := Vector2(935, 760)           ## a régi képen a pecsét talpa
-const RIGHT_GRIP := Vector2(560, 330)         ## az új képen a kerek talp közepe (méréssel pontosítva)
+const RIGHT_GRIP := Vector2(318, 604)         ## az új képen a gumilap alsó pereme (itt ér a papírhoz)
 const OFF := Vector2(1240, 1000)              ## innen jön be és ide megy ki a jobb kéz (képen kívül)
 
 var busy := false
@@ -163,7 +163,8 @@ func _apply_hands() -> void:
 		tremor = Motion.tremor_offset(_t, clampf(float(Duty.dread) / 10.0, 0.0, 1.0))
 	_left.position = LEFT_AT + Vector2(_left_nudge, -_left_nudge * 0.25) + tremor * 0.6
 	_right.position = _grip_at - Vector2(0, _lift - _jolt) - _right.pivot_offset + tremor
-	_right.scale = Vector2.ONE * (1.0 + _lift * 0.0006)
+	var depth := clampf((_grip_at.y - INKPAD.y) / (SHEET_AT.y + 140.0 - INKPAD.y), 0.0, 1.0)  # fentebb = messzebb
+	_right.scale = Vector2.ONE * (1.0 + _lift * 0.0006) * lerpf(0.76, 1.0, depth)
 	_right.rotation = deg_to_rad(_tilt)
 	_shadow.queue_redraw()
 
@@ -220,9 +221,8 @@ func stamp(ch: Dictionary, kind: String, reason: String, time_text := "") -> Dic
 	await _go(self, {"_grip_at": target, "_lift": 130.0}, 0.45, Tween.EASE_IN_OUT, Tween.TRANS_SINE)
 	await _hold(0.15)
 	await _go(self, {"_lift": 0.0}, 0.26, Tween.EASE_IN)
-	# ütés: hang, lenyomat, egy képkockás lökés (a kéz és a lap is)
+	# ütés: hang, egy képkockás lökés (a kéz és a lap is); a lenyomat a talp alatt van, csak felemeléskor látszik
 	Sfx.play("stamp_thud", -2.0)
-	_sheet.show_stamp(true)
 	Duty.crossings.append(entry)
 	Duty.changed.emit()
 	if not _reduced() and not _skip:
@@ -232,7 +232,8 @@ func stamp(ch: Dictionary, kind: String, reason: String, time_text := "") -> Dic
 		_jolt = 0.0
 		_sheet.position.y -= Motion.DROP_PX
 	await _hold(Motion.SETTLE)
-	# fel, kicsit felbillenve, majd ki jobbra le
+	# fel, kicsit felbillenve (alóla előtűnik a lenyomat), majd ki jobbra le
+	_sheet.show_stamp(true)
 	await _go(self, {"_tilt": -3.0, "_lift": 40.0}, 0.18, Tween.EASE_OUT)
 	await _go(self, {"_grip_at": OFF, "_lift": 60.0, "_tilt": 0.0}, 0.4, Tween.EASE_IN)
 	_right.visible = false
@@ -305,16 +306,20 @@ func _stamp_point() -> Vector2:
 	return _sheet.position + _sheet.pivot_offset + local.rotated(_sheet.rotation)
 
 
-## Kerek árnyék a talp alatt: a magassággal nagyobb, halványabb és lágyabb.
+## Az árnyék a talp alatt. Érintkezéskor lapos, sötét ellipszis szorosan a perem alatt (a pecsét a papíron
+## ül); emelkedéskor nagyobb, kerekebb, halványabb és lágyabb, kissé jobbra le csúszik (a lámpa balról fentről).
 func _draw_shadow() -> void:
 	if not _right.visible:
 		return
-	var r0 := RpStampArt.SIZE * 0.5 * RpCrossingSheet.STAMP_SCALE * SHEET_SCALE
+	var rx := RIGHT_GRIP.x * 0.0 + 152.0 * HAND_SCALE * _right.scale.x  # a gumilap fél szélessége a képen
 	var h := clampf(_lift / 140.0, 0.0, 1.0)
-	var a := 0.42 * (1.0 - 0.7 * h)
-	var c := _grip_at + Vector2(10, 14) * h
+	var a := 0.55 * (1.0 - 0.75 * h)
+	var flat := lerpf(0.22, 0.6, h)
+	var c := _grip_at + Vector2(14, 6) * h + Vector2(4, -rx * flat * 0.35)
+	_shadow.draw_set_transform(c, 0.0, Vector2(1.0, flat))
 	for i in 5:
-		_shadow.draw_circle(c, r0 * (1.0 + 0.25 * h) * (1.0 + 0.06 * i * (1.0 + 3.0 * h)), Color(0, 0, 0, a / (2.2 + i * 1.4)))
+		_shadow.draw_circle(Vector2.ZERO, rx * (1.0 + 0.2 * h) * (1.0 + 0.05 * i * (1.0 + 3.0 * h)), Color(0, 0, 0, a / (1.8 + i * 1.3)))
+	_shadow.draw_set_transform(Vector2.ZERO)
 
 
 # --- Segédek (a koppintás mindegyiket a végére ugratja) -----------------------------
