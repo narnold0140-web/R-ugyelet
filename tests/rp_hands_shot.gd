@@ -1,7 +1,8 @@
 extends Node
 ## Szabó keze a pult közelképén (nem headless), rögzített 1280×720-as SubViewportban:
 ## godot --path . res://tests/rp_hands_shot.tscn -- <kimeneti_mappa> [karakter_id]
-## Két kép: kezek_celzas.png (az árnyék a lap fölött), kezek_pecset.png (ütés után, a lenyomat a lapon).
+## Képek: kezek_tinta.png (a tintapárnán), kezek_celzas.png (magasan a lap fölött, árnyékkal),
+## kezek_pecset.png (az ütés pillanata), kezek_kupac.png (a lenyomat, a kupacon 2 korábbi lap), talca.png.
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -19,21 +20,27 @@ func _ready() -> void:
 	var hands := RpHands.new()
 	vp.add_child(hands)
 	await get_tree().process_frame
+	Duty.crossings = []
+	for k in ["let_in", "isolate"]:  # két korábbi lap az éjszakából: a kupac
+		Duty.crossings.append(RpCrossingSheet.make_entry(who, k, "", "22:10"))
 	var entry := RpCrossingSheet.make_entry(who, "return", "B", "23:40")
 	hands._open_stage(who, entry)
 	hands._sheet.position = RpHands.SHEET_AT - RpCrossingSheet.SHEET * 0.5
-	var target: Vector2 = hands._stamp_point()
-	hands._hand_base = target - RpHands.HAND_GRIP * RpHands.HAND_SCALE + Vector2(0, 24)
-	hands._hand.visible = true
-	hands._shadow_state = Motion.stamp_state(0.35)
-	hands._shadow.queue_redraw()
+	hands._right.visible = true
+	hands._grip_at = RpHands.INKPAD
+	hands._lift = 0.0
+	hands._tilt = 2.0
+	await _shot(vp, out + "kezek_tinta.png")
+	hands._tilt = 0.0
+	hands._grip_at = hands._stamp_point()
+	hands._lift = 130.0
 	await _shot(vp, out + "kezek_celzas.png")
-	hands._shadow_state = {}
-	hands._shadow.queue_redraw()
-	hands._hand_base = target - RpHands.HAND_GRIP * RpHands.HAND_SCALE + Vector2(0, 520)
+	hands._lift = 0.0
 	hands._sheet.show_stamp(true)
 	await _shot(vp, out + "kezek_pecset.png")
-	Duty.crossings = [RpCrossingSheet.make_entry(who, "let_in", "", "22:10")]  # a tálca két lappal
+	hands._right.visible = false
+	hands._left_nudge = 36.0
+	await _shot(vp, out + "kezek_kupac.png")
 	Duty.crossings.append(entry)
 	hands._stage.visible = false
 	var tray := RpSheetTray.new()

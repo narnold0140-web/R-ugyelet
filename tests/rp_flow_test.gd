@@ -160,6 +160,9 @@ func _ready() -> void:
 		await hands.finished
 	var skip_ms := Time.get_ticks_msec() - skip_t
 	_check(skip_ms < full_ms / 2 and Duty.crossings.size() == 2, "koppintásra a cselekvés a végére ugrik (%d ms vs %d ms)" % [skip_ms, full_ms])
+	_check(hands._pile.get_child_count() == 1 and hands._sheet.position.distance_to(RpHands._pile_slot(2).pos - RpCrossingSheet.SHEET * 0.5) < 1.0,
+		"a lap a kupacra kerül, alatta az éjszaka előző lapja")
+	_check(hands._left_nudge == 0.0 and hands._lift == 60.0 and hands._grip_at == RpHands.OFF, "a bal kéz visszaáll, a jobb kéz kiment")
 	var saved := Duty.to_dict()
 	Duty.crossings = []
 	Duty.from_dict(JSON.parse_string(JSON.stringify(saved)))

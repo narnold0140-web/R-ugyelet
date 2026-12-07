@@ -715,15 +715,36 @@ ITEMS.append(_i(
     "First-person view looking down at the top of a worn wooden counter in a border control booth at night, as "
     "if the viewer were seated at it with lowered eyes. A large faded green felt desk blotter fills the centre; "
     "the centre of the blotter is completely empty and clear (a sheet of paper will be placed there). Along the "
-    "right edge a brass-and-wood rubber stamp stands next to a dark ink pad in a tin box, and a shallow wooden "
-    "paper tray. Along the left edge a cheap ballpoint pen and a glass ashtray. One warm desk-lamp pool of light "
-    "from the upper left, the rest falling off into darkness. No hands, no people, no papers, no text.",
+    "right edge an open tin box with a dark ink pad, and a shallow wooden paper tray; the lower right corner of "
+    "the counter is bare wood. NO rubber stamp anywhere (Szabó's hand brings it in). Along the left edge a cheap "
+    "ballpoint pen and a glass ashtray. One warm desk-lamp pool of light from the upper left, the rest falling "
+    "off into darkness. No hands, no people, no papers, no text.",
     "Első személyű nézet: lefelé nézünk egy határfülke kopott fapultjának tetejére éjszaka, mintha leszegett "
     "szemmel ülnénk előtte. Középen nagy, kifakult zöld filc íróalátét; az alátét közepe teljesen üres és "
-    "szabad (oda kerül majd egy papírlap). A jobb szélen réz-fa gumibélyegző áll egy bádogdobozos, sötét "
-    "bélyegzőpárna mellett, és egy lapos fa papírtálca. A bal szélen olcsó golyóstoll és üveg hamutartó. "
-    "Egyetlen meleg asztali lámpafény-folt balról felülről, a többi sötétbe vész. Kéz, ember, papír, felirat "
-    "nélkül.", crop="16:9"))
+    "szabad (oda kerül majd egy papírlap). A jobb szélen nyitott bádogdobozban sötét bélyegzőpárna és egy "
+    "lapos fa papírtálca; a pult jobb alsó sarka csupasz fa. Bélyegző SEHOL (azt Szabó keze hozza). A bal "
+    "szélen olcsó golyóstoll és üveg hamutartó. Egyetlen meleg asztali lámpafény-folt balról felülről, a többi "
+    "sötétbe vész. Kéz, ember, papír, felirat nélkül. (Ha a meglévő képet szerkeszted: csak a fa bélyegzőt "
+    "töröld, a helyén csupasz pultfa legyen, minden más maradjon változatlan.)", crop="16:9"))
+
+ITEMS.append(_i(
+    "B04b", "Szabó jobb keze – kerek pecsét", "Pecsételés: a jobb kéz külön mozog (tintapárna → lap); a bal "
+    "kéz a régi B04 képből marad. A kerek talp a kerek Röszke-lenyomathoz illik.",
+    "kez_pecset_jobb.png", "hands", "3:2", "transparent",
+    "First-person view: ONLY the right hand, gripping the turned wooden knob handle of an office rubber stamp "
+    "with a ROUND base (a flat round wooden disc with the round rubber face underneath, about one and a half "
+    "times the width of the handle), held upright, the rubber face pointing down and not visible. The hand and "
+    "stamp sit in the upper-left third of the frame; the forearm in an olive-green uniform sleeve runs "
+    "diagonally down and leaves the frame through the bottom-right corner, so no edge of the arm is visible. "
+    "No left hand, no watch, no paper, no desk. Warm desk-lamp light from the upper left; same skin, sleeve "
+    "and brushwork as the attached reference. Solid pure green #00FF00 background.",
+    "Első személyű nézet: CSAK a jobb kéz, amely egy hivatali gumibélyegző esztergált fagombos nyelét "
+    "markolja. A bélyegző talpa KEREK (lapos, kerek fakorong, alatta a kerek gumilap, kb. a nyél "
+    "másfélszerese), függőlegesen tartva, a gumilap lefelé néz, nem látszik. A kéz és a bélyegző a kép bal "
+    "felső harmadában; az alkar olívzöld egyenruha-ujjban átlósan lefelé fut, és a jobb alsó sarokban lép ki "
+    "a képből, így a kar vége sehol nem látszik. Bal kéz, óra, papír, asztal nélkül. Meleg asztali lámpafény "
+    "balról felülről; a bőr, az ujj és az ecsetkezelés olyan, mint a csatolt mintán. Egyszínű, tiszta zöld "
+    "#00FF00 háttér.", char="szabo", attach=["kez_pecset.png (B04)"], edges="rb"))
 
 SECTIONS_EXTRA = {"D": ("D) Átkelők portréi – I. felvonás",
                         "Egy kép szereplőnként, referencialap nélkül (egyszeri szereplők). Új beszélgetésben "

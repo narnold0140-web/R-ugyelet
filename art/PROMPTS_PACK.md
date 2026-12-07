@@ -4,7 +4,7 @@
 
 **Menet:** blokkonként bemásolod a promptot (angol VAGY magyar, mindkettő teljes) a ChatGPT-be, csatolod a megadott referenciát, a képet **pontosan a megadott fájlnéven** az `art/inbox/` mappába mented, majd: `python tools/import_art.py`. Az import a helyére teszi, ellenőrzi (arány, levágott szél, sakktábla-hamis átlátszóság), és frissíti az `art/manifest.json`-t. Amíg egy kép hiányzik, a játék helyőrzőt mutat.
 
-Összesen **60 kép**: A: 8, B: 17, C: 16, D: 17, E: 2.
+Összesen **61 kép**: A: 8, B: 18, C: 16, D: 17, E: 2.
 
 ## Áttekintő
 
@@ -70,6 +70,7 @@
 | D17 | `bodnar_lajos.png` | `art/rp/characters/` | 2:3 | transparent |
 | E01 | `app_icon.png` | `art/rp/ui/` | 1:1 | scene |
 | E02 | `pult_kozeli.png` | `art/rp/env/fulke/` | 3:2 | scene |
+| B04b | `kez_pecset_jobb.png` | `art/rp/hands/` | 3:2 | transparent |
 
 ## A) Karakter-referencialapok – ELŐSZÖR ezek
 
@@ -877,6 +878,38 @@ Szereplő: Bodóné, harmincas éveiben járó falusi asszony az 1970-es évek m
 Messziről nézve éjjel, teljes alak: tökéletesen mozdulatlanul, egyenesen áll, jobb karját félig felemeli, mintha integetne vagy hívna valakit. Szinte sziluett, hátulról halvány nátriumnarancs peremfény; az arca ekkora távolságból nem olvasható. Nem áll semmin.
 
 Formátum: álló, 2:3 képarány (1024×1536). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki.
+```
+
+### B04b · Szabó jobb keze – kerek pecsét
+
+- **Cél / hely a játékban:** Pecsételés: a jobb kéz külön mozog (tintapárna → lap); a bal kéz a régi B04 képből marad. A kerek talp a kerek Röszke-lenyomathoz illik.
+- **Fájlnév:** `kez_pecset_jobb.png` → `art/rp/hands/kez_pecset_jobb.png`
+- **Méretarány:** 3:2 fekvő (1536×1024)
+- **Háttér:** átlátszó (PNG alfa); ha nem megy: tiszta zöld #00FF00 háttér, az import kivágja
+- **Melléklet a ChatGPT-be:** kez_pecset.png (B04)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+Subject: the hands of Captain Gergely Szabó, a Hungarian border guard officer in his early thirties, seen in first person: lean male hands, short clean nails, a faint yellow nicotine stain on the right index and middle fingers, a plain thin gold wedding ring on the left ring finger, a worn steel wristwatch with a plain dial on the left wrist, the cuffs of an olive-grey winter uniform jacket.
+
+First-person view: ONLY the right hand, gripping the turned wooden knob handle of an office rubber stamp with a ROUND base (a flat round wooden disc with the round rubber face underneath, about one and a half times the width of the handle), held upright, the rubber face pointing down and not visible. The hand and stamp sit in the upper-left third of the frame; the forearm in an olive-green uniform sleeve runs diagonally down and leaves the frame through the bottom-right corner, so no edge of the arm is visible. No left hand, no watch, no paper, no desk. Warm desk-lamp light from the upper left; same skin, sleeve and brushwork as the attached reference. Solid pure green #00FF00 background.
+
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Background: a perfectly flat, pure chroma green (#00FF00) with no shading, no gradient, no floor shadow, no backdrop, and no green reflected on the subject. Not white, not transparent, not a checkerboard. The whole figure must fit inside the image with a clear empty margin on every side: nothing (hair, elbows, shoes, coat) may touch or cross the image edges. This is an original fictional character from my own video game; the attached image is a character sheet I generated earlier. Keep the same character design as the attached sheet: same costume, props, hairstyle, colours and painting style.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Szereplő: Szabó Gergely százados keze, egy harmincas évei elején járó magyar határőrtiszté, első személyből: szikár férfikéz, rövid, tiszta köröm, halvány sárga nikotinfolt a jobb mutató- és középujjon, vékony, sima arany jegygyűrű a bal gyűrűsujjon, kopott acél karóra egyszerű számlappal a bal csuklón, olajzöld-szürke téli egyenruhakabát ujjvége.
+
+Első személyű nézet: CSAK a jobb kéz, amely egy hivatali gumibélyegző esztergált fagombos nyelét markolja. A bélyegző talpa KEREK (lapos, kerek fakorong, alatta a kerek gumilap, kb. a nyél másfélszerese), függőlegesen tartva, a gumilap lefelé néz, nem látszik. A kéz és a bélyegző a kép bal felső harmadában; az alkar olívzöld egyenruha-ujjban átlósan lefelé fut, és a jobb alsó sarokban lép ki a képből, így a kar vége sehol nem látszik. Bal kéz, óra, papír, asztal nélkül. Meleg asztali lámpafény balról felülről; a bőr, az ujj és az ecsetkezelés olyan, mint a csatolt mintán. Egyszínű, tiszta zöld #00FF00 háttér.
+
+Formátum: fekvő, 3:2 képarány (1536×1024). Háttér: tökéletesen egyszínű, tiszta zöld (#00FF00), árnyalás és színátmenet nélkül, padlóárnyék és háttérfal nélkül, a témán ne legyen zöld visszaverődés. Ne fehér, ne átlátszó, ne sakktábla. Az egész alak férjen bele a képbe, minden oldalon üres sávval: semmi (haj, könyök, cipő, kabát) nem érhet a kép széléhez, és nem lóghat ki. Ez egy kitalált szereplő a saját videojátékomból; a csatolt kép egy korábban generált karakterlap. Tartsd meg a csatolt lap szerinti karaktertervet: ugyanaz a ruha, kellék, frizura, színek és festésmód.
 ```
 
 ## C) Hátterek – parallax-rétegek, KÖD NÉLKÜL
@@ -1856,7 +1889,7 @@ Formátum: négyzet, 1:1 képarány (1024×1024). Teljes jelenet, minden szélig
 ```text
 Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
 
-First-person view looking down at the top of a worn wooden counter in a border control booth at night, as if the viewer were seated at it with lowered eyes. A large faded green felt desk blotter fills the centre; the centre of the blotter is completely empty and clear (a sheet of paper will be placed there). Along the right edge a brass-and-wood rubber stamp stands next to a dark ink pad in a tin box, and a shallow wooden paper tray. Along the left edge a cheap ballpoint pen and a glass ashtray. One warm desk-lamp pool of light from the upper left, the rest falling off into darkness. No hands, no people, no papers, no text.
+First-person view looking down at the top of a worn wooden counter in a border control booth at night, as if the viewer were seated at it with lowered eyes. A large faded green felt desk blotter fills the centre; the centre of the blotter is completely empty and clear (a sheet of paper will be placed there). Along the right edge an open tin box with a dark ink pad, and a shallow wooden paper tray; the lower right corner of the counter is bare wood. NO rubber stamp anywhere (Szabó's hand brings it in). Along the left edge a cheap ballpoint pen and a glass ashtray. One warm desk-lamp pool of light from the upper left, the rest falling off into darkness. No hands, no people, no papers, no text.
 
 Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%.
 ```
@@ -1866,7 +1899,7 @@ Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene pa
 ```text
 Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
 
-Első személyű nézet: lefelé nézünk egy határfülke kopott fapultjának tetejére éjszaka, mintha leszegett szemmel ülnénk előtte. Középen nagy, kifakult zöld filc íróalátét; az alátét közepe teljesen üres és szabad (oda kerül majd egy papírlap). A jobb szélen réz-fa gumibélyegző áll egy bádogdobozos, sötét bélyegzőpárna mellett, és egy lapos fa papírtálca. A bal szélen olcsó golyóstoll és üveg hamutartó. Egyetlen meleg asztali lámpafény-folt balról felülről, a többi sötétbe vész. Kéz, ember, papír, felirat nélkül.
+Első személyű nézet: lefelé nézünk egy határfülke kopott fapultjának tetejére éjszaka, mintha leszegett szemmel ülnénk előtte. Középen nagy, kifakult zöld filc íróalátét; az alátét közepe teljesen üres és szabad (oda kerül majd egy papírlap). A jobb szélen nyitott bádogdobozban sötét bélyegzőpárna és egy lapos fa papírtálca; a pult jobb alsó sarka csupasz fa. Bélyegző SEHOL (azt Szabó keze hozza). A bal szélen olcsó golyóstoll és üveg hamutartó. Egyetlen meleg asztali lámpafény-folt balról felülről, a többi sötétbe vész. Kéz, ember, papír, felirat nélkül. (Ha a meglévő képet szerkeszted: csak a fa bélyegzőt töröld, a helyén csupasz pultfa legyen, minden más maradjon változatlan.)
 
 Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba.
 ```
