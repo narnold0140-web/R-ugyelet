@@ -26,6 +26,8 @@ var evidence := {}              ## evidence_id -> "wall" | "hidden" | "seized"
 var deductions: Array = []      ## elért következtetések (evidence_links.json id-k)
 var notebook: Array = []        ## Szabó jegyzetfüzete: [{night, text}]
 var crossings: Array = []       ## átkelési lapok (RpCrossingSheet.make_entry): a tálcán gyűlnek, a szemle is látja
+var thoughts_seen := {}         ## Szabó belső monológja: sor-szöveg -> true (egy sor csak egyszer hangzik el)
+var tower_seen := {}            ## éjszaka (szöveg) -> {state, features}: a torony összevetéséhez
 var discipline := {}            ## a fegyelmi skála állapota (scripts/rp/procedures.gd kezeli)
 var lies := 0                   ## hamis jelentés-mezők és tagadások (rejtett)
 var lies_caught := 0
@@ -47,6 +49,8 @@ func reset() -> void:
 	deductions = []
 	notebook = []
 	crossings = []
+	thoughts_seen = {}
+	tower_seen = {}
 	discipline = {}
 	lies = 0
 	lies_caught = 0
@@ -121,6 +125,7 @@ func to_dict() -> Dictionary:
 	return {"canon": canon, "meters": meters, "dread": dread, "incident_log": incident_log,
 		"ammo_issued": ammo_issued, "ammo_in_mag": ammo_in_mag, "cigs": cigs,
 		"evidence": evidence, "deductions": deductions, "notebook": notebook, "crossings": crossings,
+		"thoughts_seen": thoughts_seen, "tower_seen": tower_seen,
 		"discipline": discipline, "lies": lies, "lies_caught": lies_caught}
 
 
@@ -146,6 +151,8 @@ func from_dict(d: Dictionary) -> void:
 		c.night = int(c.get("night", 1))
 		for k in ["day", "month", "year"]:
 			c.date[k] = int(c.date.get(k, 1))
+	thoughts_seen = d.get("thoughts_seen", {})
+	tower_seen = d.get("tower_seen", {})
 	discipline = d.get("discipline", {})
 	lies = int(d.get("lies", 0))
 	lies_caught = int(d.get("lies_caught", 0))

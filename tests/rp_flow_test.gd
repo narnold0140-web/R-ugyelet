@@ -192,6 +192,57 @@ func _ready() -> void:
 	t3.queue_free()
 	bt.queue_free()
 
+	# Szabó belső monológja: a sáv a feszültséget követi, nincs ismétlés, Kovács a bizalom szerint,
+	# csendben 20 mp után átkelőnként egyszer, belépéskor mindig más, a toronyban a változásra reagál
+	var saved_pools := RpMonologue.pools().duplicate(true)
+	RpMonologue._pools = {
+		"idle.hivatal": [{"t": "nyugodt1", "band": "calm"}, {"t": "nyugodt2", "band": "calm"}, {"t": "fekete1", "band": "black"}],
+		"kovacs": [{"t": "gyanakvo", "trust_max": 3}, {"t": "meleg", "trust_min": 7}],
+		"enter.ugyeleti_szoba": [{"t": "be1"}, {"t": "be2"}],
+		"idle.atkelo": [{"t": "sajat", "for": "x_atkelo"}, {"t": "altalanos"}],
+		"tower.state.semleges": [{"t": "allapot"}],
+		"tower.changed.bodone_new": [{"t": "bodone_uj"}],
+		"tower.zoom.bodone": [{"t": "tavcso_bodone"}]}
+	Duty.thoughts_seen = {}
+	Duty.dread = 1
+	var calm := [RpMonologue.pick("idle.hivatal"), RpMonologue.pick("idle.hivatal")]
+	calm.sort()
+	_check(calm == ["nyugodt1", "nyugodt2"], "alacsony feszültségnél a nyugodt sáv, ismétlés nélkül")
+	_check(RpMonologue.pick("idle.hivatal") == "fekete1", "ha a sáv elfogyott, a szomszédos sávból")
+	Duty.thoughts_seen = {}
+	Duty.dread = 8
+	_check(RpMonologue.pick("idle.hivatal") == "fekete1", "magas feszültségnél fekete humor")
+	Duty.meters.kovacs_trust = 2
+	_check(RpMonologue.pick("kovacs") == "gyanakvo", "Kovács alacsony bizalomnál: gyanakvó")
+	Duty.meters.kovacs_trust = 8
+	_check(RpMonologue.pick("kovacs") == "meleg", "Kovács magas bizalomnál: meleg")
+	var e1 := RpMonologue.pick("enter.ugyeleti_szoba")
+	var e2 := RpMonologue.pick("enter.ugyeleti_szoba")
+	_check(e1 != e2 and RpMonologue.pick("enter.ugyeleti_szoba") != "", "belépéskor mindig más, elfogyva elölről")
+	_check(RpMonologue.pick("idle.atkelo", {"ch_id": "x_atkelo"}) == "sajat" and RpMonologue.pick("idle.atkelo", {"ch_id": "y"}) == "altalanos",
+		"az átkelőhöz kötött sor előbb, más átkelőnél nem jön")
+	Duty.tower_seen = {}
+	_check(RpMonologue.tower_enter(3, "semleges", []) == "allapot", "első toronyéj: a panoráma állapotára reagál")
+	_check(RpMonologue.tower_enter(4, "semleges", ["bodone"]) == "bodone_uj", "a következő éjjel arra, ami változott")
+	var said := {}
+	_check(RpMonologue.tower_zoom(["bodone"], said) == "tavcso_bodone" and RpMonologue.tower_zoom(["bodone"], said) == "",
+		"távcsővel egyszer reagál arra, amit lát")
+	var bm := Booth.new()
+	add_child(bm)
+	bm.ch = {"id": "x_atkelo"}
+	bm._last_input_ms = Time.get_ticks_msec() - 30000  # 30 mp óta nem nyúlt semmihez (is_idle valós időt néz)
+	bm.subtitle.modulate.a = 0.0  # nincs látható felirat
+	Duty.thoughts_seen = {}
+	var t_early := bm.idle_thought(bm._last_input_ms + 10000)
+	var t_ok := bm.idle_thought(bm._last_input_ms + 25000)
+	_check(t_early == "" and t_ok != "" and bm.idle_thought(bm._last_input_ms + 60000) == "", "csendben 20 mp után, átkelőnként egyszer (%s)" % t_ok)
+	bm.queue_free()
+	var md := Duty.to_dict()
+	Duty.from_dict(JSON.parse_string(JSON.stringify(md)))
+	_check(Duty.thoughts_seen.size() > 0 and Duty.tower_seen.has("4"), "a monológ emléke mentés után megmarad")
+	RpMonologue._pools = saved_pools
+	Duty.dread = 0
+
 	gs.set_rp_mode(false)
 	_check(gs.nights.size() == 7, "R2-módban újra az R2 hét éjszakája")
 	print("\n" + ("MINDEN RENDBEN" if failed == 0 else "%d HIBA" % failed))

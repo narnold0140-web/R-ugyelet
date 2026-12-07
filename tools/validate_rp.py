@@ -315,6 +315,45 @@ def check_dread(doc):
         err(w, "legalább 2 anomália kell (egymás után ugyanaz nem jöhet)")
 
 
+# --- monologue.json ------------------------------------------------------------------
+
+MONO_PREFIX = ("idle.", "enter.", "turn.", "tower.", "kovacs")
+MONO_BANDS = {"calm", "nervous", "black"}
+MONO_KEYS = {"t", "band", "if", "for", "night_min", "night_max", "trust_min", "trust_max"}
+
+
+def check_monologue(doc, chars):
+    """Szabó belső monológja: ismert csoport-előtag, minden sornak szövege, ismert sáv és mező, a „for”
+    létező átkelőre mutat, és egy csoportban nincs két azonos sor (az ismétlés-szűrő a szövegre kulcsol)."""
+    w = "monologue.json"
+    pools = doc.get("pools")
+    if not isinstance(pools, dict):
+        err(w, "hiányzik a pools szótár")
+        return 0
+    n = 0
+    for name, lines in pools.items():
+        if not str(name).startswith(MONO_PREFIX):
+            err(f"{w}.{name}", "ismeretlen csoport-előtag")
+        seen = set()
+        for i, l in enumerate(lines):
+            where = f"{w}.{name}[{i}]"
+            if not isinstance(l, dict) or not str(l.get("t", "")).strip():
+                err(where, "üres sor")
+                continue
+            n += 1
+            if l.get("band", "calm") not in MONO_BANDS:
+                err(where, "ismeretlen sáv: %s" % l.get("band"))
+            for k in l:
+                if k not in MONO_KEYS:
+                    err(where, "ismeretlen mező: " + k)
+            if "for" in l and chars is not None and l["for"] not in chars:
+                err(where, "nem létező átkelő: " + str(l["for"]))
+            if l["t"] in seen:
+                err(where, "ismétlődő sor")
+            seen.add(l["t"])
+    return n
+
+
 # --- futtatás ----------------------------------------------------------------------
 
 def main():
@@ -339,6 +378,11 @@ def main():
         check_rules_nights("nights.json", docs["nights.json"])
     if "dread.json" in docs:
         check_dread(docs["dread.json"])
+    if "monologue.json" in docs:
+        ch = docs.get("characters.json")
+        cs = ch.get("characters") if isinstance(ch, dict) else None
+        ids = set(cs.keys()) if isinstance(cs, dict) else ({c["id"] for c in cs if "id" in c} if isinstance(cs, list) else None)
+        notes.append("monológ: %d sor" % check_monologue(docs["monologue.json"], ids))
     n_graphs = check_dialogue_graphs(docs)
     n_threads = check_threads(docs)
 

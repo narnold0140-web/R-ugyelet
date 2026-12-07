@@ -1,0 +1,245 @@
+<title>Szabó belső hangja</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Ügyeleti iktatólap: papír, írógép, és a döntés a Röszke-bélyegző színeivel (marad zöld, átírandó lila, törlendő vörös) */
+:root {
+  --paper: #ECE5D2;
+  --paper-2: #E2D9C1;
+  --ink: #2B2A26;
+  --ink-dim: #6E6858;
+  --rule: #C9BE9F;
+  --keep: #3B6D11;
+  --rewrite: #534AB7;
+  --drop: #A32D2D;
+  --band-calm: #8A7A4E;
+  --band-nervous: #A66A1F;
+  --band-black: #2B2A26;
+  --type: "Special Elite", "Courier New", Courier, monospace;
+  --ui: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1E1C18; --paper-2: #27241F; --ink: #E8E0CB; --ink-dim: #A39B86; --rule: #3D392F;
+  --keep: #7DB04A; --rewrite: #9C95E8; --drop: #E07A7A;
+  --band-calm: #C2B07A; --band-nervous: #E3A157; --band-black: #E8E0CB; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #1E1C18; --paper-2: #27241F; --ink: #E8E0CB; --ink-dim: #A39B86; --rule: #3D392F;
+  --keep: #7DB04A; --rewrite: #9C95E8; --drop: #E07A7A;
+  --band-calm: #C2B07A; --band-nervous: #E3A157; --band-black: #E8E0CB; color-scheme: dark }
+body { background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: grid; gap: 6px; border-bottom: 3px double var(--ink); padding-bottom: 14px; }
+h1 { font-family: var(--type); font-weight: 400; font-size: clamp(26px, 5vw, 38px); margin: 0; letter-spacing: .5px; text-wrap: balance; }
+.sub { color: var(--ink-dim); margin: 0; max-width: 68ch; }
+.tally { display: flex; flex-wrap: wrap; gap: 14px; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink-dim); }
+.tally b { color: var(--ink); }
+nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 8px; }
+nav button { font: 600 14px var(--ui); background: transparent; color: var(--ink-dim); border: 1px solid var(--rule);
+  border-radius: 2px; padding: 6px 12px; cursor: pointer; }
+nav button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.note-top { font-size: 14px; color: var(--ink-dim); margin: 4px 0 18px; min-height: 1.4em; }
+.group-h { font-family: var(--type); font-weight: 400; font-size: 20px; margin: 28px 0 4px; }
+.group-d { color: var(--ink-dim); font-size: 14px; margin: 0 0 10px; }
+.line { display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.line > * { min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--ink-dim); }
+.band { font-weight: 700; letter-spacing: .6px; text-transform: uppercase; font-size: 11px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 2px; }
+.band.calm { color: var(--band-calm); } .band.nervous { color: var(--band-nervous); } .band.black { color: var(--band-black); }
+.final { font-family: var(--type); font-size: 18px; line-height: 1.45; margin: 6px 0 0; }
+.draft { font-size: 14px; color: var(--ink-dim); margin: 6px 0 0; }
+.draft span { font-weight: 600; }
+.stamps { display: flex; gap: 6px; align-items: start; flex-wrap: wrap; }
+.stamp { font: 700 12px var(--ui); letter-spacing: .8px; text-transform: uppercase; background: transparent;
+  border: 2px solid var(--rule); color: var(--ink-dim); border-radius: 999px; padding: 6px 12px; cursor: pointer; transform: rotate(-2deg); }
+.stamp:focus-visible, nav button:focus-visible, textarea:focus-visible { outline: 2px solid var(--rewrite); outline-offset: 2px; }
+.stamp.keep[aria-pressed="true"] { color: var(--keep); border-color: var(--keep); }
+.stamp.rewrite[aria-pressed="true"] { color: var(--rewrite); border-color: var(--rewrite); }
+.stamp.drop[aria-pressed="true"] { color: var(--drop); border-color: var(--drop); }
+.stamp:disabled { cursor: default; opacity: .6; }
+.line.st-drop .final { text-decoration: line-through; text-decoration-color: var(--drop); }
+textarea { grid-column: 1 / -1; width: 100%; box-sizing: border-box; font: 15px var(--ui); color: var(--ink);
+  background: var(--paper-2); border: 1px solid var(--rule); border-radius: 2px; padding: 8px 10px; resize: vertical; min-height: 60px; }
+.saved { font-size: 12px; color: var(--keep); }
+@media (max-width: 640px) { .line { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .stamp { transform: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Szabó belső hangja</h1>
+    <p class="sub">A csendes gondolatok első köre: a hivatal, Erika és a gyerek, 1978, és az ablakban álló átkelő. Minden sornál a felső a humanizer utáni változat, alatta halványan az első vázlat. Pecsételd le, mi marad, mit kell átírni (írd mellé, mit), és mi menjen ki.</p>
+    <div class="tally" id="tally"></div>
+  </header>
+  <nav id="nav" aria-label="Csoportok"></nav>
+  <p class="note-top" id="status">Az iktatóhoz csatlakozom…</p>
+  <main id="list"></main>
+</div>
+
+<script>
+const GROUPS = [
+  {id: "idle.hivatal", name: "A hivatal", desc: "Csendben, 20 mp tétlenség után. Űrlapok, szabályzat, Szeged, az Osztály."},
+  {id: "idle.erika", name: "Erika és a gyerek", desc: "Otthon, Szegeden. A telefon, amit lehallgatnak."},
+  {id: "idle.1978", name: "1978", desc: "Az aláírás. Soha nem mondja ki egészen."},
+  {id: "idle.atkelo", name: "Az átkelő", desc: "Az ablakban álló emberről, a döntést soha nem súgja. A névvel jelölt sorok csak annál az átkelőnél jönnek."}
+];
+const BAND = {calm: "nyugodt (0–3)", nervous: "ideges (4–6)", black: "fekete (7–10)"};
+const LINES = [
+  {id:"h1", g:"idle.hivatal", band:"calm", d:"Három példányban kell kitölteni, kék tollal, nyomtatott betűkkel. A ködről még nincs nyomtatvány.", t:"Három példány, kék golyóstoll, nyomtatott nagybetű. A ködre még nincs nyomtatvány. Szeged biztos dolgozik rajta."},
+  {id:"h2", g:"idle.hivatal", band:"calm", d:"A szabályzat szerint az ügyeletesnek ébernek kell lennie. Azt nem írja, hogy mitől.", t:"Szolgálati szabályzat, 14. pont: az ügyeletes éber. Hogy mitől, azt a 15. pont se mondja meg."},
+  {id:"h3", g:"idle.hivatal", band:"calm", d:"Szegeden valaki most iktatja a tegnapi jelentésemet. Neki könnyű, ő tudja, mi áll benne.", t:"Szegeden most iktatja valaki a tegnapi jelentésemet. Irigylem. Ő legalább elolvassa."},
+  {id:"h4", g:"idle.hivatal", band:"nervous", d:"Iktatószám, dátum, aláírás. Megvan minden. Mindig megvan minden.", t:"Iktatószám, dátum, aláírás. Megvan. Iktatószám, dátum… megvan. Persze hogy megvan."},
+  {id:"h5", g:"idle.hivatal", band:"nervous", d:"A kódnap kedd volt, tehát ma szerda van, tehát a jelszó…", t:"A jelszó a borítékban van. A boríték a fiókban. A fiók zárva, a kulcs nálam. Jó. Akkor minden jó."},
+  {id:"h6", g:"idle.hivatal", band:"nervous", d:"Rendkívüli esemény nem történt. Ezt írom majd. Szépen, olvashatóan.", t:"Rendkívüli esemény nem történt. Ezt fogom írni. Gyönyörű, olvasható betűkkel."},
+  {id:"h7", g:"idle.hivatal", band:"black", d:"Az Osztálynál biztos van egy fiók a jelentéseimnek, és egy nagyobb nekem.", t:"Az Osztálynál biztos van egy fiók a jelentéseimnek. Meg egy hosszabb, nekem."},
+  {id:"h8", g:"idle.hivatal", band:"black", d:"Ha engem is átvesznek, remélem, legalább a nevemet jól írják.", t:"Ha egyszer engem is átvesznek, legalább a rendfokozatot írják jól. Századosnak. Azért megdolgoztam."},
+  {id:"h9", g:"idle.hivatal", band:"black", d:"A köd senkit nem öl meg, csak lezárja az ügyét.", t:"A köd senkit nem öl meg. Csak iktat. Nálunk ezt hívják előmenetelnek."},
+
+  {id:"e1", g:"idle.erika", band:"calm", d:"Erika most alszik, vagy fent van és nem hív, mert tudja, hogy lehallgatják.", t:"Erika most alszik. Vagy ébren van, és nem hív, mert úgyis lehallgatják. Ismerem, a második."},
+  {id:"e2", g:"idle.erika", band:"calm", d:"Megígértem a fiamnak egy Matchbox kamiont. Ide éjjel negyven jön, egyik sem az.", t:"A gyereknek Matchbox kamiont ígértem. Ide egy éjjel negyven igazi jön, és egyiket se lehet hazavinni."},
+  {id:"e3", g:"idle.erika", band:"calm", d:"A fiam megkérdezte, mit csinálok éjjel. Mondtam, vigyázok, hogy senki ne menjen át rosszul.", t:"A gyerek megkérdezte, mit csinál apa éjjel. Mondtam, vigyázok, hogy senki ne menjen át rosszul. Azóta a zebrán is engedélyt kér."},
+  {id:"e4", g:"idle.erika", band:"nervous", d:"Fel kéne hívni. Holnap. A telefon úgyis.", t:"Fel kéne hívni. Holnap. Ma már késő. Tegnap is késő volt."},
+  {id:"e5", g:"idle.erika", band:"nervous", d:"Ha most hívnám, azt kérdezné, minden rendben-e. Két jó válaszom is van, egyik sem igaz.", t:"Ha most felhívnám, megkérdezné, minden rendben van-e. Két jó válaszom is van rá. Egyik se igaz, de az egyik rövidebb."},
+  {id:"e6", g:"idle.erika", band:"nervous", d:"Erika szerint túl sokat dolgozom, és a köd csak időjárás. Gyakran igaza van.", t:"Erika szerint a köd időjárás. Erikának szinte mindig igaza van. Szinte."},
+  {id:"e7", g:"idle.erika", band:"black", d:"Ha egyszer nem érek haza, az Osztály küld egy levelet szép papíron.", t:"Ha egyszer nem érek haza, az Osztály küld majd Erikának egy levelet. Szép papíron, iktatószámmal. Legalább le tudja fűzni."},
+  {id:"e8", g:"idle.erika", band:"black", d:"A fiam rajzán ott vagyok a fülke ablakában. Ködöt nem rajzolt.", t:"A gyerek rajzán ott állok a fülkében, és mosolygok. Ködöt nem rajzolt. Fogalma sincs, milyen színű."},
+  {id:"e9", g:"idle.erika", band:"black", d:"Erika azt mondta, ha eltűnök, keresni fog. Ezt itt nem kéne hangosan mondani.", t:"Erika azt mondta egyszer, ha eltűnök, utánam jön. Ezt itt jobb, ha senki nem hallja. Főleg a köd."},
+
+  {id:"l1", g:"idle.1978", band:"calm", d:"Eljárás hiányában megszüntetve. Négy szó és egy pecsét. A főhadnagyi csillag nehezebb volt.", t:"Eljárás hiányában megszüntetve. Négy szó, egy pecsét. A főhadnagyi csillag ennél többet nyomott."},
+  {id:"l2", g:"idle.1978", band:"calm", d:"Nyolc éve élek egy jól sikerült aláírásból.", t:"Nyolc éve egyetlen jól sikerült aláírásból élek. Van, akinek egy regény se jön össze."},
+  {id:"l3", g:"idle.1978", band:"calm", d:"A tollat, amivel aláírtam, ma is használom. Jól fog.", t:"Ugyanazzal a tollal írok ma is. Jól fog. Mindig is jól fogott."},
+  {id:"l4", g:"idle.1978", band:"nervous", d:"Megszüntetve. Megszüntetve. Ha elégszer mondom, igaz lesz.", t:"Megszüntetve. Megszüntetve. Ha elégszer gondolom, a végén még hivatalos is lesz."},
+  {id:"l5", g:"idle.1978", band:"nervous", d:"Lukács András, huszonhárom éves. Most ne.", t:"Lukács András, huszonhárom éves, nőtlen. Nem. Most nem. Útlevél, pecsét, következő."},
+  {id:"l6", g:"idle.1978", band:"nervous", d:"Akkor is ilyen csend volt, csak a telex kattogott.", t:"Akkor is ilyen csend volt. Csak a telex kattogott. Itt nincs telex. Ez jó. Ez nagyon jó."},
+  {id:"l7", g:"idle.1978", band:"black", d:"Molnár őrnagy aláírása az enyém fölött áll. Ő legalább már nem olvassa vissza.", t:"Molnár őrnagy aláírása áll az enyém fölött. Neki könnyű, ő már nem olvassa vissza."},
+  {id:"l8", g:"idle.1978", band:"black", d:"Ha a köd az aláírásokból él, akkor én megetettem.", t:"Ha a köd tényleg aláírásokon él, akkor én nyolc éve egy jó ebédet fizettem neki. Számlát nem kértem."},
+  {id:"l9", g:"idle.1978", band:"black", d:"Egy aláírás után megy tovább az élet. Csak nem mindenkié.", t:"Egy aláírás után megy tovább az élet. Az enyém legalábbis ment."},
+
+  {id:"a1", g:"idle.atkelo", band:"calm", d:"Éjjel mindenki tudja, miért utazik. Én nem.", t:"Hajnali kettőkor mindenki pontosan tudja, miért utazik. Rajtam kívül."},
+  {id:"a2", g:"idle.atkelo", band:"calm", d:"Az útlevélkép mindig rosszabb, mint az ember.", t:"Az útlevélképen mindenki úgy néz, mintha már akkor tudta volna, hogy egyszer ide jut."},
+  {id:"a3", g:"idle.atkelo", band:"nervous", d:"Néz engem. Én is nézem. Valakinek abba kéne hagynia.", t:"Néz. Én is nézem. Valamelyikünknek abba kéne hagynia. Én vagyok a hatóság, legyen ő."},
+  {id:"a4", g:"idle.atkelo", band:"black", d:"Ő legalább tudja, hova megy. Én csak azt, mikor váltanak.", t:"Ő legalább tudja, hova megy. Én csak azt tudom, mikor váltanak. Meg azt, hogy nem mindig."},
+  {id:"a_takacs", g:"idle.atkelo", for:"takacs_gyula", who:"Takács Gyula", d:"Trabant 601. Valaki évekig várt erre a kocsira, és most éjjel itt áll vele.", t:"Trabant 601. Valaki hat évet várt erre a kocsira, hogy hajnali kettőkor itt álljon vele."},
+  {id:"a_petrovic", g:"idle.atkelo", for:"petrovic_dragoljub", who:"Dragoljub Petrovic", d:"Nyugdíjas mozdonyvezető autóval. Gondolom, a vonatot már nem bírja.", t:"Nyugdíjas mozdonyvezető, autóval. Negyven év sín után az ember biztos kíváncsi, milyen a kanyar."},
+  {id:"a_varga", g:"idle.atkelo", for:"varga_imre", who:"Varga Imre", d:"Hungarocamion. Ezek több országot láttak, mint a külügy.", t:"Hungarocamionos. Több határt látott, mint az egész külügyminisztérium, és mindegyiken ugyanezt kérdezték tőle."},
+  {id:"a_mirko", g:"idle.atkelo", for:"mirko_n2", who:"Mirko Jovanovic", d:"Mirko. A kávéja jobb, mint a magyarázatai, és a magyarázatai is jók.", t:"Mirko. Ha a kávéja feleannyira jó, mint a magyarázatai, akkor is a legjobb kávé a megyében."},
+  {id:"a_kowalski", g:"idle.atkelo", for:"kowalski_zbigniew", who:"Zbigniew Kowalski", d:"Polski Fiat 126p. Lengyelországból idáig ez már teljesítmény.", t:"Kis Polski, egyenesen Lengyelországból. Ha ezzel ideért, a vámvizsgálat neki már pihenő."},
+  {id:"a_racz", g:"idle.atkelo", for:"racz_ernone", who:"Rácz Ernőné", d:"Teca néni hetente jár át. Többet lát a határból, mint én.", t:"Teca néni hetente átjár. Többet tud a határról, mint én, és még fizetést se kap érte."},
+  {id:"a_hegedus", g:"idle.atkelo", for:"hegedus_tamas", who:"Hegedűs Tamás", d:"Gépészmérnök Wartburggal. Biztos maga szerelte.", t:"Ganz-MÁVAG-os gépészmérnök, Wartburggal. Ha valaki, hát ő tudja, mi zörög benne."},
+  {id:"a_kiss", g:"idle.atkelo", for:"kiss_laszlo", who:"Kiss László és családja", d:"Trabant kombi, négy ember. A gyerekek már alszanak.", t:"Trabant kombi, hátul két alvó gyerek. Nekik ez az egész csak egy hosszú éjszaka. Nekem is."},
+  {id:"a_fazekas", g:"idle.atkelo", for:"fazekas_zoltan", who:"Fazekas Zoltán", d:"Egyetemista éjjel. Tanulni kéne.", t:"JATE-s hallgató, hajnali egykor a határon. Vizsgaidőszakban mindenki menekül valahova."},
+  {id:"a_halmos", g:"idle.atkelo", for:"halmos_bela", who:"Halmos Béla", d:"Nyugdíjas traktoros. Ismeri a holtágat.", t:"Nyugdíjas traktoros. Negyven évig szántott a határ mellett. Most egyszer megnézi, mi van a túloldalán."}
+];
+
+const state = {group: GROUPS[0].id, verdicts: {}, canWrite: true, db: null};
+const $ = (s) => document.querySelector(s);
+
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else e.setAttribute(k, v);
+  }
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function renderNav() {
+  const nav = $("#nav");
+  nav.replaceChildren();
+  for (const g of GROUPS) {
+    const n = LINES.filter(l => l.g === g.id).length;
+    const b = el("button", {type: "button", "aria-pressed": String(state.group === g.id)}, `${g.name} (${n})`);
+    b.addEventListener("click", () => { state.group = g.id; render(); });
+    nav.append(b);
+  }
+}
+
+function renderTally() {
+  const c = {keep: 0, rewrite: 0, drop: 0};
+  for (const v of Object.values(state.verdicts)) if (c[v.status] != null) c[v.status]++;
+  const open = LINES.length - c.keep - c.rewrite - c.drop;
+  const t = $("#tally");
+  t.replaceChildren();
+  for (const [label, n] of [["marad", c.keep], ["átírandó", c.rewrite], ["törlendő", c.drop], ["még nincs döntés", open]]) {
+    const s = el("span");
+    s.append(el("b", {}, String(n)), document.createTextNode(" " + label));
+    t.append(s);
+  }
+}
+
+async function save(id, patch) {
+  if (!state.db || !state.canWrite) return;
+  const cur = Object.assign({status: "", note: ""}, state.verdicts[id] || {}, patch);
+  state.verdicts[id] = cur;
+  renderTally();
+  try {
+    await state.db.collection("verdicts").doc(id).set({status: cur.status, note: cur.note});
+  } catch (e) {
+    $("#status").textContent = "Nem sikerült menteni: " + (e && e.code ? e.code : "ismeretlen hiba") + ". Próbáld újra.";
+    if (e && e.code === "invalid_argument") { state.canWrite = false; render(); }
+  }
+}
+
+function renderList() {
+  const list = $("#list");
+  list.replaceChildren();
+  const g = GROUPS.find(x => x.id === state.group);
+  list.append(el("h2", {class: "group-h"}, g.name), el("p", {class: "group-d"}, g.desc));
+  for (const l of LINES.filter(x => x.g === state.group)) {
+    const v = state.verdicts[l.id] || {status: "", note: ""};
+    const row = el("article", {class: "line" + (v.status ? " st-" + v.status : "")});
+    const body = el("div");
+    const meta = el("div", {class: "meta"});
+    if (l.band) meta.append(el("span", {class: "band " + l.band}, BAND[l.band]));
+    if (l.who) meta.append(el("span", {}, "csak ennél az átkelőnél: " + l.who));
+    body.append(meta, el("p", {class: "final"}, l.t));
+    const dr = el("p", {class: "draft"});
+    dr.append(el("span", {}, "Vázlat: "), document.createTextNode(l.d));
+    body.append(dr);
+    const stamps = el("div", {class: "stamps", role: "group", "aria-label": "Döntés"});
+    for (const [k, label] of [["keep", "Marad"], ["rewrite", "Átírandó"], ["drop", "Törlendő"]]) {
+      const b = el("button", {type: "button", class: "stamp " + k, "aria-pressed": String(v.status === k)}, label);
+      if (!state.canWrite) b.disabled = true;
+      b.addEventListener("click", () => { save(l.id, {status: v.status === k ? "" : k}); render(); });
+      stamps.append(b);
+    }
+    row.append(body, stamps);
+    if (v.status === "rewrite") {
+      const ta = el("textarea", {id: "note-" + l.id, "aria-label": "Mit írjak át?", placeholder: "Mit írjak át? (pl. nem elég vicces, túl hosszú, más szót…)"});
+      ta.value = v.note || "";
+      if (!state.canWrite) ta.disabled = true;
+      ta.addEventListener("change", () => save(l.id, {note: ta.value}));
+      row.append(ta);
+    }
+    list.append(row);
+  }
+}
+
+function render() { renderNav(); renderTally(); renderList(); }
+render();
+
+(async () => {
+  const db = window.claude ? await window.claude.use("db") : null;
+  if (!db) {
+    state.canWrite = false;
+    $("#status").textContent = "Itt a döntések nem menthetők. Nyisd meg a saját claude.ai-fiókodban.";
+    render();
+    return;
+  }
+  state.db = db;
+  const timer = setTimeout(() => { $("#status").textContent = "Az iktató még nem válaszol. A pecsétek lehet, hogy nem frissek."; }, 10000);
+  db.collection("verdicts").onSnapshot((snap) => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $("#status").textContent = "A döntések mentve, Claude innen olvassa vissza."; }
+    const next = {};
+    for (const d of snap.docs) next[d.id] = Object.assign({status: "", note: ""}, d.data());
+    state.verdicts = next;
+    const active = document.activeElement && document.activeElement.tagName === "TEXTAREA" ? document.activeElement.id : null;
+    if (!active) render(); else renderTally();
+  }, (e) => {
+    clearTimeout(timer);
+    $("#status").textContent = "Az iktató nem érhető el (" + e.code + "). A pecsétek most nem menthetők.";
+    state.canWrite = false;
+    render();
+  });
+})();
+</script>

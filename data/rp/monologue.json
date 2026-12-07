@@ -1,0 +1,24 @@
+{
+  "_doc": "Szabó belső monológja (RpMonologue). Sáv a feszültség szerint: calm 0–3, nervous 4–6, black 7–10. Mezők: t (szöveg), band, if (GameState._cond_ok), for (átkelő id), night_min/max, trust_min/max (kovacs_trust). A csoportokat körönként a felhasználó hagyja jóvá.",
+  "pools": {
+    "idle.hivatal": [],
+    "idle.erika": [],
+    "idle.1978": [],
+    "idle.atkelo": [],
+    "enter.fulke": [],
+    "enter.ugyeleti_szoba": [],
+    "enter.fegyverszoba": [],
+    "enter.torony": [],
+    "turn.shift_start": [],
+    "turn.shift_close": [],
+    "turn.before_inspection": [],
+    "turn.after_kovacs": [],
+    "kovacs": [],
+    "tower.wave": [],
+    "tower.no_wave": [],
+    "tower.changed.bodone_new": [],
+    "tower.changed.bodone_closer": [],
+    "tower.changed.state": [],
+    "tower.changed.new_feature": []
+  }
+}
