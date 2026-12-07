@@ -3,8 +3,8 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 55,
-  "missing": 4,
+  "ok": 56,
+  "missing": 3,
   "invalid": 0,
   "pending_cutout": 0
  },
@@ -914,10 +914,15 @@
    "aspect": "2:3",
    "bg": "transparent",
    "group": "char",
-   "status": "missing",
-   "size": null,
+   "status": "ok",
+   "size": [
+    1024,
+    1536
+   ],
    "region": null,
-   "issues": []
+   "issues": [],
+   "sha1": "a7ef180007a40303a9d75b32665cbfa403b96327",
+   "imported": "2026-12-07"
   },
   "fazekas_zoltan": {
    "id": "D15",
