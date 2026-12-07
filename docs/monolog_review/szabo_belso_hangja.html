@@ -68,7 +68,7 @@ textarea { grid-column: 1 / -1; width: 100%; box-sizing: border-box; font: 15px 
 <div class="wrap">
   <header>
     <h1>Szabó belső hangja</h1>
-    <p class="sub">A 4. kör, az utolsó: a szolgálat kezdete és vége, a szemle előtti perc, és amit Szabó Kovácsról gondol, a bizalom szerint. Minden sornál a felső a humanizer utáni változat, alatta halványan az első vázlat. Pecsételd le, mi marad, mit kell átírni (írd mellé, mit), és mi menjen ki.</p>
+    <p class="sub">Az 5. kör: Kovács rövid jelentése, amikor visszaadja a pultot. Ez nem Szabó gondolata, hanem Kovács szava (filmfelirat), a bizalom szerint. Minden sornál a felső a humanizer utáni változat, alatta halványan az első vázlat. Pecsételd le, mi marad, mit kell átírni (írd mellé, mit), és mi menjen ki.</p>
     <div class="tally" id="tally"></div>
   </header>
   <nav id="nav" aria-label="Csoportok"></nav>
@@ -77,152 +77,68 @@ textarea { grid-column: 1 / -1; width: 100%; box-sizing: border-box; font: 15px 
 </div>
 
 <script>
-const GROUPS = [{"id": "turn.shift_start", "name": "A szolgálat kezdete", "desc": "Este hétkor. Az I. felvonásban minden éjszakának saját nyitó gondolata van, ezek a későbbi éjszakákra kellenek."}, {"id": "turn.shift_close", "name": "A szolgálat vége", "desc": "A lezáráskor, a fegyver visszavétele előtt."}, {"id": "turn.before_inspection", "name": "A szemle előtt", "desc": "Reggel, mielőtt az Osztály ellenőre kérdezni kezd."}, {"id": "kovacs", "name": "Kovács", "desc": "Amikor Kovács átveszi a pultot, éjszakánként egyszer. A bizalma szerint változik."}];
+const GROUPS = [{"id": "kovacs_report.waiting", "name": "Vár valaki", "desc": "Visszatéréskor, ha átkelő vár az ablaknál. A {name} helyére a neve kerül."}, {"id": "kovacs_report.radio", "name": "Rádió jött", "desc": "Ha távollétedben rádióforgalom jött."}, {"id": "kovacs_report.quiet", "name": "Csend volt", "desc": "Ha semmi nem történt."}];
 const BAND = {calm: "nyugodt (0–3)", nervous: "ideges (4–6)", black: "fekete (7–10)"};
 const LINES = [
  {
-  "id": "k1",
-  "g": "turn.shift_start",
-  "d": "Átveszem a fülkét és a ködöt.",
-  "t": "Szolgálatátvétel. Átveszem a fülkét, a pecsétet és a ködöt. Csak az első kettőt írom alá.",
-  "band": "calm"
+  "id": "w1",
+  "g": "kovacs_report.waiting",
+  "who": "Alacsony bizalom",
+  "d": "Kovács: {name} vár az ablaknál. Az iratai a fiókban.",
+  "t": "Kovács: {name} vár az ablaknál. Az iratai a fiókban."
  },
  {
-  "id": "k2",
-  "g": "turn.shift_start",
-  "d": "A köd még nincs itt.",
-  "t": "Este hét. A köd még nincs itt. Még. A magyar nyelv legrosszabb szava ez a még.",
-  "band": "nervous"
+  "id": "w2",
+  "g": "kovacs_report.waiting",
+  "who": "Közepes bizalom",
+  "d": "Kovács: Itt van {name}. Azt mondja, nem siet. Én se.",
+  "t": "Kovács: Itt van {name}. Azt mondja, nem siet. Én se."
  },
  {
-  "id": "k3",
-  "g": "turn.shift_start",
-  "d": "A köd is szolgálatba lép.",
-  "t": "Új éjszaka. A köd is szolgálatba lép. Őt legalább nem ellenőrzik.",
-  "band": "black"
+  "id": "w3",
+  "g": "kovacs_report.waiting",
+  "who": "Magas bizalom",
+  "d": "Kovács: Gergő, {name} vár. Megkínáltam teával, nem kért.",
+  "t": "Kovács: Gergő, {name} vár. Megkínáltam teával, nem kért."
  },
  {
-  "id": "v1",
-  "g": "turn.shift_close",
-  "d": "Hajnal, a köd visszahúzódik.",
-  "t": "Hajnal. A köd visszahúzódik, mint aki tudja, hogy holnap is jöhet.",
-  "band": "calm"
+  "id": "r1",
+  "g": "kovacs_report.radio",
+  "who": "Alacsony bizalom",
+  "d": "Kovács: Recsegett a rádió. Beírtam a naplóba, ami érthető volt belőle.",
+  "t": "Kovács: Recsegett a rádió. Beírtam a naplóba, ami érthető volt belőle."
  },
  {
-  "id": "v2",
-  "g": "turn.shift_close",
-  "d": "Egy éjszaka három oldalon.",
-  "t": "Lezárás. Aláírás, pecsét, fegyverkönyv. Egy éjszaka megint elfért három oldalon.",
-  "band": "calm"
+  "id": "r2",
+  "g": "kovacs_report.radio",
+  "who": "Közepes bizalom",
+  "d": "Kovács: Fokosék kerestek. A rádiónaplóban van.",
+  "t": "Kovács: Fokosék kerestek. A rádiónaplóban van."
  },
  {
-  "id": "v3",
-  "g": "turn.shift_close",
-  "d": "Még a jelentés, még a fegyver.",
-  "t": "Vége. Majdnem. Még a jelentés. Még a fegyver. Még én.",
-  "band": "nervous"
+  "id": "q1",
+  "g": "kovacs_report.quiet",
+  "who": "Alacsony bizalom",
+  "d": "Kovács: Csend volt, százados elvtárs.",
+  "t": "Kovács: Csend volt, százados elvtárs."
  },
  {
-  "id": "v4",
-  "g": "turn.shift_close",
-  "d": "Túléltük, de nincs rá rovat.",
-  "t": "Túléltük. Ezt nem lehet beírni a naplóba, nincs rá rovat.",
-  "band": "black"
+  "id": "q2",
+  "g": "kovacs_report.quiet",
+  "who": "Közepes bizalom",
+  "d": "Kovács: Senki. A köd is csak állt.",
+  "t": "Kovács: Senki. A köd is csak állt."
  },
  {
-  "id": "i1",
-  "g": "turn.before_inspection",
-  "d": "Az ellenőr papírként jön.",
-  "t": "Zöld kabát, fekete aktatáska. Az ellenőr úgy jön be, mintha ő maga is csak egy irat lenne.",
-  "band": "calm"
- },
- {
-  "id": "i2",
-  "g": "turn.before_inspection",
-  "d": "Mindent leírtam?",
-  "t": "Mindent leírtam. Mindent? Majdnem mindent. Ami nem történt meg, azt nem kell leírni. Ugye?",
-  "band": "nervous"
- },
- {
-  "id": "i3",
-  "g": "turn.before_inspection",
-  "d": "Fésülködni kéne.",
-  "t": "Meg kéne fésülködni. Nem. A fésült ember gyanús.",
-  "band": "nervous"
- },
- {
-  "id": "i4",
-  "g": "turn.before_inspection",
-  "d": "A köd jegyzetel.",
-  "t": "Szemle. Az ellenőr kérdez, én válaszolok, a köd jegyzetel.",
-  "band": "black"
- },
- {
-  "id": "o1",
-  "g": "kovacs",
-  "d": "Tudja, ki írta alá 1978-ban.",
-  "t": "Kovács a pultnál. Biztos tudja, ki írta alá 1978-ban. Nem mondja. Soha nem mond semmit, amit nem kell.",
-  "who": "Alacsony bizalom"
- },
- {
-  "id": "o2",
-  "g": "kovacs",
-  "d": "Leltárba vesz engem is.",
-  "t": "Kovács úgy veszi át a pultot, mintha leltárba venné. Engem is.",
-  "who": "Alacsony bizalom"
- },
- {
-  "id": "o3",
-  "g": "kovacs",
-  "d": "Nem kérdez.",
-  "t": "Kovács nem kérdez. Ez rosszabb, mintha kérdezne.",
-  "who": "Alacsony bizalom"
- },
- {
-  "id": "o4",
-  "g": "kovacs",
-  "d": "Rá lehet bízni a pultot.",
-  "t": "Kovácsra rá lehet bízni a pultot. Ezt nem mondanám el neki. Ő se nekem.",
-  "who": "Közepes bizalom"
- },
- {
-  "id": "o5",
-  "g": "kovacs",
-  "d": "Csavarhúzó és paprika.",
-  "t": "Kovács a pultnál. Csavarhúzó a zsebében, paprika az ablakban. Ha a világ szétesik, ő megjavítja a sarkát.",
-  "who": "Közepes bizalom"
- },
- {
-  "id": "o6",
-  "g": "kovacs",
-  "d": "Teát főzött kérdés nélkül.",
-  "t": "Kovács teát főzött. Nem kérdezte, kérek-e. Nála ez szinte barátság.",
-  "who": "Közepes bizalom"
- },
- {
-  "id": "o7",
-  "g": "kovacs",
-  "d": "Gergőnek szólított.",
-  "t": "Kovács Gergőnek szólított. Nyolc éve nem szólított így senki, csak a feleségem.",
-  "who": "Magas bizalom"
- },
- {
-  "id": "o8",
-  "g": "kovacs",
-  "d": "Nála biztonságban vagyok.",
-  "t": "Kovácsnál biztonságban vagyok. Furcsa ezt gondolni valakiről, aki ennyire nem szeret beszélni.",
-  "who": "Magas bizalom"
- },
- {
-  "id": "o9",
-  "g": "kovacs",
-  "d": "A köd is udvariasabb.",
-  "t": "Ha Kovács a pultnál van, a köd is udvariasabb. Lehet, hogy ezt csak én képzelem. Lehet, hogy ő is.",
-  "who": "Magas bizalom"
+  "id": "q3",
+  "g": "kovacs_report.quiet",
+  "who": "Magas bizalom",
+  "d": "Kovács: Semmi, Gergő. Ülj le.",
+  "t": "Kovács: Semmi, Gergő. Ülj le."
  }
 ];
 
-const VERDICTS = "verdicts_r4";
+const VERDICTS = "verdicts_r5";
 const state = {group: GROUPS[0].id, verdicts: {}, canWrite: true, db: null};
 const $ = (s) => document.querySelector(s);
 

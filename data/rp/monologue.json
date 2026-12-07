@@ -594,6 +594,44 @@
         "t": "Nem integettem. Ha holnap is ott lesz, majd akkor. Ha lesz holnap.",
         "band": "black"
       }
+    ],
+    "kovacs_report.waiting": [
+      {
+        "t": "Kovács: {name} vár az ablaknál. Az iratai a fiókban.",
+        "trust_max": 3
+      },
+      {
+        "t": "Kovács: Itt van {name}. Azt mondja, nem siet. Én se.",
+        "trust_min": 4
+      },
+      {
+        "t": "Kovács: Gergő, {name} vár. Megkínáltam teával, nem kért.",
+        "trust_min": 7
+      }
+    ],
+    "kovacs_report.radio": [
+      {
+        "t": "Kovács: Recsegett a rádió. Beírtam a naplóba, ami érthető volt belőle.",
+        "trust_max": 3
+      },
+      {
+        "t": "Kovács: Fokosék kerestek. A rádiónaplóban van.",
+        "trust_min": 4
+      }
+    ],
+    "kovacs_report.quiet": [
+      {
+        "t": "Kovács: Csend volt, százados elvtárs.",
+        "trust_max": 3
+      },
+      {
+        "t": "Kovács: Senki. A köd is csak állt.",
+        "trust_min": 4
+      },
+      {
+        "t": "Kovács: Semmi, Gergő. Ülj le.",
+        "trust_min": 7
+      }
     ]
   }
 }

@@ -28,7 +28,8 @@ const HOTSPOTS := {
 const LABELS := {
 	"documents": "Iratok", "stamp": "Pecsét – döntés", "kartotek": "Kartoték", "sheets": "Átkelési lapok","book": "Szolgálati napló",
 	"lamp": "Lámpa", "breath": "Lehelet az üvegen", "ask": "Kérdezés", "telex": "Átirat és szabályzat",
-	"tower": "Fel a toronyba", "ugyelet": "Ajtó – ügyeleti szoba", "calendar": "", "radio": "Rádiónapló (telefon)", "heater": "Kályha",
+	"tower": "", "ugyelet": "",  # az ajtóknak saját, mindig látható linkjük van (router)
+"calendar": "", "radio": "Rádiónapló (telefon)", "heater": "Kályha",
 	"cat": "A macska", "envelope": "Levél",
 }
 

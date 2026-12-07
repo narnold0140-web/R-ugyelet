@@ -768,6 +768,19 @@ func attach_router(r: LocationRouter) -> void:
 	r.register_external("fulke", self)
 	r.kovacs_takeover.connect(func(_to):
 		r._notice(tr("Kovács: Menjen csak, százados elvtárs. Itt vagyok a pultnál.")))
+	r.kovacs_handback.connect(func(_from): r._notice(kovacs_report()))  # visszaadja a pultot: mi volt közben
+	# jelzőpötty az ajtón, ha ott dolgod van: beadandó jelentés, riasztás, fegyver-visszavétel
+	r.attention_fn = func(to: String) -> bool:
+		match to:
+			"ugyeleti_szoba":
+				return not Duty.pending_reports().is_empty()
+			"torony":
+				return r.gates.has("torony_hivas")
+			"fegyverszoba":
+				return r.phase == LocationRouter.Phase.LEZARAS and RpArmory.return_required()
+		return false
+	Duty.changed.connect(r.refresh_attention)
+	r.doors_blocked_fn = modal_open
 	# Szabó gondolata minden belépéskor (mindig más), a helyiséghez kötve: ha közben továbbmész, elmarad.
 	# A fülkébe az éjszaka első visszatérésekor Kovácsról gondolkodik (ő adja vissza a pultot), a bizalom szerint;
 	# a toronyban a látott képre reagál.
@@ -790,6 +803,34 @@ func attach_router(r: LocationRouter) -> void:
 			dr.browse = true
 			v.add_child(dr)
 			dr.set_telex_text(GameState.night_telex()))
+
+
+## Nyitva van-e a fülke fölött egy képernyő (fegyverkönyv, szemle, tálca, lezárás, irat, telex, közelkép, menü):
+## ilyenkor a router ajtói rejtve, hogy ne lógjanak rá.
+func modal_open() -> bool:
+	if not visible:
+		return false
+	if overlay.visible or doc_view.visible or menu_panel != null or (hands and hands.busy):
+		return true
+	for c in get_children():
+		if (c is RpArmory or c is RpInspectionView or c is RpSheetTray or c is DutyRoom) and c.visible \
+				and not c.is_queued_for_deletion():
+			return true
+	return false
+
+
+## Kovács rövid jelentése, amikor visszaadja a pultot: vár-e átkelő, jött-e rádióforgalom, vagy csend volt.
+## A szövegek a monológ-adatban (kovacs_report.*), a bizalom szerint; a {name} helyére az átkelő neve kerül.
+func kovacs_report() -> String:
+	var pool := "kovacs_report.quiet"
+	if not ch.is_empty():
+		pool = "kovacs_report.waiting"
+	elif GameState.radio_has_new():
+		pool = "kovacs_report.radio"
+	var t := RpMonologue.pick(pool)
+	if t == "":
+		t = tr("Kovács: Csend volt, százados elvtárs.")
+	return t.replace("{name}", String(ch.get("name", "")).split(" (")[0])
 
 
 ## Belépéskor Szabó gondolata (üres, ha nincs mit mondania).

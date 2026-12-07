@@ -34,6 +34,10 @@ var night := 1
 var phase: int = Phase.SZOLGALATATVETEL
 var current_id := ""
 var kovacs_at_desk := false
+var attention_fn: Callable   ## (helyiség id) -> bool: van-e ott most dolgod (jelzőpötty az ajtón)
+var doors_blocked_fn: Callable  ## igaz, amíg a helyiség fölött egy képernyő nyitva van (fegyverkönyv, irat, közelkép): az ajtók rejtve
+var room_title: Label        ## belépéskor a helyiség neve, írógéppel, aztán elhalványul
+var _title_tw: Tween
 var booth_lock_reason := ""          ## a fő ágens állítja (pl. utas a pultnál): amíg nem üres, a fülke nem hagyható el
 var instant_transitions := false     ## tesztekhez / csökkentett mozgáshoz: azonnali vágás
 var clock_minutes := 0               ## 19:00 óta eltelt percek (eseményvezérelt)
@@ -97,7 +101,50 @@ func _build_ui() -> void:
 	notice_label.anchor_top = 0.86
 	notice_label.anchor_bottom = 0.86
 	notice_label.visible = false
+	room_title = Label.new()  # belépéskor a helyiség neve: középen, a fejlécek és a gondolat-sávok között
+	room_title.name = "RoomTitle"
+	room_title.add_theme_font_override("font", ReportForm.typewriter_font())
+	room_title.add_theme_font_size_override("font_size", 34)
+	room_title.add_theme_color_override("font_color", Color(0.93, 0.88, 0.76))
+	room_title.add_theme_constant_override("outline_size", 8)
+	room_title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	room_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	room_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(room_title)
+	room_title.anchor_left = 0.3
+	room_title.anchor_right = 0.7
+	room_title.anchor_top = 0.69
+	room_title.anchor_bottom = 0.69
+	room_title.visible = false
 	_update_clock_label()
+
+
+## Belépéskor a helyiség neve (locations.json „title”), 1,6 mp, aztán 0,6 mp alatt elhalványul.
+func _show_title(id: String) -> void:
+	var t := String(locations.get(id, {}).get("title", ""))
+	if room_title == null or t == "" or not is_inside_tree():
+		return
+	if _title_tw and _title_tw.is_valid():
+		_title_tw.kill()
+	room_title.text = t
+	room_title.modulate.a = 1.0
+	room_title.visible = true
+	_title_tw = create_tween()
+	_title_tw.tween_interval(1.6)
+	_title_tw.tween_property(room_title, "modulate:a", 0.0, 0.6)
+	_title_tw.tween_callback(func(): room_title.visible = false)
+
+
+func _process(_delta: float) -> void:
+	if door_root:
+		door_root.visible = not (doors_blocked_fn.is_valid() and bool(doors_blocked_fn.call()))
+
+
+func _input(event: InputEvent) -> void:  # kattintásra a helyiség neve azonnal eltűnik (nem nyeli el)
+	if room_title and room_title.visible and event.is_pressed() and (event is InputEventMouseButton or event is InputEventKey):
+		if _title_tw and _title_tw.is_valid():
+			_title_tw.kill()
+		room_title.visible = false
 
 
 func _layer(n: String, mf: int) -> Control:
@@ -336,6 +383,7 @@ func _arrive(id: String) -> void:
 		kovacs_handback.emit(from)
 	_busy = false
 	_update_clock_label()
+	_show_title(id)
 	location_changed.emit(from, id)
 	transition_finished.emit(id)
 
@@ -412,20 +460,58 @@ func _build_doors() -> void:
 		var to := String(d.to)
 		if bool(d.get("hidden_when_locked", false)) and not is_unlocked(to):
 			continue
-		if bool(d.get("prop", false)):  # ezt az ajtót a helyiség egy festett tárgya nyitja (pl. a fülkéé)
+		# a festett tárgy (pl. a fülke fala) is nyitja, de a link mindig látszik: a link_rect helyén
+		var lr: Variant = d.get("link_rect", null) if bool(d.get("prop", false)) else d.rect
+		if lr == null:
 			continue
 		var locked := why_locked(to) != ""
-		# keret nélküli szöveglink a helyiség felső/alsó sávjában (a festett tér szabad marad)
+		# keret nélküli szöveglink a helyiség szélén (a festett tér szabad marad); a zárt halvány, kattintásra
+		# megmondja, miért zárt (go_to → _notice)
 		var b := RpUi.link(String(d.get("label", "")), go_to.bind(to, d), 20)
 		b.name = "Door_" + String(d.id)
-		var r := Scene25D.design_to_view(Scene25D.to_rect(d.rect), vs)
+		var r := Scene25D.design_to_view(Scene25D.to_rect(lr), vs)
 		b.position = r.position
 		b.size = r.size
+		b.custom_minimum_size = Vector2(maxf(r.size.x, 48.0), 48.0)  # telefonon is elsőre eltalálható
 		if locked:
 			b.add_theme_color_override("font_color", RpUi.DIM)
 		b.set_meta("door", d)
 		b.set_meta("locked", locked)
 		door_root.add_child(b)
+		_apply_attention(b)
+
+
+## Jelzőpötty az ajtón, ha ott dolgod van (az attention_fn mondja meg; a zárt ajtó nem kap).
+func _apply_attention(b: Button) -> void:
+	var to := String(b.get_meta("door", {}).get("to", ""))
+	var want: bool = not bool(b.get_meta("locked", false)) and attention_fn.is_valid() and bool(attention_fn.call(to))
+	var dot: Label = b.get_node_or_null("Dot")
+	if not want:
+		if dot:
+			dot.queue_free()
+		return
+	if dot:
+		return
+	dot = Label.new()
+	dot.name = "Dot"
+	dot.text = "●"
+	dot.add_theme_color_override("font_color", SODIUM)
+	dot.add_theme_font_size_override("font_size", 14)
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dot.position = Vector2(-16, b.size.y * 0.5 - 11)
+	b.add_child(dot)
+	if not Scene25D._reduced_motion():  # lassan pulzál
+		var tw := dot.create_tween().set_loops()
+		tw.tween_property(dot, "modulate:a", 0.3, 0.9).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(dot, "modulate:a", 1.0, 0.9).set_trans(Tween.TRANS_SINE)
+
+
+## A jelzőpöttyök frissítése (pl. új jelentendő esemény, riasztás) az ajtók újraépítése nélkül.
+func refresh_attention() -> void:
+	if door_root == null:
+		return
+	for b in door_buttons():
+		_apply_attention(b)
 
 
 func door_buttons() -> Array:

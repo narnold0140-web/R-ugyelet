@@ -28,11 +28,11 @@
     "1": [
       "fulke",
       "ugyeleti_szoba",
-      "jelentes"
+      "jelentes",
+      "kovacs"
     ],
     "2": [
-      "fegyverszoba",
-      "kovacs"
+      "fegyverszoba"
     ],
     "3": [
       "torony",
@@ -266,7 +266,13 @@
           ],
           "hinge": "left",
           "label": "Ügyeleti szoba",
-          "prop": true
+          "prop": true,
+          "link_rect": [
+            0.008,
+            0.44,
+            0.15,
+            0.067
+          ]
         },
         {
           "id": "fulke_letra",
@@ -280,9 +286,16 @@
           "hinge": "left",
           "label": "Létra – torony",
           "hidden_when_locked": true,
-          "prop": true
+          "prop": true,
+          "link_rect": [
+            0.008,
+            0.012,
+            0.16,
+            0.067
+          ]
         }
-      ]
+      ],
+      "title": "FÜLKE"
     },
     "ugyeleti_szoba": {
       "name": "Ügyeleti szoba",
@@ -404,7 +417,8 @@
           "label": "Fogda",
           "hidden_when_locked": true
         }
-      ]
+      ],
+      "title": "ÜGYELETI SZOBA"
     },
     "fegyverszoba": {
       "name": "Fegyverszoba",
@@ -414,6 +428,7 @@
       ],
       "phases": [
         "SZOLGALATATVETEL",
+        "FULKE",
         "NYOMOZAS",
         "LEZARAS"
       ],
@@ -491,7 +506,8 @@
           "hinge": "left",
           "label": "Ügyeleti szoba"
         }
-      ]
+      ],
+      "title": "FEGYVERSZOBA"
     },
     "torony": {
       "name": "Őrtorony",
@@ -504,7 +520,7 @@
         "NYOMOZAS"
       ],
       "gate": "torony_hivas",
-      "gate_text": "A toronyba csak riasztásra vagy telex-utasításra lehet felmenni.",
+      "gate_text": "Csak riasztáskor megyek fel.",
       "light": [
         0.55,
         0.68,
@@ -964,7 +980,8 @@
             "scale": 0.5
           }
         }
-      }
+      },
+      "title": "FIGYELŐTORONY"
     },
     "r2_ugyelet": {
       "name": "A régi 2-es ügyelet",
@@ -1053,7 +1070,8 @@
           "hinge": "left",
           "label": "Ügyeleti szoba"
         }
-      ]
+      ],
+      "title": "A RÉGI KETTES ÜGYELETE"
     },
     "fogda": {
       "name": "Fogda",
@@ -1167,7 +1185,8 @@
           "hinge": "left",
           "label": "Ügyeleti szoba"
         }
-      ]
+      ],
+      "title": "FOGDA"
     }
   }
 }

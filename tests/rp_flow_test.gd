@@ -103,7 +103,8 @@ func _ready() -> void:
 	r.start_night(1, "fulke")
 	r.set_phase(LocationRouter.Phase.FULKE)
 	_check(b2.visible and r.current_id == "fulke", "a szolgálat a fülkében indul")
-	_check(not r.go_to("ugyeleti_szoba"), "1. éjjel a fülke nem hagyható el (nincs, aki átvegye)")
+	_check(r.go_to("ugyeleti_szoba") and r.current_id == "ugyeleti_szoba", "1. éjjel is kimehetsz: Kovács átveszi a pultot")
+	r.go_to("fulke")
 	gs.night = 2
 	r.start_night(2, "fulke")
 	r.set_phase(LocationRouter.Phase.FULKE)
