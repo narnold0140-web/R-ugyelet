@@ -3,7 +3,7 @@
  "generated_by": "tools/import_art.py",
  "act": 1,
  "counts": {
-  "ok": 59,
+  "ok": 60,
   "missing": 0,
   "invalid": 0,
   "pending_cutout": 0
@@ -987,6 +987,27 @@
    "issues": [],
    "sha1": "43d5ba550dc0836d78e0ccf8721a4aa553f0cb3e",
    "imported": "2026-12-04"
+  },
+  "pult_kozeli": {
+   "id": "E02",
+   "path": "res://art/rp/env/fulke/pult_kozeli.png",
+   "aspect": "3:2",
+   "bg": "scene",
+   "group": "fulke",
+   "status": "ok",
+   "size": [
+    1536,
+    1024
+   ],
+   "region": [
+    0,
+    80,
+    1536,
+    864
+   ],
+   "issues": [],
+   "sha1": "3c72087b13c1c0e2b26c11c634ce95d8359e97c9",
+   "imported": "2026-12-07"
   }
  }
 }

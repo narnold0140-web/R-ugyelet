@@ -25,6 +25,7 @@ var cigs := CIGS_PER_PACK
 var evidence := {}              ## evidence_id -> "wall" | "hidden" | "seized"
 var deductions: Array = []      ## elért következtetések (evidence_links.json id-k)
 var notebook: Array = []        ## Szabó jegyzetfüzete: [{night, text}]
+var crossings: Array = []       ## átkelési lapok (RpCrossingSheet.make_entry): a tálcán gyűlnek, a szemle is látja
 var discipline := {}            ## a fegyelmi skála állapota (scripts/rp/procedures.gd kezeli)
 var lies := 0                   ## hamis jelentés-mezők és tagadások (rejtett)
 var lies_caught := 0
@@ -45,6 +46,7 @@ func reset() -> void:
 	evidence = {}
 	deductions = []
 	notebook = []
+	crossings = []
 	discipline = {}
 	lies = 0
 	lies_caught = 0
@@ -118,7 +120,7 @@ func note(text: String) -> void:
 func to_dict() -> Dictionary:
 	return {"canon": canon, "meters": meters, "dread": dread, "incident_log": incident_log,
 		"ammo_issued": ammo_issued, "ammo_in_mag": ammo_in_mag, "cigs": cigs,
-		"evidence": evidence, "deductions": deductions, "notebook": notebook,
+		"evidence": evidence, "deductions": deductions, "notebook": notebook, "crossings": crossings,
 		"discipline": discipline, "lies": lies, "lies_caught": lies_caught}
 
 
@@ -139,6 +141,11 @@ func from_dict(d: Dictionary) -> void:
 	notebook = d.get("notebook", [])
 	for n in notebook:
 		n.night = int(n.get("night", 1))
+	crossings = d.get("crossings", [])
+	for c in crossings:  # a JSON a számokat floatként adja vissza
+		c.night = int(c.get("night", 1))
+		for k in ["day", "month", "year"]:
+			c.date[k] = int(c.date.get(k, 1))
 	discipline = d.get("discipline", {})
 	lies = int(d.get("lies", 0))
 	lies_caught = int(d.get("lies_caught", 0))

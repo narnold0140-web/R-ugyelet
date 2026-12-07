@@ -138,6 +138,41 @@ func _ready() -> void:
 		"márciusban III. hónap, az iktatón a teljes dátum")
 	_check(RpStampArt.labels("return", RpStampArt.date_parts()).word == "VISSZAIRÁNYÍTVA", "a döntés szava a szalagon")
 
+	# Szabó keze: pislogás → közelkép → a pecsét az átkelési lapra; a lap a Duty.crossings-ba kerül
+	gs.night = 2
+	Duty.crossings = []
+	var hands := RpHands.new()
+	add_child(hands)
+	var who: Dictionary = gs.visitor_view(gs.characters.values()[0])
+	var t0 := Time.get_ticks_msec()
+	var entry: Dictionary = await hands.stamp(who, "return", "B", "23:40")
+	_check(Duty.crossings.size() == 1 and Duty.crossings[0] == entry and hands._sheet.stamped, "a pecsét a lapra kerül, a lap a tálcán")
+	_check(entry.date.day == 11 and entry.reason == "B" and entry.name == String(who.name), "a lapon a 2. éj dátuma és az átkelő adatai")
+	_check(not hands._stage.visible and not hands.busy, "pislogás vissza: újra a fülke látszik")
+	var full_ms := Time.get_ticks_msec() - t0
+	var skip_t := Time.get_ticks_msec()
+	hands.stamp(who, "let_in", "", "23:50")
+	await get_tree().process_frame
+	var click := InputEventMouseButton.new()
+	click.pressed = true
+	hands._gui_input(click)
+	if hands.busy:
+		await hands.finished
+	var skip_ms := Time.get_ticks_msec() - skip_t
+	_check(skip_ms < full_ms / 2 and Duty.crossings.size() == 2, "koppintásra a cselekvés a végére ugrik (%d ms vs %d ms)" % [skip_ms, full_ms])
+	var saved := Duty.to_dict()
+	Duty.crossings = []
+	Duty.from_dict(JSON.parse_string(JSON.stringify(saved)))
+	_check(Duty.crossings.size() == 2 and int(Duty.crossings[0].date.day) == 11 and Duty.crossings[1].kind == "let_in",
+		"a lapok mentés és visszatöltés után megmaradnak")
+	gs.night = 4
+	var old := RpCrossingSheet.new()
+	add_child(old)
+	old.setup(Duty.crossings[0])
+	_check(RpStampArt.labels(old.entry.kind, old.entry.date).day == "11", "a 2. éji lap a 4. éjjel is a saját dátumát mutatja")
+	old.queue_free()
+	hands.queue_free()
+
 	gs.set_rp_mode(false)
 	_check(gs.nights.size() == 7, "R2-módban újra az R2 hét éjszakája")
 	print("\n" + ("MINDEN RENDBEN" if failed == 0 else "%d HIBA" % failed))

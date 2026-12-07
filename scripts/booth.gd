@@ -22,6 +22,7 @@ var stamps_box: HBoxContainer
 var _hud: ColorRect   ## az alsó sáv (R2); a Rautópályában rejtett, a tárgyak a gombok
 var _left_btns: Array = []   ## a bal oldali gombok (Cigi szünet, Átirat, Rádiónapló): rp módban rejtve
 var prop_hints: RpPropHints  ## rp: a kezelhető tárgyak jelölése (rámutatáskor fény és név)
+var hands: RpHands          ## rp: Szabó keze (pislogás, pult-közelkép, átkelési lap)
 var router: LocationRouter   ## rp: ajtós navigáció (null az R2-ben és a teszteknél, ha nincs bekötve)
 var _names_flashed := false
 var stamp_btns := {}
@@ -753,6 +754,8 @@ func _rp_layout() -> void:
 	prop_hints = RpPropHints.new()
 	prop_hints.booth = self
 	add_child(prop_hints)
+	hands = RpHands.new()  # legfelül: a pislogás és a pult közelképe mindent eltakar
+	add_child(hands)
 
 
 ## Rautópálya: ajtós navigáció. A fülke a router egyik helyisége, távollétedben Kovács viszi a pultot.
@@ -1067,8 +1070,12 @@ func _decide(key: String, reason := "E") -> void:
 	flashlight_mode = false
 	env.flashlight_pos = null
 	var decided := ch
-	_stamp_fx(key)
-	await get_tree().create_timer(0.9).timeout
+	if hands:  # rp: pislogás → a pecsét az átkelési lapra → a lap a tálcára
+		var who: Dictionary = ch if twins.is_empty() else gs.visitor_view(gs.characters[twins[_twin_step]])
+		await hands.stamp(who, key, reason, router.clock_text() if router else "")
+	else:
+		_stamp_fx(key)
+		await get_tree().create_timer(0.9).timeout
 	if not twins.is_empty() and _twin_step < twins.size() - 1:
 		# csoport (ikrek, Kórus): egyenként döntesz; minden tag a róla hozott döntés szerint megy el
 		var cur: Dictionary = gs.visitor_view(gs.characters[twins[_twin_step]])
