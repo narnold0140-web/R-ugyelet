@@ -68,7 +68,7 @@ textarea { grid-column: 1 / -1; width: 100%; box-sizing: border-box; font: 15px 
 <div class="wrap">
   <header>
     <h1>Szabó belső hangja</h1>
-    <p class="sub">A csendes gondolatok első köre: a hivatal, Erika és a gyerek, 1978, és az ablakban álló átkelő. Minden sornál a felső a humanizer utáni változat, alatta halványan az első vázlat. Pecsételd le, mi marad, mit kell átírni (írd mellé, mit), és mi menjen ki.</p>
+    <p class="sub">A 2. kör: amit Szabó gondol, amikor belép egy helyiségbe. Minden belépéskor más sor jön, amíg el nem fogy. Minden sornál a felső a humanizer utáni változat, alatta halványan az első vázlat. Pecsételd le, mi marad, mit kell átírni (írd mellé, mit), és mi menjen ki.</p>
     <div class="tally" id="tally"></div>
   </header>
   <nav id="nav" aria-label="Csoportok"></nav>
@@ -78,59 +78,45 @@ textarea { grid-column: 1 / -1; width: 100%; box-sizing: border-box; font: 15px 
 
 <script>
 const GROUPS = [
-  {id: "idle.hivatal", name: "A hivatal", desc: "Csendben, 20 mp tétlenség után. Űrlapok, szabályzat, Szeged, az Osztály."},
-  {id: "idle.erika", name: "Erika és a gyerek", desc: "Otthon, Szegeden. A telefon, amit lehallgatnak."},
-  {id: "idle.1978", name: "1978", desc: "Az aláírás. Soha nem mondja ki egészen."},
-  {id: "idle.atkelo", name: "Az átkelő", desc: "Az ablakban álló emberről, a döntést soha nem súgja. A névvel jelölt sorok csak annál az átkelőnél jönnek."}
+  {id: "enter.fulke", name: "Vissza a fülkébe", desc: "Amikor visszaérsz, és Kovács visszaadja a pultot."},
+  {id: "enter.ugyeleti_szoba", name: "Ügyeleti szoba", desc: "Telefon, telex, a jelentés. Minden belépéskor más."},
+  {id: "enter.fegyverszoba", name: "Fegyverszoba", desc: "A szolgálat elején a kiadásnál, a végén a visszavételnél."},
+  {id: "enter.torony", name: "Torony", desc: "Általános belépő sor. Ha a panoráma változott, arra külön reagál (az a 3. kör)."}
 ];
 const BAND = {calm: "nyugodt (0–3)", nervous: "ideges (4–6)", black: "fekete (7–10)"};
 const LINES = [
-  {id:"h1", g:"idle.hivatal", band:"calm", d:"Három példányban kell kitölteni, kék tollal, nyomtatott betűkkel. A ködről még nincs nyomtatvány.", t:"Három példány, kék golyóstoll, nyomtatott nagybetű. A ködre még nincs nyomtatvány. Szeged biztos dolgozik rajta."},
-  {id:"h2", g:"idle.hivatal", band:"calm", d:"A szabályzat szerint az ügyeletesnek ébernek kell lennie. Azt nem írja, hogy mitől.", t:"Szolgálati szabályzat, 14. pont: az ügyeletes éber. Hogy mitől, azt a 15. pont se mondja meg."},
-  {id:"h3", g:"idle.hivatal", band:"calm", d:"Szegeden valaki most iktatja a tegnapi jelentésemet. Neki könnyű, ő tudja, mi áll benne.", t:"Szegeden most iktatja valaki a tegnapi jelentésemet. Irigylem. Ő legalább elolvassa."},
-  {id:"h4", g:"idle.hivatal", band:"nervous", d:"Iktatószám, dátum, aláírás. Megvan minden. Mindig megvan minden.", t:"Iktatószám, dátum, aláírás. Megvan. Iktatószám, dátum… megvan. Persze hogy megvan."},
-  {id:"h5", g:"idle.hivatal", band:"nervous", d:"A kódnap kedd volt, tehát ma szerda van, tehát a jelszó…", t:"A jelszó a borítékban van. A boríték a fiókban. A fiók zárva, a kulcs nálam. Jó. Akkor minden jó."},
-  {id:"h6", g:"idle.hivatal", band:"nervous", d:"Rendkívüli esemény nem történt. Ezt írom majd. Szépen, olvashatóan.", t:"Rendkívüli esemény nem történt. Ezt fogom írni. Gyönyörű, olvasható betűkkel."},
-  {id:"h7", g:"idle.hivatal", band:"black", d:"Az Osztálynál biztos van egy fiók a jelentéseimnek, és egy nagyobb nekem.", t:"Az Osztálynál biztos van egy fiók a jelentéseimnek. Meg egy hosszabb, nekem."},
-  {id:"h8", g:"idle.hivatal", band:"black", d:"Ha engem is átvesznek, remélem, legalább a nevemet jól írják.", t:"Ha egyszer engem is átvesznek, legalább a rendfokozatot írják jól. Századosnak. Azért megdolgoztam."},
-  {id:"h9", g:"idle.hivatal", band:"black", d:"A köd senkit nem öl meg, csak lezárja az ügyét.", t:"A köd senkit nem öl meg. Csak iktat. Nálunk ezt hívják előmenetelnek."},
+  {id:"f1", g:"enter.fulke", band:"calm", d:"Kovács mindent a helyén hagyott. Még a széket is.", t:"Kovács visszaadja a pultot. A szék még meleg, a ceruzák ugyanúgy állnak, ahogy hagytam. Ő ilyen."},
+  {id:"f2", g:"enter.fulke", band:"calm", d:"Visszaültem. A fülke ugyanaz.", t:"Vissza a fülkébe. Három négyzetméter, egy szék, egy lámpa. Ennél kisebb lakást is kiutaltak már."},
+  {id:"f3", g:"enter.fulke", band:"calm", d:"A hősugárzó zümmög, a macska alszik.", t:"A hősugárzó kattog, Dagi alszik. A fülke legalább nem kérdez semmit."},
+  {id:"f4", g:"enter.fulke", band:"nervous", d:"Az ablakon túl ugyanaz a köd.", t:"Az ablakon túl ugyanaz a köd. Megnéztem. Kétszer. Ugyanaz."},
+  {id:"f5", g:"enter.fulke", band:"nervous", d:"Minden a helyén van, akkor nem lehet baj.", t:"Pecsét a helyén, tinta a helyén, én a helyemen. Ha mindenki a helyén van, nem lehet baj. Nem lehet."},
+  {id:"f6", g:"enter.fulke", band:"black", d:"Legalább üveg van köztünk.", t:"Itt legalább üveg van köztünk. Vékony, de állami."},
+  {id:"f7", g:"enter.fulke", band:"black", d:"Ha nem jövök vissza, Kovács marad a pultnál.", t:"Ha egyszer nem jövök vissza, Kovács a pultnál marad. Ő tovább bírná. Lehet, hogy jobban is."},
 
-  {id:"e1", g:"idle.erika", band:"calm", d:"Erika most alszik, vagy fent van és nem hív, mert tudja, hogy lehallgatják.", t:"Erika most alszik. Vagy ébren van, és nem hív, mert úgyis lehallgatják. Ismerem, a második."},
-  {id:"e2", g:"idle.erika", band:"calm", d:"Megígértem a fiamnak egy Matchbox kamiont. Ide éjjel negyven jön, egyik sem az.", t:"A gyereknek Matchbox kamiont ígértem. Ide egy éjjel negyven igazi jön, és egyiket se lehet hazavinni."},
-  {id:"e3", g:"idle.erika", band:"calm", d:"A fiam megkérdezte, mit csinálok éjjel. Mondtam, vigyázok, hogy senki ne menjen át rosszul.", t:"A gyerek megkérdezte, mit csinál apa éjjel. Mondtam, vigyázok, hogy senki ne menjen át rosszul. Azóta a zebrán is engedélyt kér."},
-  {id:"e4", g:"idle.erika", band:"nervous", d:"Fel kéne hívni. Holnap. A telefon úgyis.", t:"Fel kéne hívni. Holnap. Ma már késő. Tegnap is késő volt."},
-  {id:"e5", g:"idle.erika", band:"nervous", d:"Ha most hívnám, azt kérdezné, minden rendben-e. Két jó válaszom is van, egyik sem igaz.", t:"Ha most felhívnám, megkérdezné, minden rendben van-e. Két jó válaszom is van rá. Egyik se igaz, de az egyik rövidebb."},
-  {id:"e6", g:"idle.erika", band:"nervous", d:"Erika szerint túl sokat dolgozom, és a köd csak időjárás. Gyakran igaza van.", t:"Erika szerint a köd időjárás. Erikának szinte mindig igaza van. Szinte."},
-  {id:"e7", g:"idle.erika", band:"black", d:"Ha egyszer nem érek haza, az Osztály küld egy levelet szép papíron.", t:"Ha egyszer nem érek haza, az Osztály küld majd Erikának egy levelet. Szép papíron, iktatószámmal. Legalább le tudja fűzni."},
-  {id:"e8", g:"idle.erika", band:"black", d:"A fiam rajzán ott vagyok a fülke ablakában. Ködöt nem rajzolt.", t:"A gyerek rajzán ott állok a fülkében, és mosolygok. Ködöt nem rajzolt. Fogalma sincs, milyen színű."},
-  {id:"e9", g:"idle.erika", band:"black", d:"Erika azt mondta, ha eltűnök, keresni fog. Ezt itt nem kéne hangosan mondani.", t:"Erika azt mondta egyszer, ha eltűnök, utánam jön. Ezt itt jobb, ha senki nem hallja. Főleg a köd."},
+  {id:"u1", g:"enter.ugyeleti_szoba", band:"calm", d:"Ügyeleti szoba, telefon, telex, szék.", t:"Ügyeleti szoba. Telefon, telex, egy szék, amin még senki nem aludt el. Hivatalosan."},
+  {id:"u2", g:"enter.ugyeleti_szoba", band:"calm", d:"A telex hallgat, ez jó.", t:"A telex hallgat. Ilyenkor a legjobb. Ha megszólal, valakinek rossz éjszakája lesz."},
+  {id:"u3", g:"enter.ugyeleti_szoba", band:"calm", d:"A jelentés üresen vár az asztalon.", t:"Az asztalon a jelentés üresen vár. Ő legalább türelmes."},
+  {id:"u4", g:"enter.ugyeleti_szoba", band:"nervous", d:"Ne csörögjön a telefon.", t:"A telefon nem csörög. Jó. Ne is csörögjön. Ha csörög, felveszem. De ne csörögjön."},
+  {id:"u5", g:"enter.ugyeleti_szoba", band:"nervous", d:"Az esemény rovatra kevés a hely.", t:"Időpont, szektor, esemény. Az esemény rovatra mindig kevés a hely. Vagy túl sok."},
+  {id:"u6", g:"enter.ugyeleti_szoba", band:"black", d:"A szektoroknak van száma, a ködnek nincs.", t:"A térképen minden szektornak száma van. A ködnek nincs. Gondolom, neki a miénk van meg."},
+  {id:"u7", g:"enter.ugyeleti_szoba", band:"black", d:"Itt írják majd a búcsúztatómat.", t:"Ebben a szobában fogják megírni a búcsúztatómat is. Szolgálati úton, két példányban."},
 
-  {id:"l1", g:"idle.1978", band:"calm", d:"Eljárás hiányában megszüntetve. Négy szó és egy pecsét. A főhadnagyi csillag nehezebb volt.", t:"Eljárás hiányában megszüntetve. Négy szó, egy pecsét. A főhadnagyi csillag ennél többet nyomott."},
-  {id:"l2", g:"idle.1978", band:"calm", d:"Nyolc éve élek egy jól sikerült aláírásból.", t:"Nyolc éve egyetlen jól sikerült aláírásból élek. Van, akinek egy regény se jön össze."},
-  {id:"l3", g:"idle.1978", band:"calm", d:"A tollat, amivel aláírtam, ma is használom. Jól fog.", t:"Ugyanazzal a tollal írok ma is. Jól fog. Mindig is jól fogott."},
-  {id:"l4", g:"idle.1978", band:"nervous", d:"Megszüntetve. Megszüntetve. Ha elégszer mondom, igaz lesz.", t:"Megszüntetve. Megszüntetve. Ha elégszer gondolom, a végén még hivatalos is lesz."},
-  {id:"l5", g:"idle.1978", band:"nervous", d:"Lukács András, huszonhárom éves. Most ne.", t:"Lukács András, huszonhárom éves, nőtlen. Nem. Most nem. Útlevél, pecsét, következő."},
-  {id:"l6", g:"idle.1978", band:"nervous", d:"Akkor is ilyen csend volt, csak a telex kattogott.", t:"Akkor is ilyen csend volt. Csak a telex kattogott. Itt nincs telex. Ez jó. Ez nagyon jó."},
-  {id:"l7", g:"idle.1978", band:"black", d:"Molnár őrnagy aláírása az enyém fölött áll. Ő legalább már nem olvassa vissza.", t:"Molnár őrnagy aláírása áll az enyém fölött. Neki könnyű, ő már nem olvassa vissza."},
-  {id:"l8", g:"idle.1978", band:"black", d:"Ha a köd az aláírásokból él, akkor én megetettem.", t:"Ha a köd tényleg aláírásokon él, akkor én nyolc éve egy jó ebédet fizettem neki. Számlát nem kértem."},
-  {id:"l9", g:"idle.1978", band:"black", d:"Egy aláírás után megy tovább az élet. Csak nem mindenkié.", t:"Egy aláírás után megy tovább az élet. Az enyém legalábbis ment."},
+  {id:"g1", g:"enter.fegyverszoba", band:"calm", d:"Itt minden számozva van.", t:"Fegyverszoba. Minden számozva van, a töltények is. Az egyetlen hely Röszkén, ahol minden stimmel."},
+  {id:"g2", g:"enter.fegyverszoba", band:"calm", d:"Dagi kölyke a szekrényen alszik.", t:"Dagi kölyke a szekrény tetején alszik. Ő legalább nem írja alá a fegyverkönyvet."},
+  {id:"g3", g:"enter.fegyverszoba", band:"nervous", d:"Hét töltény, még egyszer megszámolom.", t:"Hét töltény. Egy, kettő… hét. Még egyszer. Hét. Jó. Hét."},
+  {id:"g4", g:"enter.fegyverszoba", band:"nervous", d:"Kiadóként és átvevőként is én írok alá.", t:"Aláírom mint kiadó, aláírom mint átvevő. Ha egyszer hiba lesz, legalább tudom, kit kell kérdezni."},
+  {id:"g5", g:"enter.fegyverszoba", band:"black", d:"Pisztoly a köd ellen.", t:"Pisztoly a ködre. Mintha esernyővel mennék az árvíz ellen. De iktatva."},
+  {id:"g6", g:"enter.fegyverszoba", band:"black", d:"A fegyverkönyvben a régi aláírásom is ott van.", t:"A fegyverkönyv régi lapjain ott a régi aláírásom is. A tinta kifakult. Én nem annyira."},
 
-  {id:"a1", g:"idle.atkelo", band:"calm", d:"Éjjel mindenki tudja, miért utazik. Én nem.", t:"Hajnali kettőkor mindenki pontosan tudja, miért utazik. Rajtam kívül."},
-  {id:"a2", g:"idle.atkelo", band:"calm", d:"Az útlevélkép mindig rosszabb, mint az ember.", t:"Az útlevélképen mindenki úgy néz, mintha már akkor tudta volna, hogy egyszer ide jut."},
-  {id:"a3", g:"idle.atkelo", band:"nervous", d:"Néz engem. Én is nézem. Valakinek abba kéne hagynia.", t:"Néz. Én is nézem. Valamelyikünknek abba kéne hagynia. Én vagyok a hatóság, legyen ő."},
-  {id:"a4", g:"idle.atkelo", band:"black", d:"Ő legalább tudja, hova megy. Én csak azt, mikor váltanak.", t:"Ő legalább tudja, hova megy. Én csak azt tudom, mikor váltanak. Meg azt, hogy nem mindig."},
-  {id:"a_takacs", g:"idle.atkelo", for:"takacs_gyula", who:"Takács Gyula", d:"Trabant 601. Valaki évekig várt erre a kocsira, és most éjjel itt áll vele.", t:"Trabant 601. Valaki hat évet várt erre a kocsira, hogy hajnali kettőkor itt álljon vele."},
-  {id:"a_petrovic", g:"idle.atkelo", for:"petrovic_dragoljub", who:"Dragoljub Petrovic", d:"Nyugdíjas mozdonyvezető autóval. Gondolom, a vonatot már nem bírja.", t:"Nyugdíjas mozdonyvezető, autóval. Negyven év sín után az ember biztos kíváncsi, milyen a kanyar."},
-  {id:"a_varga", g:"idle.atkelo", for:"varga_imre", who:"Varga Imre", d:"Hungarocamion. Ezek több országot láttak, mint a külügy.", t:"Hungarocamionos. Több határt látott, mint az egész külügyminisztérium, és mindegyiken ugyanezt kérdezték tőle."},
-  {id:"a_mirko", g:"idle.atkelo", for:"mirko_n2", who:"Mirko Jovanovic", d:"Mirko. A kávéja jobb, mint a magyarázatai, és a magyarázatai is jók.", t:"Mirko. Ha a kávéja feleannyira jó, mint a magyarázatai, akkor is a legjobb kávé a megyében."},
-  {id:"a_kowalski", g:"idle.atkelo", for:"kowalski_zbigniew", who:"Zbigniew Kowalski", d:"Polski Fiat 126p. Lengyelországból idáig ez már teljesítmény.", t:"Kis Polski, egyenesen Lengyelországból. Ha ezzel ideért, a vámvizsgálat neki már pihenő."},
-  {id:"a_racz", g:"idle.atkelo", for:"racz_ernone", who:"Rácz Ernőné", d:"Teca néni hetente jár át. Többet lát a határból, mint én.", t:"Teca néni hetente átjár. Többet tud a határról, mint én, és még fizetést se kap érte."},
-  {id:"a_hegedus", g:"idle.atkelo", for:"hegedus_tamas", who:"Hegedűs Tamás", d:"Gépészmérnök Wartburggal. Biztos maga szerelte.", t:"Ganz-MÁVAG-os gépészmérnök, Wartburggal. Ha valaki, hát ő tudja, mi zörög benne."},
-  {id:"a_kiss", g:"idle.atkelo", for:"kiss_laszlo", who:"Kiss László és családja", d:"Trabant kombi, négy ember. A gyerekek már alszanak.", t:"Trabant kombi, hátul két alvó gyerek. Nekik ez az egész csak egy hosszú éjszaka. Nekem is."},
-  {id:"a_fazekas", g:"idle.atkelo", for:"fazekas_zoltan", who:"Fazekas Zoltán", d:"Egyetemista éjjel. Tanulni kéne.", t:"JATE-s hallgató, hajnali egykor a határon. Vizsgaidőszakban mindenki menekül valahova."},
-  {id:"a_halmos", g:"idle.atkelo", for:"halmos_bela", who:"Halmos Béla", d:"Nyugdíjas traktoros. Ismeri a holtágat.", t:"Nyugdíjas traktoros. Negyven évig szántott a határ mellett. Most egyszer megnézi, mi van a túloldalán."}
+  {id:"t1", g:"enter.torony", band:"calm", d:"Sok lépcső, fent hideg.", t:"Negyvenkét lépcsőfok. Fent ugyanaz a hideg, csak messzebbre látni belőle."},
+  {id:"t2", g:"enter.torony", band:"calm", d:"Innen a régi kettes is látszik.", t:"A toronyból az egész határ látszik. A régi kettes is. Mintha nem akarna eltűnni."},
+  {id:"t3", g:"enter.torony", band:"nervous", d:"Megvan minden, csak nézni kell.", t:"Távcső, zseblámpa, gépkarabély. Megvan minden. Csak nézni kell. Nézni nem nehéz."},
+  {id:"t4", g:"enter.torony", band:"nervous", d:"Lent Kovács, fent én, köztünk a köd.", t:"A korlát hideg. Lent a fülkében Kovács, fent én. A köd valahol a kettő között döntötte el, hogy marad."},
+  {id:"t5", g:"enter.torony", band:"black", d:"Fentről a ködnek formája van.", t:"Innen fentről a ködnek is van formája. Nem kéne, hogy legyen."},
+  {id:"t6", g:"enter.torony", band:"black", d:"Ha leesnék, üzemi baleset lenne.", t:"Ha innen leesnék, a jelentésben az állna: üzemi baleset. Még pontos is lenne."}
 ];
 
+const VERDICTS = "verdicts_r2";
 const state = {group: GROUPS[0].id, verdicts: {}, canWrite: true, db: null};
 const $ = (s) => document.querySelector(s);
 
@@ -173,7 +159,7 @@ async function save(id, patch) {
   state.verdicts[id] = cur;
   renderTally();
   try {
-    await state.db.collection("verdicts").doc(id).set({status: cur.status, note: cur.note});
+    await state.db.collection(VERDICTS).doc(id).set({status: cur.status, note: cur.note});
   } catch (e) {
     $("#status").textContent = "Nem sikerült menteni: " + (e && e.code ? e.code : "ismeretlen hiba") + ". Próbáld újra.";
     if (e && e.code === "invalid_argument") { state.canWrite = false; render(); }
@@ -228,7 +214,7 @@ render();
   }
   state.db = db;
   const timer = setTimeout(() => { $("#status").textContent = "Az iktató még nem válaszol. A pecsétek lehet, hogy nem frissek."; }, 10000);
-  db.collection("verdicts").onSnapshot((snap) => {
+  db.collection(VERDICTS).onSnapshot((snap) => {
     if (!snap.metadata.fromCache) { clearTimeout(timer); $("#status").textContent = "A döntések mentve, Claude innen olvassa vissza."; }
     const next = {};
     for (const d of snap.docs) next[d.id] = Object.assign({status: "", note: ""}, d.data());

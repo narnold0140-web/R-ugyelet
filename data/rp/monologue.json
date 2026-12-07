@@ -173,10 +173,122 @@
         "for": "halmos_bela"
       }
     ],
-    "enter.fulke": [],
-    "enter.ugyeleti_szoba": [],
-    "enter.fegyverszoba": [],
-    "enter.torony": [],
+    "enter.fulke": [
+      {
+        "t": "Kovács szó nélkül visszaadja a pultot. A tollakon mind rajta a kupak. Én soha nem teszem vissza.",
+        "band": "calm"
+      },
+      {
+        "t": "Vissza a fülkébe. Három négyzetméter, egy szék, egy lámpa. Ennél kisebb lakást is adtak már az itt dolgozóknak.",
+        "band": "calm"
+      },
+      {
+        "t": "A hősugárzó kattog, Dagi alszik. A fülke legalább nem kérdez semmit.",
+        "band": "calm"
+      },
+      {
+        "t": "Az ablakon túl ugyanaz a köd. Megnéztem. Kétszer. Ugyanaz.",
+        "band": "nervous"
+      },
+      {
+        "t": "Pecsét a helyén, tinta a helyén, én a helyemen. Ha mindenki a helyén van, nem lehet baj. Nem lehet.",
+        "band": "nervous"
+      },
+      {
+        "t": "Itt legalább üveg van köztünk. Vékony, de állami.",
+        "band": "black"
+      },
+      {
+        "t": "Ha egyszer nem jövök vissza, Kovács a pultnál marad. Ő tovább bírná. Lehet, hogy jobban is.",
+        "band": "black"
+      }
+    ],
+    "enter.ugyeleti_szoba": [
+      {
+        "t": "Ügyeleti szoba. Telefon, telex, egy szék, amin még senki nem aludt el. Hivatalosan.",
+        "band": "calm"
+      },
+      {
+        "t": "A telex hallgat. Ilyenkor a legjobb. Ha megszólal, valakinek igencsak hosszú éjszakája lesz.",
+        "band": "calm"
+      },
+      {
+        "t": "Az asztalon a jelentés üresen vár. Ő legalább türelmes.",
+        "band": "calm"
+      },
+      {
+        "t": "Dundi fent alszik a páncélszekrény tetején. Pihenj, folytasd.",
+        "band": "calm"
+      },
+      {
+        "t": "A telefon nem csörög. Jó. Ne is csörögjön. Ha csörög, felveszem. De ne csörögjön.",
+        "band": "nervous"
+      },
+      {
+        "t": "Időpont, szektor, esemény. Az esemény rovatra mindig kevés a hely. Vagy túl sok.",
+        "band": "nervous"
+      },
+      {
+        "t": "A térképen minden szektornak száma van. A ködnek nincs. Gondolom, neki a miénk van meg.",
+        "band": "black"
+      },
+      {
+        "t": "Ebben a szobában fogják megírni a búcsúztatómat is. Szolgálati út betartásával, két példányban.",
+        "band": "black"
+      }
+    ],
+    "enter.fegyverszoba": [
+      {
+        "t": "Fegyverszoba. Minden számozva van, a töltények is. Az egyetlen hely Röszkén, ahol minden stimmel.",
+        "band": "calm"
+      },
+      {
+        "t": "Dundi a szekrény tetején alszik. Ő legalább nem írja alá a fegyverkönyvet.",
+        "band": "calm"
+      },
+      {
+        "t": "Hét töltény. Egy, kettő… hét. Még egyszer. Hét. Jó. Hét.",
+        "band": "nervous"
+      },
+      {
+        "t": "Aláírom mint kiadó, aláírom mint átvevő. Ha egyszer hiba lesz, legalább tudom, kit kell kérdezni.",
+        "band": "nervous"
+      },
+      {
+        "t": "Pisztoly a ködre. Mintha esernyővel mennék az árvíz ellen. Ezt levédetem.",
+        "band": "black"
+      },
+      {
+        "t": "A fegyverkönyv régi lapjain ott a régi aláírásom is. A tinta kifakult. Én nem annyira.",
+        "band": "black"
+      }
+    ],
+    "enter.torony": [
+      {
+        "t": "Negyvenkét lépcsőfok. Fent ugyanaz a hideg, csak messzebbre látni belőle.",
+        "band": "calm"
+      },
+      {
+        "t": "A toronyból az egész határ látszik. A régi kettes is. Mintha meg se próbálna eltűnni.",
+        "band": "calm"
+      },
+      {
+        "t": "Távcső, zseblámpa, gépkarabély. Megvan minden. Csak nézni kell. Nézni nem nehéz.",
+        "band": "nervous"
+      },
+      {
+        "t": "A korlát hideg. Lent a fülkében Kovács, fent én. A köd valahol a kettő között döntötte el, hogy marad.",
+        "band": "nervous"
+      },
+      {
+        "t": "Innen fentről a ködnek is van formája. Nem kéne, hogy legyen.",
+        "band": "black"
+      },
+      {
+        "t": "Ha innen leesnék, a jelentésben az állna: üzemi baleset. Még pontos is lenne.",
+        "band": "black"
+      }
+    ],
     "turn.shift_start": [],
     "turn.shift_close": [],
     "turn.before_inspection": [],

@@ -1590,6 +1590,7 @@ func _rp_armory(p: String) -> void:
 	add_child(bg)
 	var a := RpArmory.new()
 	add_child(a)
+	RpThought.say(RpMonologue.pick("enter.fegyverszoba"))  # a fegyverszobába nem ajtón át lépsz: itt szól
 	a.open_for(p)
 	await a.closed
 	a.queue_free()
