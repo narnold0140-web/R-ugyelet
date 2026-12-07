@@ -4,7 +4,7 @@
 
 **Menet:** blokkonként bemásolod a promptot (angol VAGY magyar, mindkettő teljes) a ChatGPT-be, csatolod a megadott referenciát, a képet **pontosan a megadott fájlnéven** az `art/inbox/` mappába mented, majd: `python tools/import_art.py`. Az import a helyére teszi, ellenőrzi (arány, levágott szél, sakktábla-hamis átlátszóság), és frissíti az `art/manifest.json`-t. Amíg egy kép hiányzik, a játék helyőrzőt mutat.
 
-Összesen **59 kép**: A: 8, B: 17, C: 16, D: 17, E: 1.
+Összesen **60 kép**: A: 8, B: 17, C: 16, D: 17, E: 2.
 
 ## Áttekintő
 
@@ -69,6 +69,7 @@
 | D16 | `halmos_bela.png` | `art/rp/characters/` | 2:3 | transparent |
 | D17 | `bodnar_lajos.png` | `art/rp/characters/` | 2:3 | transparent |
 | E01 | `app_icon.png` | `art/rp/ui/` | 1:1 | scene |
+| E02 | `pult_kozeli.png` | `art/rp/env/fulke/` | 3:2 | scene |
 
 ## A) Karakter-referencialapok – ELŐSZÖR ezek
 
@@ -1840,4 +1841,32 @@ Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszak
 Alkalmazásikon, négyzetes, a széléig kifestve, egyetlen erős kép, ami 60 pixelen is olvasható: éjszaka egy piros-fehér csíkos határsorompó rúdja átlósan keresztezi a képet balra lentről jobbra fel, felülről egyetlen nátriumgőz-lámpa világítja meg, ami jobbra fent mély borostyánszínben izzik; mögötte és alatta hideg zöldesszürke köd fekszik lapos, vízszintes rétegekben, mint egymásra rakott papírlapok, és elnyeli a fényt. Mély zöldesfekete éjszakai ég. Minden lényeges a kép középső 80%-án belül legyen (a telefon lekerekíti a sarkokat). Egyszerű, erős formák, nagy kontraszt; ember, jármű, épület nélkül.
 
 Formátum: négyzet, 1:1 képarány (1024×1024). Teljes jelenet, minden szélig kifestve.
+```
+
+### E02 · A pult közelképe (Szabó kezének színpada)
+
+- **Cél / hely a játékban:** Minden kézzel végzett cselekvés (pecsételés, aláírás, cigi, fegyver) ezen a közelképen játszódik.
+- **Fájlnév:** `pult_kozeli.png` → `art/rp/env/fulke/pult_kozeli.png`
+- **Méretarány:** 3:2 fekvő (1536×1024), a játék középről 16:9-re vágja
+- **Háttér:** teljes jelenet, a szélekig festve
+- **Melléklet a ChatGPT-be:** nincs (ez az első kép ebből)
+
+**Prompt (EN):**
+
+```text
+Painterly cinematic realism: a still frame from a dark 1980s Eastern European night film, repainted by hand in oils. Hungarian border crossing, February 1986. Sodium-vapour street lighting (deep amber-orange) against cold green-grey shadows. Wet asphalt and damp, cold winter air. Broken, muted colours (no pure hues); low saturation except the sodium orange. Visible brushwork: tighter and more detailed at the centre of interest, looser and rougher toward the edges of the image. Soft film grain, slightly lifted blacks, gentle halation around light sources. Realistic proportions and anatomy, restrained and quiet mood, slow dread, no gore. No text, no letters, no logos, no watermark, no signature, no frame or border.
+
+First-person view looking down at the top of a worn wooden counter in a border control booth at night, as if the viewer were seated at it with lowered eyes. A large faded green felt desk blotter fills the centre; the centre of the blotter is completely empty and clear (a sheet of paper will be placed there). Along the right edge a brass-and-wood rubber stamp stands next to a dark ink pad in a tin box, and a shallow wooden paper tray. Along the left edge a cheap ballpoint pen and a glass ashtray. One warm desk-lamp pool of light from the upper left, the rest falling off into darkness. No hands, no people, no papers, no text.
+
+Format: landscape orientation, aspect ratio 3:2 (1536x1024). Full-bleed scene painted to every edge. Absolutely no fog, mist or haze in the image (the game adds its own fog in layers). No people unless described. Composition: the image will be cropped to 16:9 from the centre, so keep everything important out of the top and bottom 8%.
+```
+
+**Prompt (HU):**
+
+```text
+Festői, filmes realizmus: egy sötét, 1980-as évekbeli kelet-európai éjszakai film egyetlen kockája, kézzel, olajjal átfestve. Magyar határátkelő, 1986. február. Nátriumgőz-lámpák mély borostyán-narancs fénye, hideg zöldesszürke árnyékok. Nedves aszfalt, nyirkos, hideg téli levegő. Tört, tompa színek (nincs tiszta szín); alacsony telítettség, kivéve a nátriumnarancsot. Látható ecsetkezelés: a kép közepén, a lényegnél pontosabb és részletesebb, a kép szélei felé lazább, durvább. Finom filmszemcse, kissé emelt feketék, enyhe fényudvar a fényforrások körül. Valósághű arányok és anatómia, visszafogott, csendes hangulat, lassú rettegés, vér és erőszak nélkül. Nincs felirat, betű, logó, vízjel, aláírás, keret.
+
+Első személyű nézet: lefelé nézünk egy határfülke kopott fapultjának tetejére éjszaka, mintha leszegett szemmel ülnénk előtte. Középen nagy, kifakult zöld filc íróalátét; az alátét közepe teljesen üres és szabad (oda kerül majd egy papírlap). A jobb szélen réz-fa gumibélyegző áll egy bádogdobozos, sötét bélyegzőpárna mellett, és egy lapos fa papírtálca. A bal szélen olcsó golyóstoll és üveg hamutartó. Egyetlen meleg asztali lámpafény-folt balról felülről, a többi sötétbe vész. Kéz, ember, papír, felirat nélkül.
+
+Formátum: fekvő, 3:2 képarány (1536×1024). Teljes jelenet, minden szélig kifestve. A képen semmilyen köd, pára vagy homály ne legyen (a játék rétegekben maga adja a ködöt). Ember csak akkor, ha a leírás kéri. Kompozíció: a képet középről 16:9-re vágjuk, ezért a lényeg ne kerüljön a felső és alsó 8%-ba.
 ```

@@ -708,6 +708,23 @@ ITEMS.append(_i(
     "Mély zöldesfekete éjszakai ég. Minden lényeges a kép középső 80%-án belül legyen (a telefon lekerekíti a "
     "sarkokat). Egyszerű, erős formák, nagy kontraszt; ember, jármű, épület nélkül."))
 
+ITEMS.append(_i(
+    "E02", "A pult közelképe (Szabó kezének színpada)",
+    "Minden kézzel végzett cselekvés (pecsételés, aláírás, cigi, fegyver) ezen a közelképen játszódik.",
+    "pult_kozeli.png", "fulke", "3:2", "scene",
+    "First-person view looking down at the top of a worn wooden counter in a border control booth at night, as "
+    "if the viewer were seated at it with lowered eyes. A large faded green felt desk blotter fills the centre; "
+    "the centre of the blotter is completely empty and clear (a sheet of paper will be placed there). Along the "
+    "right edge a brass-and-wood rubber stamp stands next to a dark ink pad in a tin box, and a shallow wooden "
+    "paper tray. Along the left edge a cheap ballpoint pen and a glass ashtray. One warm desk-lamp pool of light "
+    "from the upper left, the rest falling off into darkness. No hands, no people, no papers, no text.",
+    "Első személyű nézet: lefelé nézünk egy határfülke kopott fapultjának tetejére éjszaka, mintha leszegett "
+    "szemmel ülnénk előtte. Középen nagy, kifakult zöld filc íróalátét; az alátét közepe teljesen üres és "
+    "szabad (oda kerül majd egy papírlap). A jobb szélen réz-fa gumibélyegző áll egy bádogdobozos, sötét "
+    "bélyegzőpárna mellett, és egy lapos fa papírtálca. A bal szélen olcsó golyóstoll és üveg hamutartó. "
+    "Egyetlen meleg asztali lámpafény-folt balról felülről, a többi sötétbe vész. Kéz, ember, papír, felirat "
+    "nélkül.", crop="16:9"))
+
 SECTIONS_EXTRA = {"D": ("D) Átkelők portréi – I. felvonás",
                         "Egy kép szereplőnként, referencialap nélkül (egyszeri szereplők). Új beszélgetésben "
                         "érdemes egy korábbi portrét (pl. `mirko.png`) csak stílusmintának csatolni."),

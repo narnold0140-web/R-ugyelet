@@ -125,6 +125,19 @@ func _ready() -> void:
 	_check(not r.gates.has("torony_hivas"), "az elbírált riasztás után a kapu bezárul")
 	r.queue_free()
 
+	# Röszke-bélyegző: a dátum éjszakánként a játék naptárából (bal: nap, jobb: római hónap, alatta év)
+	var days := []
+	for n in [1, 2, 3, 4]:
+		gs.night = n
+		var dp := RpStampArt.date_parts()
+		var lb := RpStampArt.labels("let_in", dp)
+		days.append("%s %s %s" % [lb.day, lb.month, lb.year])
+		_check(gs.date_string().ends_with("%s." % lb.day), "%d. éj: a pecsét napja = a naptár napja (%s)" % [n, lb.day])
+	_check(days == ["10 II. 1986", "11 II. 1986", "12 II. 1986", "13 II. 1986"], "a pecsét dátuma éjszakánként változik: %s" % [days])
+	_check(RpStampArt.roman(3) == "III." and RpStampArt.labels("iktatva", {"day": 1, "month": 3, "year": 1986}).full_date == "1986. III. 1.",
+		"márciusban III. hónap, az iktatón a teljes dátum")
+	_check(RpStampArt.labels("return", RpStampArt.date_parts()).word == "VISSZAIRÁNYÍTVA", "a döntés szava a szalagon")
+
 	gs.set_rp_mode(false)
 	_check(gs.nights.size() == 7, "R2-módban újra az R2 hét éjszakája")
 	print("\n" + ("MINDEN RENDBEN" if failed == 0 else "%d HIBA" % failed))
