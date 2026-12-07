@@ -11,9 +11,13 @@ var _qs: Array = []
 var _i := 0
 
 
+const THOUGHT_SLOT := Rect2(840, 460, 410, 200)  ## Szabó gondolata: jobbra, a szoba szabad felén
+
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	RpThought.push_slot(self, THOUGHT_SLOT)
 	var bg := ColorRect.new()
 	bg.color = Color(0.03, 0.035, 0.03)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

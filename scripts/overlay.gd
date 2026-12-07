@@ -45,6 +45,7 @@ var _outside: Texture2D = load("res://art/env/outside.jpg") if ResourceLoader.ex
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	RpThought.push_slot(self, Rect2())  # amíg olvasol, Szabó nem gondolkodik hangosan
 	visible = false
 	_hint = Label.new()
 	_hint.text = tr("koppints a folytatáshoz")

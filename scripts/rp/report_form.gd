@@ -337,6 +337,7 @@ static func typewriter_font() -> Font:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	RpThought.push_slot(self, Rect2())  # az űrlap fölött nincs gondolat
 	visible = false
 	theme = _make_theme()
 	var dim := ColorRect.new()

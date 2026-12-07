@@ -124,7 +124,8 @@ func _ready() -> void:
 	Duty.tower_seen = {}
 	b2._on_prop("tower")
 	_check(r.current_id == "torony" and r.view is RpTower, "a 3. éjtől a riasztás a toronyba visz")
-	_check(th.is_showing() and th._full != "", "a toronyba lépve Szabó a panorámára gondol: %s" % th._full)
+	_check(th.is_showing() and String(th._pending.get("text", "")) != "" and th._pending.context == "torony",
+		"a toronyba lépve Szabó a panorámára gondol: %s" % th._pending.get("text", ""))
 	th.queue_free()
 	(r.view as RpTower).decide_alarm(true)
 	_check(not r.gates.has("torony_hivas"), "az elbírált riasztás után a kapu bezárul")

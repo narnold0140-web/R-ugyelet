@@ -12,6 +12,7 @@ signal photo_requested(info: Dictionary)
 signal waved_back(night: int)
 signal zoom_changed(on: bool)
 
+const THOUGHT_SLOT := Rect2(140, 84, 1000, 64)   ## Szabó gondolata: fent, a fejléc alatt (a linksor lent)
 const VERDICT_CONFIRMED := "megerositett"
 const VERDICT_FALSE := "teves"
 const FLAG_VISIT := "torony_n%d"
@@ -27,6 +28,7 @@ var state: Dictionary = {}          ## a kiválasztott állapot (tint, fog, feat
 var bodone: Dictionary = {}         ## {pos, scale} vagy üres, ha ma nincs ott
 var alarm: Dictionary = {}          ## {sector, source}; üres, ha csak telex-ellenőrzés
 var decided := false
+var bodone_seen := false            ## a látogatás alatt Bodóné valaha a látott képrészen volt-e
 var camera_enabled := false
 var fog_amount := 0.0
 var fog_material: ShaderMaterial    ## az 5. ágens köd-shadere: "density" paramétert kap
@@ -160,6 +162,7 @@ func _build() -> void:
 
 
 func _build_ui() -> void:
+	RpThought.push_slot(self, THOUGHT_SLOT)
 	_header = Label.new()
 	_header.add_theme_color_override("font_color", Color(1.0, 0.72, 0.4))
 	_header.add_theme_font_size_override("font_size", 20)
@@ -301,6 +304,8 @@ func _apply_sway() -> void:
 	var z := current_zoom()
 	layer_root.scale = Vector2(z, z)
 	layer_root.position = view_size() * 0.5 - center * z - _sway * 0.5
+	if not bodone_seen and not bodone.is_empty() and pano_size != Vector2.ZERO:
+		bodone_seen = view_rect_pano().has_point(_pano_pos(bodone.pos))
 
 
 # --- Feladatok ----------------------------------------------------------

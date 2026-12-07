@@ -26,6 +26,7 @@ var _char: Dictionary
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	RpThought.push_slot(self, Rect2())  # az iratok fölött nincs gondolat
 	visible = false
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.55)

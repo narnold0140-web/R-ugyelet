@@ -306,8 +306,9 @@ func _start(is_new := false, resume := false) -> void:
 		move_child(router, 0)
 		booth.attach_router(router)
 		var th := RpThought.new()  # Szabó gondolatai: minden helyiségben ugyanott, a router fölött
-		th.blocker = func(): return is_instance_valid(booth) and booth.visible and booth._sub_full != "" \
-			and booth.subtitle.modulate.a > 0.05
+		th.blocker = func(): return (is_instance_valid(booth) and booth.visible and booth._sub_full != "" \
+			and booth.subtitle.modulate.a > 0.05) or (is_instance_valid(router) and router.notice_label.visible)
+		th.context_fn = func(): return router.current_id if is_instance_valid(router) else ""
 		router.add_child(th)
 	else:
 		add_child(booth)

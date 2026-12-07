@@ -10,6 +10,7 @@ signal report_submitted(result: Dictionary)
 signal shift_closed(evaluation: Dictionary)
 
 const C_NIGHT := Color("#1C1D1A")
+const THOUGHT_SLOT := Rect2(470, 556, 780, 110)  ## Szabó gondolata: lent, az átirat-papír mellett, az állapotsor fölött
 
 var form: ReportForm
 var browse := false               ## éjszaka közbeni látogatás: jelenteni lehet, lezárni nem
@@ -24,6 +25,7 @@ var _close_btn: Button
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	RpThought.push_slot(self, THOUGHT_SLOT)
 	var t := Theme.new()
 	t.default_font = ReportForm.typewriter_font()
 	t.default_font_size = 20

@@ -611,6 +611,7 @@ func _update_clock_label() -> void:
 func _notice(text: String) -> void:
 	if notice_label == null:
 		return
+	RpThought.yield_to_speech()  # az értesítés elsőbb: a gondolat nem csúszik rá
 	notice_label.text = text
 	notice_label.visible = true
 	_notice_serial += 1

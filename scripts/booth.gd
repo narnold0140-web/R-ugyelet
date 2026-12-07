@@ -767,25 +767,16 @@ func attach_router(r: LocationRouter) -> void:
 	router = r
 	r.register_external("fulke", self)
 	r.kovacs_takeover.connect(func(_to):
-		r._notice(tr("Kovács: Menjen csak, százados elvtárs. Itt vagyok a pultnál."))
-		var key := "kovacs_gondolat_n%d" % GameState.night  # éjszakánként egyszer, a bizalom szerint
-		if GameState.flags.get(key, false) != true:
-			GameState.flags[key] = true
-			RpThought.say(RpMonologue.pick("kovacs")))
-	# Szabó gondolata minden belépéskor (mindig más); a toronyban a látott képre reagál
+		r._notice(tr("Kovács: Menjen csak, százados elvtárs. Itt vagyok a pultnál.")))
+	# Szabó gondolata minden belépéskor (mindig más), a helyiséghez kötve: ha közben továbbmész, elmarad.
+	# A fülkébe az éjszaka első visszatérésekor Kovácsról gondolkodik (ő adja vissza a pultot), a bizalom szerint;
+	# a toronyban a látott képre reagál.
 	r.transition_finished.connect(func(to: String):
-		if to == "torony" and r.view is RpTower:
-			var tw := r.view as RpTower
-			var feats: Array = tw.state.get("features", []).map(func(f): return String(f.id))
-			if not tw.bodone.is_empty():
-				feats.append("bodone")
-			RpThought.say(RpMonologue.tower_enter(tw.night, tw.state_id, feats))
-		else:
-			RpThought.say(RpMonologue.pick("enter." + to)))
+		RpThought.say(entry_thought(to), to))
 	r.transition_started.connect(func(from: String, _to: String):
-		if from == "torony" and r.view is RpTower:  # Bodóné ott állt, és nem integettél vissza
+		if from == "torony" and r.view is RpTower:  # látta Bodónét, és nem integetett vissza
 			var tw := r.view as RpTower
-			if not tw.bodone.is_empty() and GameState.flags.get(RpTower.FLAG_WAVE % tw.night, false) != true:
+			if tw.bodone_seen and GameState.flags.get(RpTower.FLAG_WAVE % tw.night, false) != true:
 				RpThought.say(RpMonologue.pick("tower.no_wave")))
 	r.view_ready.connect(func(id: String, v: Control):
 		if v is RpTower:
@@ -799,6 +790,24 @@ func attach_router(r: LocationRouter) -> void:
 			dr.browse = true
 			v.add_child(dr)
 			dr.set_telex_text(GameState.night_telex()))
+
+
+## Belépéskor Szabó gondolata (üres, ha nincs mit mondania).
+func entry_thought(to: String) -> String:
+	if to == "torony" and router and router.view is RpTower:
+		var tw := router.view as RpTower
+		var feats: Array = tw.state.get("features", []).map(func(f): return String(f.id))
+		if not tw.bodone.is_empty():
+			feats.append("bodone")
+		return RpMonologue.tower_enter(tw.night, tw.state_id, feats)
+	if to == "fulke":
+		var key := "kovacs_gondolat_n%d" % GameState.night  # éjszakánként egyszer: Kovács visszaadja a pultot
+		if GameState.flags.get(key, false) != true:
+			GameState.flags[key] = true
+			var k := RpMonologue.pick("kovacs")
+			if k != "":
+				return k
+	return RpMonologue.pick("enter." + to)
 
 
 ## Rautópálya: kezelhető-e most a tárgy. A rejtett gomb állapota dönt, így az R2 szabályai maradnak.
@@ -1478,7 +1487,8 @@ func idle_thought(now_ms: int) -> String:
 func is_idle() -> bool:
 	return Time.get_ticks_msec() - _last_input_ms > 8000 and not overlay.visible and not doc_view.visible \
 		and not questions_panel.visible and menu_panel == null and subtitle.modulate.a < 0.01 \
-		and not breath_testing and not busy and not _radio_busy and _lamp_panel == null
+		and not breath_testing and not busy and not _radio_busy and _lamp_panel == null \
+		and not stamps_box.visible and not reason_panel.visible and not (hands and hands.busy)
 
 
 func end_night() -> void:
@@ -1551,7 +1561,6 @@ Felfedezett befejezések: %d / %d
 ## Hamis ad vissza, ha a fegyelmi skála végén ÁTVÉVE lett (a játék itt véget ér).
 func _rp_close_shift() -> bool:
 	var gs = GameState
-	RpThought.say(RpMonologue.pick("turn.shift_close"))
 	while RpArmory.return_required():  # visszavétel nélkül a fegyverkönyv nyitva marad, a szolgálat nem zárható
 		await _rp_armory("return")
 	var room := DutyRoom.new()
@@ -1570,7 +1579,8 @@ func _rp_close_shift() -> bool:
 		game_over.emit("atveve")
 		return false
 	if RpInspection.should_inspect_now().inspect:  # reggeli szemle (fix: 4., 9., 13.); a dread még az éjszakai
-		RpThought.say(RpMonologue.pick("turn.before_inspection"))
+		RpThought.say(RpMonologue.pick("turn.before_inspection"))  # a szemle előtt, nem a kérdéseire
+		await _wait_thought()
 		var iv := RpInspectionView.new()
 		add_child(iv)
 		iv.start()
@@ -1590,7 +1600,8 @@ func _rp_armory(p: String) -> void:
 	add_child(bg)
 	var a := RpArmory.new()
 	add_child(a)
-	RpThought.say(RpMonologue.pick("enter.fegyverszoba"))  # a fegyverszobába nem ajtón át lépsz: itt szól
+	# a fegyverszobába nem ajtón át lépsz: itt szól. Kiadáskor a belépő, visszavételkor a szolgálat végi gondolat.
+	RpThought.say(RpMonologue.pick("enter.fegyverszoba" if p == "issue" else "turn.shift_close"))
 	a.open_for(p)
 	await a.closed
 	a.queue_free()
@@ -1933,6 +1944,8 @@ func _wait_read() -> void:
 		await get_tree().create_timer(left).timeout
 
 func _say(who: String, text: String, sticky := false, pace := 1.0) -> void:
+	if text != "":
+		RpThought.yield_to_speech()  # a beszéd elsőbb: Szabó gondolata elhalványul, soha nem egyszerre
 	_peep_on = false
 	_sub_sticky = sticky
 	_sub_speed = 55.0 / pace

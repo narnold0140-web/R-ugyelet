@@ -21,7 +21,8 @@ signal weapon_returned(entry: Dictionary)
 signal withheld
 signal closed
 
-const ISSUE_STEPS := ["open_locker", "check_serial", "load", "sign_issuer", "sign_receiver", "done"]
+const THOUGHT_SLOT := Rect2(40, 440, 560, 110)  ## Szabó gondolata: balra, a szoba fölött (a könyv jobbra, a gombok lent)
+const ISSUE_STEPS :=["open_locker", "check_serial", "load", "sign_issuer", "sign_receiver", "done"]
 const RETURN_STEPS := ["unload", "count", "resolve_extra", "sign_return", "done"]
 
 var phase := ""            ## "" | "issue" | "return"
@@ -221,6 +222,7 @@ func _set_step(s: String) -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	RpThought.push_slot(self, THOUGHT_SLOT)
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.2)  # a festett fegyverszoba (a fegyverállvánnyal) látszódjon
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

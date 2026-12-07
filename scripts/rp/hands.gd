@@ -53,6 +53,7 @@ func _ready() -> void:
 	_stage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_stage.visible = false
 	add_child(_stage)
+	RpThought.push_slot(_stage, Rect2())  # a pult közelképe alatt nincs gondolat
 	var black := ColorRect.new()
 	black.color = Color.BLACK
 	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
