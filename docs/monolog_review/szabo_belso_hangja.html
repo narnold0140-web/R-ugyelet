@@ -68,7 +68,7 @@ textarea { grid-column: 1 / -1; width: 100%; box-sizing: border-box; font: 15px 
 <div class="wrap">
   <header>
     <h1>Szabó belső hangja</h1>
-    <p class="sub">A 2. kör: amit Szabó gondol, amikor belép egy helyiségbe. Minden belépéskor más sor jön, amíg el nem fogy. Minden sornál a felső a humanizer utáni változat, alatta halványan az első vázlat. Pecsételd le, mi marad, mit kell átírni (írd mellé, mit), és mi menjen ki.</p>
+    <p class="sub">A 3. kör: a torony. Amit Szabó a panorámán lát, ami tegnap óta változott, amire a távcsővel ráközelít, és az integetés. Minden sornál a felső a humanizer utáni változat, alatta halványan az első vázlat. Pecsételd le, mi marad, mit kell átírni (írd mellé, mit), és mi menjen ki.</p>
     <div class="tally" id="tally"></div>
   </header>
   <nav id="nav" aria-label="Csoportok"></nav>
@@ -77,46 +77,364 @@ textarea { grid-column: 1 / -1; width: 100%; box-sizing: border-box; font: 15px 
 </div>
 
 <script>
-const GROUPS = [
-  {id: "enter.fulke", name: "Vissza a fülkébe", desc: "Amikor visszaérsz, és Kovács visszaadja a pultot."},
-  {id: "enter.ugyeleti_szoba", name: "Ügyeleti szoba", desc: "Telefon, telex, a jelentés. Minden belépéskor más."},
-  {id: "enter.fegyverszoba", name: "Fegyverszoba", desc: "A szolgálat elején a kiadásnál, a végén a visszavételnél."},
-  {id: "enter.torony", name: "Torony", desc: "Általános belépő sor. Ha a panoráma változott, arra külön reagál (az a 3. kör)."}
-];
+const GROUPS = [{"id": "tower.state", "name": "A panoráma", "desc": "Belépéskor, a Köd-szint szerinti képre (tiszta éj, átlagos, sűrű köd). Az első toronyéjszakán ez szól."}, {"id": "tower.changed", "name": "Ami tegnap óta változott", "desc": "A következő toronyéjszakán előbb arra reagál, ami más, mint előző éjjel."}, {"id": "tower.zoom", "name": "A távcsőben", "desc": "Ha ráközelítesz valamire, arra egy mondat. Egy látogatáson mindenre csak egyszer."}, {"id": "tower.wave", "name": "Integetés", "desc": "Ha visszaintegetsz az alaknak a holtágnál, vagy ha elmész úgy, hogy nem."}];
 const BAND = {calm: "nyugodt (0–3)", nervous: "ideges (4–6)", black: "fekete (7–10)"};
 const LINES = [
-  {id:"f1", g:"enter.fulke", band:"calm", d:"Kovács mindent a helyén hagyott. Még a széket is.", t:"Kovács visszaadja a pultot. A szék még meleg, a ceruzák ugyanúgy állnak, ahogy hagytam. Ő ilyen."},
-  {id:"f2", g:"enter.fulke", band:"calm", d:"Visszaültem. A fülke ugyanaz.", t:"Vissza a fülkébe. Három négyzetméter, egy szék, egy lámpa. Ennél kisebb lakást is kiutaltak már."},
-  {id:"f3", g:"enter.fulke", band:"calm", d:"A hősugárzó zümmög, a macska alszik.", t:"A hősugárzó kattog, Dagi alszik. A fülke legalább nem kérdez semmit."},
-  {id:"f4", g:"enter.fulke", band:"nervous", d:"Az ablakon túl ugyanaz a köd.", t:"Az ablakon túl ugyanaz a köd. Megnéztem. Kétszer. Ugyanaz."},
-  {id:"f5", g:"enter.fulke", band:"nervous", d:"Minden a helyén van, akkor nem lehet baj.", t:"Pecsét a helyén, tinta a helyén, én a helyemen. Ha mindenki a helyén van, nem lehet baj. Nem lehet."},
-  {id:"f6", g:"enter.fulke", band:"black", d:"Legalább üveg van köztünk.", t:"Itt legalább üveg van köztünk. Vékony, de állami."},
-  {id:"f7", g:"enter.fulke", band:"black", d:"Ha nem jövök vissza, Kovács marad a pultnál.", t:"Ha egyszer nem jövök vissza, Kovács a pultnál marad. Ő tovább bírná. Lehet, hogy jobban is."},
-
-  {id:"u1", g:"enter.ugyeleti_szoba", band:"calm", d:"Ügyeleti szoba, telefon, telex, szék.", t:"Ügyeleti szoba. Telefon, telex, egy szék, amin még senki nem aludt el. Hivatalosan."},
-  {id:"u2", g:"enter.ugyeleti_szoba", band:"calm", d:"A telex hallgat, ez jó.", t:"A telex hallgat. Ilyenkor a legjobb. Ha megszólal, valakinek rossz éjszakája lesz."},
-  {id:"u3", g:"enter.ugyeleti_szoba", band:"calm", d:"A jelentés üresen vár az asztalon.", t:"Az asztalon a jelentés üresen vár. Ő legalább türelmes."},
-  {id:"u4", g:"enter.ugyeleti_szoba", band:"nervous", d:"Ne csörögjön a telefon.", t:"A telefon nem csörög. Jó. Ne is csörögjön. Ha csörög, felveszem. De ne csörögjön."},
-  {id:"u5", g:"enter.ugyeleti_szoba", band:"nervous", d:"Az esemény rovatra kevés a hely.", t:"Időpont, szektor, esemény. Az esemény rovatra mindig kevés a hely. Vagy túl sok."},
-  {id:"u6", g:"enter.ugyeleti_szoba", band:"black", d:"A szektoroknak van száma, a ködnek nincs.", t:"A térképen minden szektornak száma van. A ködnek nincs. Gondolom, neki a miénk van meg."},
-  {id:"u7", g:"enter.ugyeleti_szoba", band:"black", d:"Itt írják majd a búcsúztatómat.", t:"Ebben a szobában fogják megírni a búcsúztatómat is. Szolgálati úton, két példányban."},
-
-  {id:"g1", g:"enter.fegyverszoba", band:"calm", d:"Itt minden számozva van.", t:"Fegyverszoba. Minden számozva van, a töltények is. Az egyetlen hely Röszkén, ahol minden stimmel."},
-  {id:"g2", g:"enter.fegyverszoba", band:"calm", d:"Dagi kölyke a szekrényen alszik.", t:"Dagi kölyke a szekrény tetején alszik. Ő legalább nem írja alá a fegyverkönyvet."},
-  {id:"g3", g:"enter.fegyverszoba", band:"nervous", d:"Hét töltény, még egyszer megszámolom.", t:"Hét töltény. Egy, kettő… hét. Még egyszer. Hét. Jó. Hét."},
-  {id:"g4", g:"enter.fegyverszoba", band:"nervous", d:"Kiadóként és átvevőként is én írok alá.", t:"Aláírom mint kiadó, aláírom mint átvevő. Ha egyszer hiba lesz, legalább tudom, kit kell kérdezni."},
-  {id:"g5", g:"enter.fegyverszoba", band:"black", d:"Pisztoly a köd ellen.", t:"Pisztoly a ködre. Mintha esernyővel mennék az árvíz ellen. De iktatva."},
-  {id:"g6", g:"enter.fegyverszoba", band:"black", d:"A fegyverkönyvben a régi aláírásom is ott van.", t:"A fegyverkönyv régi lapjain ott a régi aláírásom is. A tinta kifakult. Én nem annyira."},
-
-  {id:"t1", g:"enter.torony", band:"calm", d:"Sok lépcső, fent hideg.", t:"Negyvenkét lépcsőfok. Fent ugyanaz a hideg, csak messzebbre látni belőle."},
-  {id:"t2", g:"enter.torony", band:"calm", d:"Innen a régi kettes is látszik.", t:"A toronyból az egész határ látszik. A régi kettes is. Mintha nem akarna eltűnni."},
-  {id:"t3", g:"enter.torony", band:"nervous", d:"Megvan minden, csak nézni kell.", t:"Távcső, zseblámpa, gépkarabély. Megvan minden. Csak nézni kell. Nézni nem nehéz."},
-  {id:"t4", g:"enter.torony", band:"nervous", d:"Lent Kovács, fent én, köztünk a köd.", t:"A korlát hideg. Lent a fülkében Kovács, fent én. A köd valahol a kettő között döntötte el, hogy marad."},
-  {id:"t5", g:"enter.torony", band:"black", d:"Fentről a ködnek formája van.", t:"Innen fentről a ködnek is van formája. Nem kéne, hogy legyen."},
-  {id:"t6", g:"enter.torony", band:"black", d:"Ha leesnék, üzemi baleset lenne.", t:"Ha innen leesnék, a jelentésben az állna: üzemi baleset. Még pontos is lenne."}
+ {
+  "id": "s1",
+  "g": "tower.state",
+  "who": "Tiszta éj",
+  "band": "calm",
+  "d": "Tiszta éjszaka, nincs köd.",
+  "t": "Tiszta éjszaka. A falu sötét, a holtág üres. Ilyenkor még a köd is szabadnapos."
+ },
+ {
+  "id": "s2",
+  "g": "tower.state",
+  "who": "Tiszta éj",
+  "band": "nervous",
+  "d": "Semmi nincs, ez gyanús.",
+  "t": "Semmi. Se köd, se alak, se lámpa. Gyanúsan semmi."
+ },
+ {
+  "id": "s3",
+  "g": "tower.state",
+  "who": "Tiszta éj",
+  "band": "black",
+  "d": "Ilyen tisztán 1978 előtt láttam.",
+  "t": "Ilyen tisztán utoljára 1978 előtt láttam. Akkor se örültem neki eléggé."
+ },
+ {
+  "id": "s4",
+  "g": "tower.state",
+  "who": "Átlagos",
+  "band": "calm",
+  "d": "Átlagos éjszaka.",
+  "t": "Kamionsor az autópályán, pár ablak a faluban. Átlagos éjszaka. Ezt fogom írni, és most még igaz is."
+ },
+ {
+  "id": "s5",
+  "g": "tower.state",
+  "who": "Átlagos",
+  "band": "nervous",
+  "d": "Majdnem olyan, mint tegnap.",
+  "t": "Minden olyan, mint tegnap. Majdnem. Nem tudom, mi más, de majdnem."
+ },
+ {
+  "id": "s6",
+  "g": "tower.state",
+  "who": "Átlagos",
+  "band": "black",
+  "d": "A köd sorban áll.",
+  "t": "A köd ott áll a holtág fölött, mint egy sorban álló. Ő is vár valamire."
+ },
+ {
+  "id": "s7",
+  "g": "tower.state",
+  "who": "Sűrű köd",
+  "band": "calm",
+  "d": "Sűrűbb a köd.",
+  "t": "Sűrűbb a köd, mint lent gondoltam. A lámpák fénye félúton elfogy."
+ },
+ {
+  "id": "s8",
+  "g": "tower.state",
+  "who": "Sűrű köd",
+  "band": "nervous",
+  "d": "Ez nem időjárás.",
+  "t": "Ez nem az időjárás. Erikának ezt nem mondom el. Magamnak se."
+ },
+ {
+  "id": "s9",
+  "g": "tower.state",
+  "who": "Sűrű köd",
+  "band": "black",
+  "d": "Erre nincs rovat.",
+  "t": "Ilyen sűrű ködre nincs rovat. Majd írok mellé egy megjegyzést. Kicsi betűvel."
+ },
+ {
+  "id": "c1",
+  "g": "tower.changed",
+  "who": "A kép más",
+  "band": "calm",
+  "d": "Tegnap nem így nézett ki.",
+  "t": "Tegnap nem így nézett ki. A határ nem szokott változni. Azért határ."
+ },
+ {
+  "id": "c2",
+  "g": "tower.changed",
+  "who": "A kép más",
+  "band": "black",
+  "d": "A ködnek jobban megy az előmenetel.",
+  "t": "Egy nap alatt ennyit változni. A ködnek jobban megy az előmenetel, mint nekem."
+ },
+ {
+  "id": "c3",
+  "g": "tower.changed",
+  "who": "Valami új",
+  "band": "calm",
+  "d": "Tegnap ez nem volt ott.",
+  "t": "Tegnap ez még nem volt ott. Ma ott van. Holnapra gondolom, kettő lesz."
+ },
+ {
+  "id": "c4",
+  "g": "tower.changed",
+  "who": "Valami új",
+  "band": "nervous",
+  "d": "Leírni, jelenteni.",
+  "t": "Valami új. Leírni, lerajzolni, jelenteni. Valamelyiket. Mindet."
+ },
+ {
+  "id": "c5",
+  "g": "tower.changed",
+  "who": "Először az alak",
+  "band": "calm",
+  "d": "Valaki áll a holtágnál.",
+  "t": "Lent, a holtág szélén áll valaki. Tegnap még nem volt ott. Vagy én nem néztem jól."
+ },
+ {
+  "id": "c6",
+  "g": "tower.changed",
+  "who": "Először az alak",
+  "band": "black",
+  "d": "Horgásznak túl csendes.",
+  "t": "Egy alak a holtágnál, hajnali kettőkor. Horgásznak túl csendes, csempésznek túl nyugodt."
+ },
+ {
+  "id": "c7",
+  "g": "tower.changed",
+  "who": "Közelebb jött",
+  "band": "calm",
+  "d": "Közelebb van, mint tegnap.",
+  "t": "Közelebb van, mint tegnap. Egy éjszaka alatt pár métert jött. Nem siet. Ide senki nem siet."
+ },
+ {
+  "id": "c8",
+  "g": "tower.changed",
+  "who": "Közelebb jött",
+  "band": "black",
+  "d": "Jövő héten sorba áll.",
+  "t": "Tegnap messzebb állt. Ha így halad, a jövő héten már nálam áll sorba."
+ },
+ {
+  "id": "z1",
+  "g": "tower.zoom",
+  "who": "Az autópálya lámpái",
+  "band": "calm",
+  "d": "A lámpák egymás után.",
+  "t": "Az autópálya lámpái, egymás után, pontosan. Ezek legalább nem vitatkoznak."
+ },
+ {
+  "id": "z2",
+  "g": "tower.zoom",
+  "who": "Az autópálya lámpái",
+  "band": "black",
+  "d": "Minden második lámpa ég.",
+  "t": "Minden második lámpa ég. Takarékosság. A köd majd világít a többi helyett."
+ },
+ {
+  "id": "z3",
+  "g": "tower.zoom",
+  "who": "Sötét falu",
+  "band": "calm",
+  "d": "Röszke alszik.",
+  "t": "Röszke alszik. Minden ablak sötét. Irigylem őket."
+ },
+ {
+  "id": "z4",
+  "g": "tower.zoom",
+  "who": "Sötét falu",
+  "band": "nervous",
+  "d": "Egy fény sincs.",
+  "t": "Egyetlen fény sincs a faluban. Ha ez elsötétítés, nekem nem szólt senki."
+ },
+ {
+  "id": "z5",
+  "g": "tower.zoom",
+  "who": "Üres holtág",
+  "band": "calm",
+  "d": "A holtág üres.",
+  "t": "A holtág üres. Csak a víz. Ritkán lehet ezt mondani."
+ },
+ {
+  "id": "z6",
+  "g": "tower.zoom",
+  "who": "Üres holtág",
+  "band": "nervous",
+  "d": "Kétszer megnéztem.",
+  "t": "Üres. Megnéztem kétszer. A távcső szerint is üres."
+ },
+ {
+  "id": "z7",
+  "g": "tower.zoom",
+  "who": "Egy-két ablak a faluban",
+  "band": "calm",
+  "d": "Valaki ébren van.",
+  "t": "Pár ablak világít Röszkén. Valaki mindig ébren van. Talán ő is vár valakit."
+ },
+ {
+  "id": "z8",
+  "g": "tower.zoom",
+  "who": "Egy-két ablak a faluban",
+  "band": "black",
+  "d": "Valaki teát főz, és nézik.",
+  "t": "Egy konyhaablak ég. Ott most valaki teát főz, és nem tudja, hogy nézik. Nekem ez a munkám."
+ },
+ {
+  "id": "z9",
+  "g": "tower.zoom",
+  "who": "Kamionsor",
+  "band": "calm",
+  "d": "Reggelig mind átmegy.",
+  "t": "Kamionsor a pálya szélén. Reggelig mind átmegy a pultomon. Kávé nélkül."
+ },
+ {
+  "id": "z10",
+  "g": "tower.zoom",
+  "who": "Kamionsor",
+  "band": "black",
+  "d": "A köd is sorban áll.",
+  "t": "A kamionok mozdulatlanul állnak. Mögöttük a köd is áll. Csak ő nem vár sorra."
+ },
+ {
+  "id": "z11",
+  "g": "tower.zoom",
+  "who": "Alak a holtágnál",
+  "band": "calm",
+  "d": "Áll, nem mozdul.",
+  "t": "Valaki áll a holtág szélén. Nem mozdul. Én se."
+ },
+ {
+  "id": "z12",
+  "g": "tower.zoom",
+  "who": "Alak a holtágnál",
+  "band": "black",
+  "d": "Remélem, nem engem vár.",
+  "t": "Áll a víz szélén, mintha várna valakit. Remélem, nem engem."
+ },
+ {
+  "id": "z13",
+  "g": "tower.zoom",
+  "who": "Két alak a holtágnál",
+  "band": "nervous",
+  "d": "Ketten vannak.",
+  "t": "Ketten vannak. Tegnap egy volt. Ezt nem szeretem számolni."
+ },
+ {
+  "id": "z14",
+  "g": "tower.zoom",
+  "who": "Két alak a holtágnál",
+  "band": "black",
+  "d": "Ha holnap három lesz.",
+  "t": "Két alak a holtágnál. Ha holnap három lesz, azt már nem nézem meg."
+ },
+ {
+  "id": "z15",
+  "g": "tower.zoom",
+  "who": "Kamion a leállósávon",
+  "band": "calm",
+  "d": "A sofőr nem szállt ki.",
+  "t": "Egy kamion áll a leállósávon, égő lámpákkal. A fülkéje üres. A sofőr kiszállt, és nem erre jött."
+ },
+ {
+  "id": "z16",
+  "g": "tower.zoom",
+  "who": "Kamion a leállósávon",
+  "band": "black",
+  "d": "A köd vezet.",
+  "t": "Égnek a lámpái, a motor is járhat. Csak a sofőr nincs sehol. Most a köd vezet."
+ },
+ {
+  "id": "z17",
+  "g": "tower.zoom",
+  "who": "Minden ablak ég",
+  "band": "calm",
+  "d": "Mint szilveszterkor.",
+  "t": "Egyszerre gyulladt ki minden ablak Röszkén. Ilyet csak szilveszterkor látni, akkor is éjfélkor."
+ },
+ {
+  "id": "z18",
+  "g": "tower.zoom",
+  "who": "Minden ablak ég",
+  "band": "nervous",
+  "d": "Mind ide néz.",
+  "t": "Minden ablak ég. Mindenki ébren van. Mind kinéz. Mind ide."
+ },
+ {
+  "id": "z19",
+  "g": "tower.zoom",
+  "who": "Az asszony",
+  "band": "calm",
+  "d": "Egy asszony integet.",
+  "t": "Egy asszony, kendőben. Integet. Nem nekem. Remélem, nem nekem."
+ },
+ {
+  "id": "z20",
+  "g": "tower.zoom",
+  "who": "Az asszony",
+  "band": "nervous",
+  "d": "Integet a toronynak.",
+  "t": "Integet. Felém. Hajnali kettőkor egy asszony integet a toronynak."
+ },
+ {
+  "id": "z21",
+  "g": "tower.zoom",
+  "who": "Az asszony",
+  "band": "black",
+  "d": "Erre nincs eljárás.",
+  "t": "Integet. A határon ez nem szokás. Erre nincs eljárás."
+ },
+ {
+  "id": "w1",
+  "g": "tower.wave",
+  "who": "Visszaintegetett",
+  "band": "calm",
+  "d": "A szabályzat nem tiltja.",
+  "t": "Visszaintegettem. A szabályzat ezt nem tiltja. Megnéztem, nem tiltja."
+ },
+ {
+  "id": "w2",
+  "g": "tower.wave",
+  "who": "Visszaintegetett",
+  "band": "nervous",
+  "d": "Jó, hogy senki nem látja.",
+  "t": "Visszaintegettem. Egy százados a toronyból. Jó, hogy ezt nem látja senki. Csak ő."
+ },
+ {
+  "id": "w3",
+  "g": "tower.wave",
+  "who": "Visszaintegetett",
+  "band": "black",
+  "d": "Ha jegyzőkönyvezik.",
+  "t": "Visszaintegettem. Ha ezt egyszer jegyzőkönyvezik, legalább pontos lesz."
+ },
+ {
+  "id": "w4",
+  "g": "tower.wave",
+  "who": "Nem integetett vissza",
+  "band": "calm",
+  "d": "Szolgálatban vagyok.",
+  "t": "Nem integettem vissza. Szolgálatban vagyok. Ő is, gondolom."
+ },
+ {
+  "id": "w5",
+  "g": "tower.wave",
+  "who": "Nem integetett vissza",
+  "band": "nervous",
+  "d": "Nem kell mindenre válaszolni.",
+  "t": "Nem integettem vissza. Rendben van. Nem kell mindenre válaszolni. Ugye?"
+ },
+ {
+  "id": "w6",
+  "g": "tower.wave",
+  "who": "Nem integetett vissza",
+  "band": "black",
+  "d": "Ha lesz holnap.",
+  "t": "Nem integettem. Ha holnap is ott lesz, majd akkor. Ha lesz holnap."
+ }
 ];
 
-const VERDICTS = "verdicts_r2";
+const VERDICTS = "verdicts_r3";
 const state = {group: GROUPS[0].id, verdicts: {}, canWrite: true, db: null};
 const $ = (s) => document.querySelector(s);
 
@@ -177,7 +495,7 @@ function renderList() {
     const body = el("div");
     const meta = el("div", {class: "meta"});
     if (l.band) meta.append(el("span", {class: "band " + l.band}, BAND[l.band]));
-    if (l.who) meta.append(el("span", {}, "csak ennél az átkelőnél: " + l.who));
+    if (l.who) meta.append(el("span", {}, l.who));
     body.append(meta, el("p", {class: "final"}, l.t));
     const dr = el("p", {class: "draft"});
     dr.append(el("span", {}, "Vázlat: "), document.createTextNode(l.d));

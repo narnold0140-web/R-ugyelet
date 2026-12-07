@@ -77,7 +77,7 @@ static func tower_zoom(visible: Array, said: Dictionary) -> String:
 		if said.has(f):
 			continue
 		said[f] = true
-		var t := pick("tower.zoom." + String(f))
+		var t := pick("tower.zoom." + String(f).trim_suffix("_2"))  # a második azonos alak ugyanaz a csoport
 		if t != "":
 			return t
 	return ""

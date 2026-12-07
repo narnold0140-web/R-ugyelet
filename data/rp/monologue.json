@@ -294,11 +294,219 @@
     "turn.before_inspection": [],
     "turn.after_kovacs": [],
     "kovacs": [],
-    "tower.wave": [],
-    "tower.no_wave": [],
-    "tower.changed.bodone_new": [],
-    "tower.changed.bodone_closer": [],
-    "tower.changed.state": [],
-    "tower.changed.new_feature": []
+    "tower.state.deeszkalacio": [
+      {
+        "t": "Tiszta éjszaka. A falu sötét, a holtág üres. Ilyenkor még a köd is szabadnapos.",
+        "band": "calm"
+      },
+      {
+        "t": "Semmi. Se köd, se alak, se lámpa. Gyanúsan semmi.",
+        "band": "nervous"
+      },
+      {
+        "t": "Ilyen tisztán utoljára 1978 előtt láttam. Akkor se örültem neki eléggé.",
+        "band": "black"
+      }
+    ],
+    "tower.state.semleges": [
+      {
+        "t": "Kamionsor az autópályán. Átlagos éjszaka. Ezt fogom írni, és most még igaz is.",
+        "band": "calm"
+      },
+      {
+        "t": "Minden olyan, mint tegnap. Majdnem. Nem tudom, mitől különbözik a tegnapitól, de majdnem.",
+        "band": "nervous"
+      },
+      {
+        "t": "A köd ott áll a holtág fölött, mint egy sorban álló. Ő is vár valamire.",
+        "band": "black"
+      }
+    ],
+    "tower.state.eszkalacio": [
+      {
+        "t": "Sűrűbb a köd, mint lent gondoltam. A lámpák fénye félúton elfogy.",
+        "band": "calm"
+      },
+      {
+        "t": "Ez nem az időjárás. Erikának ezt nem mondom el.",
+        "band": "nervous"
+      },
+      {
+        "t": "Ilyen sűrű ködre nincs rovat. Majd írok mellé egy megjegyzést, apró betűvel.",
+        "band": "black"
+      }
+    ],
+    "tower.changed.state": [
+      {
+        "t": "Tegnap nem így nézett ki. A határ nem szokott változni. Azért határ.",
+        "band": "calm"
+      },
+      {
+        "t": "Egy éjszaka alatt ennyit változott. Nekem nyolc év kellett egy csillaghoz.",
+        "band": "black"
+      }
+    ],
+    "tower.changed.new_feature": [
+      {
+        "t": "Tegnap ez még nem volt ott. Ma ott van. Holnapra gondolom, kettő lesz.",
+        "band": "calm"
+      },
+      {
+        "t": "Valami új. Leírni, lerajzolni, jelenteni. Valamelyiket. Mindet.",
+        "band": "nervous"
+      }
+    ],
+    "tower.changed.bodone_new": [
+      {
+        "t": "Lent, a holtág szélén áll valaki. Tegnap még nem volt ott. Vagy én nem néztem jól.",
+        "band": "calm"
+      },
+      {
+        "t": "Egy alak a holtágnál, hajnali kettőkor. Horgásznak túl csendes, csempésznek túl nyugodt.",
+        "band": "black"
+      }
+    ],
+    "tower.changed.bodone_closer": [
+      {
+        "t": "Közelebb van, mint tegnap. Egy éjszaka alatt pár métert jött. Nem siet. Ide senki nem siet.",
+        "band": "calm"
+      },
+      {
+        "t": "Tegnap messzebb volt. Ha így halad, a jövő héten már nálam áll sorba.",
+        "band": "black"
+      }
+    ],
+    "tower.zoom.palya_lampak": [
+      {
+        "t": "A sorban állók lámpái, egymás után, rendezetten. Ezek legalább nem vitatkoznak.",
+        "band": "calm"
+      },
+      {
+        "t": "Minden második lámpa ég. Takarékosság. A köd majd világít a többi helyett.",
+        "band": "black"
+      }
+    ],
+    "tower.zoom.falu_sotet": [
+      {
+        "t": "Röszke alszik. Minden ablak sötét. Irigylem őket.",
+        "band": "calm"
+      },
+      {
+        "t": "Egyetlen fény sincs a faluban. Ha ez áramszünet, nekem nem szólt senki. Átirat tudtommal nem jött róla.",
+        "band": "nervous"
+      }
+    ],
+    "tower.zoom.holtag_ures": [
+      {
+        "t": "A holtág üres. Csak a víz. Ritkán lehet ezt mondani.",
+        "band": "calm"
+      },
+      {
+        "t": "Üres. Megnéztem kétszer. A távcső szerint is üres.",
+        "band": "nervous"
+      }
+    ],
+    "tower.zoom.falu_ablak": [
+      {
+        "t": "Pár ablak világít Röszkén. Valaki mindig ébren van. Talán ő is vár valakit.",
+        "band": "calm"
+      },
+      {
+        "t": "Egy konyhaablak világít. Ott most valaki teát főz, és nem tudja, hogy nézik. Nekem ez a munkám.",
+        "band": "black"
+      }
+    ],
+    "tower.zoom.kamionsor": [
+      {
+        "t": "Kamionsor a pálya szélén. Reggelig mind elhalad a fülkém mellett. Cigiszünet nélkül.",
+        "band": "calm"
+      },
+      {
+        "t": "A kamionok mozdulatlanul állnak. Mögöttük a köd is áll. Csak ő nem vár sorra.",
+        "band": "black"
+      }
+    ],
+    "tower.zoom.holtag_alak": [
+      {
+        "t": "Valaki áll a holtág szélén. Nem mozdul. Én se.",
+        "band": "calm"
+      },
+      {
+        "t": "Áll a víz szélén, mintha várna valakit. Remélem, nem engem.",
+        "band": "black"
+      }
+    ],
+    "tower.zoom.holtag_ket_alak": [
+      {
+        "t": "Ketten vannak… Tegnap csak egy volt. Miért vannak ketten?",
+        "band": "nervous"
+      },
+      {
+        "t": "Két alak a holtágnál. Ha holnap három lesz, azt már nem nézem meg.",
+        "band": "black"
+      }
+    ],
+    "tower.zoom.kamion_leallosav": [
+      {
+        "t": "Egy kamion áll a leállósávon, égő lámpákkal. A fülkéje üres. (Biztosan csak hívta a kötelesség.)",
+        "band": "calm"
+      },
+      {
+        "t": "Égnek a lámpái, a motor is járhat. Csak a sofőr nincs sehol. Most a köd vezet.",
+        "band": "black"
+      }
+    ],
+    "tower.zoom.falu_minden_ablak": [
+      {
+        "t": "Egyszerre gyulladt ki minden ablak Röszkén. Ilyet csak szilveszterkor látni, akkor is éjfélkor.",
+        "band": "calm"
+      },
+      {
+        "t": "Minden ablak ég. Mindenki ébren van. Mind kinéz. Mind ide.",
+        "band": "nervous"
+      }
+    ],
+    "tower.zoom.bodone": [
+      {
+        "t": "Egy asszony, kendőben. Integet. Nem nekem. Remélem, nem nekem.",
+        "band": "calm"
+      },
+      {
+        "t": "Integet. Felém. Hajnali kettőkor egy asszony integet a toronynak.",
+        "band": "nervous"
+      },
+      {
+        "t": "Integet. A határon ez nem szokás. Erre nincs eljárás.",
+        "band": "black"
+      }
+    ],
+    "tower.wave": [
+      {
+        "t": "Visszaintegettem. A szabályzat ezt nem tiltja. Megnéztem, nem tiltja.",
+        "band": "calm"
+      },
+      {
+        "t": "Visszaintegettem. Egy százados a toronyból. Jó, hogy ezt nem látja senki. Csak ő.",
+        "band": "nervous"
+      },
+      {
+        "t": "Visszaintegettem. Ha ezt egyszer jegyzőkönyvezik, legalább pontos lesz.",
+        "band": "black"
+      }
+    ],
+    "tower.no_wave": [
+      {
+        "t": "Nem integettem vissza. Szolgálatban vagyok.",
+        "band": "calm"
+      },
+      {
+        "t": "Nem integettem vissza. Rendben van. Nem kell mindenre reagálnom, ugye?",
+        "band": "nervous"
+      },
+      {
+        "t": "Nem integettem. Ha holnap is ott lesz, majd akkor. Ha lesz holnap.",
+        "band": "black"
+      }
+    ]
   }
 }

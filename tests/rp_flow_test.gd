@@ -119,8 +119,13 @@ func _ready() -> void:
 	r.start_night(3, "fulke")
 	r.set_gate("torony_hivas", true, {"sector": "II", "source": "jelzopult"})
 	r.set_phase(LocationRouter.Phase.FULKE)
+	var th := RpThought.new()
+	add_child(th)
+	Duty.tower_seen = {}
 	b2._on_prop("tower")
 	_check(r.current_id == "torony" and r.view is RpTower, "a 3. éjtől a riasztás a toronyba visz")
+	_check(th.is_showing() and th._full != "", "a toronyba lépve Szabó a panorámára gondol: %s" % th._full)
+	th.queue_free()
 	(r.view as RpTower).decide_alarm(true)
 	_check(not r.gates.has("torony_hivas"), "az elbírált riasztás után a kapu bezárul")
 	r.queue_free()
