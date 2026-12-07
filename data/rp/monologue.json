@@ -289,11 +289,98 @@
         "band": "black"
       }
     ],
-    "turn.shift_start": [],
-    "turn.shift_close": [],
-    "turn.before_inspection": [],
+    "turn.shift_start": [
+      {
+        "t": "Szolgálatátvétel. Átveszem a fülkét, a pecsétet és a ködöt. Csak az első kettőt írom alá.",
+        "band": "calm"
+      },
+      {
+        "t": "Este hét. A köd még nincs itt. Még. A magyar nyelv legrosszabb szava ez a még.",
+        "band": "nervous"
+      },
+      {
+        "t": "Új éjszaka. A köd is szolgálatba helyezte magát. Habár sosincs szolgálaton kívül.",
+        "band": "black"
+      }
+    ],
+    "turn.shift_close": [
+      {
+        "t": "Hajnal. A köd visszamegy a holtághoz. Pontosabban tartja a váltást, mint mi.",
+        "band": "calm"
+      },
+      {
+        "t": "Lezárás. Aláírás, pecsét, fegyverkönyv. Egy éjszaka megint elfért három oldalon.",
+        "band": "calm"
+      },
+      {
+        "t": "Vége. Majdnem. Még a jelentés. Még a fegyver. Még én.",
+        "band": "nervous"
+      },
+      {
+        "t": "Túléltük. Ezt nem lehet beírni a naplóba, nincs rá rovat.",
+        "band": "black"
+      }
+    ],
+    "turn.before_inspection": [
+      {
+        "t": "Zöld kabát, fekete aktatáska. Ilyen csak egy ellenőr lehet.",
+        "band": "calm"
+      },
+      {
+        "t": "Mindent leírtam. Mindent? Majdnem mindent.",
+        "band": "nervous"
+      },
+      {
+        "t": "Meg kéne fésülködni. Nem. A fésült ember gyanús.",
+        "band": "nervous"
+      },
+      {
+        "t": "Szemle. Az ellenőr kérdez, én válaszolok, a köd jegyzetel.",
+        "band": "black"
+      }
+    ],
     "turn.after_kovacs": [],
-    "kovacs": [],
+    "kovacs": [
+      {
+        "t": "Kovács a pultnál. Biztos tudja, ki írta alá 1978-ban. Nem mondja. Soha nem mond semmi olyat, amit nem kellene.",
+        "trust_max": 3
+      },
+      {
+        "t": "Kovács úgy veszi át a pultot, mintha kötelező lenne. Közömbös.",
+        "trust_max": 3
+      },
+      {
+        "t": "Kovács nem kérdez. Ez rosszabb, mintha kérdezne.",
+        "trust_max": 3
+      },
+      {
+        "t": "Kovácsra rá lehet bízni a pultot. Ezt nem mondanám el neki. Ő se nekem.",
+        "trust_min": 4,
+        "trust_max": 6
+      },
+      {
+        "t": "Kovács a pultnál. Csavarhúzó a zsebében. Ha a világ szétesik, ő biztosan megjavítja.",
+        "trust_min": 4,
+        "trust_max": 6
+      },
+      {
+        "t": "Kovács teát főzött. Nem kérdezte, kérek-e. Nála ez szinte barátság.",
+        "trust_min": 4,
+        "trust_max": 6
+      },
+      {
+        "t": "Kovács Gergőnek szólított. Nyolc éve nem szólított így senki, csak a feleségem.",
+        "trust_min": 7
+      },
+      {
+        "t": "Kovácsnál biztonságban vagyok. Furcsa ezt gondolni valakiről, aki ennyire nem szeret beszélni.",
+        "trust_min": 7
+      },
+      {
+        "t": "Ha Kovács a pultnál van, nyugodtabb a szolgálat. Lehet, hogy ezt csak én gondolom. Lehet, hogy ő is.",
+        "trust_min": 7
+      }
+    ],
     "tower.state.deeszkalacio": [
       {
         "t": "Tiszta éjszaka. A falu sötét, a holtág üres. Ilyenkor még a köd is szabadnapos.",
