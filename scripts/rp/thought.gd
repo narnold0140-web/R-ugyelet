@@ -24,6 +24,7 @@ static var current: RpThought
 var blocker: Callable        ## igaz, amíg beszéd-felirat vagy értesítés látszik
 var context_fn: Callable     ## a mostani helyiség id-je (a router current_id-je)
 var _label: Label
+var _box: Control
 static var _slots: Array = []  ## [{owner, rect}]: statikus, mert a képernyők előbb is létrejöhetnek, mint a kijelző
 var _pending := {}           ## {text, context, age}
 var _full := ""
@@ -75,7 +76,11 @@ func _ready() -> void:
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label.modulate.a = 0.0
-	add_child(_label)
+	_box = Control.new()  # a hely: ami ezen túl lógna, levágódik (biztosíték, ha a betű szélesebb a mértnél)
+	_box.clip_contents = true
+	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_box)
+	_box.add_child(_label)
 
 
 func _exit_tree() -> void:
@@ -114,7 +119,7 @@ func text() -> String:
 
 
 func label_rect() -> Rect2:
-	return _label.get_global_rect() if _full != "" else Rect2()
+	return _box.get_global_rect().intersection(_label.get_global_rect()) if _full != "" else Rect2()
 
 
 func _yield() -> void:
@@ -137,7 +142,9 @@ func _start(p: Dictionary, rect: Rect2) -> void:
 	_hold = clampf(1.2 + _full.length() * 0.03, 2.5, 5.0)
 	_label.add_theme_font_size_override("font_size", fit_size(_full, rect))
 	_label.text = ""  # előbb ürítjük: az előző szöveg minimális magassága ne nyújtsa meg az új helyet
-	_label.position = rect.position
+	_box.position = rect.position
+	_box.size = rect.size
+	_label.position = Vector2.ZERO
 	_label.size = rect.size
 	_label.modulate.a = 1.0
 

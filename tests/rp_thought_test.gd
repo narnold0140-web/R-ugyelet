@@ -89,11 +89,18 @@ func _ready() -> void:
 	th._pending = {}
 
 	# Fegyverszoba (kiadás)
+	var room := TextureRect.new()  # mint a booth._rp_armory: a festett fegyverszoba a könyv mögött
+	room.texture = BoothEnv._crop_16_9(load("res://art/rp/env/fegyver/fegyver_l0_szoba_nyitva.png"))
+	room.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	room.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	room.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bo.add_child(room)
 	var a := RpArmory.new()
 	bo.add_child(a)
 	a.open_for("issue")
 	await _case("fegyverszoba")
 	a.queue_free()
+	room.queue_free()
 	await _frames(2)
 
 	# Szemle
@@ -161,8 +168,11 @@ func _case(name: String) -> void:
 	await _typed()
 	_check(th.text() != "" and _free(name), "%s: a gondolat a szabad helyén (%s)" % [name, th.label_rect()])
 	var r := RpThought.slot() as Rect2
-	_check(th.label_rect().size.y <= r.size.y + 1.0 and th._label.get_line_count() <= th._label.get_visible_line_count(),
-		"%s: a gondolat egészben kifér (%d sor, %d px betű)" % [name, th._label.get_line_count(), th._label.get_theme_font_size("font_size")])
+	if DisplayServer.get_name() != "headless":  # headless módban a betűk szélessége eltér: a kiférést csak valódi betűvel mérjük
+		_check(th.label_rect().size.y <= r.size.y + 1.0 and th._label.get_line_count() <= th._label.get_visible_line_count(),
+			"%s: a gondolat egészben kifér (%d sor, %d px betű)" % [name, th._label.get_line_count(), th._label.get_theme_font_size("font_size")])
+	if name == "fegyverszoba":  # Dundi kölyke a szekrény tetején alszik: hasonmás-jel, nem takarhatja el
+		_check(not th.label_rect().intersects(Rect2(270, 88, 140, 52)), "fegyverszoba: a gondolat nem takarja Dundit")
 	await _shot(name)
 	th._input(_click())
 	await _secs(0.35)

@@ -21,7 +21,7 @@ signal weapon_returned(entry: Dictionary)
 signal withheld
 signal closed
 
-const THOUGHT_SLOT := Rect2(40, 440, 560, 110)  ## Szabó gondolata: balra, a szoba fölött (a könyv jobbra, a gombok lent)
+const THOUGHT_SLOT := Rect2(20, 8, 620, 80)  ## Szabó gondolata: balra fent, a szekrény fölötti falon (a könyv jobbra, a gombok lent)
 const ISSUE_STEPS :=["open_locker", "check_serial", "load", "sign_issuer", "sign_receiver", "done"]
 const RETURN_STEPS := ["unload", "count", "resolve_extra", "sign_return", "done"]
 
