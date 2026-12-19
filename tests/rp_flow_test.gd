@@ -250,6 +250,41 @@ func _ready() -> void:
 	RpMonologue._pools = saved_pools
 	Duty.dread = 0
 
+	# Párbeszédek: feltételek, hangulat, egy fa végigfuttatása az első válaszokkal, egyszeriség
+	Duty.meters.kovacs_trust = 2
+	_check(not gs._cond_ok({"meter": "kovacs_trust", "min": 5}), "{meter}: alacsony bizalomnál nem teljesül")
+	Duty.meters.kovacs_trust = 6
+	_check(gs._cond_ok({"meter": "kovacs_trust", "min": 5}) and gs._cond_ok({"meter": "kovacs_trust", "max": 6}), "{meter}: min és max")
+	Duty.canon = "hajnal"
+	_check(gs._cond_ok({"canon": ["kod", "hajnal"]}) and not gs._cond_ok({"canon": ["anya"]}), "{canon}: a kánon-választás szerint")
+	Duty.meters.kovacs_trust = 2
+	_check(RpDialogue.mood_for({"who": "kovacs", "mood": "gyaszol"}) == "gyaszol" and RpDialogue.mood_for({"who": "kovacs"}) == "szaraz",
+		"Kovács arca: a megadott hangulat, különben a bizalom (2 → száraz)")
+	_check(ResourceLoader.exists(RpDialogue.portrait_path({"who": "kovacs", "mood": "nevet"})), "a hangulat szerinti portré létezik")
+	_check(RpDialogue.trees_for(1, "shift_start") == ["kovacs_n1_bemutatkozas"], "1. éj elején Kovács bemutatkozik")
+	gs.flags.erase("dlg_kovacs_n2_tea")
+	var notes_before := Duty.notebook.size()
+	var dl := RpDialogue.new()
+	add_child(dl)
+	var done := [false]
+	dl.finished.connect(func(): done[0] = true)
+	dl.run("kovacs_n2_tea")
+	var asked := 0
+	for i in 400:
+		if done[0]:
+			break
+		if is_instance_valid(dl) and dl.is_asking():
+			asked += 1
+			dl.choose(0)
+		elif is_instance_valid(dl):
+			dl.tap()
+		await get_tree().process_frame
+	_check(done[0] and asked > 0 and gs.flags.get("dlg_kovacs_n2_tea", false) == true, "a tea-beszélgetés végigfut (%d választás)" % asked)
+	_check(not RpDialogue.trees_for(2, "midnight").has("kovacs_n2_tea"), "egy beszélgetés csak egyszer fut")
+	_check(RpDialogue._szabo_line("„Egyszer. Hetvennyolcban.”") == {"who": "szabo", "text": "Egyszer. Hetvennyolcban."}
+		and RpDialogue._szabo_line("Kezet nyújtasz.").who == "narr", "Szabó mondata „Szabó” néven, a cselekvés narráció")
+	print("       jegyzetek: %d → %d" % [notes_before, Duty.notebook.size()])
+
 	gs.set_rp_mode(false)
 	_check(gs.nights.size() == 7, "R2-módban újra az R2 hét éjszakája")
 	print("\n" + ("MINDEN RENDBEN" if failed == 0 else "%d HIBA" % failed))

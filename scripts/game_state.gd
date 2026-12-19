@@ -1302,6 +1302,11 @@ func _cond_ok(c: Dictionary) -> bool:
 		var v: int = {"guilt": guilt, "replaced": replaced, "isolated": isolated, "violations": violations,
 			"comfort": comfort}.get(c.stat, 0)
 		return v >= int(c.get("min", -999)) and v <= int(c.get("max", 999))
+	if c.has("meter"):  # Rautópálya: tartós mérő (Duty.meter), pl. {meter: "kovacs_trust", min: 6}
+		var mv := Duty.meter(String(c.meter))
+		return mv >= int(c.get("min", -999)) and mv <= int(c.get("max", 999))
+	if c.has("canon"):  # Rautópálya: a kánon-választás (Duty.canon) a felsoroltak egyike
+		return Duty.canon in (c.canon if c.canon is Array else [c.canon])
 	if c.has("complication"):
 		for id in complications:
 			if complications[id].type == c.complication and decisions.get(id, "") == c.get("decision", decisions.get(id, "")):

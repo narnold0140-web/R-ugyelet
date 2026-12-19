@@ -35,6 +35,16 @@ func _ready() -> void:
 	while step < STEP_LIMIT and ended == "":
 		step += 1
 		var n: int = GameState.night
+		var dlg: RpDialogue = _child(bo, RpDialogue)
+		if dlg:  # párbeszéd: mindig az első válasz, egyébként lapoz
+			if dlg.is_asking():
+				await _wait(0.4)  # a portré áttűnése
+				await _shot_once("parbeszed_n%d_%s" % [n, dlg.tree_id])
+				dlg.choose(0)
+			else:
+				dlg.tap()
+			await _wait(0.05)
+			continue
 		var arm: RpArmory = _child(bo, RpArmory)
 		if arm:
 			await _shot_once("fegyverszoba_n%d_%s" % [n, arm.phase])

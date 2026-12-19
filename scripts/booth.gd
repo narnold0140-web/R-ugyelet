@@ -813,7 +813,7 @@ func modal_open() -> bool:
 	if overlay.visible or doc_view.visible or menu_panel != null or (hands and hands.busy):
 		return true
 	for c in get_children():
-		if (c is RpArmory or c is RpInspectionView or c is RpSheetTray or c is DutyRoom) and c.visible \
+		if (c is RpArmory or c is RpInspectionView or c is RpSheetTray or c is DutyRoom or c is RpDialogue) and c.visible \
 				and not c.is_queued_for_deletion():
 			return true
 	return false
@@ -987,6 +987,7 @@ CÍMZETT LUKÁCS A. MEGBÍZOTT")
 	gs.roll_inspection()
 	overlay.show_pages(pages)
 	await overlay.finished
+	await run_dialogues("shift_start")  # pl. Kovács bemutatkozása (1. éj), a fegyverkönyv (2. éj)
 	if gs.rp_mode and RpArmory.available(gs.night) and Duty.ammo_issued == 0:
 		await _rp_armory("issue")  # szolgálatátvétel: a PA-63 kiadása magadnak (bezárható kiadás nélkül is)
 	if router:  # innentől a fülke-szolgálat: ha elmész, Kovács viszi a pultot (az 1. éjjel még nincs, aki átvegye)
@@ -1024,9 +1025,29 @@ func _wait_thought() -> void:
 		await get_tree().process_frame
 
 
+## Rautópálya: az éjszaka adott pillanatának párbeszédei (shift_start, midnight, shift_close, morning_inspection),
+## egymás után; mindegyik csak egyszer fut.
+func run_dialogues(when: String, only := "") -> void:
+	if not GameState.rp_mode:
+		return
+	for id in RpDialogue.trees_for(GameState.night, when):
+		if only != "" and not String(id).contains(only):
+			continue
+		var sp: Button = tool_btns.special  # az ablakpárkány próba-linkje ne lógjon a beszélgetésbe
+		var sp_vis := sp.visible
+		sp.visible = false
+		var dl := RpDialogue.new()
+		add_child(dl)
+		await dl.run(id)
+		sp.visible = sp_vis
+
+
 func next_visitor() -> void:
 	var gs = GameState
 	_thought_said = false
+	# éjfél: az éjszaka átkelőinek fele után, a következő előtt (Kovács teája)
+	if gs.rp_mode and gs.visitor_index > 0 and gs.visitor_index * 2 >= gs.visitors_for_night(gs.night).size():
+		await run_dialogues("midnight")
 	ch = gs.current_visitor()
 	if ch.is_empty():
 		end_night()
@@ -1529,7 +1550,8 @@ func is_idle() -> bool:
 	return Time.get_ticks_msec() - _last_input_ms > 8000 and not overlay.visible and not doc_view.visible \
 		and not questions_panel.visible and menu_panel == null and subtitle.modulate.a < 0.01 \
 		and not breath_testing and not busy and not _radio_busy and _lamp_panel == null \
-		and not stamps_box.visible and not reason_panel.visible and not (hands and hands.busy)
+		and not stamps_box.visible and not reason_panel.visible and not (hands and hands.busy) \
+		and not (GameState.rp_mode and modal_open())
 
 
 func end_night() -> void:
@@ -1602,6 +1624,7 @@ Felfedezett befejezések: %d / %d
 ## Hamis ad vissza, ha a fegyelmi skála végén ÁTVÉVE lett (a játék itt véget ér).
 func _rp_close_shift() -> bool:
 	var gs = GameState
+	await run_dialogues("shift_close")  # a fegyver-visszavétel előtt (4. éj: Kovács, aztán Fokos)
 	while RpArmory.return_required():  # visszavétel nélkül a fegyverkönyv nyitva marad, a szolgálat nem zárható
 		await _rp_armory("return")
 	var room := DutyRoom.new()
@@ -1622,11 +1645,13 @@ func _rp_close_shift() -> bool:
 	if RpInspection.should_inspect_now().inspect:  # reggeli szemle (fix: 4., 9., 13.); a dread még az éjszakai
 		RpThought.say(RpMonologue.pick("turn.before_inspection"))  # a szemle előtt, nem a kérdéseire
 		await _wait_thought()
+		await run_dialogues("morning_inspection", "nyitas")  # az ellenőr belép
 		var iv := RpInspectionView.new()
 		add_child(iv)
 		iv.start()
 		var s: Dictionary = await iv.done
 		iv.queue_free()
+		await run_dialogues("morning_inspection", "zaras")  # az ellenőr távozik
 		gs.pending_telex.append(tr("REGGELI SZEMLE\n") + RpInspectionView.summary_text(s))
 	return true
 

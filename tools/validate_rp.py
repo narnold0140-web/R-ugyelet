@@ -200,6 +200,9 @@ def outgoing(node):
     return [t for t in targets if not isinstance(t, dict)], has
 
 
+MOODS = {"szaraz", "faradt", "duhos", "nevet", "gyaszol"}  # Kovács festett arcai (art/rp/characters/kovacs_*.png)
+
+
 def check_dialogue_graphs(all_docs):
     graphs = {}  # név -> (hely, csomópontok, kezdő)
     for name, doc in all_docs.items():
@@ -216,6 +219,9 @@ def check_dialogue_graphs(all_docs):
             err(where, f"a kezdő csomópont („{start}”) nem létezik")
             continue
         for nid, node in nm.items():
+            for i, ln in enumerate(node.get("lines", []) if isinstance(node, dict) else []):
+                if isinstance(ln, dict) and "mood" in ln and ln["mood"] not in MOODS:
+                    err(f"{where}.{nid}.lines[{i}]", "ismeretlen hangulat: %s" % ln["mood"])
             targets, has = outgoing(node)
             terminal = bool(node.get("end") or node.get("terminal") or node.get("exit"))
             if not has and not terminal:
